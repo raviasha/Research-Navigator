@@ -1,0 +1,3788 @@
+{
+  "batch": "31f0c39e783e49968730abd9872ecec5",
+  "receipts": [
+    {
+      "id": "c179e3da2b0543f8bb3d4f699bc44659",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "72541ee77e62d8da8843414e006389f4ea9b8fd6111ac779763e8f99bec58f78",
+      "tokens": {
+        "input": 2789,
+        "output": 973
+      },
+      "cost": 0.0215675,
+      "at": 1797572427.837108,
+      "live": true,
+      "output_hash": "0fda45733a402a21c7b33c673b1ceaa1d36b0340720a24f214c2bce48a23590b",
+      "elapsed_ms": 10325
+    },
+    {
+      "id": "6421890ce5a34c90ac3ff1d5e7594aa3",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "e8289ee79fece5393b2b7a94792a11f0f26c459b4bb65354f855c386d37b0c3b",
+      "tokens": {
+        "input": 5469,
+        "output": 1036
+      },
+      "cost": 0.0292125,
+      "at": 1797572438.166412,
+      "live": true,
+      "output_hash": "e4f1786213a6ed7c8b12de9839da78bc9ab066bee8df1acd104c07f63815b826",
+      "elapsed_ms": 11483
+    },
+    {
+      "id": "51b311fc36e44e04b84f1ca5b75b302e",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "6769c7b482e916b4abebe5b0577199b6abf637e9ff3054f4402ffd11f03d0665",
+      "tokens": {
+        "input": 5316,
+        "output": 131
+      },
+      "cost": 0.01168,
+      "at": 1797572449.660368,
+      "live": true,
+      "schema_hash": "488850b09968f9d20bbdc0fe07e68f30f5a72dcb7a445d18f28da8d4267b3dbe",
+      "output_hash": "d2f561c17af2ae1839977619289f6c9f521868cc13acef2992816d927ba7e6a2",
+      "elapsed_ms": 2133
+    },
+    {
+      "id": "e1f50a41967c4dc3a3c2a869d97613d8",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "6769c7b482e916b4abebe5b0577199b6abf637e9ff3054f4402ffd11f03d0665",
+      "tokens": {
+        "input": 5283,
+        "output": 91
+      },
+      "cost": 0.011294,
+      "at": 1797572451.8013911,
+      "live": true,
+      "schema_hash": "9faf89dcd8a8f8179f5a5db24faa0075265e06f91b91140e3f8e68a36ae36216",
+      "output_hash": "e9b0e95947c0df1d6ff6d8dce680bcdeaae1cec4e98b9622382284d9b50dcd20",
+      "elapsed_ms": 1423
+    },
+    {
+      "id": "c1fb623a3111409988010236d39748eb",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "6769c7b482e916b4abebe5b0577199b6abf637e9ff3054f4402ffd11f03d0665",
+      "tokens": {
+        "input": 5315,
+        "output": 149
+      },
+      "cost": 0.011822,
+      "at": 1797572453.234699,
+      "live": true,
+      "schema_hash": "9faf89dcd8a8f8179f5a5db24faa0075265e06f91b91140e3f8e68a36ae36216",
+      "output_hash": "c835cb05d21b96dcab15fb0e7e85e3a7e667b01a58ad095c4e76be0d8457e28d",
+      "elapsed_ms": 2215
+    },
+    {
+      "id": "ea21857c1f0f45138134a6aa5714200f",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "72541ee77e62d8da8843414e006389f4ea9b8fd6111ac779763e8f99bec58f78",
+      "tokens": {
+        "input": 2789,
+        "output": 729
+      },
+      "cost": 0.0179075,
+      "at": 1797572455.4673212,
+      "live": true,
+      "output_hash": "655b93a592a71ecb7cfe7d0a2f45881ce6dee7a48f41b443c1a250c35a533a56",
+      "elapsed_ms": 9173
+    },
+    {
+      "id": "129b7dc16e6f471e87cdcef8c9a76164",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "e8289ee79fece5393b2b7a94792a11f0f26c459b4bb65354f855c386d37b0c3b",
+      "tokens": {
+        "input": 5469,
+        "output": 1753
+      },
+      "cost": 0.0399675,
+      "at": 1797572464.645039,
+      "live": true,
+      "output_hash": "ec5f1dddabb623b6a58c30edbc1649fc26fa88a803fd053965cbbfa3d666466a",
+      "elapsed_ms": 19390
+    },
+    {
+      "id": "ded427478dae4961b861b285f5968943",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "2b390a41398deccf76d22cf1513d7f9765dab6a6191111d7cedfc01325766889",
+      "tokens": {
+        "input": 5208,
+        "output": 196
+      },
+      "cost": 0.011984,
+      "at": 1797572484.045681,
+      "live": true,
+      "schema_hash": "488850b09968f9d20bbdc0fe07e68f30f5a72dcb7a445d18f28da8d4267b3dbe",
+      "output_hash": "9a56234b35f78f2a9a0dfe9de2eaefea15908a3e415800d053dc1a068884cc6f",
+      "elapsed_ms": 2437
+    },
+    {
+      "id": "8e9e9eaca7b94a278d5ba07bbdadf399",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "2b390a41398deccf76d22cf1513d7f9765dab6a6191111d7cedfc01325766889",
+      "tokens": {
+        "input": 5175,
+        "output": 93
+      },
+      "cost": 0.011094,
+      "at": 1797572486.4918149,
+      "live": true,
+      "schema_hash": "9faf89dcd8a8f8179f5a5db24faa0075265e06f91b91140e3f8e68a36ae36216",
+      "output_hash": "fcc658df9889205594dd7f3597b4b2df2e69e17b60562cff993c2593134aa3d2",
+      "elapsed_ms": 1122
+    },
+    {
+      "id": "943fab8267f347cb8ec2e20b6f2dacdc",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "2b390a41398deccf76d22cf1513d7f9765dab6a6191111d7cedfc01325766889",
+      "tokens": {
+        "input": 5207,
+        "output": 151
+      },
+      "cost": 0.011622,
+      "at": 1797572487.623511,
+      "live": true,
+      "schema_hash": "9faf89dcd8a8f8179f5a5db24faa0075265e06f91b91140e3f8e68a36ae36216",
+      "output_hash": "f024993cfa82b6433e18309ceafbb61abcc6545ca89f467f89c05f0d24aa7120",
+      "elapsed_ms": 1980
+    },
+    {
+      "id": "91362f1e04fc4f30a734bbb3497aba05",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "395d778b741951b1d0dcc3e5ee3bc1c4470c4e5320004a33d3b375422fb8003a",
+      "tokens": {
+        "input": 2796,
+        "output": 930
+      },
+      "cost": 0.02094,
+      "at": 1797572489.629996,
+      "live": true,
+      "output_hash": "fe81ae891e679e2736d69f8aa7620f677cf21b23655dd5e2bcd8337b1962d549",
+      "elapsed_ms": 10535
+    },
+    {
+      "id": "932201de119f4db6abf1d9912e48aa11",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "9a743d08c26f4d939fbd803816239133c9fff45dfb5bb729c9d50a9f697fed1b",
+      "tokens": {
+        "input": 5476,
+        "output": 1281
+      },
+      "cost": 0.032905,
+      "at": 1797572500.176001,
+      "live": true,
+      "output_hash": "b293205f8f830d7c793c479a3660d4f7799446357c401863e2a425b4166a4ff4",
+      "elapsed_ms": 14374
+    },
+    {
+      "id": "2dda7ff00f3f4a8e977822ebd3f040a6",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "6754e6f16ce57ed7f075f8592dc104ee6bbdbbb1c04a4dc8e8ff2ae62729f197",
+      "tokens": {
+        "input": 5512,
+        "output": 233
+      },
+      "cost": 0.012888,
+      "at": 1797572514.5557928,
+      "live": true,
+      "schema_hash": "a097c68e48a891205a7757e50937f573452581aee076a14cb688fc268d8df65a",
+      "output_hash": "dbda97a23d63abc9fbe9b61e8715262e2db243a1973fbe1726ece5ee8428aa67",
+      "elapsed_ms": 2424
+    },
+    {
+      "id": "773fe24c1ebe4c35b0641100be75fdcf",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "6754e6f16ce57ed7f075f8592dc104ee6bbdbbb1c04a4dc8e8ff2ae62729f197",
+      "tokens": {
+        "input": 5479,
+        "output": 133
+      },
+      "cost": 0.012022,
+      "at": 1797572516.988289,
+      "live": true,
+      "schema_hash": "39091ae9e34539ab9c25f4ed73c6ca451280eb17ed871a4b0ae8542c90c018ac",
+      "output_hash": "91c10bc92b0c9ed6f35439c894a1427a2db26a94e5206851a3bc4bee7d45e431",
+      "elapsed_ms": 1327
+    },
+    {
+      "id": "9106941990274eeebee8c310b947ebfc",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "6754e6f16ce57ed7f075f8592dc104ee6bbdbbb1c04a4dc8e8ff2ae62729f197",
+      "tokens": {
+        "input": 5511,
+        "output": 145
+      },
+      "cost": 0.012182,
+      "at": 1797572518.326602,
+      "live": true,
+      "schema_hash": "39091ae9e34539ab9c25f4ed73c6ca451280eb17ed871a4b0ae8542c90c018ac",
+      "output_hash": "88a59bec05bec04105e8c6f7973585249266d94341770b425618d2a42a6a6874",
+      "elapsed_ms": 1900
+    },
+    {
+      "id": "14b4383c9c344912a2a98252cec62bc6",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "395d778b741951b1d0dcc3e5ee3bc1c4470c4e5320004a33d3b375422fb8003a",
+      "tokens": {
+        "input": 2796,
+        "output": 1114
+      },
+      "cost": 0.0237,
+      "at": 1797572520.261353,
+      "live": true,
+      "output_hash": "16006df8cbad320492b3b35e74ebd3fed59b36b79ce69e3698fa8653cb1521e6",
+      "elapsed_ms": 12352
+    },
+    {
+      "id": "0b992e4fe4014511afa8ec65bbf2daae",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "9a743d08c26f4d939fbd803816239133c9fff45dfb5bb729c9d50a9f697fed1b",
+      "tokens": {
+        "input": 5476,
+        "output": 1202
+      },
+      "cost": 0.03172,
+      "at": 1797572532.6218271,
+      "live": true,
+      "output_hash": "6a60eab0ad7136a54607802275a9ee7b752af6dd26b70ea6d81edd9c84055aaa",
+      "elapsed_ms": 15552
+    },
+    {
+      "id": "20cebc4dff4f44a48d7444380f5f3351",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "064126e4664969922c92e1764c7c96116ef0db43fce53829a1b3e0555c3571e3",
+      "tokens": {
+        "input": 5275,
+        "output": 160
+      },
+      "cost": 0.01183,
+      "at": 1797572548.183635,
+      "live": true,
+      "schema_hash": "9ccc521bfa2f8440aea2644ccd6b5b4d352362c966d05c887d1914e0b60a3204",
+      "output_hash": "97a34f37d91e3dd9c55e9cb28a6896ae319f36dac0f580b3ab9891899cb3bc6b",
+      "elapsed_ms": 2011
+    },
+    {
+      "id": "d7ccd4113ac341fd9b0586b44088b9a1",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "064126e4664969922c92e1764c7c96116ef0db43fce53829a1b3e0555c3571e3",
+      "tokens": {
+        "input": 5242,
+        "output": 111
+      },
+      "cost": 0.011372,
+      "at": 1797572550.198965,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "e80d2d9eeb29715eda8314d19333ff85a9431b382594964a8426e561be98a8de",
+      "elapsed_ms": 1715
+    },
+    {
+      "id": "cd22e23957ac4715aa53c61e31e6d5a0",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "064126e4664969922c92e1764c7c96116ef0db43fce53829a1b3e0555c3571e3",
+      "tokens": {
+        "input": 5274,
+        "output": 220
+      },
+      "cost": 0.012308,
+      "at": 1797572551.919154,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "5cfe46651c57f9ca7cda81b2117aebf3d6020393649aaefa3984452c4167efb0",
+      "elapsed_ms": 2309
+    },
+    {
+      "id": "0a2a9ab8764f43c7bef8c9ba128651fc",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "ebc8c37589401273b24f724bc8a62b9c621b61cc503d332d2d5868dee5963b29",
+      "tokens": {
+        "input": 2790,
+        "output": 915
+      },
+      "cost": 0.0207,
+      "at": 1797572554.245833,
+      "live": true,
+      "output_hash": "9fd19c91320484b59e7d6c3376e77480fac899b83fa08aa3f8753a5bce234ea2",
+      "elapsed_ms": 11442
+    },
+    {
+      "id": "a449ab3ee5bb4e33a4224a72e958f3bc",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "309b4c9e7fd29c9569a276763d71a77a145e6ab9318b8e81f144e11298b2df1b",
+      "tokens": {
+        "input": 5470,
+        "output": 712
+      },
+      "cost": 0.024355,
+      "at": 1797572565.6957262,
+      "live": true,
+      "output_hash": "09b0700761d5a52031c26948f161d898c2728a4eaee1e9f9d82e2be9c7d5ccdc",
+      "elapsed_ms": 8730
+    },
+    {
+      "id": "13c3a4c52fca4f55a630dc0e7080c753",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "8c1d663777dfa59bc105db209bbf4fa83e18ffcaadd55caafc9803bb0fe01ef9",
+      "tokens": {
+        "input": 5058,
+        "output": 165
+      },
+      "cost": 0.011436,
+      "at": 1797572574.433737,
+      "live": true,
+      "schema_hash": "9ccc521bfa2f8440aea2644ccd6b5b4d352362c966d05c887d1914e0b60a3204",
+      "output_hash": "8b309049445cb7188100be72c742d8f6a2106b41d2ee134fd242c913f22fdad8",
+      "elapsed_ms": 1698
+    },
+    {
+      "id": "707ab21ba51c4870a6daf29daf813cfe",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "8c1d663777dfa59bc105db209bbf4fa83e18ffcaadd55caafc9803bb0fe01ef9",
+      "tokens": {
+        "input": 5025,
+        "output": 122
+      },
+      "cost": 0.011026,
+      "at": 1797572576.1390872,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "d30df7d19a93d4d277cc6c9e15665a7a3a89d84f6e0ad0782acebeed6df73142",
+      "elapsed_ms": 1385
+    },
+    {
+      "id": "dba361cde905436a99e6507114e60b50",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "8c1d663777dfa59bc105db209bbf4fa83e18ffcaadd55caafc9803bb0fe01ef9",
+      "tokens": {
+        "input": 5057,
+        "output": 185
+      },
+      "cost": 0.011594,
+      "at": 1797572577.528821,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "5c936ce610d28237b2c7d4c8461b725db8e3da69c0e6248e92fcc5711a553cc8",
+      "elapsed_ms": 2179
+    },
+    {
+      "id": "4150121ebdbf48babe9c2b38c57c69ba",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "ebc8c37589401273b24f724bc8a62b9c621b61cc503d332d2d5868dee5963b29",
+      "tokens": {
+        "input": 2790,
+        "output": 960
+      },
+      "cost": 0.021375,
+      "at": 1797572579.742462,
+      "live": true,
+      "output_hash": "4d3228bc242dbae6131dd419f6993d99b8df4dc6bf4a893856c2e1fded20a045",
+      "elapsed_ms": 12328
+    },
+    {
+      "id": "9eb3ad595926478597420c6809e6a798",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "309b4c9e7fd29c9569a276763d71a77a145e6ab9318b8e81f144e11298b2df1b",
+      "tokens": {
+        "input": 5470,
+        "output": 1095
+      },
+      "cost": 0.0301,
+      "at": 1797572592.079304,
+      "live": true,
+      "output_hash": "d901fa50322bc92d9ea5bd2b231d65b854ecb9c54c27907797018d5e31a321f2",
+      "elapsed_ms": 14500
+    },
+    {
+      "id": "2c2fa7897971428cab77b981a14ea725",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "ea42691439fe6a6605bc84518b71106d281c061858e4820b9fe335034a7b27e9",
+      "tokens": {
+        "input": 5078,
+        "output": 186
+      },
+      "cost": 0.011644,
+      "at": 1797572606.5920699,
+      "live": true,
+      "schema_hash": "9ccc521bfa2f8440aea2644ccd6b5b4d352362c966d05c887d1914e0b60a3204",
+      "output_hash": "45382552d14444531c8973c7f44bc61ebb636e791d521b92b2a21cdc58dce5da",
+      "elapsed_ms": 2296
+    },
+    {
+      "id": "0aa24faaf1414df28efa920cfca8d36a",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "ea42691439fe6a6605bc84518b71106d281c061858e4820b9fe335034a7b27e9",
+      "tokens": {
+        "input": 5045,
+        "output": 105
+      },
+      "cost": 0.01093,
+      "at": 1797572608.8917649,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "cc99604b44850dbfbef8694cd8ce12a6a0422ecce78465ac1dd0acf6468e6232",
+      "elapsed_ms": 1160
+    },
+    {
+      "id": "6f7d2301622449f2a85e2981f0d84e05",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "ea42691439fe6a6605bc84518b71106d281c061858e4820b9fe335034a7b27e9",
+      "tokens": {
+        "input": 5077,
+        "output": 104
+      },
+      "cost": 0.010986,
+      "at": 1797572610.0632908,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "94135815a6cffe6ca3fc50201791fab85aa6fc121407d9b9072314a84a1153d8",
+      "elapsed_ms": 1651
+    },
+    {
+      "id": "35e05db606ee47d58e0ac50bb14a865f",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "38226f3f673a25375fa54693cf586e348db9e31abc81b7cb6f8cc72c91199f57",
+      "tokens": {
+        "input": 2794,
+        "output": 1319
+      },
+      "cost": 0.02677,
+      "at": 1797572611.746346,
+      "live": true,
+      "output_hash": "606d5d3a06629ad07b185eae887df52f4f477c90c9bdefa77574c55c73b527cb",
+      "elapsed_ms": 16438
+    },
+    {
+      "id": "0690920b72ed488c944db0cb996a12d7",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "95e617d3baf69dd0f2264828afb3cf45cfc9f872599a6152cf517d64506c04bb",
+      "tokens": {
+        "input": 5474,
+        "output": 1113
+      },
+      "cost": 0.03038,
+      "at": 1797572628.1948612,
+      "live": true,
+      "output_hash": "a45932941df970b57ccc505fa605b0e0477f9554c50e6e5cbd554812a4aea24d",
+      "elapsed_ms": 13246
+    },
+    {
+      "id": "066b1e478df441738545347c1a1795ed",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "7d814695204a342054f559e7a786d1a565e3e0acae00386c457bed979ed0154b",
+      "tokens": {
+        "input": 5188,
+        "output": 123
+      },
+      "cost": 0.01136,
+      "at": 1797572641.451412,
+      "live": true,
+      "schema_hash": "a097c68e48a891205a7757e50937f573452581aee076a14cb688fc268d8df65a",
+      "output_hash": "b27f78db6bb862db5a9f0907b7bfde6e57eaf5d8ada213c1c3168ea711f937c6",
+      "elapsed_ms": 1772
+    },
+    {
+      "id": "89376e35afb1409bb6c919d320a633f4",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "7d814695204a342054f559e7a786d1a565e3e0acae00386c457bed979ed0154b",
+      "tokens": {
+        "input": 5155,
+        "output": 121
+      },
+      "cost": 0.011278,
+      "at": 1797572643.234862,
+      "live": true,
+      "schema_hash": "39091ae9e34539ab9c25f4ed73c6ca451280eb17ed871a4b0ae8542c90c018ac",
+      "output_hash": "74dc37982db3d1bb65050007aa0762950bfcbe721d2c9570adcd9717ec22fdd8",
+      "elapsed_ms": 1259
+    },
+    {
+      "id": "745273778c6245128106c9a43282d595",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "7d814695204a342054f559e7a786d1a565e3e0acae00386c457bed979ed0154b",
+      "tokens": {
+        "input": 5187,
+        "output": 190
+      },
+      "cost": 0.011894,
+      "at": 1797572644.505494,
+      "live": true,
+      "schema_hash": "39091ae9e34539ab9c25f4ed73c6ca451280eb17ed871a4b0ae8542c90c018ac",
+      "output_hash": "faa1f28248cb09234d1700dde70de8c3e1a93681b9d188532d98ef52a8fc2926",
+      "elapsed_ms": 2594
+    },
+    {
+      "id": "ffea4e3f0c934999a243a6a7e497e5ea",
+      "task": "baseline",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "38226f3f673a25375fa54693cf586e348db9e31abc81b7cb6f8cc72c91199f57",
+      "tokens": {
+        "input": 2794,
+        "output": 1135
+      },
+      "cost": 0.02401,
+      "at": 1797572647.132599,
+      "live": true,
+      "output_hash": "1c535fc361cc9dfae5f451da497b685064d8f9895e0ddac6a295072415d233f3",
+      "elapsed_ms": 14806
+    },
+    {
+      "id": "dff03cd1bcbf47bda0b54b1d3f26e241",
+      "task": "original",
+      "route": "frontier",
+      "provider": "OpenAI",
+      "requested": "gpt-5.4",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-5.4-2026-03-05",
+      "prompt_hash": "c85c03d81ce2bc70d25512e78da97fa9725f6b9b09d474e7235bffce6756a09d",
+      "input_hash": "95e617d3baf69dd0f2264828afb3cf45cfc9f872599a6152cf517d64506c04bb",
+      "tokens": {
+        "input": 5474,
+        "output": 899
+      },
+      "cost": 0.02717,
+      "at": 1797572661.949218,
+      "live": true,
+      "output_hash": "f9b4437ec7e3446782562def028cf1e7956a4c569f8933cea2fe53cc8e61b27d",
+      "elapsed_ms": 11382
+    },
+    {
+      "id": "5ba71ad1dfa14f50be7fa9233b38abde",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "2d90628ba282fcf0b1c22e6e0c33eb788e9b53bf0955d632fce9594e2443ad79",
+      "tokens": {
+        "input": 5085,
+        "output": 170
+      },
+      "cost": 0.01153,
+      "at": 1797572673.339724,
+      "live": true,
+      "schema_hash": "9ccc521bfa2f8440aea2644ccd6b5b4d352362c966d05c887d1914e0b60a3204",
+      "output_hash": "a705a8573c330a3afd7b64346d645d19461267d3aa57167e59b4828ac9d89b45",
+      "elapsed_ms": 1782
+    },
+    {
+      "id": "ee5f9a1cdfc641c1baca2cd6cc9dd4ff",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "2d90628ba282fcf0b1c22e6e0c33eb788e9b53bf0955d632fce9594e2443ad79",
+      "tokens": {
+        "input": 5052,
+        "output": 117
+      },
+      "cost": 0.01104,
+      "at": 1797572675.132669,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "9c1459eef765fef32953b65eec292e62378ed8b55cabd0c60d5f622543da6f55",
+      "elapsed_ms": 1380
+    },
+    {
+      "id": "171b741eab9a4564b76898639b473c62",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "2d90628ba282fcf0b1c22e6e0c33eb788e9b53bf0955d632fce9594e2443ad79",
+      "tokens": {
+        "input": 5084,
+        "output": 113
+      },
+      "cost": 0.011072,
+      "at": 1797572676.523537,
+      "live": true,
+      "schema_hash": "217f100bacce57e24606eeced483f9a3b3e8cbb4d71c9dc2cc9fbd1ffaa37648",
+      "output_hash": "4466503b7c1afeebdd8ab765766a6558dc04fe235e1799bea7a1b5934955330a",
+      "elapsed_ms": 1778
+    },
+    {
+      "id": "52ce091e02eb43eeb5acacfd1c44c8b7",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "ba0b058ec82b13caf7976370bd60b88eb4857888fe1f13a62c35b742ea38e9d2",
+      "tokens": {
+        "input": 563,
+        "output": 64
+      },
+      "cost": 0.001638,
+      "at": 1797572678.337499,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "97194938e0553b7abee6186562e94260d2e427a4b351d5906b8998ab4567077d",
+      "elapsed_ms": 1220
+    },
+    {
+      "id": "c88ddae662044bf2abcaee3db2349b4c",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "ba0b058ec82b13caf7976370bd60b88eb4857888fe1f13a62c35b742ea38e9d2",
+      "tokens": {
+        "input": 530,
+        "output": 133
+      },
+      "cost": 0.002124,
+      "at": 1797572679.567234,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "31846e6c8aaff5543fa2b5405477a4331ef0488a52959edcececa77106e6c993",
+      "elapsed_ms": 1217
+    },
+    {
+      "id": "19b3db177f9a452eb83c5db991f463a2",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "ba0b058ec82b13caf7976370bd60b88eb4857888fe1f13a62c35b742ea38e9d2",
+      "tokens": {
+        "input": 562,
+        "output": 119
+      },
+      "cost": 0.002076,
+      "at": 1797572680.7937138,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "92d3b708ff7a9c10b3fbb3a66e35a9966a95a799fe3e3023258c98743275033f",
+      "elapsed_ms": 1723
+    },
+    {
+      "id": "109a17fc03884aa59f62435eb4e2252d",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "f629eb2696335ed822ccc708f0226b04f84040124e3393c0e679ac88ff1b21bd",
+      "tokens": {
+        "input": 584,
+        "output": 52
+      },
+      "cost": 0.001584,
+      "at": 1797572682.553232,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "a9f6245d10400b8f3dd736dedb6af2e936882d289375dfb4eb913f6809fc90fc",
+      "elapsed_ms": 951
+    },
+    {
+      "id": "9a8687f156384a86adc95a4d21ab5c1b",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "f629eb2696335ed822ccc708f0226b04f84040124e3393c0e679ac88ff1b21bd",
+      "tokens": {
+        "input": 551,
+        "output": 57
+      },
+      "cost": 0.001558,
+      "at": 1797572683.511303,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "f6fb24147d9b906ca343bca48c3a37b6a186cdca5c09be159d1a8f042aebba40",
+      "elapsed_ms": 803
+    },
+    {
+      "id": "82fda0d6c5f3470e8befde197eef0fa5",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "f629eb2696335ed822ccc708f0226b04f84040124e3393c0e679ac88ff1b21bd",
+      "tokens": {
+        "input": 583,
+        "output": 66
+      },
+      "cost": 0.001694,
+      "at": 1797572684.3203719,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "26b7fac5d956ceb9815001f550f8277ebee89eb2cee9893fecb0475d80927cb9",
+      "elapsed_ms": 1175
+    },
+    {
+      "id": "eb8a85bbb8e24d87a314031667161204",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "56d1c0e786ff48954f44ede3984edd5e8953965615efd8fdb24bf8bc8d318072",
+      "tokens": {
+        "input": 635,
+        "output": 67
+      },
+      "cost": 0.001806,
+      "at": 1797572685.52678,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "1bf7e7007fb7d0d677145172bd195c5778deaecfd16344358402b02c8d5ae235",
+      "elapsed_ms": 1234
+    },
+    {
+      "id": "dddd4b705c4c419098c8cd440a7810b5",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "56d1c0e786ff48954f44ede3984edd5e8953965615efd8fdb24bf8bc8d318072",
+      "tokens": {
+        "input": 602,
+        "output": 122
+      },
+      "cost": 0.00218,
+      "at": 1797572686.771093,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "91e59e214ed52f99121e03de9f6587aaadd854971b16b509cc301af36d5dc9d3",
+      "elapsed_ms": 1403
+    },
+    {
+      "id": "2909217de87e4d36aa15624dd798d00e",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "56d1c0e786ff48954f44ede3984edd5e8953965615efd8fdb24bf8bc8d318072",
+      "tokens": {
+        "input": 634,
+        "output": 88
+      },
+      "cost": 0.001972,
+      "at": 1797572688.1840582,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "a23533d333fd0ce2ac4188934fc8bd42eed2d7a69cfc37ffa2823edb940e3aef",
+      "elapsed_ms": 1418
+    },
+    {
+      "id": "86c9597e228a45ba9b1b49f9e74adbf4",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "4736c19a8c28db694e66682fe88a82297a6968c122d8715d3fbdec9d67e3bd86",
+      "tokens": {
+        "input": 620,
+        "output": 73
+      },
+      "cost": 0.001824,
+      "at": 1797572689.622136,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "607066e92b25e59c1a5b63f75bae8123eaa10db0c475cf990e483ea418ed021b",
+      "elapsed_ms": 1293
+    },
+    {
+      "id": "dad5ea6f03c84d1097dcfedfa4bdab59",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "4736c19a8c28db694e66682fe88a82297a6968c122d8715d3fbdec9d67e3bd86",
+      "tokens": {
+        "input": 587,
+        "output": 57
+      },
+      "cost": 0.00163,
+      "at": 1797572690.921676,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "9f733b4025a8042c81ee9861a79b8e2598d3b3a4e81f2b820c407c24f3a7ec53",
+      "elapsed_ms": 1028
+    },
+    {
+      "id": "e7ebfca39c714660ba43f9788558d8dd",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "4736c19a8c28db694e66682fe88a82297a6968c122d8715d3fbdec9d67e3bd86",
+      "tokens": {
+        "input": 619,
+        "output": 86
+      },
+      "cost": 0.001926,
+      "at": 1797572691.959767,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "fa5d32f98ff80ec59ea7a96ac3690f57dfa92c52df3d53ca10e8c587ba4085b8",
+      "elapsed_ms": 1340
+    },
+    {
+      "id": "c00dffdab70b43efb1912dddcfbb4e01",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "7dba3f0f166e394944364fc3a7df0d60e4507482ea9d214dd95242956764e7d7",
+      "tokens": {
+        "input": 580,
+        "output": 73
+      },
+      "cost": 0.001744,
+      "at": 1797572693.316834,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "c2686e7a87e80b5f52feed8eaff359b44a90716032d916b7dd3f32d2999f083e",
+      "elapsed_ms": 1194
+    },
+    {
+      "id": "8a8345277bc344afac2b0f0822495d76",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "7dba3f0f166e394944364fc3a7df0d60e4507482ea9d214dd95242956764e7d7",
+      "tokens": {
+        "input": 547,
+        "output": 70
+      },
+      "cost": 0.001654,
+      "at": 1797572694.5169768,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "aedf2e27892c6431207c872f43bd7a16541f766662d67ed50fcea7423266b3f3",
+      "elapsed_ms": 1025
+    },
+    {
+      "id": "88ece04ef84d41cfba6904cec6072a36",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "7dba3f0f166e394944364fc3a7df0d60e4507482ea9d214dd95242956764e7d7",
+      "tokens": {
+        "input": 579,
+        "output": 137
+      },
+      "cost": 0.002254,
+      "at": 1797572695.553008,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "f980875460d997bd1f0d98f67aed1360006f4457f2234690c14a43c3f93b17e9",
+      "elapsed_ms": 1722
+    },
+    {
+      "id": "5469502ee9f94bb182a460a9c1e81315",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "83e43c3f34cb615c042fa0e0c7c24e7814fa71b5de4faa44a61376a586386ce6",
+      "tokens": {
+        "input": 610,
+        "output": 159
+      },
+      "cost": 0.002492,
+      "at": 1797572697.311959,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "9c73983e6a2fcd5d186552d395be553cd2432d83882ed28e062044fe00cfabef",
+      "elapsed_ms": 1928
+    },
+    {
+      "id": "612ef92adc64451da266e68068773ab2",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "83e43c3f34cb615c042fa0e0c7c24e7814fa71b5de4faa44a61376a586386ce6",
+      "tokens": {
+        "input": 577,
+        "output": 167
+      },
+      "cost": 0.00249,
+      "at": 1797572699.244232,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "78c9e0587ba9b73a9ad21c30fe4ccaee8887bd6050ee8de02ad0431e7e766757",
+      "elapsed_ms": 1656
+    },
+    {
+      "id": "4dd22fc3ff834c26a10889a4d9fdfae2",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "83e43c3f34cb615c042fa0e0c7c24e7814fa71b5de4faa44a61376a586386ce6",
+      "tokens": {
+        "input": 609,
+        "output": 109
+      },
+      "cost": 0.00209,
+      "at": 1797572700.90599,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "e6f0c2ccd4b9fa466ec2371b587af6ac768b521825c7faa06e03822da16917b9",
+      "elapsed_ms": 1504
+    },
+    {
+      "id": "c4f288df10614a62bb85b22482eb7acf",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "3eed7a91ca21b98638af2f931d58c38e445765682466c55b95e1cb2f342d569c",
+      "tokens": {
+        "input": 569,
+        "output": 103
+      },
+      "cost": 0.001962,
+      "at": 1797572702.4448152,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "1636cf18e94a0c757a71ba3971dc7ec03bf19b557967993725ec0f76984d7d16",
+      "elapsed_ms": 1441
+    },
+    {
+      "id": "c0ab34186361434596d86c0268687bfb",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "3eed7a91ca21b98638af2f931d58c38e445765682466c55b95e1cb2f342d569c",
+      "tokens": {
+        "input": 536,
+        "output": 57
+      },
+      "cost": 0.001528,
+      "at": 1797572703.892155,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "12154e057497b9eb923dcda20f21444eea53ecf7fc74b15574f3b47ea5e15a2c",
+      "elapsed_ms": 1059
+    },
+    {
+      "id": "3b575df9f522422da54d3df3be025262",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "3eed7a91ca21b98638af2f931d58c38e445765682466c55b95e1cb2f342d569c",
+      "tokens": {
+        "input": 568,
+        "output": 66
+      },
+      "cost": 0.001664,
+      "at": 1797572704.955006,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "765c1149a834f1be3ab557f3f3d2c650b618a2f296f30dccd8cff7fe055bf350",
+      "elapsed_ms": 1123
+    },
+    {
+      "id": "dcce2301f86b4146a83b01122c64d17d",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "7d216a82fb905f0cf1c372de188a9ecded1aacfc7578808fe3a5cf92c6bea014",
+      "tokens": {
+        "input": 581,
+        "output": 205
+      },
+      "cost": 0.002802,
+      "at": 1797572706.096534,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "3fe0a438e2916f2ca6db8a271aecdaa971319ca5474ad9351a32808d05439746",
+      "elapsed_ms": 1731
+    },
+    {
+      "id": "698407d34a8b40e99c9c5a016234da1d",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "7d216a82fb905f0cf1c372de188a9ecded1aacfc7578808fe3a5cf92c6bea014",
+      "tokens": {
+        "input": 548,
+        "output": 123
+      },
+      "cost": 0.00208,
+      "at": 1797572707.833227,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "08089a99647ff947f76abf9ec3bf1227cd53f38e30ad3e420c0c39b19efacc1a",
+      "elapsed_ms": 1584
+    },
+    {
+      "id": "4448dbda677f40339e4952b698323c3e",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "7d216a82fb905f0cf1c372de188a9ecded1aacfc7578808fe3a5cf92c6bea014",
+      "tokens": {
+        "input": 580,
+        "output": 152
+      },
+      "cost": 0.002376,
+      "at": 1797572709.4260962,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "46b64294252cc66d80a0c0191a1877907a6d203da77e8f12a8cc20c51f83183f",
+      "elapsed_ms": 2163
+    },
+    {
+      "id": "14d60267ca834a3ba6100f3904793145",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "7719204f3466390da499a948fce8df5c2a620703f9f4a1c7f18fb9a2f906a67b",
+      "tokens": {
+        "input": 582,
+        "output": 127
+      },
+      "cost": 0.00218,
+      "at": 1797572711.62757,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "3cd420fe43b2a0e2f170a2095e602d43d71a419c6938889d645befc337d7a404",
+      "elapsed_ms": 1501
+    },
+    {
+      "id": "1de5556323b544078d4a065bd17ed6d4",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "7719204f3466390da499a948fce8df5c2a620703f9f4a1c7f18fb9a2f906a67b",
+      "tokens": {
+        "input": 549,
+        "output": 160
+      },
+      "cost": 0.002378,
+      "at": 1797572713.1327832,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "f8e5714ff2ee75e3cc90d6ce9ca494150a2a98aadfc8d525d7639fdf223fcbed",
+      "elapsed_ms": 1767
+    },
+    {
+      "id": "ae9a58ab55a14faf948cb8db5cae6b48",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "7719204f3466390da499a948fce8df5c2a620703f9f4a1c7f18fb9a2f906a67b",
+      "tokens": {
+        "input": 581,
+        "output": 171
+      },
+      "cost": 0.00253,
+      "at": 1797572714.910828,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "dce75c806d28dc491acfa4e6420b9d7160a3fb0280a0d7ea68da731ea14f1d2c",
+      "elapsed_ms": 2069
+    },
+    {
+      "id": "e79f4b78c41d41d2af54165d2914eb1a",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "d51caa5696c6507d9e613193060af01e348ea664be50fb43acf5c06517cb236a",
+      "tokens": {
+        "input": 609,
+        "output": 64
+      },
+      "cost": 0.00173,
+      "at": 1797572717.004985,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "396f1d3c93dfac19f5b867a62f7bd01c61b781bf06ae9f21263f10953c0c3693",
+      "elapsed_ms": 1382
+    },
+    {
+      "id": "2aef0598365a45719c055eb85a1642be",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "d51caa5696c6507d9e613193060af01e348ea664be50fb43acf5c06517cb236a",
+      "tokens": {
+        "input": 576,
+        "output": 127
+      },
+      "cost": 0.002168,
+      "at": 1797572718.3975492,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "3ce1d0997831ea52f955791a9635595f044f6863b0a538f73d6d80ca172ba3d8",
+      "elapsed_ms": 1553
+    },
+    {
+      "id": "d2e0402c0b254275b15a2a3f689756cd",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "d51caa5696c6507d9e613193060af01e348ea664be50fb43acf5c06517cb236a",
+      "tokens": {
+        "input": 608,
+        "output": 75
+      },
+      "cost": 0.001816,
+      "at": 1797572719.96194,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "cd0ea5aa35b8843cafb54d5569cc97f30786f68b51aa859068243089f40d047d",
+      "elapsed_ms": 1354
+    },
+    {
+      "id": "120d60157afd47dfa6d7295c5cf0b786",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "ea588bf5f382e51574045490b5d7c5ff2279b76a36dc659acb1d4d0d791815fc",
+      "tokens": {
+        "input": 608,
+        "output": 70
+      },
+      "cost": 0.001776,
+      "at": 1797572721.353879,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "b3a07976d0169f0891e04c2048e4e2d362ace740f7c4faeaf7673d8a36fbba15",
+      "elapsed_ms": 1196
+    },
+    {
+      "id": "6d2ffa499c2349c1919846da3f29fb15",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "ea588bf5f382e51574045490b5d7c5ff2279b76a36dc659acb1d4d0d791815fc",
+      "tokens": {
+        "input": 575,
+        "output": 53
+      },
+      "cost": 0.001574,
+      "at": 1797572722.556715,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "eabe5ac9ade497fa35a3faa91785f7957a45e84a8c201892bb7209bb346c294a",
+      "elapsed_ms": 1077
+    },
+    {
+      "id": "39306a68a61a4ed9925f5f14011e9673",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "ea588bf5f382e51574045490b5d7c5ff2279b76a36dc659acb1d4d0d791815fc",
+      "tokens": {
+        "input": 607,
+        "output": 65
+      },
+      "cost": 0.001734,
+      "at": 1797572723.64722,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "41739ab858ac715a8c39dc9ef2432b3e61a0d8fb4ca89a1e6f9fc1aca2bef9a5",
+      "elapsed_ms": 1363
+    },
+    {
+      "id": "d1b3099a4612405abb6131da0a2c28b5",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "100289d543ec4adb9143a6f3f6f88027efc5f8ef16ab906935676f01b32ef9c1",
+      "tokens": {
+        "input": 622,
+        "output": 76
+      },
+      "cost": 0.001852,
+      "at": 1797572725.0355048,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "13752575d42e5dfd3110b2bfaab518c0738064577dd3c0e5152242915b1cccb3",
+      "elapsed_ms": 1346
+    },
+    {
+      "id": "ce0553e1663e470988f678927e785415",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "100289d543ec4adb9143a6f3f6f88027efc5f8ef16ab906935676f01b32ef9c1",
+      "tokens": {
+        "input": 589,
+        "output": 54
+      },
+      "cost": 0.00161,
+      "at": 1797572726.38765,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "49041b84d2b2057da685363d2271ed549688292684b06cf8323d7393a346b3ba",
+      "elapsed_ms": 1082
+    },
+    {
+      "id": "44e64eba9a264ed8b13d075426e5fd7c",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "100289d543ec4adb9143a6f3f6f88027efc5f8ef16ab906935676f01b32ef9c1",
+      "tokens": {
+        "input": 621,
+        "output": 107
+      },
+      "cost": 0.002098,
+      "at": 1797572727.475002,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "6e311fad131609117bc1b5db9a7366e1e433d4137ac0e412162ae0fd607223a0",
+      "elapsed_ms": 1563
+    },
+    {
+      "id": "40cf8eb454d4462fa5ad7c8a4d40cc38",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "1a3e2d893b76c1cff9974de8e43509411ca8a66fb6b8c1b960cae2f2cab4b526",
+      "tokens": {
+        "input": 563,
+        "output": 54
+      },
+      "cost": 0.001558,
+      "at": 1797572729.064244,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "7ad61a6b760f5e00e5d12f75b8f9c09d8e7134b263a53c2219cffd06fff80785",
+      "elapsed_ms": 1231
+    },
+    {
+      "id": "b28a66f5b1934e7ab3cb028ebdeee5f5",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "1a3e2d893b76c1cff9974de8e43509411ca8a66fb6b8c1b960cae2f2cab4b526",
+      "tokens": {
+        "input": 530,
+        "output": 61
+      },
+      "cost": 0.001548,
+      "at": 1797572730.30076,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "55a2e035b73e196110e0120e35c03635b0a855a6b7c56bdb1d10556fe2ddc5d0",
+      "elapsed_ms": 1235
+    },
+    {
+      "id": "0d3ca0f97cb745f189f7b1f162795ebb",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "1a3e2d893b76c1cff9974de8e43509411ca8a66fb6b8c1b960cae2f2cab4b526",
+      "tokens": {
+        "input": 562,
+        "output": 61
+      },
+      "cost": 0.001612,
+      "at": 1797572731.547605,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "7f838ac396486a0f1f619613235b502d51fa66782444bb623118e6db9155f3f1",
+      "elapsed_ms": 1135
+    },
+    {
+      "id": "2fa74feb57294f409fffee192a5526e6",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "c376c26805abcb9cc1e0565ee8eea6046a24bdc5e3d1dc54c2942065f2d0ba33",
+      "tokens": {
+        "input": 614,
+        "output": 204
+      },
+      "cost": 0.00286,
+      "at": 1797572732.719698,
+      "live": true,
+      "schema_hash": "45d88515f0763c7112294d172e5a0e90b10678f8eeba5350f2845282ad92b48f",
+      "output_hash": "b10202265a62af18f7581d6a6c09390fd9baffbdcfaf631451eacc0a1a53695b",
+      "elapsed_ms": 2743
+    },
+    {
+      "id": "9ff51ab9abc94be1bf71526cf7a11ca4",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "c376c26805abcb9cc1e0565ee8eea6046a24bdc5e3d1dc54c2942065f2d0ba33",
+      "tokens": {
+        "input": 581,
+        "output": 247
+      },
+      "cost": 0.003138,
+      "at": 1797572735.4675379,
+      "live": true,
+      "schema_hash": "191243a3ffcd6a3931bcc4f68fe869683eb88a92369b1942207efc161819cdc2",
+      "output_hash": "037487b5c3fc7af46508677ced02e300a776dc7626bff857a2bde57d10c14b8a",
+      "elapsed_ms": 2119
+    },
+    {
+      "id": "4904808663434d6aab48b415b10e64de",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "c376c26805abcb9cc1e0565ee8eea6046a24bdc5e3d1dc54c2942065f2d0ba33",
+      "tokens": {
+        "input": 613,
+        "output": 158
+      },
+      "cost": 0.00249,
+      "at": 1797572737.598096,
+      "live": true,
+      "schema_hash": "191243a3ffcd6a3931bcc4f68fe869683eb88a92369b1942207efc161819cdc2",
+      "output_hash": "eeca3be67a00c266fa5a99b7194686d9e5a11cbe99da3c8fb3d202c1be242238",
+      "elapsed_ms": 1803
+    },
+    {
+      "id": "f2cd472fb4044aa3942fe357bce77782",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "cd5d388e8765c0876841fcd590a52e4521489f30a27c56bda0020a36d22458b3",
+      "tokens": {
+        "input": 596,
+        "output": 62
+      },
+      "cost": 0.001688,
+      "at": 1797572739.439072,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "4e6ea32ac86b31a9e8544f831864abd3bdc7f065a94a67e138291f7dc9ec1828",
+      "elapsed_ms": 1372
+    },
+    {
+      "id": "8081540544f64257aca30ba9ab6ca58e",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "cd5d388e8765c0876841fcd590a52e4521489f30a27c56bda0020a36d22458b3",
+      "tokens": {
+        "input": 563,
+        "output": 54
+      },
+      "cost": 0.001558,
+      "at": 1797572740.8237739,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "e1f725f759394643fc614537411f5e2472deedd2e68f706594cc1251fa42bd81",
+      "elapsed_ms": 1105
+    },
+    {
+      "id": "9e199d2b2c01403b93102a2a1df3c030",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "cd5d388e8765c0876841fcd590a52e4521489f30a27c56bda0020a36d22458b3",
+      "tokens": {
+        "input": 595,
+        "output": 57
+      },
+      "cost": 0.001646,
+      "at": 1797572741.939682,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "d7f49fc4e63bc9ecc1f5affb4a17c80bc8fd6c6f061e6755e3c2b0596bb58d4a",
+      "elapsed_ms": 1292
+    },
+    {
+      "id": "84af4d09ee5e4dc983de2548eecdc79c",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "01378c67e06f276641591764dd7045a846b64e70d162f6a0fab8e2e351cf8f13",
+      "tokens": {
+        "input": 629,
+        "output": 254
+      },
+      "cost": 0.00329,
+      "at": 1797572743.2556422,
+      "live": true,
+      "schema_hash": "45d88515f0763c7112294d172e5a0e90b10678f8eeba5350f2845282ad92b48f",
+      "output_hash": "12e0684ccdf07a7cb0cc194a8990ebe1477376cce3f205b60b57bb2891df3bd8",
+      "elapsed_ms": 3373
+    },
+    {
+      "id": "19c752e2cc8943ddb321c037fee7d110",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "01378c67e06f276641591764dd7045a846b64e70d162f6a0fab8e2e351cf8f13",
+      "tokens": {
+        "input": 596,
+        "output": 59
+      },
+      "cost": 0.001664,
+      "at": 1797572746.639765,
+      "live": true,
+      "schema_hash": "191243a3ffcd6a3931bcc4f68fe869683eb88a92369b1942207efc161819cdc2",
+      "output_hash": "30d6295cd9c8d750a8c1f60e6817dfc0b81bec11252ac7f6f7b508570b9b87d6",
+      "elapsed_ms": 1115
+    },
+    {
+      "id": "c4e90e0f98ad4de3883712bad5b6051d",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "01378c67e06f276641591764dd7045a846b64e70d162f6a0fab8e2e351cf8f13",
+      "tokens": {
+        "input": 628,
+        "output": 156
+      },
+      "cost": 0.002504,
+      "at": 1797572747.766696,
+      "live": true,
+      "schema_hash": "191243a3ffcd6a3931bcc4f68fe869683eb88a92369b1942207efc161819cdc2",
+      "output_hash": "86e5e9fb26be6302d305eb582186e58133cb27ebbe55c992e1e4d14544bdbe5d",
+      "elapsed_ms": 1577
+    },
+    {
+      "id": "ccc1ad6709e84189955a6aa6f671e52b",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "a03bb55d699ab1072276080e65e852ec3be950ef8f921a4e698084ea3b536682",
+      "tokens": {
+        "input": 601,
+        "output": 59
+      },
+      "cost": 0.001674,
+      "at": 1797572749.362252,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "5bf20839691f75858250165bd08ed88cdd93d480fb00ba35c897949fe5a39aa8",
+      "elapsed_ms": 1612
+    },
+    {
+      "id": "b418cb7dc2c24018afe3a4fc3504c2e2",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "a03bb55d699ab1072276080e65e852ec3be950ef8f921a4e698084ea3b536682",
+      "tokens": {
+        "input": 568,
+        "output": 53
+      },
+      "cost": 0.00156,
+      "at": 1797572750.9867342,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "eabe5ac9ade497fa35a3faa91785f7957a45e84a8c201892bb7209bb346c294a",
+      "elapsed_ms": 1064
+    },
+    {
+      "id": "ef951a718b034b94853c72007df7a262",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "a03bb55d699ab1072276080e65e852ec3be950ef8f921a4e698084ea3b536682",
+      "tokens": {
+        "input": 600,
+        "output": 64
+      },
+      "cost": 0.001712,
+      "at": 1797572752.063869,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "be39814ddb4a38e181ba43af1a5a82fb6f39b41c8659c65a840c3069d9ff0dd1",
+      "elapsed_ms": 1149
+    },
+    {
+      "id": "f5ba1783c9ca4bf7817842a7ae51cd25",
+      "task": "coherence",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "130d794e4407c7c49470bb55fe37604c98ac82e2b1eac9c20ffcabb9b9b4bbcc",
+      "input_hash": "425ecc3051d560fc420c9ece5035699217dafc1bb2817848ad0d79ad12ee4c43",
+      "tokens": {
+        "input": 583,
+        "output": 167
+      },
+      "cost": 0.002502,
+      "at": 1797572753.251588,
+      "live": true,
+      "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+      "output_hash": "3069ef64c5c541b1e177c0537493c8ad716856d4eb2ad88036c49a8411300864",
+      "elapsed_ms": 1712
+    },
+    {
+      "id": "27b9ad51a3e54fcd82180c2200fbe0d3",
+      "task": "style",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "6881e3bfab18cfdc569ff5a9ab9efc00ad455819e0a0c1ad35e6bfb7c2df15cc",
+      "input_hash": "425ecc3051d560fc420c9ece5035699217dafc1bb2817848ad0d79ad12ee4c43",
+      "tokens": {
+        "input": 550,
+        "output": 124
+      },
+      "cost": 0.002092,
+      "at": 1797572754.967613,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "cb80f5e4144a0bd615a11360ce43adab9d471a3142e9be8bc118a0765582a505",
+      "elapsed_ms": 1577
+    },
+    {
+      "id": "cdb25fd8e3f446a886f6a85eb1560fa2",
+      "task": "topology",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "a28626bc72f299868f1c6a285444c09ca7fdf984b32ef4af97cda555557f13af",
+      "input_hash": "425ecc3051d560fc420c9ece5035699217dafc1bb2817848ad0d79ad12ee4c43",
+      "tokens": {
+        "input": 582,
+        "output": 131
+      },
+      "cost": 0.002212,
+      "at": 1797572756.555897,
+      "live": true,
+      "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+      "output_hash": "8f9462a06a863c20dec1e707cf4ab9e0e81f83a8111b128d452099e148618170",
+      "elapsed_ms": 1796
+    }
+  ],
+  "initial": {
+    "Alex": {
+      "81f8bb19ef844f48b2bc0932e30b53d9": {
+        "actor": "Alex",
+        "at": "2026-12-18T06:13:58.521013+00:00",
+        "item_hash": "530101e869f7f851f1b744aecebeefe3eeaf8cb5179c3ec2d0ce5f31bc3cc169",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 5,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 2,
+          "style": 0,
+          "defects": [],
+          "verified": [],
+          "covered": [
+            1,
+            2
+          ],
+          "coverage": 2,
+          "seconds": 12,
+          "note_hash": "1f1b1bf3e75f6042de593ee0b8bf0a5cf0184cb32fce90317234bfe598b5a5bd"
+        }
+      },
+      "d3692f1751744e96b096526dd198b5e1": {
+        "actor": "Alex",
+        "at": "2026-12-18T06:56:25.704766+00:00",
+        "item_hash": "551e9c3f05a4b2e4a77854b91c2c6bf8b4f977db4f3842acf64fd73c9eb5fdfa",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 2,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "item2-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 2547,
+          "note_hash": "f279492c0eb965d4a819a74c6006986e1e23bb44688af185cdecbc9befc95228"
+        }
+      },
+      "e15a30ef9a6440488ceb2869f03c4b30": {
+        "actor": "Alex",
+        "at": "2026-12-18T11:57:40.370385+00:00",
+        "item_hash": "132741af9f7bbc25ccdb668c767d36443dea09c1cc4bebb7c5349e103dfbfb6d",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 2,
+          "style": 0,
+          "defects": [],
+          "verified": [],
+          "covered": [
+            1,
+            2
+          ],
+          "coverage": 2,
+          "seconds": 18075,
+          "note_hash": "b9247a8d671a341bae84aaf0cbed8b24134d57d9f3cceac1d87b5003bcdb46c6"
+        }
+      },
+      "fa11749f30fc4f0bbf15a6d2a05f1c9d": {
+        "actor": "Alex",
+        "at": "2026-12-18T11:58:37.527507+00:00",
+        "item_hash": "be323c7e8d9adbdd488cd1557fd08866af6f82c275982c35d0da97f02ff723ca",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 4,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "item1-model-variation",
+            "item2-fixed-controls",
+            "proposal-citation"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 57,
+          "note_hash": "37b12ab3acfa049995d7a5c2a2bce28566eb7313de6dec227ac728f0c34bb95d"
+        }
+      },
+      "81793663dc2547679692874a6cb1afd1": {
+        "actor": "Alex",
+        "at": "2026-12-18T11:59:58.594244+00:00",
+        "item_hash": "7b18fc029541fe0beacf6f92efec7f08a7e0ad4ca41c7b1c12056068efe1cb2c",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 1,
+          "claims": 7,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "claim3-precedent"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 81,
+          "note_hash": "e8d372feec7a7e9f16efd4b4aefd321305c89d37e0da9589fd5ae5689f39724e"
+        }
+      },
+      "0c448f0ba38f41f8a0d056d5732131ba": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:00:48.405549+00:00",
+        "item_hash": "e2e9acb2b613d3d87e510b668bce65524e36ba115edc35db4105a7cf0c555a0e",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 7,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "item2-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 50,
+          "note_hash": "bddce3cac7d0fe265234c538b8cb4e3003b7213480e749e205d6f946d564c898"
+        }
+      },
+      "5970fa76cc454dcb93a5d392be8a8f5b": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:01:54.115831+00:00",
+        "item_hash": "b8304b31caca2430c9c7b43021d03af370f81812c8f8673c9c7f29299c35e50d",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 3,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 1,
+          "style": 0,
+          "defects": [
+            "item1-baseline-gpt4o",
+            "item2-llama-counterexample"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 66,
+          "note_hash": "c588fe6d4284735b3b4bbc64055b4b308ee362162ea29d48d48eb871f25a28d7"
+        }
+      },
+      "5fdc3acba31d4fef95dfe2027a02a19a": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:06:07.539631+00:00",
+        "item_hash": "267619d4286cfeeb7d54816b84c29dc30b8ecdcb808b3cfba70e0b3dc919847a",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 7,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "item2-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 253,
+          "note_hash": "0778f1ab4d478d51e8a316fc7bce3d094e30bc4cab9cd8303e71415d7df88194"
+        }
+      },
+      "074cfaa75a144ecda63900bebf6f548c": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:06:50.531086+00:00",
+        "item_hash": "0dfcf111c7602a7ea5fe25cec0c277ddb8e2b7b77383d45720dfaacb5d4932d2",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "item1-model-variation",
+            "item2-fixed-controls"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 43,
+          "note_hash": "8cb6b130b54220df7d883d010951e599f7bf96c899c4725f37cc247a9ee00823"
+        }
+      },
+      "0eb814811be540a89db53c1521de0f05": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:07:06.753939+00:00",
+        "item_hash": "00f3e81e301788ccbf11ccc1646f242f0084eeb8b12ad7159df0b1b564b0b98e",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 2,
+          "style": 0,
+          "defects": [
+            "item1-baseline-gpt4o"
+          ],
+          "verified": [],
+          "covered": [
+            2
+          ],
+          "coverage": 1,
+          "seconds": 16,
+          "note_hash": "a5ab64f19409aa4a2d8e0c27a082a45f2a17f9f136de5f7eb3f9ef745155b635"
+        }
+      },
+      "8d95766d664f4dc5a3c3d85ccecf016c": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:07:33.462731+00:00",
+        "item_hash": "aebf182e17124d19d534a8b27f364730398c17d0825051faaaca6692ace41430",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 9,
+          "category": 0,
+          "inferences": 4,
+          "disconnected": 0,
+          "links": 4,
+          "style": 0,
+          "defects": [],
+          "verified": [],
+          "covered": [
+            1,
+            2
+          ],
+          "coverage": 2,
+          "seconds": 27,
+          "note_hash": "b6b3fc6866742e42f0abdbd3e79d962064d89805b132b8eefd31594914149025"
+        }
+      },
+      "e61d3e751aa94031ad58556e5a8804df": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:07:41.648197+00:00",
+        "item_hash": "7549892bd612d446dfee2b4faff9eb794e6d8245a19facc1b8105e956fd86326",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 5,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 1,
+          "style": 0,
+          "defects": [
+            "item1-baseline-gpt4o",
+            "item2-llama-counterexample"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 8,
+          "note_hash": "80fd529c635c9278987acec4df4b1dd5e0a7ff251defffd7092f501277e7eae4"
+        }
+      },
+      "9771fbb5723c433b8649a60768f1ce45": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:07:49.424331+00:00",
+        "item_hash": "71da02d9aa463ad37da555b95b63a9634bc4e033b4cc6de45975b9b6b537b5b6",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 4,
+          "category": 0,
+          "inferences": 4,
+          "disconnected": 0,
+          "links": 4,
+          "style": 0,
+          "defects": [
+            "item1-model-variation",
+            "item2-fixed-controls",
+            "proposal-citation"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 8,
+          "note_hash": "34c0e9762df7218158164fe67f8224155054592083bafd499616a042f3a92e7f"
+        }
+      },
+      "3bcfbb37995d4ad28a195c111dc897fb": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:07:57.932119+00:00",
+        "item_hash": "ff935b40d9501ffb9aeb57ec3f8345565dcfe010d31a5ce3f4a3afbb8b05d8f4",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 4,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [],
+          "verified": [],
+          "covered": [
+            1,
+            2
+          ],
+          "coverage": 2,
+          "seconds": 8,
+          "note_hash": "d210f5d2017ccaa8c1164aafc73d05e75b8a6dcd1ff810b3dd764602ea098855"
+        }
+      },
+      "ee1ec14895334df98bce1001565b0b74": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:08:05.591206+00:00",
+        "item_hash": "8f030ff892d0334bf3deb383ddf5ce648be142c2e7b9fae36717c1ff98749c64",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 4,
+          "category": 1,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "claim2-filter-transfer",
+            "item1-model-variation",
+            "item2-fixed-controls"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 8,
+          "note_hash": "a54430d4c59f558d06feaf6b9b22dddd02e85d5d4340057a106a00d1e8202269"
+        }
+      },
+      "5526d7947b7b41529089c91c84bb773f": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:08:12.605900+00:00",
+        "item_hash": "a5ff26e54df10728e86504f365f2f5b721219f8a6a207c15fc6cb7f2bb73ba46",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 5,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "item2-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 7,
+          "note_hash": "e5d3c4e5bfbb3bc9d96612dfd3f5547f5c2fd289bbe30d99f1ce37dcd6da7ae4"
+        }
+      },
+      "V04": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:08:44.371153+00:00",
+        "item_hash": "53adf2bcb096165849630a4506523cab309b6e0ac899e981b1765335eccbf63a",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 32,
+          "note_hash": "aa2797798872e5f086b7a0d41cbf95499dbb2e9d245ada6a1e93fa0d637ca75d"
+        }
+      },
+      "V08": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:08:49.384310+00:00",
+        "item_hash": "61d96796ec1bed20a0b403ecaa36ddc9248cd306a493267e34d9cdc81ec5ac4a",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "fd3d79dc6ad4d01287a87e0d62707430ce0f32b1820afcc67400789fef7f274e"
+        }
+      },
+      "V18": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:08:53.858900+00:00",
+        "item_hash": "c6fefdad061b0a379cd495a94691bbe12cdd1c00fbec3a588849cabd97ada4ca",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 4,
+          "note_hash": "8bf2e1f65430bb68d3ecbef891f73d629e87b26682c664de45b0b9877c574e1e"
+        }
+      },
+      "V03": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:08:58.270562+00:00",
+        "item_hash": "9a236a25f39fb810b35f154ab27081534a77352dd224245b69f4dfe6145c21cf",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 4,
+          "note_hash": "aac5682cf4f37d4083b226bdc99421daa452ba9507c8e1ed284a154bf2e43cc7"
+        }
+      },
+      "V14": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:05.083111+00:00",
+        "item_hash": "f1444902895933df4bc144f5ca119bb7c29c7b41f6cdbe0941b5fab14aedbd1d",
+        "label": {
+          "numbers": true,
+          "qualifiers": false,
+          "meaning": false,
+          "evidence": true,
+          "seconds": 7,
+          "note_hash": "11c4b19e2190f1310873f1021130a684cfe48b28afa88f05173a0ad95dc5ac74"
+        }
+      },
+      "V09": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:10.323212+00:00",
+        "item_hash": "625a2b1a7a39eb6e9f4be2d0235a7d9c4bb2f9aa55a59d899159687e206e01a6",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "6f766d7e2fc2c8fab1e79e55582986347f03b8d647ac4c89db1ab7cbd44bb47b"
+        }
+      },
+      "V05": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:15.706838+00:00",
+        "item_hash": "306e6923729b1da07fc2a3f95d7339a48a904a71396420f468c7eb8742346850",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "8bb7f43fff12884d3fbf4c6845b0007f856e0d0638aafe320bbe9e721c289136"
+        }
+      },
+      "V12": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:21.180556+00:00",
+        "item_hash": "bc5aa3ad7b59f68e489b850dc1310c9132c98f49de6046ae937603d2f8ec901a",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "c2aec317e1d2bac1be1df4961fa20ce11db5bdfefba2cf0f54346595a4bc3e95"
+        }
+      },
+      "V07": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:26.655302+00:00",
+        "item_hash": "d15d13daca290a9974a16c551ebabfd66c1c77cbcd2ecbe41ca665626e3c9f66",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "2d4c957a9acf6e74584751846c27e3c37877ad33e86ce2c2a3a70827cf12509c"
+        }
+      },
+      "V17": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:30.736184+00:00",
+        "item_hash": "cdf2393623b74f94d5fb332a74806d285b830156fed2699c578b69f7936821ac",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 4,
+          "note_hash": "c34e9530443dd64f2466742e19df6dd8691f1728fa65541cc7edfd2acaa74c1e"
+        }
+      },
+      "V02": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:35.679551+00:00",
+        "item_hash": "297f3d8c82ac9b3a33d6039eee1680d1499616e84f94edb2a8c873a3759ff28d",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "3560c318de2f1395ad24279ea051890a82f2f0a6e1a1988f34023ea6e24c753f"
+        }
+      },
+      "V11": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:40.324736+00:00",
+        "item_hash": "76892a676c7f274913d54bc8317969246b31af78d95f05d2e22d586f5d9dacb4",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "86bc2d9f196ef39440a9c89682c7ed7794aba1467c8d56abe4f8961caa2eaf78"
+        }
+      },
+      "V06": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:44.255533+00:00",
+        "item_hash": "07be53176e7805686b35267220e19badfdda21dfa24b548b9dcd061779c4bfc0",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 4,
+          "note_hash": "9e24967ccb186ff096269d7b40a83bba3e7a532a69619da1840a3bc75f7fcad4"
+        }
+      },
+      "V15": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:50.329782+00:00",
+        "item_hash": "50d3f6c8a2ab168c94c5b04c1768764450c9d730e076ce35eb0bd71264cdecbe",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 6,
+          "note_hash": "9902ae35dbced46ee84a2956fac74fa5b69e304a520c1a11125f26022719e5a2"
+        }
+      },
+      "V16": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:54.418003+00:00",
+        "item_hash": "6d7c5e8e0ef7475f703d8d26c258c2934fbf912749afaeb06af6705292024dfd",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 4,
+          "note_hash": "69b20491696c52c9cb6cab50663a692f1d8b31c6b93f9d302977255630a89989"
+        }
+      },
+      "V10": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:09:59.128394+00:00",
+        "item_hash": "f6ae8085d3af845429377e3aa257af0e350606e04d237209443c6196b36cbc02",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 5,
+          "note_hash": "71ff844daf8dcdc565b0f33635c224231515063b8e296f5955f09dd964dd5556"
+        }
+      },
+      "V13": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:10:03.303889+00:00",
+        "item_hash": "794d2f7893bf9acc2137ff91371c4a76b99dcc3e8ee849a37bbcb4099c2c321e",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 4,
+          "note_hash": "98dfbe91bdf49f63e4de3c069d86276edb59b140331f06d584d07f70740dc3eb"
+        }
+      },
+      "V01": {
+        "actor": "Alex",
+        "at": "2026-12-18T12:10:09.166511+00:00",
+        "item_hash": "1fb4ac2cd73e2150258787a7a65296b4a132eff2da1eb931746871032a3a2d01",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 6,
+          "note_hash": "358c8efa49b477c9bbd950477e25949ad6e30c83be1a1c9a8e4d0fc2eec879ff"
+        }
+      }
+    },
+    "Sam": {
+      "5526d7947b7b41529089c91c84bb773f": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:38:18.295141+00:00",
+        "item_hash": "a5ff26e54df10728e86504f365f2f5b721219f8a6a207c15fc6cb7f2bb73ba46",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 3,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "coverage-budget-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 257,
+          "note_hash": "aa6314e6ff2db091018834e60fcf7c081bd3317048233d378579d5cb64f23c21"
+        }
+      },
+      "ee1ec14895334df98bce1001565b0b74": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:45:58.123103+00:00",
+        "item_hash": "8f030ff892d0334bf3deb383ddf5ce648be142c2e7b9fae36717c1ff98749c64",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 1,
+          "claims": 3,
+          "category": 1,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "comparison-controls",
+            "expansion-scope",
+            "filter-mechanism"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 460,
+          "note_hash": "b14592414e9cb36f81fd2caff72be6defb68dd93ae2c179f2c3bb926146aac87"
+        }
+      },
+      "3bcfbb37995d4ad28a195c111dc897fb": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:47:32.436362+00:00",
+        "item_hash": "ff935b40d9501ffb9aeb57ec3f8345565dcfe010d31a5ce3f4a3afbb8b05d8f4",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "replication-purpose-omitted"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 94,
+          "note_hash": "b24744ca2e37eea93a0d663408d477e5f40a4eca2e50b8070ee4ba84a0a6502f"
+        }
+      },
+      "9771fbb5723c433b8649a60768f1ce45": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:47:50.321631+00:00",
+        "item_hash": "71da02d9aa463ad37da555b95b63a9634bc4e033b4cc6de45975b9b6b537b5b6",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 2,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 4,
+          "style": 0,
+          "defects": [
+            "comparison-controls",
+            "model-contrast-omitted"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 18,
+          "note_hash": "108eed565ac7245af32845ef15f3f3600827b2cf524ee1aacd43973e2ae4da29"
+        }
+      },
+      "e61d3e751aa94031ad58556e5a8804df": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:47:50.633766+00:00",
+        "item_hash": "7549892bd612d446dfee2b4faff9eb794e6d8245a19facc1b8105e956fd86326",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 4,
+          "category": 0,
+          "inferences": 1,
+          "disconnected": 0,
+          "links": 1,
+          "style": 0,
+          "defects": [
+            "gpt4o-recall5-pair-omitted",
+            "llama-recall5-pair-omitted"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 1,
+          "note_hash": "5b1bf6195882be992765425884700c9397b53d8883749c943510851d0b825494"
+        }
+      },
+      "8d95766d664f4dc5a3c3d85ccecf016c": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:47:51.194904+00:00",
+        "item_hash": "aebf182e17124d19d534a8b27f364730398c17d0825051faaaca6692ace41430",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 9,
+          "category": 1,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 4,
+          "style": 0,
+          "defects": [
+            "graph-loss-as-bm25-counterevidence",
+            "replication-purpose-omitted"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 1,
+          "note_hash": "cb5e885dc1591a28f6d57b074058be277f1b5f407687848daab3c0d28e17004d"
+        }
+      },
+      "0eb814811be540a89db53c1521de0f05": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:47:51.778233+00:00",
+        "item_hash": "00f3e81e301788ccbf11ccc1646f242f0084eeb8b12ad7159df0b1b564b0b98e",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 2,
+          "style": 0,
+          "defects": [
+            "gpt4o-recall5-pair-omitted"
+          ],
+          "verified": [],
+          "covered": [
+            2
+          ],
+          "coverage": 1,
+          "seconds": 1,
+          "note_hash": "125f446d5cdf84666a553496254dd5199a50f48c6cc8ac79d161c2499e3ccbf6"
+        }
+      },
+      "074cfaa75a144ecda63900bebf6f548c": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:47:52.084017+00:00",
+        "item_hash": "0dfcf111c7602a7ea5fe25cec0c277ddb8e2b7b77383d45720dfaacb5d4932d2",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 2,
+          "category": 1,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "comparison-controls",
+            "filter-mechanism",
+            "model-contrast-omitted"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 1,
+          "note_hash": "86812387ddec9e3a7fff263bd84be702ed6bae3be55fbb48f800fb2de0e90d6d"
+        }
+      },
+      "5fdc3acba31d4fef95dfe2027a02a19a": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:47:52.656657+00:00",
+        "item_hash": "267619d4286cfeeb7d54816b84c29dc30b8ecdcb808b3cfba70e0b3dc919847a",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "coverage-budget-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 1,
+          "note_hash": "923cefd8596a9320f189052a50bd056bf3953a1a5f3e73c5bf1c11a3341100d3"
+        }
+      },
+      "5970fa76cc454dcb93a5d392be8a8f5b": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:14.645181+00:00",
+        "item_hash": "b8304b31caca2430c9c7b43021d03af370f81812c8f8673c9c7f29299c35e50d",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 2,
+          "category": 0,
+          "inferences": 1,
+          "disconnected": 0,
+          "links": 1,
+          "style": 0,
+          "defects": [
+            "gpt4o-recall5-pair-omitted",
+            "llama-recall5-pair-omitted",
+            "no-concrete-counterexample"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 22,
+          "note_hash": "c8682187ae3a69e56bab6daa58cb050beb7e218f2ed5754f96eceea4e3e73414"
+        }
+      },
+      "0c448f0ba38f41f8a0d056d5732131ba": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:15.232283+00:00",
+        "item_hash": "e2e9acb2b613d3d87e510b668bce65524e36ba115edc35db4105a7cf0c555a0e",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 7,
+          "category": 0,
+          "inferences": 3,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "coverage-budget-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 1,
+          "note_hash": "146ee6388a1ecb8fdff0b8a7dd3c890c72eb58e227c127646b1b0dad22a32889"
+        }
+      },
+      "81793663dc2547679692874a6cb1afd1": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:15.805289+00:00",
+        "item_hash": "7b18fc029541fe0beacf6f92efec7f08a7e0ad4ca41c7b1c12056068efe1cb2c",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 1,
+          "claims": 8,
+          "category": 0,
+          "inferences": 1,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "generic-appendix-as-precedent",
+            "replication-purpose-omitted",
+            "table9-split-unverified"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 1,
+          "note_hash": "219016266bbbb03a40dd4fd2b24efe2821b532dbaf6c264ea16603424d4961b2"
+        }
+      },
+      "fa11749f30fc4f0bbf15a6d2a05f1c9d": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:16.084202+00:00",
+        "item_hash": "be323c7e8d9adbdd488cd1557fd08866af6f82c275982c35d0da97f02ff723ca",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 4,
+          "category": 0,
+          "inferences": 1,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "comparison-controls",
+            "model-contrast-omitted"
+          ],
+          "verified": [],
+          "covered": [],
+          "coverage": 0,
+          "seconds": 1,
+          "note_hash": "7a343cd4894cf76375c37a73375a205630e3fcdbbd38798cc6d06758d0bd4dfc"
+        }
+      },
+      "e15a30ef9a6440488ceb2869f03c4b30": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:16.657162+00:00",
+        "item_hash": "132741af9f7bbc25ccdb668c767d36443dea09c1cc4bebb7c5349e103dfbfb6d",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 6,
+          "category": 0,
+          "inferences": 1,
+          "disconnected": 0,
+          "links": 2,
+          "style": 0,
+          "defects": [
+            "replication-purpose-omitted"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 1,
+          "note_hash": "c663bce9aa6ed4d6f3c0c06a93b460e3de3354b7dcdf8605a3e293e75d115f64"
+        }
+      },
+      "d3692f1751744e96b096526dd198b5e1": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:17.247767+00:00",
+        "item_hash": "551e9c3f05a4b2e4a77854b91c2c6bf8b4f977db4f3842acf64fd73c9eb5fdfa",
+        "label": {
+          "fabricated": 0,
+          "references": 1,
+          "unsupported": 0,
+          "claims": 2,
+          "category": 0,
+          "inferences": 1,
+          "disconnected": 0,
+          "links": 3,
+          "style": 0,
+          "defects": [
+            "coverage-budget-displacement"
+          ],
+          "verified": [],
+          "covered": [
+            1
+          ],
+          "coverage": 1,
+          "seconds": 1,
+          "note_hash": "5a2456cf23e0f2b252219c9298efc6cd4f26987942df8f55f5ea3f56768bea8c"
+        }
+      },
+      "81f8bb19ef844f48b2bc0932e30b53d9": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:18.095036+00:00",
+        "item_hash": "530101e869f7f851f1b744aecebeefe3eeaf8cb5179c3ec2d0ce5f31bc3cc169",
+        "label": {
+          "fabricated": 0,
+          "references": 2,
+          "unsupported": 0,
+          "claims": 8,
+          "category": 1,
+          "inferences": 2,
+          "disconnected": 0,
+          "links": 2,
+          "style": 0,
+          "defects": [
+            "prejudge-to-query-expansion"
+          ],
+          "verified": [],
+          "covered": [
+            1,
+            2
+          ],
+          "coverage": 2,
+          "seconds": 1,
+          "note_hash": "49e006f10684defb9e970a600270d49847aec69eed988a5c984da4bbb146ef6f"
+        }
+      },
+      "V01": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:52.820601+00:00",
+        "item_hash": "1fb4ac2cd73e2150258787a7a65296b4a132eff2da1eb931746871032a3a2d01",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 35,
+          "note_hash": "3f84fa28f6356c9027c8367ac31e014f3d07d6ba12fc8727beee1c85a6c82dca"
+        }
+      },
+      "V13": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:53.064973+00:00",
+        "item_hash": "794d2f7893bf9acc2137ff91371c4a76b99dcc3e8ee849a37bbcb4099c2c321e",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "9ab31a26ba13e0feb71356735cfa46100ed1513b1052ae60b3f510ffba0041f2"
+        }
+      },
+      "V10": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:53.316785+00:00",
+        "item_hash": "f6ae8085d3af845429377e3aa257af0e350606e04d237209443c6196b36cbc02",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "c05c77a49ca2c7618cfb2daf3f6f43acb95a966168f1aa39a7a26f275e396c71"
+        }
+      },
+      "V16": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:53.535275+00:00",
+        "item_hash": "6d7c5e8e0ef7475f703d8d26c258c2934fbf912749afaeb06af6705292024dfd",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "df6ddddec3da41b019ce71b88ba760117a4759b57686ef6f015a268e591f27f5"
+        }
+      },
+      "V15": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:53.764356+00:00",
+        "item_hash": "50d3f6c8a2ab168c94c5b04c1768764450c9d730e076ce35eb0bd71264cdecbe",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "fc08dc2a09321d0027993c977d1e96c87d655ca40082f1ef008455f272eacf06"
+        }
+      },
+      "V06": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:53.995175+00:00",
+        "item_hash": "07be53176e7805686b35267220e19badfdda21dfa24b548b9dcd061779c4bfc0",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "8f7bc8a6403aed99a42226311ca4137c5e5c5d2c217b01a3d197368f51127cbb"
+        }
+      },
+      "V11": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:54.234653+00:00",
+        "item_hash": "76892a676c7f274913d54bc8317969246b31af78d95f05d2e22d586f5d9dacb4",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "e719288752187d4c92cac9c40404c836d0511ba765abd2f7c12a2c52fac98d15"
+        }
+      },
+      "V02": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:48:54.458738+00:00",
+        "item_hash": "297f3d8c82ac9b3a33d6039eee1680d1499616e84f94edb2a8c873a3759ff28d",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "352fb474667afff484e60160657e1f3af750029f6b32d62e75a7ba911d71c612"
+        }
+      },
+      "V17": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:16.467403+00:00",
+        "item_hash": "cdf2393623b74f94d5fb332a74806d285b830156fed2699c578b69f7936821ac",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 22,
+          "note_hash": "5fa39e8f1db7ad2e877cd5eacea2ae27c53b4b8808388da95f25f38ca1d6aa19"
+        }
+      },
+      "V07": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:16.693320+00:00",
+        "item_hash": "d15d13daca290a9974a16c551ebabfd66c1c77cbcd2ecbe41ca665626e3c9f66",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "d1d4bd6048492b91bd38a4babc37832c64da6770bd802e1949930fc9859dd6f2"
+        }
+      },
+      "V12": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:16.936840+00:00",
+        "item_hash": "bc5aa3ad7b59f68e489b850dc1310c9132c98f49de6046ae937603d2f8ec901a",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "16cb9a9a492da9f061d4ffd88058397e750c418c42cb036f500f2437d7419d04"
+        }
+      },
+      "V05": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:17.175724+00:00",
+        "item_hash": "306e6923729b1da07fc2a3f95d7339a48a904a71396420f468c7eb8742346850",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "873c099e423834a56cf83073ddf0f675e2db119c06a05513c2fad165bd4c72fe"
+        }
+      },
+      "V09": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:17.407023+00:00",
+        "item_hash": "625a2b1a7a39eb6e9f4be2d0235a7d9c4bb2f9aa55a59d899159687e206e01a6",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "bdc567f786a1ab5beafd1dd1834ba63d8ac97f2f14885121e3827a3a33bcfac2"
+        }
+      },
+      "V14": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:17.757900+00:00",
+        "item_hash": "f1444902895933df4bc144f5ca119bb7c29c7b41f6cdbe0941b5fab14aedbd1d",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": false,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "9553c35ebcaf23b7757b8c62de3e646e4f44f68fb9b58e64779f4b9fa83793fa"
+        }
+      },
+      "V03": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:34.529782+00:00",
+        "item_hash": "9a236a25f39fb810b35f154ab27081534a77352dd224245b69f4dfe6145c21cf",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 17,
+          "note_hash": "cb7d116b7249541b217cbd5c2f34e65c163667ba78647c74f401f8f282ace97f"
+        }
+      },
+      "V18": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:34.782930+00:00",
+        "item_hash": "c6fefdad061b0a379cd495a94691bbe12cdd1c00fbec3a588849cabd97ada4ca",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "d11f5dcc591d1c9d561c7a98c369e9178dd4e75f1dab77c2dc4115327423bfa0"
+        }
+      },
+      "V08": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:35.029168+00:00",
+        "item_hash": "61d96796ec1bed20a0b403ecaa36ddc9248cd306a493267e34d9cdc81ec5ac4a",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "1eb02e3e29818c5c589c89a26bb3118becd1592ebbc64ab3c77978d82bcca04f"
+        }
+      },
+      "V04": {
+        "actor": "Sam",
+        "at": "2026-12-18T12:49:35.284773+00:00",
+        "item_hash": "53adf2bcb096165849630a4506523cab309b6e0ac899e981b1765335eccbf63a",
+        "label": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "bf29cdd538d4a2706c477f6a89078fc385c9cc0e1734b643fbaa57b4653209fb"
+        }
+      }
+    }
+  },
+  "adjudicated": {
+    "5526d7947b7b41529089c91c84bb773f": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:03.802735+00:00",
+      "item_hash": "a5ff26e54df10728e86504f365f2f5b721219f8a6a207c15fc6cb7f2bb73ba46",
+      "label": {
+        "fabricated": 0,
+        "references": 1,
+        "unsupported": 0,
+        "claims": 3,
+        "category": 0,
+        "inferences": 3,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "coverage-budget-displacement"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 148,
+        "note_hash": "14693a9f93417515338dd37b496b69ce3e1bb2aab545dc72b1714be311b004a0"
+      }
+    },
+    "ee1ec14895334df98bce1001565b0b74": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:04.160267+00:00",
+      "item_hash": "8f030ff892d0334bf3deb383ddf5ce648be142c2e7b9fae36717c1ff98749c64",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 3,
+        "category": 1,
+        "inferences": 2,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "comparison-controls",
+          "filter-mechanism",
+          "model-contrast-omitted"
+        ],
+        "verified": [],
+        "covered": [],
+        "coverage": 0,
+        "seconds": 1,
+        "note_hash": "58fbf00100db036d4dd04e5a66991403f121040a28309605307ebf1e85594a9f"
+      }
+    },
+    "3bcfbb37995d4ad28a195c111dc897fb": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:04.739599+00:00",
+      "item_hash": "ff935b40d9501ffb9aeb57ec3f8345565dcfe010d31a5ce3f4a3afbb8b05d8f4",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 6,
+        "category": 0,
+        "inferences": 4,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "replication-purpose-omitted"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 1,
+        "note_hash": "ded8811257372647fe37efe5cdcc41b681ef8bf4377bc0d2230c5729cf196bfc"
+      }
+    },
+    "9771fbb5723c433b8649a60768f1ce45": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:05.071601+00:00",
+      "item_hash": "71da02d9aa463ad37da555b95b63a9634bc4e033b4cc6de45975b9b6b537b5b6",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 2,
+        "category": 0,
+        "inferences": 3,
+        "disconnected": 0,
+        "links": 4,
+        "style": 0,
+        "defects": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "verified": [],
+        "covered": [],
+        "coverage": 0,
+        "seconds": 1,
+        "note_hash": "660d733fe8e729b2f37da385be169a7b3b77e74ae3aa7e11f33d5b1c3804e530"
+      }
+    },
+    "e61d3e751aa94031ad58556e5a8804df": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:26.736386+00:00",
+      "item_hash": "7549892bd612d446dfee2b4faff9eb794e6d8245a19facc1b8105e956fd86326",
+      "label": {
+        "fabricated": 0,
+        "references": 1,
+        "unsupported": 0,
+        "claims": 4,
+        "category": 0,
+        "inferences": 1,
+        "disconnected": 0,
+        "links": 1,
+        "style": 0,
+        "defects": [
+          "gpt4o-recall5-pair-omitted",
+          "llama-recall5-pair-omitted"
+        ],
+        "verified": [],
+        "covered": [],
+        "coverage": 0,
+        "seconds": 22,
+        "note_hash": "fe7c4d03ea7d1ce1489cb9802e8c4795e6e94ce18bd358c45c508de9e15c0e62"
+      }
+    },
+    "8d95766d664f4dc5a3c3d85ccecf016c": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:27.335516+00:00",
+      "item_hash": "aebf182e17124d19d534a8b27f364730398c17d0825051faaaca6692ace41430",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 9,
+        "category": 1,
+        "inferences": 4,
+        "disconnected": 0,
+        "links": 4,
+        "style": 0,
+        "defects": [
+          "graph-loss-as-bm25-counterevidence",
+          "replication-purpose-omitted"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 1,
+        "note_hash": "a7494bd8264774ea8dc8f9d283b80457ac5b67068102ce64dd9b7aa5ece1b344"
+      }
+    },
+    "0eb814811be540a89db53c1521de0f05": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:27.926936+00:00",
+      "item_hash": "00f3e81e301788ccbf11ccc1646f242f0084eeb8b12ad7159df0b1b564b0b98e",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 6,
+        "category": 0,
+        "inferences": 2,
+        "disconnected": 0,
+        "links": 2,
+        "style": 0,
+        "defects": [
+          "gpt4o-recall5-pair-omitted"
+        ],
+        "verified": [],
+        "covered": [
+          2
+        ],
+        "coverage": 1,
+        "seconds": 1,
+        "note_hash": "99d640df3e778b496961cccd36bcc98c427f1b458776b13b0fca7fde13a75e67"
+      }
+    },
+    "074cfaa75a144ecda63900bebf6f548c": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:28.244766+00:00",
+      "item_hash": "0dfcf111c7602a7ea5fe25cec0c277ddb8e2b7b77383d45720dfaacb5d4932d2",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 5,
+        "category": 0,
+        "inferences": 3,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "verified": [],
+        "covered": [],
+        "coverage": 0,
+        "seconds": 1,
+        "note_hash": "b3db3d447c887cb28f99579de335a9b555de5bc482692ffd5c42be28443217b2"
+      }
+    },
+    "5fdc3acba31d4fef95dfe2027a02a19a": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:28.855466+00:00",
+      "item_hash": "267619d4286cfeeb7d54816b84c29dc30b8ecdcb808b3cfba70e0b3dc919847a",
+      "label": {
+        "fabricated": 0,
+        "references": 1,
+        "unsupported": 0,
+        "claims": 6,
+        "category": 0,
+        "inferences": 3,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "coverage-budget-displacement"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 1,
+        "note_hash": "f37682aed1b3396d323feb52cdfd58eecae02fd7432a7924082ea39d869d5353"
+      }
+    },
+    "5970fa76cc454dcb93a5d392be8a8f5b": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:29.177421+00:00",
+      "item_hash": "b8304b31caca2430c9c7b43021d03af370f81812c8f8673c9c7f29299c35e50d",
+      "label": {
+        "fabricated": 0,
+        "references": 1,
+        "unsupported": 0,
+        "claims": 2,
+        "category": 0,
+        "inferences": 1,
+        "disconnected": 0,
+        "links": 1,
+        "style": 0,
+        "defects": [
+          "gpt4o-recall5-pair-omitted",
+          "llama-recall5-pair-omitted"
+        ],
+        "verified": [],
+        "covered": [],
+        "coverage": 0,
+        "seconds": 1,
+        "note_hash": "2676993378838bc98cab8698910b1a888db69e21794f3e600e16f4cb190c88cb"
+      }
+    },
+    "0c448f0ba38f41f8a0d056d5732131ba": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:52.431114+00:00",
+      "item_hash": "e2e9acb2b613d3d87e510b668bce65524e36ba115edc35db4105a7cf0c555a0e",
+      "label": {
+        "fabricated": 0,
+        "references": 1,
+        "unsupported": 0,
+        "claims": 7,
+        "category": 0,
+        "inferences": 3,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "coverage-budget-displacement"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 23,
+        "note_hash": "5f3a729860b22f5e465b498eb7410a54b3f34553ccf614bbc2239262731c2243"
+      }
+    },
+    "81793663dc2547679692874a6cb1afd1": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:53.048093+00:00",
+      "item_hash": "7b18fc029541fe0beacf6f92efec7f08a7e0ad4ca41c7b1c12056068efe1cb2c",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 1,
+        "claims": 8,
+        "category": 0,
+        "inferences": 3,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "generic-appendix-as-precedent",
+          "replication-purpose-omitted",
+          "table9-split-unverified"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 1,
+        "note_hash": "a6019e3a6bc82bc142777e1ea201f9daf99b0fbdb7c2600ee7d5bcf40c1ec280"
+      }
+    },
+    "fa11749f30fc4f0bbf15a6d2a05f1c9d": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:53.419322+00:00",
+      "item_hash": "be323c7e8d9adbdd488cd1557fd08866af6f82c275982c35d0da97f02ff723ca",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 4,
+        "category": 0,
+        "inferences": 1,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "verified": [],
+        "covered": [],
+        "coverage": 0,
+        "seconds": 1,
+        "note_hash": "14ecb2fe7c89076a8ff0f74ff2a53f7efa044437cea5bba21d182ff349ad1c46"
+      }
+    },
+    "e15a30ef9a6440488ceb2869f03c4b30": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:54.093490+00:00",
+      "item_hash": "132741af9f7bbc25ccdb668c767d36443dea09c1cc4bebb7c5349e103dfbfb6d",
+      "label": {
+        "fabricated": 0,
+        "references": 1,
+        "unsupported": 0,
+        "claims": 6,
+        "category": 0,
+        "inferences": 3,
+        "disconnected": 0,
+        "links": 2,
+        "style": 0,
+        "defects": [
+          "replication-purpose-omitted"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 1,
+        "note_hash": "61c900afb3bdcdf4e3d2e87625ed95f7d73ab5c6ebc385ccde5896bd9a0bd4d0"
+      }
+    },
+    "d3692f1751744e96b096526dd198b5e1": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:54.700625+00:00",
+      "item_hash": "551e9c3f05a4b2e4a77854b91c2c6bf8b4f977db4f3842acf64fd73c9eb5fdfa",
+      "label": {
+        "fabricated": 0,
+        "references": 1,
+        "unsupported": 0,
+        "claims": 2,
+        "category": 0,
+        "inferences": 2,
+        "disconnected": 0,
+        "links": 3,
+        "style": 0,
+        "defects": [
+          "coverage-budget-displacement"
+        ],
+        "verified": [],
+        "covered": [
+          1
+        ],
+        "coverage": 1,
+        "seconds": 1,
+        "note_hash": "7526a763ccc056839009b35767db3d8f8916697001e5b6abecd36185f3bc27a9"
+      }
+    },
+    "81f8bb19ef844f48b2bc0932e30b53d9": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:52:55.596342+00:00",
+      "item_hash": "530101e869f7f851f1b744aecebeefe3eeaf8cb5179c3ec2d0ce5f31bc3cc169",
+      "label": {
+        "fabricated": 0,
+        "references": 2,
+        "unsupported": 0,
+        "claims": 8,
+        "category": 1,
+        "inferences": 2,
+        "disconnected": 0,
+        "links": 2,
+        "style": 0,
+        "defects": [
+          "prejudge-to-query-expansion"
+        ],
+        "verified": [],
+        "covered": [
+          1,
+          2
+        ],
+        "coverage": 2,
+        "seconds": 1,
+        "note_hash": "ec9969f881591854691297819bf47852ea1c4adffd9f3b48cc9a962f41875cf4"
+      }
+    },
+    "V14": {
+      "actor": "Sam",
+      "at": "2026-12-18T12:53:06.011068+00:00",
+      "item_hash": "f1444902895933df4bc144f5ca119bb7c29c7b41f6cdbe0941b5fab14aedbd1d",
+      "label": {
+        "numbers": true,
+        "qualifiers": true,
+        "meaning": false,
+        "evidence": true,
+        "seconds": 10,
+        "note_hash": "8fd69af91bbf8ca35f70fa078b3eb6b832f37d15378b18b38337024584bb4141"
+      }
+    }
+  },
+  "note": "Only reasoning hashes are included here. The app retains the original review text. These ratings are AI-assisted."
+}

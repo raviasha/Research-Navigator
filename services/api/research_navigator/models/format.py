@@ -1,0 +1,190 @@
+"""Provider response schemas. The normal validators still check each returned object."""
+
+import re
+
+
+def obj(**fields):
+    return {
+        "type": "object",
+        "properties": fields,
+        "required": list(fields),
+        "additionalProperties": False,
+    }
+
+
+def array(item, **limits):
+    return {"type": "array", "items": item, **limits}
+
+
+def enum(values):
+    return {"type": "string", "enum": list(values)}
+
+
+string = {"type": "string"}
+
+
+def output(task, data, *, hosted=False):
+    passages = [v["id"] for v in data.get("passages", []) if "id" in v]
+    pid = enum(passages) if passages else string
+    if task in ("coherence", "style", "topology"):
+        from ..assurance.auditors import observations
+
+        claims = [v["id"] for v in data.get("draft", data).get("claims", []) if "id" in v]
+        verdicts = (
+            ["supported", "contradicted", "category mismatch", "insufficient"]
+            if task == "coherence"
+            else ["pass", "flag"]
+        )
+        issue = obj(
+            claim_id=enum(claims) if claims else string,
+            category=string,
+            severity=enum(["warning", "critical"]),
+            rationale=string,
+            repair={"anyOf": [{"type": "null"}, obj(before=string, after=string)]},
+        )
+        if hosted:
+            return obj(
+                rationale=string,
+                evidence_ids=array(pid, minItems=1),
+                verdict=enum(verdicts),
+                findings=array(issue),
+            )
+        if data.get("section_review") and task == "style":
+            # Only a human can rewrite free text in a submitted manuscript. Constrain
+            # small-model deletion proposals to unquoted, unique UI commands.
+            from ..assurance.findings import QUOTED
+
+            labels = set()
+            for claim in data["draft"]["claims"]:
+                text = claim["text"]
+                for label in re.findall(
+                    r"\[(?:Copy link|Copy code|Show more|Edit citation)\]", re.sub(QUOTED, "", text)
+                ):
+                    if text.count(label) == 1:
+                        labels.add(label)
+            patch = {"type": "null"}
+            if labels:
+                patch = {"anyOf": [patch, obj(before=enum(sorted(labels)), after={"const": ""})]}
+            issue["properties"]["repair"] = patch
+        # Give the local decoder room to describe the evidence before choosing a verdict.
+        focus = observations(task, data)
+        base = {"observations": {"const": focus}} if focus else {}
+        base.update(rationale=string, evidence_ids=array(pid, minItems=1))
+        if task == "coherence" and any("source_metrics" in r for r in focus or []):
+            # Let the small decoder inspect and describe a transfer before naming its verdict.
+            return {
+                "anyOf": [
+                    obj(**base, findings={"const": []}, verdict=enum(verdicts[:1])),
+                    obj(**base, findings=array(issue, minItems=1), verdict=enum(verdicts[1:])),
+                ]
+            }
+        return {
+            "anyOf": [
+                obj(**base, verdict=enum(verdicts[:1]), findings={"const": []}),
+                obj(**base, verdict=enum(verdicts[1:]), findings=array(issue, minItems=1)),
+            ]
+        }
+    if task == "ingest":
+        return obj(evidence=array(obj(construct=string, metric=string), minItems=1))
+    if task == "matrix":
+        fields = [
+            "claim",
+            "theory",
+            "construct",
+            "mechanism",
+            "intervention",
+            "comparator",
+            "population",
+            "outcome",
+            "estimate",
+            "uncertainty",
+            "limitations",
+            "relation",
+        ]
+        return obj(
+            rows=array(
+                obj(passage_id=pid, **dict.fromkeys(fields, string)),
+                minItems=len(passages),
+                maxItems=len(passages),
+            )
+        )
+    if task == "graph":
+        claims = [v["claim_id"] for v in data["passages"]]
+        # Additional concept IDs have their own namespace. A metric name such as
+        # Recall@5 alone supplies no numeric estimate for a constraint.
+        auxiliary = [f"concept-{i + 1}" for i in range(12)]
+        numeric = any(re.search(r"(?<![\w@])\d", p.get("text", "")) for p in data["passages"])
+        condition = [
+            "metric",
+            "unit",
+            "left",
+            "right",
+            "population",
+            "dataset_version",
+            "split",
+            "protocol",
+            "estimate_id",
+            "uncertainty",
+            "qualifier",
+        ]
+        rule = obj(
+            claim_id=enum(claims),
+            passage_id=pid,
+            op=enum(["=", "<", "<=", ">", ">="]),
+            value={"type": "number"},
+            cap={"type": ["integer", "null"]},
+            **dict.fromkeys(condition, string),
+        )
+        if hosted:
+            rule["properties"]["op"]["enum"].append("between")
+            rule["properties"].update(
+                upper={"type": ["number", "null"]},
+                rounding={"type": ["integer", "null"]},
+                ambiguous={"type": "boolean"},
+            )
+            rule["required"] = list(rule["properties"])
+            guidance = {
+                "cap": "For 'at N words per session' use integer N. Use null for an unstated word limit.",
+                "estimate_id": "Use the named study or run for the same estimate across passages, even if statements disagree. Never derive from passage IDs, claim IDs or results. Use unknown if absent.",
+                "protocol": "Protocol name and version only. Store run and word limit separately.",
+                "metric": "Only the measure being compared. Directions and conditions have separate fields.",
+                "qualifier": "Shared additional restriction for this estimate. Use unqualified if there is no additional restriction. Never leave blank.",
+                "rounding": "Decimal places of rounded point estimates only. Always null for inequalities and intervals.",
+                "uncertainty": "Use unknown when no uncertainty is reported. Never leave blank.",
+            }
+            for key, description in guidance.items():
+                rule["properties"][key] = {**rule["properties"][key], "description": description}
+        return obj(
+            claims=array(
+                obj(passage_id=pid, claim=string), minItems=len(passages), maxItems=len(passages)
+            ),
+            nodes=array(
+                obj(
+                    id=enum(auxiliary),
+                    type=enum(["construct", "hypothesis", "experiment"]),
+                    label=string,
+                )
+            ),
+            relations=array(
+                obj(
+                    source=enum(passages + claims + auxiliary),
+                    target=enum(claims + auxiliary),
+                    type=enum(["supports", "contradicts", "qualifies", "measures", "derived-from"]),
+                    passage_id=pid,
+                )
+            ),
+            rules=array(rule) if numeric or hosted else {"const": []},
+        )
+    if hosted and task in ("baseline", "original"):
+        # Do not prevent a model from inventing a citation in the measured drafts.
+        return None
+    if task in ("synthesis", "baseline", "original"):
+        return obj(
+            claims=array(obj(passage_id=pid, text=string, quote=string), maxItems=len(passages)),
+            counterevidence=array(pid),
+            limitations=array(string),
+            gaps=array(string),
+            hypotheses=array(string),
+            tests=array(string),
+        )
+    return None

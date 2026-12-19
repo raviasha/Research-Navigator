@@ -1,0 +1,131 @@
+{
+  "project": "8f788968eca74b4186773df94aa82bad",
+  "revision": 202,
+  "checks": {
+    "P1-01": {
+      "check": "P1-01",
+      "owner": "Assurance",
+      "origin": "live",
+      "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+      "evidence": null,
+      "status": "blocked",
+      "run_id": "1ec981b2c4b840d794117f0618022ad4",
+      "link": "docs/verification/phase1-results.json · solver",
+      "blocker": "AI-assisted technical review. Controlled test 383cff9172ff494b8d46128c30095d2d passed separately. The current reviewed graph differs from the generated output and has no approved Gate B rules. Keep the planted fault out of the paper workflow.",
+      "reason": "AI-assisted technical review. Controlled test 383cff9172ff494b8d46128c30095d2d passed separately. The current reviewed graph differs from the generated output and has no approved Gate B rules. Keep the planted fault out of the paper workflow.",
+      "reviewer": "Sam",
+      "at": "2026-12-18T14:37:02.055+00:00",
+      "revision": 190
+    },
+    "P1-02": {
+      "check": "P1-02",
+      "owner": "Product",
+      "origin": "live",
+      "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+      "evidence": null,
+      "status": "blocked",
+      "run_id": "acfb6126c7054b4683d0604c5dd537f8",
+      "link": "docs/verification/phase1-results.json · retrieval",
+      "blocker": "AI-assisted technical review. RAG exercise passed on the original generation and controlled local run. The Wu wording correction changed the output hash. The five links were verified separately. The original model output is not the current draft.",
+      "reason": "AI-assisted technical review. RAG exercise passed on the original generation and controlled local run. The Wu wording correction changed the output hash. The five links were verified separately. The original model output is not the current draft.",
+      "reviewer": "Sam",
+      "at": "2026-12-18T14:37:02.127+00:00",
+      "revision": 191
+    },
+    "P1-03": {
+      "check": "P1-03",
+      "owner": "Product",
+      "origin": "live",
+      "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+      "evidence": null,
+      "status": "blocked",
+      "run_id": "1ec981b2c4b840d794117f0618022ad4",
+      "link": "docs/verification/phase1-results.json · privacy",
+      "blocker": "AI-assisted technical review. Identity and mismatch exercised. The independent observer missed a denial control and process activity. A loss-checked private run remains necessary.",
+      "reason": "AI-assisted technical review. Identity and mismatch exercised. The independent observer missed a denial control and process activity. A loss-checked private run remains necessary.",
+      "reviewer": "Sam",
+      "at": "2026-12-18T14:37:02.192+00:00",
+      "revision": 192
+    },
+    "P1-05": {
+      "check": "P1-05",
+      "owner": "Execution",
+      "origin": "live",
+      "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+      "evidence": null,
+      "status": "blocked",
+      "run_id": "140d1bc5029a4af1bf4a7995af875254",
+      "link": "docs/verification/phase1-results.json · privacy",
+      "blocker": "AI-assisted technical review. The three routes ran across separate revisions. No single current run has matching outputs on all three routes. Independent network capture also remains incomplete.",
+      "reason": "AI-assisted technical review. The three routes ran across separate revisions. No single current run has matching outputs on all three routes. Independent network capture also remains incomplete.",
+      "reviewer": "Sam",
+      "at": "2026-12-18T14:37:02.259+00:00",
+      "revision": 193
+    },
+    "P1-06": {
+      "check": "P1-06",
+      "owner": "Assurance",
+      "origin": "live",
+      "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+      "evidence": null,
+      "status": "blocked",
+      "run_id": "31f0c39e783e49968730abd9872ecec5",
+      "link": "docs/verification/phase1-results.json · benchmark",
+      "blocker": "AI-assisted technical review. All 94 calls and 24 individual comparisons are preserved. The two roles used AI assistance. Two independent human assessments and reconciliation are outstanding.",
+      "reason": "AI-assisted technical review. All 94 calls and 24 individual comparisons are preserved. The two roles used AI assistance. Two independent human assessments and reconciliation are outstanding.",
+      "reviewer": "Sam",
+      "at": "2026-12-18T14:37:02.324+00:00",
+      "revision": 194
+    },
+    "P1-04": {
+      "check": "P1-04",
+      "owner": "Assurance",
+      "origin": "live",
+      "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+      "evidence": {
+        "attempts": [
+          "b62bb8941d364c81ae33b3ee738158ae"
+        ],
+        "calls": [
+          "7f04d1aee45a43ae82180e1829857ef9",
+          "a6b56abc2a924819ad4c6007aed605cc",
+          "585177e3f3234a828ff1e99b83a00753"
+        ]
+      },
+      "status": "passed",
+      "run_id": "3744484353dd4d2a9402aed0c8c8bbd8",
+      "link": "docs/verification/phase1-results.json · audit",
+      "blocker": null,
+      "reason": "AI-assisted technical review. The latest three distinct call IDs bind the same candidate. No findings, warnings or blockers. The controlled malformed response blocked completion and the retry succeeded.",
+      "reviewer": "Sam",
+      "at": "2026-12-18T14:44:44.215+00:00",
+      "revision": 200
+    }
+  },
+  "history": [
+    {
+      "check": "P1-04",
+      "owner": "Assurance",
+      "origin": "live",
+      "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+      "evidence": {
+        "attempts": [
+          "36fa93cccf7a4e77af0a4ab2bd0ecbed"
+        ],
+        "calls": [
+          "609cbb7eeab34412b0b984bb9969c23d",
+          "56ff4fd2ad594dc899dc5d58330399e5",
+          "87345bc3be794997a6f481cd0add7508"
+        ]
+      },
+      "status": "passed",
+      "run_id": "76035223b4f14f1190e8467c33b10155",
+      "link": "docs/verification/phase1-results.json · audit",
+      "blocker": null,
+      "reason": "AI-assisted technical review. The latest three distinct call IDs bind the same candidate. No findings, warnings or blockers. The controlled malformed response blocked completion and the retry succeeded.",
+      "reviewer": "Sam",
+      "at": "2026-12-18T14:38:16.064+00:00",
+      "revision": 195
+    }
+  ]
+}

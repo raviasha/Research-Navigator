@@ -1,0 +1,202 @@
+"""Durable attempts recorded before dispatch. Slow work runs outside write transactions."""
+
+from uuid import uuid4
+
+import networkx as nx
+
+from .. import assurance, decisions, evidence
+from ..models.gateway import digest
+from .graph import GATES, check, nodes, validate
+from .project import admitted, inputs, working_sources
+from .store import now
+
+
+def next_node(s):
+    dag = validate(s)
+    by = nodes(s)
+    if s["paused"]:
+        return None
+    for k in nx.topological_sort(dag):
+        if k in s["results"]:
+            continue
+        if not all(t in s["results"] for t in dag.predecessors(k)):
+            continue
+        if k in GATES:
+            by[k]["status"] = "review"
+            return None
+        return k
+    return None
+
+
+class DispatchStopped(Exception):
+    """A collaborator changed the pending work between two model calls."""
+
+
+def execute(s, k, gateway, receipts, before_call=None):
+    n = nodes(s)[k]
+    kind = n["kind"]
+    live = s["mode"] == "live"
+
+    def ask(task, system, payload):
+        if before_call:
+            before_call()
+        start = len(receipts)
+        try:
+            return gateway.ask(n["route"], task, system, payload, s["private"], receipts)
+        finally:
+            if len(receipts) > start:
+                receipts[-1].update(
+                    node=k,
+                    run_id=s["run_id"],
+                    version=n["template"],
+                    candidate_hash=payload.get("candidate_hash"),
+                )
+
+    if kind == "ingest":
+        docs = working_sources(s)
+        check(
+            docs and all(x["passages"] for x in docs),
+            "Exclude empty sources or supply readable evidence",
+        )
+        extraction = None
+        if live:
+            extraction = ask(
+                "ingest",
+                "Extract a short construct and metric from each supplied passage. JSON object with key evidence, a list.",
+                {"passages": [x["passages"][0] for x in docs]},
+            )
+            check(
+                isinstance(extraction.get("evidence"), list) and extraction["evidence"],
+                "Invalid extraction response",
+            )
+        return {"sources": s["sources"], "extraction": extraction, "fixture": not live}
+    docs = admitted(s)
+    if kind == "audit":
+        drafts = inputs(s, k)
+        check(len(drafts) == 1, "Audit one frozen draft per node")
+        candidate = {
+            "draft": drafts[0],
+            "pilot": s["decisions"].get("resolution"),
+            "scores": s["decisions"]["bundle"],
+            "roadmap": s["decisions"]["bundle"]["roadmap"],
+        }
+        return assurance.audit(
+            candidate,
+            docs,
+            s["results"]["gateB"]["graph"][0],
+            ask if live else None,
+            local=n["route"] == "local",
+        )
+    params = {}
+    if kind == "synthesis":
+        params = {key: s["results"]["gateB"][key][0] for key in ("matrix", "graph")}
+    return evidence.generate(
+        kind,
+        docs,
+        s["question"],
+        params,
+        (lambda system, payload: ask(kind, system, payload)) if live else None,
+    )
+
+
+def run(engine, pid, actor):
+    store = engine.store
+    while True:
+        with engine.lock:
+            s = store.load(pid, actor)
+            if not s["running"]:
+                return
+            try:
+                k = next_node(s)
+            except ValueError:
+                k = None
+            if not k:
+                s["running"] = False
+                store.save(s, actor, "Paused" if s["paused"] else "Awaiting review")
+                return
+            n = nodes(s)[k]
+            task = {
+                "id": uuid4().hex,
+                "node": k,
+                "route": n["route"],
+                "started": now(),
+                "run_id": s["run_id"],
+                "origin": s["mode"],
+                "input_hash": digest(
+                    [inputs(s, k), s["question"], s["sources"], s["mode"], n["route"]]
+                ),
+                "private": s["private"],
+            }
+            n["status"] = "running"
+            s["active"] = task
+            store.save(s, actor, "Started " + k)
+
+        def before_call(task=task, k=k):
+            with engine.lock:
+                latest = store.load(pid, actor)
+                active = latest.get("active") or {}
+                if (
+                    latest["paused"]
+                    or not latest["running"]
+                    or active.get("stale")
+                    or active.get("id") != task["id"]
+                    or latest["private"] != task["private"]
+                    or nodes(latest).get(k, {}).get("route") != task["route"]
+                ):
+                    raise DispatchStopped()
+
+        receipts = []
+        try:
+            data = execute(s, k, engine.gateway, receipts, before_call)
+            check(
+                set(s["schemas"].get(k, {}).get("required", [])) <= data.keys(),
+                "Missing required artifact fields",
+            )
+            error = None
+        except DispatchStopped:
+            error = "Dispatch stopped before the next call. Resume to reassess this node."
+        except Exception as exc:  # noqa: BLE001 - persist a sanitised failure at the worker boundary
+            error = (
+                str(exc)[:600]
+                if isinstance(exc, ValueError)
+                else "Operation failed (" + type(exc).__name__ + ")"
+            )
+        with engine.lock:
+            s = store.load(pid, actor)
+            active = s.pop("active")
+            n = nodes(s).get(k)
+            if active.get("stale") or not n:
+                status = "quarantined"
+                if not error:
+                    task["quarantined_result"] = data
+            elif error:
+                status = "failed"
+                n["status"] = status
+                s["errors"][k] = error
+            else:
+                status = "complete"
+                n["status"] = status
+                s["errors"].pop(k, None)
+                s["results"][k] = data
+                task["output_hash"] = digest(data)
+            task.update(
+                status=status, error=error, finished=now(), calls=[x["id"] for x in receipts]
+            )
+            s["attempts"].append(task)
+            s["receipts"].extend(receipts)
+            if status != "complete":
+                s["running"] = False
+            store.save(s, actor, k + " · " + status)
+            if not s["running"]:
+                return
+
+
+def pilot(engine, pid, actor, stage):
+    raw = decisions.execute(stage)
+    with engine.lock:
+        s = engine.store.load(pid, actor)
+        stale = s["decisions"]["running"] != stage or s.get("pilot_base") != digest(
+            s.get("approvals")
+        )
+        s["decisions"] = decisions.complete(s["decisions"], stage, raw, stale=stale)
+        engine.store.save(s, actor, "H2 measurement received")

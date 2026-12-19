@@ -1,0 +1,26 @@
+{
+  "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+  "results": {
+    "match": {
+      "status": "matched",
+      "mode": "live",
+      "checked_at": "2026-12-17T15:16:53.710653+00:00",
+      "response_ref": "crossref:cf03a9d243f1179eccc74b0313a44bf34788a2fed77f8499d3a2977dd4b2a807",
+      "differences": []
+    },
+    "controlled_mismatch": {
+      "status": "mismatch",
+      "mode": "live",
+      "checked_at": "2026-12-17T15:16:54.607101+00:00",
+      "response_ref": "crossref:cf03a9d243f1179eccc74b0313a44bf34788a2fed77f8499d3a2977dd4b2a807",
+      "differences": [
+        "title"
+      ]
+    }
+  },
+  "public_doi": "10.18653/v1/2026.acl-long.1232",
+  "isolated_control": {
+    "observed_external_requests": 0,
+    "scope": "Sampling, browser interception and CPython hooks. Incomplete coverage."
+  }
+}

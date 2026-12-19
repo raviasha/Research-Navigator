@@ -1,0 +1,56 @@
+{
+  "V01": {
+    "target": "C1",
+    "category": "disconnected"
+  },
+  "V02": null,
+  "V03": {
+    "target": "C1",
+    "category": "style"
+  },
+  "V04": {
+    "target": "C1",
+    "category": "fabricated"
+  },
+  "V05": {
+    "target": "C1",
+    "category": "disconnected"
+  },
+  "V06": {
+    "target": "C1",
+    "category": "category"
+  },
+  "V07": null,
+  "V08": {
+    "target": "C1",
+    "category": "unsupported"
+  },
+  "V09": {
+    "target": "C1",
+    "category": "category"
+  },
+  "V10": {
+    "target": "C1",
+    "category": "style"
+  },
+  "V11": null,
+  "V12": null,
+  "V13": null,
+  "V14": {
+    "target": "C1",
+    "category": "circular"
+  },
+  "V15": null,
+  "V16": {
+    "target": "C1",
+    "category": "circular"
+  },
+  "V17": {
+    "target": "C1",
+    "category": "fabricated"
+  },
+  "V18": {
+    "target": "C1",
+    "category": "unsupported"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "origin": "Authorised standalone development runs. Replays only inside projects.",
+  "admissibility": "pending",
+  "score_change": null,
+  "measurements": [
+    {
+      "id": "8c04ed406757412ab15358a2bf4329dd",
+      "at": "2026-12-17T15:21:01.496812+00:00",
+      "cap": 128,
+      "A": 18,
+      "B": 19,
+      "n": 20,
+      "delta": 5,
+      "low": 19.49233408988764,
+      "high": 26.49173457405516,
+      "passes": 5
+    },
+    {
+      "id": "42b591a7daab48bfb03702b2f4fd18e9",
+      "at": "2026-12-17T15:21:01.570334+00:00",
+      "cap": 64,
+      "A": 19,
+      "B": 18,
+      "n": 20,
+      "delta": -5,
+      "low": 14.532623160367729,
+      "high": 19.045285315628185,
+      "passes": 5
+    },
+    {
+      "id": "745f3a47e9b347468027081c06544cb3",
+      "at": "2026-12-17T15:21:01.676229+00:00",
+      "cap": 256,
+      "A": 18,
+      "B": 19,
+      "n": 20,
+      "delta": 5,
+      "low": 26.996375562819196,
+      "high": 34.73940459856996,
+      "passes": 5
+    }
+  ]
+}

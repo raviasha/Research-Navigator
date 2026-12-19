@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Research Navigator • Create and verify research · Recorded demo</title>
+<style>
+:root{--ink:#112f31;--blue:#006862;--mint:#b4f3cc;--red:#9b3a21;--rust:#f6b694;--rule:#c6d2cb;--soft:#51665f;--white:#fffefa;--page:#f5f5ed}
+*{box-sizing:border-box}
+html{background:var(--page);color:var(--ink);font:16px/1.46 ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column}
+header,footer{background:var(--page)}
+header{border-bottom:1px solid var(--rule)}
+.wrap{width:min(1200px,92%);margin:auto}
+.row,.brand,nav,.options{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header .row{padding:18px 0}
+.brand{font-size:21px;letter-spacing:-.65px;font-weight:730;gap:9px}
+.brand svg{width:31px}
+.mono,.tag,code{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.025em}
+.tag{font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--blue)}
+.tag b{font-size:15px;margin-right:5px}
+nav{gap:4px;flex-wrap:wrap;padding:0 0 12px}
+button,summary{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button{border:1px solid var(--rule);border-radius:7px;background:transparent;padding:10px 15px;font-weight:620;font-size:14px;min-height:43px}
+button:hover:not(:disabled),summary:hover{background:#e4ede4}
+button:focus-visible,summary:focus-visible{outline:3px solid #dc681f;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+nav button{border:0;display:flex;flex:1;gap:10px;align-items:center;justify-content:center;color:var(--soft);padding:8px}
+nav button span{font:12px ui-monospace,Menlo,monospace}
+nav button[aria-current=step]{background:var(--ink);color:white}
+main.wrap{margin:auto;padding:clamp(20px,4vh,44px) 0}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(36px,4vw,56px)/1.06 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:12px 0 24px}
+h1{font-size:clamp(48px,5.6vw,78px)}
+h1:focus,h2:focus{outline:none}
+h3{font-size:19px;letter-spacing:-.02em;margin-bottom:10px}
+em{color:var(--blue)}
+.lead{font-size:clamp(17px,1.5vw,21px);max-width:42ch;color:#395751}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,46px);align-items:center}
+.grid>*{min-width:0}
+.paper,.dark{border:1px solid var(--rule);border-radius:17px;padding:clamp(18px,2.4vw,34px);background:var(--white)}
+.dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.dark .tag,.dark strong{color:var(--mint)}
+.note,.sub{font-size:14px;color:var(--soft);line-height:1.5}
+.dark .note,.dark .sub{color:#c0d6ce}
+p+p,.gap{margin-top:16px}
+.note{margin-top:18px;padding-top:15px;border-top:1px solid var(--rule)}
+.dark .note{border-color:#44605d}
+.flow{display:grid;gap:9px;text-align:center;margin-top:18px}
+.flow b,.flow div{border:1px solid #61817a;background:#224041;border-radius:8px;padding:11px 7px;font-size:15px}
+.flow .branches{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0;border:none;background:none}
+.flow small{font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--mint)}
+.flow small:last-child{color:var(--rust)}
+.pill{font-size:13px;color:var(--blue);font-weight:670}
+.primary,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover:not(:disabled),button[aria-pressed=true]:hover{background:var(--ink)}
+.options{flex-wrap:wrap;justify-content:start;gap:6px;margin:15px 0}
+.options button{flex:1 1 auto}
+.quot{font:normal 28px/1.25 Georgia,serif;letter-spacing:-.6px;margin:16px 0}
+.warn,del{color:var(--red)}
+ins{color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stats b,.big{font:normal clamp(32px,4vw,55px)/1.16 Georgia,serif;letter-spacing:-.045em;display:block}
+.big{font-size:clamp(50px,6vw,80px);margin:8px 0 0;color:var(--mint)}
+.big.bad{color:var(--rust)}
+.stats small{font-size:14px;display:block}
+.line{padding:12px 0;border-bottom:1px solid #456461;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.line small{display:block;font-size:13px;color:#bed6c9}
+.line strong{font-weight:620}
+.blocks{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin:8px 0 18px}
+.blocks i{height:24px;border-radius:3px;background:#435f5f}
+.blocks i.on{background:var(--mint)}
+.blocks.gray i.on{background:#ccd5d4}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+td,th{padding:8px 0;border-bottom:1px solid var(--rule);font-weight:500}
+th:first-child{text-align:left}thead th,tfoot td,tfoot th{font-weight:750}
+tfoot td,tfoot th{border:0}
+th:nth-child(3),td:nth-child(3){color:var(--blue);font-weight:700}
+.bar{height:9px;border-radius:8px;background:#385254;margin:7px 0 15px;overflow:hidden}
+.bar i{display:block;height:100%;background:#c9ddda}
+.bar i.focus{background:var(--mint)}
+details{border-bottom:1px solid var(--rule)}
+summary{padding:11px 0;font-weight:620}
+details p{padding:0 0 12px;font-size:14px}
+summary .status{float:right;text-transform:uppercase;font-size:12px;letter-spacing:.04em;padding:4px 8px;border-radius:5px;background:#f8e5d5;color:#823421}
+summary .passed{color:#06584c;background:#dceee1}
+code{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);}
+footer .row{padding:14px 0}
+footer .primary{min-width:170px}
+@media(min-width:761px) and (max-height:875px){
+ header .row{padding:12px 0}nav{padding-bottom:9px}
+ footer .row{padding:10px 0}main.wrap{padding:16px 0}
+ .paper,.dark{padding:22px 24px}.note{margin-top:14px;padding-top:12px}
+ h2{margin:10px 0 18px}td,th{padding:7px 0}
+}
+@media(max-width:900px){
+ .grid{gap:18px}nav button{font-size:13px;gap:5px;padding:8px 4px}
+ .paper,.dark{padding:19px}table{font-size:14px}
+}
+@media(max-width:760px){
+ #recorded{font-size:clamp(20px,5.8vw,36px)}
+ #page5 .options{display:grid;grid-template-columns:1fr 1fr}
+
+ header .row{padding:13px 0}.brand{font-size:17px}.brand svg{width:24px}header .tag{font-size:10px;letter-spacing:.03em}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:6px}nav button{min-height:35px}
+ .grid{grid-template-columns:1fr}h1,h2{margin-bottom:18px}.lead{max-width:unset}
+ .stats{gap:8px}.stats small{font-size:13px}
+ footer .row{padding:9px 0}.wide{display:none}footer button{padding:10px 11px}footer .primary{min-width:138px}
+ .row{gap:8px}.flow b,.flow div{font-size:13px}
+ .line,table,.grade{font-size:13px}.line small{font-size:12px}.quot{font-size:24px}.options button{padding:8px}
+ .tag{font-size:11px}summary{font-size:14px}summary .status{font-size:10px}
+}
+@media(max-width:410px){nav button span{display:none}.paper,.dark{padding:15px}.stats b{font-size:29px}table{font-size:12px}header .tag{max-width:82px;text-align:right}.short{display:none}}
+@media(print){header,footer,button,.options{display:none!important}main.wrap{padding:0}section[hidden],section{display:block!important;page-break-after:always}.dark{print-color-adjust:exact}}
+#page0 h1{font-size:clamp(32px,4vw,54px);max-width:none}
+#page0 .dark button,#page1 .dark button{background:var(--mint);color:var(--ink)}
+@media(max-width:960px){nav{display:grid;grid-template-columns:repeat(4,1fr)}}
+@media(max-width:550px){nav button span{display:none}#page0 table{font-size:12px}#page0 th:first-child{width:34%}}
+#deliverables{list-style:none;counter-reset:item;padding:0;margin-bottom:0}
+#deliverables li{counter-increment:item;padding:9px 0 9px 38px;position:relative;border-top:1px solid var(--rule)}
+#deliverables li:before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:13px;color:var(--blue);font:600 13px ui-monospace,monospace}
+#deliverables span{display:block;font-size:14px;color:var(--soft)}
+#internal{margin-top:16px}#page7 .grid{align-items:start}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="row"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#112f31"/><path d="M10 26L19 11L30 26H10L28 15" stroke="#b4f3cc" stroke-width="2"/><g fill="#f5f5ed"><circle cx="10" cy="26" r="3.5"/><circle cx="19" cy="11" r="3.5"/><circle cx="30" cy="26" r="3.5"/></g></svg>Research Navigator</div><div class="tag"><span class="wide">BMS REBOOT 2.0 &nbsp; / &nbsp; Seismic &nbsp; · &nbsp; </span>Recorded demo</div></div>
+<nav aria-label="Demo chapters"></nav></div></header>
+<noscript>Open this file with JavaScript enabled for the eight interactive chapters. All data is embedded.</noscript>
+<main class="wrap">
+<section id="page0">
+<div class="tag">Create research &nbsp; / &nbsp; Satellite imagery &nbsp; / &nbsp; Recorded · 19 December</div>
+<h1>Which research direction deserves a pilot?</h1>
+<div class="grid">
+<div class="paper">
+<h3>Can AI help when satellite labels are scarce?</h3>
+<p class="gap">A researcher takes a structured prompt to a research service and brings back a 25-source survey. Three questions emerge. The team has local compute, existing data, two weeks and no API budget for classification.</p>
+<table class="gap"><thead><tr><th>Question</th><th>Gap</th><th>Fit</th><th>Promise</th><th>Total</th></tr></thead>
+<tbody><tr><th>H2 · Beat random cues?</th><td>81</td><td>100</td><td>83.33</td><td>88.23</td></tr>
+<tr><th>H3 · Add a label?</th><td>72</td><td>100</td><td>91.67</td><td>86.72</td></tr>
+<tr><th>H1 · Replace CLIP?</th><td>84</td><td>100</td><td>16.67</td><td>72.77</td></tr></tbody></table>
+<p class="note">Original priority combines research opportunity (40%), feasibility (35%) and pilot promise (25%). Fit applies to a small local pilot. Promise reflects wins, with half credit for ties. H3 asks whether the relative advantage of cues shrinks with a second label.</p>
+</div><div class="dark"><div class="tag">Challenge the leading hypothesis</div>
+<p class="quot">Can a language model choose 20 visual cues better than chance?</p>
+<div class="line"><span>Full CLIP · 768 features</span><strong>54.00%</strong></div>
+<div class="line"><span>Original 20 cues</span><strong>34.33%</strong></div>
+<div class="line"><span>Mean of 100 random subsets</span><strong>32.76%</strong></div>
+<p class="sub gap">Balanced accuracy across six tasks with one label per class. The original set beat random in five tasks, but followed list order.</p>
+<button class="gap" id="later" aria-controls="stability" aria-expanded="false">Review later evidence</button>
+<p class="note" id="stability" hidden><strong>Pause H2.</strong> With CLIP measurements from 500 new images, Qwen recovered 12, 6, 12, 7 and 11 of 20 cues. We required 16 in four checks and 14 in the fifth. The 360 comparison images stayed closed. This later finding awaits review. The original scores remain historical.</p>
+</div></div></section>
+<section id="page1" hidden>
+<div class="tag">Verify research &nbsp; / &nbsp; A paper and its released data</div>
+<h2>Can we reproduce a published claim?</h2>
+<div class="grid"><div class="paper">
+<div class="tag">Matejka &amp; Fitzmaurice · CHI 2017</div>
+<p class="quot">Same Stats, Different Graphs</p>
+<p>Figure 6 shows very different shapes with matching summary statistics. We used the authors’ pinned GitHub coordinates to recompute the means and standard deviations of x and y, and their correlation.</p>
+<div class="stats gap"><div><b>13</b><small>datasets</small></div><div><b>1,846</b><small>points</small></div><div><b>65</b><small>statistics</small></div></div>
+<p class="note">An independent 10 × 10 grid check distinguished all 12 other shapes from the dinosaur at the chosen threshold. This exploratory finding depends on the grid and cutoff.</p>
+</div><div class="dark">
+<div class="tag">Recorded reproduction · Human reviewed</div>
+<strong class="big">65 / 65</strong>
+<p>All values matched the reference dataset at the precision used by the code. Do they match the printed caption?</p>
+<button id="caption" class="gap" aria-controls="precision" aria-expanded="false">Check the caption</button>
+<p id="precision" hidden class="gap"><strong>52 of 65 matched under the code’s floor rule.</strong> All 13 negative correlations gave −0.07. Truncation toward zero gave −0.06 and matched all 65 printed values. We cannot infer the authors’ display method.</p>
+<p class="note">The reviewer admitted a partial reproduction. The generation algorithm remains untested. Next, inspect how the same review process catches a misleading claim in a different paper.</p>
+</div></div></section>
+<section id="page2" hidden>
+<div class="grid">
+<div>
+<div class="tag">AI memory &nbsp; / &nbsp; A faculty decision</div>
+<h1>Should memory include <em>assistant replies?</em></h1>
+<p class="lead">You can index only so many words from a conversation. Would replacing some user text with the assistant’s replies help find the right session?</p>
+<p class="note">Trace a claim through two papers and a three-way shortlist. Switch word limits, then compare the recorded ranking with alternative timing decisions.</p>
+<p class="pill">Phase 1 recorded demo &nbsp; · &nbsp; Offline walkthrough &nbsp; · &nbsp; No live actions</p>
+</div>
+<div class="dark"><div class="row"><span class="tag">The workflow</span><span class="sub">5 operations · 3 reviews</span></div>
+<div class="flow">
+<b>Corpus Ingestion</b>
+<small>↓ Gate A · Review sources</small>
+<div class="branches"><b>Theoretical Alignment Matrix</b><b>Knowledge Graph Extraction</b></div>
+<small>↓ Gate B · Reconcile evidence</small>
+<b>Section Synthesis</b>
+<b>Adversarial Stress-Testing</b>
+<small>↓ Gate C · Sign one recommendation</small>
+</div>
+<p class="note">A researcher must authorise the pilot and separately review its evidence before it can affect the recommendation. This replay cannot change any decisions.</p>
+</div></div>
+</section>
+<section id="page3" hidden>
+<div class="tag">Evidence &nbsp; / &nbsp; Uploaded papers</div>
+<h2>What did the table actually measure?</h2>
+<div class="grid">
+<div class="paper">
+<div class="tag warn">Deliberate error · Example draft</div>
+<p class="quot">Adding user facts raised <del>answer accuracy</del> from 63.4% to 68.3%.</p>
+<button id="reveal" class="primary" aria-controls="proof" aria-expanded="false">Inspect Wu et al. · Table 9 ↓</button>
+<div id="proof" hidden><p class="gap"><b>Correction</b> &nbsp; With BM25, <ins>session Recall@5</ins> rose from 63.4% to 68.3%. The table measures retrieval. It leaves answer accuracy open.</p><p class="sub" id="locator"></p></div>
+<p class="note">Crossref matched Hu and caught a changed title. Wu’s identity required local review. A registry match establishes identity. A passage and its context determine what a claim can say.</p>
+</div>
+<div class="dark">
+<div class="tag">Three separate calls · Project snapshot</div>
+<p class="gap" id="snapshot"></p>
+<div id="calls"></div>
+<p class="note">These verdicts belong to the corrected project draft. In a separate fault test, a malformed response blocked completion until a retry. Every changed candidate needs fresh checks.</p>
+</div>
+</div>
+</section>
+<section id="page4" hidden>
+<div class="tag">H2 &nbsp; / &nbsp; LongMemEval-S · RN-BM25-1.0</div>
+<h2>The word limit changes the result.</h2>
+<div class="grid">
+<div><p class="lead">We index up to 128 or 64 words per conversation. One version uses only the user’s words. The other replaces up to half with assistant replies. Did the right conversation appear in the top five?</p>
+
+<p>We tested the same 20 questions across 979 conversations. Three results changed at each limit. The 27 reserved questions stayed sealed.</p>
+<p class="note"><b>Controlled Z3 test</b> &nbsp; A claim of Δ ≤ 0 conflicts with +5 percentage points at 128 words for the same run. At 64 words, −5 has a different scope. A missing cap leaves the comparison unresolved.</p>
+</div>
+<div><div role="group" aria-label="Words per session" class="options"><button id="bigcap">128 words · Primary</button><button id="smallcap">64 words · Sensitivity</button></div>
+<div class="dark" aria-live="polite" id="pilot"></div></div>
+</div>
+</section>
+<section id="page5" hidden>
+<div class="tag">Research priority &nbsp; / &nbsp; Recorded project ranking</div>
+<h2 id="recorded"></h2>
+<div class="grid">
+<div class="paper">
+<h3 id="gradeTitle">Points by criterion</h3>
+<table aria-label="Provisional scores by hypothesis"><thead><tr><th scope="col">Criterion · weight</th><th>H1</th><th>H2</th><th>H3</th></tr></thead>
+<tbody>
+<tr><th>Novelty · 25</th><td>6.25</td><td>6.25</td><td>0</td></tr>
+<tr><th>Significance · 20</th><td>20</td><td>20</td><td>20</td></tr>
+<tr><th>Unresolved · 15</th><td>7.50</td><td>3.75</td><td>3.75</td></tr>
+<tr><th>Benchmark · 15</th><td>15</td><td>15</td><td>15</td></tr>
+<tr><th>Feasibility · 15</th><td>?</td><td id="points">?</td><td>?</td></tr>
+<tr><th>Contribution · 10</th><td>5</td><td>5</td><td>2.50</td></tr>
+</tbody><tfoot><tr><th>Total / 100</th><td>53.75</td><td id="sum">50.00</td><td>41.25</td></tr></tfoot></table>
+<p class="sub gap">Weight × rating / 2 × evidence factor. Unknown (?) earns zero. Wu Table 9 already tested H3, so it earns zero novelty points. Hu p. 13 motivates H2 but leaves equal budgets open.</p>
+</div>
+<div>
+<p class="grade"><b id="decision"></b></p>
+<p class="sub" style="margin-top:5px">Explore alternatives below. Each starts at 50.00 for H2.</p>
+<div class="options" role="group" aria-label="Hypothetical timing decision"><button id="actual">Recorded</button><button id="base">No credit</button><button id="credit">Fits ≤ 8 s</button><button id="margin">Fits &gt; 8 to 10 s</button></div>
+<div id="scores" class="dark" aria-live="polite"></div>
+<p class="note">Only timing counts, once per scenario. Allowance 10 s with 20% reserve. Compare H1 and H3 costs next, then plan a test on fresh questions.</p>
+</div>
+</div>
+</section>
+<section id="page6" hidden>
+<div class="tag">System evaluation &nbsp; / &nbsp; Separate from the H2 pilot</div>
+<h2>More coverage. No verified repairs.</h2>
+<div class="grid">
+<div class="dark">
+<div class="tag">Required evidence items covered</div>
+<div class="gap" id="coverage"></div>
+<p>Four held-out prompts, two repetitions each. Eight matched pairs compare the single prompt with the combined machine proposal before human editing.</p>
+<p class="note">Category errors rose from 1/17 to 2/23 reviewed inferences. These few prompts cannot establish general superiority.</p>
+</div>
+<div>
+<div class="stats"><div><b>10/12</b><small>planted faults detected</small></div><div><b>16</b><small>extra flags on faulty cases</small></div><div><b>0/6</b><small>clean controls flagged</small></div></div>
+<p class="note"><b>Controlled challenge</b> &nbsp; 10 of 26 flags matched the target and defect type, giving 38.5% precision. Two faults went undetected.</p>
+<p><b>0/24 individual comparisons showed a fix.</b> All three auditors’ copies stayed unchanged across eight drafts. A warning alone earns no repair credit.</p>
+<p class="note warn"><b>Provisional, AI-assisted ratings.</b> Two independent human assessments and reconciliation remain outstanding.</p>
+<p class="sub" id="expense"></p>
+</div></div>
+</section>
+<section id="page7" hidden>
+<div class="tag">BMS REBOOT 2.0 &nbsp; / &nbsp; Faculty hackathon &nbsp; / &nbsp; Team review</div>
+<h2 id="statusTitle">Seismic deliverables</h2>
+<div class="grid">
+<div class="paper">
+<h3>What the prototype demonstrates</h3>
+<ol id="deliverables">
+<li><b>Editable workflow</b><span>Five research operations on a branching canvas.</span></li>
+<li><b>Human verification gates</b><span>Inspect a connection, edit its content, pause or restore a revision.</span></li>
+<li><b>Per-node model routing</b><span>LiteLLM routes work to GPT-5.4, GPT-4.1 or local Qwen.</span></li>
+<li><b>Three separate auditors</b><span>Check reasoning, writing style and citation paths.</span></li>
+<li><b>Benchmark report</b><span>94 calls comparing the workflow with a single prompt. Ratings are provisional.</span></li>
+<li><b>Working demo and source</b><span>Sample workflow, MIT-licensed team code, setup guide and reproduction instructions.</span></li>
+</ol>
+</div>
+<div>
+<div class="dark"><div class="tag">Decisions backed by evidence</div>
+<h3 class="gap" id="gateState"></h3>
+<p class="gap">Only the AI-memory recommendation was signed. The team paused satellite cue selection and reproduced part of a published figure.</p>
+<p class="note">For a live demonstration, open a disposable Preview project. Inspect an edge, change a model assignment and restore a revision. This tour replays saved results.</p></div>
+<h3 class="gap">Post-hackathon validation</h3>
+<p class="gap sub">P1-03 and P1-05 need independent verification of offline network activity. P1-06 needs two blind human reviews of the AI-assisted benchmark. We have no verified reduction in errors from auditor edits.</p>
+<details id="internal"><summary>Internal assurance register</summary>
+<p class="sub">Recorded on <span id="date"></span>. <span id="buildCount"></span>. <span id="projectCount"></span>.</p>
+<div id="register"></div></details>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap row"><button id="prev">← Back</button><span class="mono"><span id="progress" aria-live="polite"></span><span class="wide"> &nbsp; · &nbsp; Use ← → to navigate</span></span><button class="primary" id="next"></button></div></footer>
+<script>
+'use strict'
+const data={"caps":[{"A":18,"B":19,"n":20,"better":2,"worse":1,"same":17,"delta":5,"cap":128,"status":"admitted","origin":"Project","id":"b0d7ff8421","low":"20.3","high":"27.3"},{"A":19,"B":18,"n":20,"better":1,"worse":2,"same":17,"delta":-5,"cap":64,"status":"withheld","origin":"Project","id":"5d9e9b689f","low":"14.0","high":"22.0"}],"ranking":[{"id":"H2","score":57.5,"rank":1},{"id":"H1","score":53.75,"rank":2},{"id":"H3","score":41.25,"rank":3}],"signed":true,"checks":[{"check":"P1-01","status":"passed","run_id":"383cff9172ff494b8d46128c30095d2d","note":"Approved test translations reproduced the scoped conflict, missing cap and separate observations. The paper workflow correctly retains an empty rule list.","project":"blocked"},{"check":"P1-02","status":"passed","run_id":"acfb6126c7054b4683d0604c5dd537f8","note":"All three public searches ranked the target first. Verified the five exact citations, the unchanged retrieval after correction, the unsupported-query abstention and the offline citation and exclusion path.","project":"blocked"},{"check":"P1-03","status":"blocked","run_id":"1ec981b2c4b840d794117f0618022ad4","note":"Identity and mismatch exercised. The independent observer missed a denial control and process activity. A loss-checked private run remains necessary.","project":"blocked"},{"check":"P1-04","status":"passed","run_id":"3744484353dd4d2a9402aed0c8c8bbd8","note":"The latest three distinct call IDs bind the same candidate. No findings, warnings or blockers. The controlled malformed response blocked completion and the retry succeeded.","project":"passed"},{"check":"P1-05","status":"blocked","run_id":"140d1bc5029a4af1bf4a7995af875254","note":"Three routes and a reversible assignment were observed. The independent offline observer missed control or process events. No zero-egress attestation.","project":"blocked"},{"check":"P1-06","status":"blocked","run_id":"31f0c39e783e49968730abd9872ecec5","note":"All 94 calls and 24 individual comparisons are preserved. The two roles used AI assistance. Two independent human assessments and reconciliation are outstanding.","project":"blocked"}],"date":"2026-12-18","audit":[["coherence","supported","7f04d1aee4"],["style","pass","a6b56abc2a"],["topology","pass","585177e3f3"]],"candidate":"94d48481a1c9","model":"gpt-4.1-2025-04-14","benchmark":[94,94,"0.8086","329.2"],"passage":{"rank":1,"score":15.584867141021562,"id":"p-2e75cc586c056b20ec9f","locator":"p. 27 · chars 0–1394"}}
+const $=id=>document.getElementById(id)
+const chapters=['Create','Verify','Workflow','Evidence','Pilot','Shortlist','Benchmark','Deliverables']
+for(const [button,panel] of [['later','stability'],['caption','precision']]){
+ $(button).onclick=()=>{
+  $(panel).hidden=!$(panel).hidden
+  $(button).setAttribute('aria-expanded',String(!$(panel).hidden))
+ }
+}
+let current=0
+const menus=chapters.map((name,i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<span>0'+(i+1)+'</span>'+name
+ button.onclick=()=>show(i)
+ document.querySelector('nav').append(button)
+ return button
+})
+function show(n,focus=true){
+ current=Math.max(0,Math.min(7,n))
+ menus.forEach((btn,i)=>{
+   $('page'+i).hidden=current!==i
+   if(i===current)btn.setAttribute('aria-current','step')
+   else btn.removeAttribute('aria-current')
+ })
+ $('prev').disabled=!current
+ $('next').textContent=current===7?'Restart ↺':chapters[current+1]+' →'
+ $('progress').textContent='0'+(current+1)+' / 08'
+ if(focus){
+  const title=$('page'+current).querySelector('h1,h2')
+  title.tabIndex=-1; title.focus({preventScroll:true});window.scrollTo(0,0)
+ }
+}
+$('prev').onclick=()=>show(current-1)
+$('next').onclick=()=>show((current+1)%8)
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ const move={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:7}
+ if(Object.hasOwn(move,e.key)){e.preventDefault();show(move[e.key])}
+})
+$('reveal').onclick=()=>{
+ $('proof').hidden=!$('proof').hidden
+ $('reveal').setAttribute('aria-expanded',String(!$('proof').hidden))
+ $('reveal').textContent=$('proof').hidden?'Inspect Wu et al. · Table 9 ↓':'Hide table finding ↑'
+}
+const p=data.passage
+$('locator').textContent='Targeted BM25 query · rank '+p.rank+' · score '+p.score.toFixed(2)+' · '+p.locator
+$('snapshot').textContent='Frozen candidate '+data.candidate+'… · All three calls shared OpenAI '+data.model+'.'
+for(const [task,verdict,id] of data.audit){
+ const el=document.createElement('div');el.className='line'
+ el.innerHTML='<div><span></span><small></small></div><strong></strong>'
+ el.querySelector('span').textContent=({coherence:'Mechanistic Coherence Judge',style:'Forensic Style Scrubber',topology:'Topological Graph Auditor'})[task]
+ el.querySelector('small').textContent='Call '+id+'…'
+ el.querySelector('strong').textContent=verdict
+ $('calls').append(el)
+}
+function bar(label,value,total,gray=false){
+ return '<div class="row"><span>'+label+'</span><b>'+value+'/'+total+'</b></div><div class="blocks '+(gray?'gray':'')+'" style="--n:'+total+'" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<i class="'+(i<value?'on':'')+'"></i>').join('')+'</div>'
+}
+function buttons(names,fn){
+ names.forEach((id,i)=>$(id).onclick=()=>{
+  names.forEach(k=>$(k).setAttribute('aria-pressed',String(k===id)))
+  fn(i)
+ })
+ $(names[0]).click()
+}
+buttons(['bigcap','smallcap'],i=>{
+ const m=data.caps[i]
+ $('pilot').innerHTML='<div class="tag">Session Recall@5 · '+m.cap+' words</div><div class="big '+(i?'bad':'')+'">'+(m.delta<0?'−':'+')+Math.abs(m.delta)+' points</div><p class="sub">'+m.better+' improved · '+m.worse+' declined · '+m.same+' unchanged</p><div class="gap">'+bar('User only',m.A,20,true)+bar('User + assistant',m.B,20)+'</div><p class="note" id="timing"></p>'
+ $('timing').textContent=m.origin+' run '+m.id+'… · Timing '+m.status+'. Five repeats projected '+m.low+'–'+m.high+' ms per eligible paired pass. This is a planning range.'
+})
+$('recorded').textContent=data.ranking.map(h=>h.id+' '+h.score.toFixed(2)).join(' · ')
+$('decision').textContent=data.caps.map(m=>m.cap+' words · Timing '+m.status).join('  /  ')
+const increment=data.ranking.find(h=>h.id==='H2').score-50
+buttons(['actual','base','credit','margin'],i=>{
+ const v=[increment,0,7.5,3.75][i]
+ $('gradeTitle').textContent=i?'Hypothetical points':'Recorded points · Illustrative rubric'
+ $('points').textContent=v?v.toFixed(2):'?'
+ $('sum').textContent=(50+v).toFixed(2)
+ const lines=[['H1 · Conditional date filters',53.75],['H2 · Include replies',50+v],['H3 · Add user facts',41.25]].sort((x,y)=>y[1]-x[1])
+ $('scores').innerHTML=lines.map(([name,val])=>'<div class="row grade">'+name+'<b>'+val.toFixed(2)+'</b></div><div class="bar"><i class="'+(name.startsWith('H2')?'focus':'')+'" style="width:'+val+'%"></i></div>').join('')+'<p class="note">'+[v?'Recorded · Timing added '+v.toFixed(2)+' feasibility points to H2. The change in retrieval earned no credit.':'Recorded · No timing credit has been applied to this baseline.','Hypothetical · H1 would lead by 3.75 points with no timing credit.','Hypothetical · Rating 2 and indirect evidence (0.5) add 7.50 points.','Hypothetical · H1 and H2 would tie. Rating 1 and indirect evidence (0.5) add 3.75 points.'][i]+'</p>'
+})
+$('coverage').innerHTML=bar('Single prompt',4,16,true)+bar('Combined proposal',7,16)
+const [done,total,cost,secs]=data.benchmark
+$('expense').textContent=done+'/'+total+' calls completed · US$'+cost+' estimated · '+secs+' s recorded · Human time unmeasured.'
+$('date').textContent=data.date
+$('buildCount').textContent=data.checks.filter(c=>c.status==='passed').length+'/6 build checks passed'
+$('gateState').textContent=data.signed?'Gate C · Signed recommendation':'Gate C · Unsigned recommendation'
+if(data.checks.every(c=>c.project))$('projectCount').textContent=data.checks.filter(c=>c.project==='passed').length+'/6 current project checks passed'
+else $('projectCount').hidden=true
+data.checks.forEach((c,i)=>{
+ const box=document.createElement('details')
+ box.innerHTML='<summary><span class="status"></span><span class="mono"></span> &nbsp;<b></b></summary><p></p><p><code></code></p>'
+ box.querySelector('.status').textContent=c.status
+ if(c.status==='passed')box.querySelector('.status').classList.add('passed')
+ box.querySelector('.mono').textContent=c.check
+ box.querySelector('b').textContent=['Scoped logic','Paper retrieval','Citation checks','Live judgements','Model routing','Comparison'][i]
+ box.querySelector('p').textContent=(c.project?'Current project · '+c.project+'. Build exercise · ':'')+c.note
+ box.querySelector('code').textContent='Run '+c.run_id
+ $('register').append(box)
+})
+show(0,false)
+</script>
+</body>
+</html>

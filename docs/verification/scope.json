@@ -1,0 +1,251 @@
+{
+  "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+  "origin": "Controlled Z3 test using simulated translation approval",
+  "results": {
+    "conflict": {
+      "status": "conflict",
+      "groups": [
+        {
+          "scope": {
+            "metric": "session Recall@5",
+            "unit": "percentage points",
+            "left": "mixed",
+            "right": "user-only",
+            "population": "single-session-assistant",
+            "dataset_version": "LongMemEval-S cleaned 98d7416",
+            "split": "development",
+            "cap": 128,
+            "protocol": "RN-BM25-1.0",
+            "estimate_id": "PRD-6",
+            "qualifier": "20 development pairs"
+          },
+          "status": "conflict",
+          "rules": [
+            {
+              "claim_id": "H2-128",
+              "passage_id": "PRD-6-128",
+              "locator": "PRD §6 · 128 words",
+              "metric": "session Recall@5",
+              "unit": "percentage points",
+              "left": "mixed",
+              "right": "user-only",
+              "population": "single-session-assistant",
+              "dataset_version": "LongMemEval-S cleaned 98d7416",
+              "split": "development",
+              "cap": 128,
+              "protocol": "RN-BM25-1.0",
+              "estimate_id": "PRD-6",
+              "uncertainty": "not reported",
+              "qualifier": "20 development pairs",
+              "op": "=",
+              "value": 5,
+              "approved": true
+            },
+            {
+              "claim_id": "controlled-error",
+              "passage_id": "PRD-6-128",
+              "locator": "PRD §6 · 128 words",
+              "metric": "session Recall@5",
+              "unit": "percentage points",
+              "left": "mixed",
+              "right": "user-only",
+              "population": "single-session-assistant",
+              "dataset_version": "LongMemEval-S cleaned 98d7416",
+              "split": "development",
+              "cap": 128,
+              "protocol": "RN-BM25-1.0",
+              "estimate_id": "PRD-6",
+              "uncertainty": "not reported",
+              "qualifier": "20 development pairs",
+              "op": "<=",
+              "value": 0,
+              "approved": true
+            }
+          ]
+        },
+        {
+          "scope": {
+            "metric": "session Recall@5",
+            "unit": "percentage points",
+            "left": "mixed",
+            "right": "user-only",
+            "population": "single-session-assistant",
+            "dataset_version": "LongMemEval-S cleaned 98d7416",
+            "split": "development",
+            "cap": 64,
+            "protocol": "RN-BM25-1.0",
+            "estimate_id": "PRD-6",
+            "qualifier": "20 development pairs"
+          },
+          "status": "consistent",
+          "rules": [
+            {
+              "claim_id": "H2-64",
+              "passage_id": "PRD-6-64",
+              "locator": "PRD §6 · 64 words",
+              "metric": "session Recall@5",
+              "unit": "percentage points",
+              "left": "mixed",
+              "right": "user-only",
+              "population": "single-session-assistant",
+              "dataset_version": "LongMemEval-S cleaned 98d7416",
+              "split": "development",
+              "cap": 64,
+              "protocol": "RN-BM25-1.0",
+              "estimate_id": "PRD-6",
+              "uncertainty": "not reported",
+              "qualifier": "20 development pairs",
+              "op": "=",
+              "value": -5,
+              "approved": true
+            }
+          ]
+        }
+      ],
+      "blockers": [
+        "H2-128, controlled-error · conflict. Review the compared translations"
+      ],
+      "solver": "Z3 4.16.0",
+      "rule_count": 3
+    },
+    "different_scopes": {
+      "status": "not comparable",
+      "groups": [
+        {
+          "scope": {
+            "metric": "session Recall@5",
+            "unit": "percentage points",
+            "left": "mixed",
+            "right": "user-only",
+            "population": "single-session-assistant",
+            "dataset_version": "LongMemEval-S cleaned 98d7416",
+            "split": "development",
+            "cap": 128,
+            "protocol": "RN-BM25-1.0",
+            "estimate_id": "PRD-6",
+            "qualifier": "20 development pairs"
+          },
+          "status": "consistent",
+          "rules": [
+            {
+              "claim_id": "H2-128",
+              "passage_id": "PRD-6-128",
+              "locator": "PRD §6 · 128 words",
+              "metric": "session Recall@5",
+              "unit": "percentage points",
+              "left": "mixed",
+              "right": "user-only",
+              "population": "single-session-assistant",
+              "dataset_version": "LongMemEval-S cleaned 98d7416",
+              "split": "development",
+              "cap": 128,
+              "protocol": "RN-BM25-1.0",
+              "estimate_id": "PRD-6",
+              "uncertainty": "not reported",
+              "qualifier": "20 development pairs",
+              "op": "=",
+              "value": 5,
+              "approved": true
+            }
+          ]
+        },
+        {
+          "scope": {
+            "metric": "session Recall@5",
+            "unit": "percentage points",
+            "left": "mixed",
+            "right": "user-only",
+            "population": "single-session-assistant",
+            "dataset_version": "LongMemEval-S cleaned 98d7416",
+            "split": "development",
+            "cap": 64,
+            "protocol": "RN-BM25-1.0",
+            "estimate_id": "PRD-6",
+            "qualifier": "20 development pairs"
+          },
+          "status": "consistent",
+          "rules": [
+            {
+              "claim_id": "H2-64",
+              "passage_id": "PRD-6-64",
+              "locator": "PRD §6 · 64 words",
+              "metric": "session Recall@5",
+              "unit": "percentage points",
+              "left": "mixed",
+              "right": "user-only",
+              "population": "single-session-assistant",
+              "dataset_version": "LongMemEval-S cleaned 98d7416",
+              "split": "development",
+              "cap": 64,
+              "protocol": "RN-BM25-1.0",
+              "estimate_id": "PRD-6",
+              "uncertainty": "not reported",
+              "qualifier": "20 development pairs",
+              "op": "=",
+              "value": -5,
+              "approved": true
+            }
+          ]
+        }
+      ],
+      "blockers": [],
+      "solver": "Z3 4.16.0",
+      "rule_count": 2
+    },
+    "corrected": {
+      "status": "consistent",
+      "groups": [
+        {
+          "scope": {
+            "metric": "session Recall@5",
+            "unit": "percentage points",
+            "left": "mixed",
+            "right": "user-only",
+            "population": "single-session-assistant",
+            "dataset_version": "LongMemEval-S cleaned 98d7416",
+            "split": "development",
+            "cap": 128,
+            "protocol": "RN-BM25-1.0",
+            "estimate_id": "PRD-6",
+            "qualifier": "20 development pairs"
+          },
+          "status": "consistent",
+          "rules": [
+            {
+              "claim_id": "H2-128",
+              "passage_id": "PRD-6-128",
+              "locator": "PRD §6 · 128 words",
+              "metric": "session Recall@5",
+              "unit": "percentage points",
+              "left": "mixed",
+              "right": "user-only",
+              "population": "single-session-assistant",
+              "dataset_version": "LongMemEval-S cleaned 98d7416",
+              "split": "development",
+              "cap": 128,
+              "protocol": "RN-BM25-1.0",
+              "estimate_id": "PRD-6",
+              "uncertainty": "not reported",
+              "qualifier": "20 development pairs",
+              "op": "=",
+              "value": 5,
+              "approved": true
+            }
+          ]
+        }
+      ],
+      "blockers": [],
+      "solver": "Z3 4.16.0",
+      "rule_count": 1
+    },
+    "ambiguous": {
+      "status": "unknown",
+      "groups": [],
+      "blockers": [
+        "H2-128 · Clarify cap"
+      ],
+      "solver": "Z3 4.16.0",
+      "rule_count": 1
+    }
+  }
+}

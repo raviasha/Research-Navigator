@@ -1,0 +1,213 @@
+# Research Navigator testing and acceptance
+
+[Requirements matrix](requirements.md) · [Implementation plan](superpowers/plans/2026-12-17-phase-1.md) · [Pilot evidence](pilot-review.md)
+
+T01–T15 define Phase 1 acceptance. See the [verification report](verification.md) for results, limitations and the six evidence records. Run all six against one approved workflow, one small permitted public corpus and one local private example. A controlled fault tests recovery. A replay explains earlier evidence. Neither replaces a required live call. [T16](#phase-2-discovery) covers Phase 2 separately.
+
+## Separate decisions
+
+| Decision | Authority | Evidence required |
+| --- | --- | --- |
+| Run this small pilot, then admit its result | Researcher, in two separate decisions | Exact protocol, inputs, limits and stop rule first. Raw result, uncertainty and affected score term second |
+| Sign this recommendation at Gate C | Authorised reviewer | Current A/B approvals, reviewed pilot disposition or documented alternative, stable evidence, complete checks for the exact candidate and signature over its draft, scores and plan |
+| Review the hackathon submission | Team owner | [Sponsor deliverables](hackathon.md), working demo, benchmark report with limitations, source and setup evidence |
+| Confirm full internal assurance after the hackathon | Release reviewer | Complete all six internal checks, including independent offline verification for P1-03 and P1-05 and blind human assessment for P1-06 |
+
+Signing a particular report does not certify the build. None of these decisions authorises a full study.
+
+### Evidence register design
+
+One row per check per test run. Store check ID, named owner, reviewer, **passed / failed / blocked**, run ID, durable evidence link and blocker when present. Generate IDs only at execution or recorded preflight blockage. A blocked attempt links to its diagnostic record. Preserve retries and prior statuses. Attach the build version, workflow hash, timestamp and live, controlled, cached or replay origin to each evidence bundle.
+
+| Check | Owner | Reviewer role | Minimum linked evidence |
+| --- | --- | --- | --- |
+| P1-01 | Assurance | Faculty reviewer | T06 approved translations, before/after constraints, scoped solver records and correction history |
+| P1-02 | Product | Canvas lead | T04 and T07 index manifest, result list, source jump, exclusion, abstention and disconnected repeat |
+| P1-03 | Product | Assurance lead | T04 and T05 live DOI pair, unresolved cases, original status, private skip and network log |
+| P1-04 | Assurance | Faculty reviewer | T07 and T08 three independent live calls, frozen hashes, dispositions, failed audit and fresh retry |
+| P1-05 | Execution | Canvas lead | T05 three receipts, saved and edited routes, affected state and disconnected local processing |
+| P1-06 | Assurance | Two independent reviewers | T12–T14 paired rows, hidden challenge results, adjudications, failures, costs and export |
+
+## Test layers
+
+Run deterministic schema, graph, solver, ranking, scoring and arithmetic checks on each relevant change. Use disposable stores and labelled test doubles to exercise server permissions, provider failure and migration paths. Use two independent browser contexts for collaboration. Reserve live tests for authorised provider traffic, genuine public metadata, offline inference, H2 and measured evaluations. During the disconnected run start capture before the app and stop after review. Use per-process network logs and a loopback-only network boundary. Verify that the capture can detect an outbound attempt in a separate public control. Preserve redacted destinations, timestamps and counts. A blank or unvalidated capture is insufficient.
+
+### T01 — Readiness and data freeze
+
+Confirm the local environment and pilot checksums. Establish two named sessions, permitted papers, reference passages and counterevidence, one local-only case, two development prompts, four sealed evaluation prompts, controlled defects and a reviewer roster. Smoke-test actual routes, public DOI, offline machine and local Z3 after approval. Log dependency failures. Keep the expected labels and held-out material inaccessible to generation during development.
+
+### T02 — Graph and collaboration
+
+Create a project, edit the five visible node types and a fan-out/merge. Drag, connect, remove, configure, save and reopen. Attempt a cycle, wrong port and bypass of each mandatory gate through both editor and direct API. Require rejection. Open every edge in structured and JSON views, inspect linked data and schema, propose a valid change, reject an invalid schema change, comment and decide as a second person. Verify that a stale concurrent save offers a comparison without losing either user's work. Reject unauthorised project access. Restore an older artifact as a new revision and retain all prior bytes and decisions.
+
+### T03 — Execution and invalidation
+
+Start, pause during an active branch and verify no further dispatch. Edit its input or model route, then deliver its earlier result. Quarantine it, mark affected outputs and signatures stale and leave the sibling untouched. Resume only current approved work. Fail, retry and inspect both attempts. Interrupt and reopen a run. Verify that the scheduler reconciles pending work and cannot submit one paid request twice on a repeated click.
+
+### T04 — Ingestion, retrieval and identity
+
+- Capture question, effect, limits and search boundary. Upload two readable papers. Include a duplicate, an unreadable page and a passage containing embedded commands. Check version hashes, offsets, exclusion reasons and inert text. Add a new paper as a revision. Gate A requires human inspection.
+- For a genuine public DOI perform a live Crossref match and compare the same DOI against a deliberately incorrect title in a separate copy. Preserve original fields and show conflicts. Test missing DOI, no match, timeout, cache and service failure. Distinguish mismatch, unverified and skipped. Verify documented local resolution leaves the original result visible.
+- Query only the approved project and corpus revision. Show at most five results, with query, rank, raw BM25 score, method, index settings, source, locator and surrounding passage. Verify a known passage ranks in the first five and its draft citation opens that exact location. Reject a passage, exclude the paper, renew approval and confirm the stale passage disappears. Try an unsupported question and a cross-project ID. Require abstention and no unsupported signed assertion. With networking disabled repeat the complete two-upload search, location, citation, exclusion and unsupported-question sequence. Use local identity evidence and local generation.
+
+### T05 — Routing and privacy
+
+Save and reopen per-node task, route, template and schema. On public material exercise frontier interpretation/drafting, distinct specialist schema and rule production and local extraction. Inspect actual provider, model ID, endpoint class, elapsed time, known usage/cost and any errors. Reassign one node to a different eligible model. Verify identity, stale descendants and unchanged independent work. Disable a route and require an explicit failure.
+
+Disconnect external networking. Start from a clean local profile, upload the private example, retrieve, infer and review locally. Mix a private parent into a public branch and try assigning a cloud model. Prove pre-dispatch refusal, explicit local reassignment, registry skip and **zero external requests** across all relevant processes. Check receipts, exports and logs for leaked credentials or source text. A cloud-only node must remain blocked until reassigned.
+
+### T06 — Matrix, evidence graph and Z3
+
+Check all §3 matrix fields and located relationships, shared IDs, explicit unknowns, unresolved definitions, branch disagreement, corrections and revalidation. Require a specialist-proposed, source-linked translation and human approval at B before solving. Reject invalid operators and generated code.
+
+| Input using a copy of the recorded H2 result in a new review run | Expected result |
+| --- | --- |
+| Mixed minus user-only Recall@5 = +5 percentage points at 128 words, plus Δ ≤ 0 for the identical run and scope | Conflict with both constraints, claim IDs and locations |
+| Compare the 128-word observation with −5 points at 64 words | Not comparable across those scopes. Keep both observations |
+| Missing cap, ambiguous translation or solver timeout | Unknown with unresolved finding and clarification route |
+| Remove the false inequality by reviewed correction and rerun | Consistent for the corrected scope, original conflict retained |
+
+Vary method order, units, population, split, protocol and estimate ID. Prevent accidental cross-scope conflicts. Preserve qualifications, rounding and intervals. Satisfiability establishes only internal consistency. Revalidate both branches before approving combined evidence.
+
+### T07 — Grounded synthesis and three live auditors
+
+Provide the approved passages and IDs to the generator. Open linked claims, counterevidence, limitations, gaps, hypotheses and tests. Reject invented or excluded passage IDs, broken quote spans and metric changes even if a model approves them. On a marked test copy freeze evidence and candidate hashes. Make one separate live LiteLLM request for each auditor, with independent instructions, no generator self-assessment, peer verdicts or expected labels.
+
+| Auditor | Required discriminating cases |
+| --- | --- |
+| Mechanistic Coherence Judge | Session Recall@5 described as answer accuracy produces a category mismatch despite a valid DOI. Inferring all tacit expertise from automation of written procedures requires a missing premise or narrower claim. Inspect supported, contradicted, insufficient and category-mismatch outcomes |
+| Forensic Style Scrubber | Find the pasted chip, editorial command and formulaic contrast. Inspect a targeted removal. Protect real quotations, mathematical negations, numbers, metric, caveats and citations |
+| Topological Graph Auditor | Combine traversal and a model critique. Detect a missing endpoint, orphan, unused citation, unsupported component and two claims supporting only one another. A degree-one reference receives contextual review and passes when valid |
+
+Verify receipt and finding fields against the [record contracts](architecture.md). Identify any shared model or provider. Distinguish registry identity, passage support and path connectivity. Require human adjudication before labelling a reference fabricated.
+
+### T08 — Human correction and final sign-off
+
+Force one failed audit and one malformed response. Each blocks C until a valid live retry. Record accepted and rejected edits, review an exact-version diff in session two and re-audit every revised candidate with three fresh calls. Change citation metadata and require identity recheck. Independently test blocks for missing signatures, stale inputs, fabricated references, unsupported central claims, invalid paths, unresolved solver conflicts and unacknowledged warnings. An LLM cannot clear a structural defect. Sign only the current version. Restore an earlier artifact, verify the signature is unusable and demonstrate recovery.
+
+### T09 — Score and plan
+
+Freeze a configurable rubric per comparison. Compute one ROS per hypothesis as the sum of weight × (rating / 2) × evidence factor. Use ratings 0, 1 or 2 per §6, direct 1, indirect 0.5 and missing/unverified 0. Require a linked justification per grade. Preserve unknown as a separate value with zero provisional points. Avoid penalising the same disagreement twice. This ranks investigation priority, never probability of truth.
+
+| Illustrative points | Weight | H1 conditional dates | H2 assistant replies | H3 BM25 facts |
+| --- | --- | --- | --- | --- |
+| Novelty | 25 | 6.25 | 6.25 | 0 |
+| Significance | 20 | 20 | 20 | 20 |
+| Unresolved evidence | 15 | 7.50 | 3.75 | 3.75 |
+| Benchmark suitability | 15 | 15 | 15 | 15 |
+| Execution feasibility | 15 | Unknown | Unknown | Unknown |
+| Contribution | 10 | 5 | 5 | 2.50 |
+| **Provisional ROS** | **100** | **53.75** | **50.00** | **41.25** |
+
+Verify descending order, full-precision ties and rank sensitivity to a plausible one-step reversal. Changing H1 unresolved evidence from 2 to 1 ties H2 at 50.00. Preserve the original judgement, source and reason. H3 gets no novelty points because Wu Table 9 already tests the comparison. A verified failure of benchmark fit, feasibility or isolation puts the project on hold. An unknown prerequisite permits provisional investigation only.
+
+Each candidate needs a target population, outcome, supporting and contrary evidence, limiting assumption, run delta and next test. The worked example uses session Recall@5.
+
+| Candidate and proposed comparison | Evidence anchor in §6 | Conditional next step |
+| --- | --- | --- |
+| H1 · For temporal questions, filter dates only on explicit ranges versus always using an 8B model's inferred range | Wu Table 4, temporal subset | Prespecify and count explicit ranges. If adequate compare filters with the model fixed, otherwise narrow the claim or find other public data |
+| H2 · On assistant questions, compare mixed versus user-only indexing at equal budgets | Hu PDF p. 13, assistant omission | Confirm roles, references and equal word counts, then measure time. If coverage fails seek another benchmark or reconsider H1. Leave model-token equality open |
+| H3 · Add user facts to raw sessions versus raw sessions alone for BM25 | Wu Table 9, direct prior test | Check preprocessing and fact extraction settings. Replicate only if a reference result would change a future indexing decision |
+
+Rank checks by possible decision change and cost. Show readiness, plausible score range and branches. Use qualitative priority without justified probabilities and utilities. Explain why a low-cost check could close H2's 3.75-point gap.
+
+### T10 — Live H2 measurement
+
+Use the [fixed protocol and case-level invariants](pilot-review.md). Preview the existing coverage manifest, protocol, budget, tool, stop rule and criterion. Cancel before authorisation and verify no computation, attempt or score update. After explicit approval validate the development sample, speaker coverage, references, exclusions, label isolation and equal word budgets. Record any coverage failure as a blockage and offer an alternative. If valid, run the 128-word pilot on the demo device. Repeat at 64 with its own approval. Exercise 256 in regression. Check all deterministic ranks and hits against the stored reference. Change a valid gold label in a test copy and verify both rankings stay unchanged. Exercise timeout and failure with zero score credit.
+
+### T11 — Admissibility, reranking and memory
+
+Use the five fresh paired timing observations, scaled individually by 2,278/979, for the full projected range. For a saved 50.00 H2 baseline and a 10 s budget with a 20% reserve, test these outcomes.
+
+| Projection or decision | Expected handling |
+| --- | --- |
+| Maximum ≤ 8 s, valid timing | If accepted, rating 2 × indirect factor, +7.50 to 57.50 |
+| Minimum > 8 s and maximum ≤ 10 s | If accepted, rating 1 × indirect factor, +3.75 to 53.75 and tie H1 |
+| Range straddles 8 s or 10 s, missing or invalid timing | Unresolved, no credit, propose controlled repeat |
+| Minimum > 10 s | Withhold credit, examine alternatives and hold if hard failure is verified |
+| Evidence withheld | Keep raw record and prior decision, including any earlier accepted score |
+
+Retest with a smaller budget, reversed retrieval direction and a tie. Equal timing must always give the same proposed score. Store raw results, uncertainty and proposal separately. Accept once, produce a new linked run, rerank every candidate and show old/new terms, ranking, roadmap and rationale. Recheck T08 before signing. Withhold a second measurement without undoing the first. Reopen, export and validate a receipt import, reject a changed hash, suppress accidental duplicates and allow reasoned replication under a new ID. Retain failed attempts and distinguish invalid, unavailable, inconclusive and credible negative outcomes. Changed resources may reopen a proposal without starting work.
+
+### T12 — Matched system benchmark
+
+Freeze the approved evidence and the §7 reference sheet before evaluation. Use the proposed two development prompts and four held-out prompts. For each held-out prompt run two repetitions of both arms. Keep all **16 generation slots** and **eight matched comparison pairs**. Match task, permitted papers/excerpts, citation directions, synthesis model, context/settings, output limit and rubric. Record upstream human interventions, extra calls, tokens, cost, latency and labour.
+
+Keep raw baseline, raw workflow, combined machine proposal and separately human-edited or signed versions. Apply non-conflicting proposals to a separate unsigned copy. Leave contested spans unchanged and flag them. Compare baseline with combined proposal before human prose edits. Two reviewers independently assess shuffled, blinded versions against the sources. Preserve both initial labels and reconcile disagreements. Only a signed report is research output.
+
+| Reported measure | Numerator | Denominator |
+| --- | --- | --- |
+| Fabricated references | Human-adjudicated invented or nonexistent references | Distinct references in that output |
+| Unsupported claims | Inadequately grounded factual claims | Checkable factual claims |
+| Category errors | Invalid construct or measure transfers | Reviewed inference claims |
+| Disconnected citations | Links without a valid evidence path | All citation links |
+| Style artefacts | Confirmed unwanted spans | Candidate word count divided by 1,000 |
+| Evidence coverage | Correctly addressed required items | Reference-sheet items |
+
+Report raw counts, valid denominators, paired changes, completion, timings and costs. Use N/A for undefined rates. An empty or failed draft is a failed attempt with zero coverage. Missing error observations stay missing. Limit any claim to the four held-out prompts.
+
+### T13 — Controlled auditor challenge
+
+Use two distinct faulty variants and one matched clean example for each of fabricated citation, category error, unsupported extrapolation, style fragment, disconnected citation and circular reasoning. Keep these **12 faulty and six clean** examples distinct from development and naturally occurring errors. Hide expected labels from all model prompts. Count a true detection only for the correct target and type. Export TP, FP, FN, precision = TP/(TP+FP), recall = TP/(TP+FN) and false alarms on clean controls, with counts and N/A where needed. Check repaired meaning, qualifiers, numbers and evidence.
+
+### T14 — Individual auditor contributions
+
+Freeze each of eight original workflow drafts with its passages, graph, references and three independent responses. Apply each proposal once to its own unsigned copy of that original. Never regenerate the underlying text. Compare eight originals against each auditor's edits, **24 planned pairs**. Trace one row per auditor back to the same draft. Keep effects separate because errors can overlap.
+
+- Preserve stable defect IDs, two independent original assessments, full-context edit reviews, disagreements, new defects, coverage changes, timings, costs and failure states.
+- Errors after = errors before − verified corrections + new errors. Net removed = corrections − new errors. Three before, two genuine fixes and one new error give two after and one net removed. Include a net-negative example.
+- A flag alone or removal of required evidence earns zero fixes. A failed repair keeps the original comparison copy and zero fixes. Include failed and unchanged repairs in the evaluable denominator whenever the original exists. Retain missing originals in planned totals as failed generation and show the evaluable count separately. Never fill missing results with zero errors.
+- Export original hashes, diffs, provenance, initial labels, adjudications, per-row original errors, verified fixes, unresolved originals, new errors, total after, net removed, coverage change, failure, time, cost and normalised rates. Report registry identity separately. Release requires a complete report even if gains are null or adverse.
+
+### T15 — Clean installation, rehearsal and release
+
+1. From a clean checkout install locked dependencies and load the permitted manifest. Show edit, cycle rejection, live DOI match and mismatch, ranked passage at source and abstention.
+2. In session two inspect an edge, comment, review the scoped rule and change one saved model route. Explain the difference between same-scope conflict and different word caps.
+3. Demonstrate the wrong measure, broken edge and pasted label, three live records, failed check recovery, edited candidate, restore, stale approvals and recheck.
+4. Explain H3's zero novelty, run the authorised 128-word H2 branch and review timing. Show an admissible live result in a newly rescored and re-audited run, even if the order stays unchanged. If no evidence is admissible, preserve uncertainty and mark the demo step blocked. Show the 64-word reversal and test withholding separately. Sign only the rechecked recommendation.
+5. Show the complete system report, individual contributions, controls and failures. Switch to disconnected local processing, present the outbound log and open all six evidence records. Demonstrate labelled replay separately.
+
+**Package inventory** — Source, team-chosen open-source licence and notices, lockfiles, setup and offline guide, secret-free sample configuration, architecture diagram, sample import manifest, workflow export, redacted traces, six acceptance records, regression suite, labelled benchmark pack with isolated answers, before/after measurements, raw counts, known limitations and separate H2 and system reproduction guides. Verify the exported evidence links on a clean machine. Prepare locally and wait for explicit team publication authority.
+
+| Judging area | Marks | What to show |
+| --- | --- | --- |
+| Innovation | 20 | Source-to-decision trace and changed ranking |
+| Technical feasibility | 25 | Editable graph, saved routes, restore and local run |
+| Verification and rigour | 20 | Paired changes, clean controls, adjudications, costs and limitations |
+| Impact | 20 | Faculty decision, private path and reusable workflow |
+| Usability and documentation | 15 | Second reviewer, sign-off, setup and rerun instructions |
+
+## Phase 2 Discovery
+
+### T16 — From research interest to a refined question
+
+**M9 · W18, R10, R11, R12** · [Approved scope change](requirements.md#approved-scope-change)
+
+Use a disposable unsigned project and two sessions. Save the signed Phase 1 project's revision and signature hash for comparison. Use controlled local reports for repeatable tests. Keep external searches manual and limited to permitted public ideas.
+
+1. **W18 — Prompt and import.** Start with a paragraph describing an idea. Verify that the public prompt specifies the idea, brief ID and `RN-DISCOVERY-1` output. A shareable prompt must omit private project text. Exercise paste and file import with raw JSON and Markdown containing one fenced JSON block. Reject wrong brief IDs, duplicate keys, dangling study references, oversized reports and stale revisions. Verify that a failed import preserves the previous revision. Include embedded instructions and confirm that the application neither executes them nor fetches linked pages.
+2. **R10 — Literature.** Include a supporting study, a contrary result, a limitation and an inaccessible study. Check that the search scope remains visible. Match one lead to a library paper. Confirm the registry status is visible before Gate A and the approved count stays zero. Admit the paper through Gate A, then exclude it. The link must reflect the current corpus. No report entry can supply an approved passage, settle novelty or approve a gate.
+3. **R11 — Feasibility.** Try a missing dataset and restricted access. Check required fields before attempting a local sample. Require authorisation first. With a minimum of two complete rows, use three rows including one blank required value. Expect two complete rows. Raise the minimum to three and expect a shortfall. Remove a required column and check that the result identifies it. Test separate admission and withholding, including an adverse observation. Check that pending and withheld results grant no credit and that sample rows stay out of history, logs and exports.
+4. **R12 — Refinement.** Compare the original idea with the proposed population, comparison, outcome and conditions. Identify the counterevidence, unresolved assumptions and the next test. Check how an admitted data shortfall changes the recommendation. Adopt the question explicitly, reopen it and check stale dependencies. Reject unauthorised decisions and stale writes. No automatic gate approval, H2 credit or Phase 3 study may follow.
+
+**M9 follow-up.** Send a valid report to another brief. An authorised match must point to the right project without exposing a nonmember project or importing the data. Check a several-thousand-character proposal and unbroken long values. The draft must fit 1,000 characters and preserve the full source fields for review. Save an edit as Alex and verify it cannot bypass Sam’s handoff.
+
+For a EuroSAT multispectral dataset with no CSV fields, use controlled georeferenced TIFFs, exact pixel duplicates, a malformed file, wrong dimensions, blank RGB, invalid spatial tags and a missing permission. Confirm the minimum, separate review, read-only pending question, adverse hold, receipt and no raw file persistence. Do not accept split manifests as images. Inspect the authorised live training sample separately. Its receipt establishes no class accuracy, full-corpus integrity, cue validity or power.
+
+Confirm that private and offline use sends no data externally. Preserve the original signed project, the fixed H2 evidence and the benchmark. Record controlled checks separately from any live observations. T16 cannot close any of the six Phase 1 checks.
+
+### T17 — Compare opportunities in Discovery
+
+M10 · R13–R15. Verify the v1 import and v2 schema with up to five candidates, unknown resources, no gap, rejected extra scores, missing references, tied ranks and settled proposals. Try the [resource walkthrough](discovery.md). The original literature order remains available. A reviewed pilot changes only its matching candidate's inputs. Show both old and new priorities. A blocked alternative cannot be recommended. The researcher explicitly hands the selected question to the existing workflow. Tests live in `tests/integration/test_opportunity.py` and `tests/e2e/discovery.spec.ts`.
+
+### T18 — Review a section and run independent pilots
+
+M11 · V01–V03, P01–P02. Follow [Verify research](verify-research.md) in an unsigned project. Keep the original and unsupported statements, reject self-evidence and unresolved links, guard reviewer actions and invalidate stale reviews. Inspect malformed model output, a late response and corrected text. Test the redacted summary and private restrictions. Compare data limits, signed-project refusal, missing pairs, ties, duplicates, adverse results and a decision with or without credit. Confirm local raw CSV rows never enter the project. Run the manuscript, lab and independent pilot tests and `tests/e2e/research.spec.ts`. For the optional controlled local-model probe use `RN_OFFLINE=1 RN_ENABLE_OPENAI=0 RN_TEST_MANUSCRIPT_LOCAL=1 uv run --frozen pytest -q tests/integration/test_manuscript.py -k opt_in` with Qwen running.
+
+### T19 — Reproduce one bounded published measurement
+
+M11 · P03. Inspect the [paper, dataset and method](reproduction.md). Check hashes, a three-point arithmetic control and forced timeout. The normal test suite uses a synthetic worker control and inspects saved results without repeating the real experiment. A reviewer must approve each new real run and separately decide its evidence scope. Test that altered inputs cannot reach the worker, that a negative correlation can produce different bins under floor and truncation, and that the independent grid pilot cannot award research priority points. Compare the saved receipts' result hashes and verify the original signature and benchmark remain unchanged.
+
+### D01 · Combined demonstration rehearsal
+
+T15 and T17–T19. From Start open the recorded tour, reveal the adverse satellite finding, inspect the Figure 6 caption discrepancy and navigate to the six release records. Check that only local presentation assets load. Verify the standalone copy offline with no live actions. The tour must preserve historical scores, the scope of each human decision and outstanding independent checks. Keep all blind reviewers away from the demo until both independent returns are complete.

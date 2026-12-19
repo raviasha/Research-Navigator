@@ -1,0 +1,136 @@
+{
+  "project": "8f788968eca74b4186773df94aa82bad",
+  "revision": 202,
+  "nodes": [
+    {
+      "id": "ingest",
+      "kind": "ingest",
+      "x": 0,
+      "y": 0,
+      "status": "complete",
+      "route": "local",
+      "task": "ingest",
+      "template": "v1",
+      "schema": "ingest.v1"
+    },
+    {
+      "id": "gateA",
+      "kind": "gateA",
+      "x": 350,
+      "y": 0,
+      "status": "approved",
+      "route": "deterministic",
+      "task": "gateA",
+      "template": "v1",
+      "schema": "gateA.v1"
+    },
+    {
+      "id": "matrix",
+      "kind": "matrix",
+      "x": 0,
+      "y": 172,
+      "status": "complete",
+      "route": "specialist",
+      "task": "matrix",
+      "template": "v1",
+      "schema": "matrix.v1"
+    },
+    {
+      "id": "graph",
+      "kind": "graph",
+      "x": 350,
+      "y": 172,
+      "status": "complete",
+      "route": "specialist",
+      "task": "graph",
+      "template": "v1",
+      "schema": "graph.v1"
+    },
+    {
+      "id": "gateB",
+      "kind": "gateB",
+      "x": 0,
+      "y": 344,
+      "status": "approved",
+      "route": "deterministic",
+      "task": "gateB",
+      "template": "v1",
+      "schema": "gateB.v1"
+    },
+    {
+      "id": "synthesis",
+      "kind": "synthesis",
+      "x": 350,
+      "y": 344,
+      "status": "complete",
+      "route": "frontier",
+      "task": "synthesis",
+      "template": "v1",
+      "schema": "synthesis.v1"
+    },
+    {
+      "id": "audit",
+      "kind": "audit",
+      "x": 350,
+      "y": 516,
+      "status": "complete",
+      "route": "specialist",
+      "task": "audit",
+      "template": "v1",
+      "schema": "audit.v1"
+    },
+    {
+      "id": "gateC",
+      "kind": "gateC",
+      "x": 0,
+      "y": 516,
+      "status": "approved",
+      "route": "deterministic",
+      "task": "gateC",
+      "template": "v1",
+      "schema": "gateC.v1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ingest-gateA",
+      "source": "ingest",
+      "target": "gateA"
+    },
+    {
+      "id": "e-gateA-matrix",
+      "source": "gateA",
+      "target": "matrix"
+    },
+    {
+      "id": "e-gateA-graph",
+      "source": "gateA",
+      "target": "graph"
+    },
+    {
+      "id": "e-matrix-gateB",
+      "source": "matrix",
+      "target": "gateB"
+    },
+    {
+      "id": "e-graph-gateB",
+      "source": "graph",
+      "target": "gateB"
+    },
+    {
+      "id": "e-gateB-synthesis",
+      "source": "gateB",
+      "target": "synthesis"
+    },
+    {
+      "id": "e-synthesis-audit",
+      "source": "synthesis",
+      "target": "audit"
+    },
+    {
+      "id": "e-audit-gateC",
+      "source": "audit",
+      "target": "gateC"
+    }
+  ]
+}

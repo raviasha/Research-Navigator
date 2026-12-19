@@ -1,0 +1,138 @@
+[
+  {
+    "check": "P1-01",
+    "owner": "Assurance",
+    "reviewer": "User · controlled translation review only",
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-18T14:49:45.496869+00:00",
+    "build": "47add76",
+    "workflow_hash": "c9df32b71d346dcaa97e48b0ba34cfb9e748ffae66f5ba5efce149f8a186a2cc",
+    "origin": "Live specialist and human-reviewed controlled Z3 exercise, separate from the public paper graph.",
+    "status": "passed",
+    "run_id": "383cff9172ff494b8d46128c30095d2d",
+    "evidence": [
+      "phase1-results.json",
+      "assurance-2026-12-18.json",
+      "recheck.json"
+    ],
+    "blocker": null,
+    "reason": "Approved test translations reproduced the scoped conflict, missing cap and separate observations. The paper workflow correctly retains an empty rule list.",
+    "build_context": "Review checkout. Earlier receipts retain their own provenance.",
+    "earlier_controls": {
+      "build": "f7c16f0",
+      "runtime_at_collection": "9cfe4f3"
+    }
+  },
+  {
+    "check": "P1-02",
+    "owner": "Product",
+    "reviewer": "Codex technical verification, live records and controlled checks only",
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-18T14:49:45.496869+00:00",
+    "build": "47add76",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Live public generation, verified correction with unchanged anchors, local private controlled repeat.",
+    "status": "passed",
+    "run_id": "acfb6126c7054b4683d0604c5dd537f8",
+    "evidence": [
+      "phase1-results.json",
+      "assurance-2026-12-18.json",
+      "../../tests/integration/test_synthesis.py"
+    ],
+    "blocker": null,
+    "reason": "All three public searches ranked the target first. Verified the five exact citations, the unchanged retrieval after correction, the unsupported-query abstention and the offline citation and exclusion path.",
+    "build_context": "Review checkout. Earlier receipts retain their own provenance."
+  },
+  {
+    "check": "P1-03",
+    "owner": "Product",
+    "reviewer": null,
+    "reviewer_role": "Assurance lead",
+    "at": "2026-12-18T14:49:45.496869+00:00",
+    "build": "47add76",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Live Crossref identity and mismatch tests. Isolated local rehearsals with incomplete independent capture.",
+    "status": "blocked",
+    "run_id": "1ec981b2c4b840d794117f0618022ad4",
+    "evidence": [
+      "phase1-results.json",
+      "assurance-2026-12-18.json",
+      "../../ops/offline.md"
+    ],
+    "blocker": "Identity and mismatch exercised. The independent observer missed a denial control and process activity. A loss-checked private run remains necessary.",
+    "reason": "Identity and mismatch exercised. The independent observer missed a denial control and process activity. A loss-checked private run remains necessary.",
+    "build_context": "Review checkout. Earlier receipts retain their own provenance.",
+    "earlier_controls": {
+      "build": "f7c16f0",
+      "runtime_at_collection": "9cfe4f3"
+    }
+  },
+  {
+    "check": "P1-04",
+    "owner": "Assurance",
+    "reviewer": "Codex technical verification, live records and controlled checks only",
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-18T14:49:45.496869+00:00",
+    "build": "47add76",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Three separate live LiteLLM calls on the exact candidate, plus marked, clean, forced failure and retry exercises.",
+    "status": "passed",
+    "run_id": "3744484353dd4d2a9402aed0c8c8bbd8",
+    "evidence": [
+      "phase1-results.json",
+      "assurance-2026-12-18.json",
+      "../../tests/integration/test_signoff.py"
+    ],
+    "blocker": null,
+    "reason": "The latest three distinct call IDs bind the same candidate. No findings, warnings or blockers. The controlled malformed response blocked completion and the retry succeeded.",
+    "build_context": "Review checkout. Earlier receipts retain their own provenance.",
+    "earlier_controls": {
+      "build": "f7c16f0",
+      "runtime_at_collection": "9cfe4f3"
+    }
+  },
+  {
+    "check": "P1-05",
+    "owner": "Execution",
+    "reviewer": null,
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-18T14:49:45.496869+00:00",
+    "build": "47add76",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Live per-node routing and reassignment. Isolated local rehearsals with incomplete independent capture.",
+    "status": "blocked",
+    "run_id": "140d1bc5029a4af1bf4a7995af875254",
+    "evidence": [
+      "phase1-results.json",
+      "assurance-2026-12-18.json",
+      "../../tests/live/test_reassignment.py"
+    ],
+    "blocker": "Three routes and a reversible assignment were observed. The independent offline observer missed control or process events. No zero-egress attestation.",
+    "reason": "Three routes and a reversible assignment were observed. The independent offline observer missed control or process events. No zero-egress attestation.",
+    "build_context": "Review checkout. Earlier receipts retain their own provenance.",
+    "earlier_controls": {
+      "build": "f7c16f0",
+      "runtime_at_collection": "9cfe4f3"
+    }
+  },
+  {
+    "check": "P1-06",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Two independent reviewers",
+    "at": "2026-12-18T14:49:45.496869+00:00",
+    "build": "47add76",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Frozen 94-call live comparison, 68 AI-assisted ratings and 17 reconciliations.",
+    "status": "blocked",
+    "run_id": "31f0c39e783e49968730abd9872ecec5",
+    "evidence": [
+      "phase1-results.json",
+      "assurance-2026-12-18.json",
+      "../../ops/reproduce-benchmark.md"
+    ],
+    "blocker": "All 94 calls and 24 individual comparisons are preserved. The two roles used AI assistance. Two independent human assessments and reconciliation are outstanding.",
+    "reason": "All 94 calls and 24 individual comparisons are preserved. The two roles used AI assistance. Two independent human assessments and reconciliation are outstanding.",
+    "build_context": "Review checkout. Earlier receipts retain their own provenance."
+  }
+]

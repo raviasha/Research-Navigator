@@ -1,0 +1,67 @@
+{
+  "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+  "origin": "Controlled arithmetic regression only",
+  "live_report": null,
+  "planned": {
+    "original_slots": 16,
+    "matched": 8,
+    "individual": 24,
+    "faults": 12,
+    "clean": 6
+  },
+  "controlled_examples": {
+    "improvement": {
+      "evaluable": true,
+      "failed": false,
+      "before": 3,
+      "corrections": 2,
+      "unresolved": 1,
+      "new": 1,
+      "after": 2,
+      "net": 1,
+      "coverage_change": 1,
+      "reason": "Reviewed edit",
+      "fixed_ids": [
+        "a",
+        "b"
+      ],
+      "unresolved_ids": [
+        "c"
+      ],
+      "new_ids": [
+        "d"
+      ]
+    },
+    "harm": {
+      "evaluable": true,
+      "failed": false,
+      "before": 1,
+      "corrections": 0,
+      "unresolved": 1,
+      "new": 1,
+      "after": 2,
+      "net": -1,
+      "coverage_change": 0,
+      "reason": "Reviewed edit",
+      "fixed_ids": [],
+      "unresolved_ids": [
+        "a"
+      ],
+      "new_ids": [
+        "b"
+      ]
+    },
+    "missing_original": {
+      "evaluable": false,
+      "failed": true,
+      "before": null,
+      "corrections": null,
+      "unresolved": null,
+      "new": null,
+      "after": null,
+      "net": null,
+      "coverage_change": null,
+      "reason": "Missing original"
+    }
+  }
+}

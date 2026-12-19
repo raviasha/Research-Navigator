@@ -1,0 +1,104 @@
+[
+  {
+    "check": "P1-01",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-17T17:06:44.017+00:00",
+    "build": "538792e",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "Live specialist and controlled Z3 checks",
+    "status": "blocked",
+    "run_id": "6037405501df40c7803c6d1400596649",
+    "evidence": [
+      "recheck.json",
+      "scope.json"
+    ],
+    "blocker": "All three scoped translations validated. Faculty review and a reviewed correction history remain open."
+  },
+  {
+    "check": "P1-02",
+    "owner": "Product",
+    "reviewer": null,
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-17T17:06:44.017+00:00",
+    "build": "538792e",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "Live local inference and controlled browser exercise",
+    "status": "blocked",
+    "run_id": "6037405501df40c7803c6d1400596649",
+    "evidence": [
+      "recheck.json",
+      "../../ops/offline.md"
+    ],
+    "blocker": "The draft citation, abstention and exclusion worked. The public workflow still awaits reviewer approval."
+  },
+  {
+    "check": "P1-03",
+    "owner": "Product",
+    "reviewer": null,
+    "reviewer_role": "Assurance lead",
+    "at": "2026-12-17T17:06:44.017+00:00",
+    "build": "538792e",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "Live Crossref and sandboxed private review",
+    "status": "blocked",
+    "run_id": "6037405501df40c7803c6d1400596649",
+    "evidence": [
+      "recheck.json",
+      "../../ops/offline.md"
+    ],
+    "blocker": "Both public comparisons worked. All 391 page requests were local. The OS denied seven Chrome IPv6 probes. Independent traffic verification remains open."
+  },
+  {
+    "check": "P1-04",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-17T17:06:44.017+00:00",
+    "build": "538792e",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "Live public and local auditor development checks",
+    "status": "blocked",
+    "run_id": "6037405501df40c7803c6d1400596649",
+    "evidence": [
+      "recheck.json",
+      "../../tests/live/test_auditors.py"
+    ],
+    "blocker": "Both routes detected the planted faults. The forced failure blocked sign-off and fresh calls succeeded. A human still needs to review the findings on the current project."
+  },
+  {
+    "check": "P1-05",
+    "owner": "Execution",
+    "reviewer": null,
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-17T17:06:44.017+00:00",
+    "build": "538792e",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "Live per-node reassignment on a public exercise",
+    "status": "blocked",
+    "run_id": "6037405501df40c7803c6d1400596649",
+    "evidence": [
+      "recheck.json",
+      "../../tests/live/test_reassignment.py"
+    ],
+    "blocker": "Live reassignment succeeded. OpenAI and local calls completed. The reviewed end-to-end workflow and independent offline evidence remain open."
+  },
+  {
+    "check": "P1-06",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Two independent reviewers",
+    "at": "2026-12-17T17:06:44.017+00:00",
+    "build": "538792e",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "Live D1 and D2 component runs with exercise summaries",
+    "status": "blocked",
+    "run_id": "6037405501df40c7803c6d1400596649",
+    "evidence": [
+      "recheck.json",
+      "../../ops/reproduce-benchmark.md"
+    ],
+    "blocker": "Both development comparisons completed. The held-out batch requires approved project evidence and two independent reviewers."
+  }
+]

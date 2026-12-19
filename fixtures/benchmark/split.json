@@ -1,0 +1,32 @@
+[
+  {
+    "id": "D1",
+    "split": "development",
+    "task": "What retrieval metric do the supplied LongMemEval tables measure? State one limit on its interpretation."
+  },
+  {
+    "id": "D2",
+    "split": "development",
+    "task": "Which public source discusses missing evidence after assistant replies are omitted, and where can the discussion be checked?"
+  },
+  {
+    "id": "Q1",
+    "split": "heldout",
+    "task": "How do the temporal retrieval results compare for different date-range methods? Identify evidence against a general claim of improvement."
+  },
+  {
+    "id": "Q2",
+    "split": "heldout",
+    "task": "What evidence bears on the benefit of adding user facts to BM25 session keys? Explain whether repeating the comparison would be novel within the supplied corpus."
+  },
+  {
+    "id": "Q3",
+    "split": "heldout",
+    "task": "What motivates testing assistant replies in an index with a fixed storage allowance? Explain what would still have to be measured."
+  },
+  {
+    "id": "Q4",
+    "split": "heldout",
+    "task": "Does the reviewed evidence settle whether date filtering should be conditional on explicit date ranges? Propose a scoped comparison that could resolve the question."
+  }
+]

@@ -1,0 +1,3 @@
+Mechanistic Coherence Judge v6. Inspect the number of edits in changes. An unchanged quotation with its original meaning is "supported". For edits compare the source and draft names for each quantity.
+If the measure has a different meaning, return "category mismatch". For example, a gain in precision cannot be restated as a gain in sensitivity even if the numbers match.
+Use "contradicted" for a reversal on the same measure and "insufficient" for a missing premise, causal leap or unsupported generalization. Use "supported" for faithful paraphrases. Check theory, population, conditions, limitations and contrary evidence. Give critical findings for unsupported conclusions.

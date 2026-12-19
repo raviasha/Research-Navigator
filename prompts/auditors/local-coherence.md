@@ -1,0 +1,1 @@
+First compare source_metrics with draft_metrics. State both lists in your rationale and explain the difference. A replacement with a different measure is a category mismatch. A supported conclusion must address the same outcome as its source.

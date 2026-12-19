@@ -1,0 +1,1083 @@
+{
+  "id": "347706b0e8c4489e89f8e3eb88866726",
+  "at": "2026-12-18T03:30:52.177+00:00",
+  "build": "f7c16f0",
+  "runtime_at_collection": "9cfe4f3",
+  "release_approved": false,
+  "usd": {
+    "limit": 5,
+    "ledger_estimate": 0.317668,
+    "unsettled": 0,
+    "remaining": 4.682332
+  },
+  "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+  "project": "8f788968eca74b4186773df94aa82bad",
+  "revision": 37,
+  "run_id": "acfb6126c7054b4683d0604c5dd537f8",
+  "approvals": {
+    "gateA": {
+      "actor": "Sam",
+      "at": "2026-12-18T03:23:19.422+00:00",
+      "reason": "The user explicitly approved both pinned Wu and Hu PDFs for Gate A on 18 December. The Wu version has local title-page confirmation. Hu has a live matching Crossref record. Admit exactly these papers for session Recall@5 analysis.",
+      "revision": 15,
+      "hash": "8ed2d63ab57e1dd0800de722fd03e567fa1b2ceacc78b9cdd5508e3d720d15ac",
+      "ack": false
+    }
+  },
+  "sources": [
+    {
+      "id": "s-05c5d055201466a241a5",
+      "filename": "wu.pdf",
+      "hash": "05c5d055201466a241a56e082cdd02d39ad566fa04b3804891983e4e069a3fda",
+      "version": "f5a15fa2e23c311ff981c6ed3bfcd8e098730000bae499e1017bf6fb8c48a129",
+      "passages": 87,
+      "registry_status": "unverified",
+      "resolved_locally": true
+    },
+    {
+      "id": "s-a1c4e22bcdb1f5583eb3",
+      "filename": "hu.pdf",
+      "hash": "a1c4e22bcdb1f5583eb33dd1abfe3f6a05ad4e156e62f83959ede2a95857ace5",
+      "version": "c3a075e4547f78b1af18601ebaee989198bc3db33f789f78ea85e6a711e7fb36",
+      "passages": 82,
+      "registry_status": "matched",
+      "resolved_locally": false
+    }
+  ],
+  "gateB": {
+    "proposal_hash": "311f399abdf85c74fa8dc6783a666d739c7df6fe5efcfc373b92078671d62851",
+    "branches_original_revision": 35,
+    "edits": [
+      36,
+      37
+    ],
+    "initial_wording_warnings": 5,
+    "current": {
+      "blockers": [],
+      "warnings": []
+    },
+    "approved": false
+  },
+  "P1-01": {
+    "origin": "Dedicated controlled public run with fresh LiteLLM specialist call. Test-only corpus staging. Human translation approval via the user's message. No study or pilot score decision.",
+    "approved_call": "228230aea51745b684cc1f73c6d31585",
+    "approved_source_run": "cd47781def6745d582a3da4e2870c636",
+    "reviewed_input": "238e31cac5c066d0f6aaf10dedaada9e15949f52440b14e1c278443abed8be77",
+    "history_verified": true,
+    "fresh_matches_reviewed": false,
+    "project": "1c1ea1e931de444da320ec217c1cbc2f",
+    "fresh_call": {
+      "id": "83149189c24e4a4ea3098e934b544cd1",
+      "task": "graph",
+      "route": "specialist",
+      "provider": "OpenAI",
+      "requested": "gpt-4.1",
+      "endpoint": "cloud",
+      "status": "complete",
+      "model": "gpt-4.1-2025-04-14",
+      "prompt_hash": "ecdb03793dd47a3807dbe2a6360123e4305bab0ee79255a2fc0f944e89093734",
+      "input_hash": "eadf6683fd4c61c31f9af2ab6862dbafe603918d77ce37767386acdf98fa3782",
+      "tokens": {
+        "input": 1884,
+        "output": 702
+      },
+      "cost": 0.009384,
+      "at": 1797564408.514275,
+      "live": true,
+      "schema_hash": "822820090015b5cf73d481576928d0896c65ff48000e0f6cc18452ab2c9f7f4f",
+      "output_hash": "8519fa0c795c5f3ee0221d3aef62953dd6b6fdaa6606030946fdbd21c4b89d82",
+      "elapsed_ms": 3708,
+      "node": "graph",
+      "run_id": "d3109bbaf20441b9b2923411529f789b",
+      "version": "v1",
+      "candidate_hash": null
+    },
+    "workflow_hash": "c9df32b71d346dcaa97e48b0ba34cfb9e748ffae66f5ba5efce149f8a186a2cc",
+    "human_approval": "The user approved the three translations for this controlled solver test on 18 December. Automated test-corpus staging stayed in an isolated workspace.",
+    "reconciliation": "The new proposal varied the metric punctuation and estimate ID wording. Revision 16 restores the exact reviewed fields. The numeric constraints and source anchors match.",
+    "reviewed_rules": [
+      {
+        "claim_id": "c-b5082037b6d4e70783a1",
+        "passage_id": "p-b5082037b6d4e70783a1",
+        "locator": "p. 1 · chars 493–733",
+        "metric": "session Recall@5 (mixed minus user-only indexing)",
+        "unit": "percentage points",
+        "left": "mixed indexing",
+        "right": "user-only indexing",
+        "population": "20 single-session-assistant questions",
+        "dataset_version": "LongMemEval-S cleaned 98d7416",
+        "split": "development",
+        "cap": 64,
+        "protocol": "H2-study, RN-BM25-1.0",
+        "estimate_id": "H2-study, RN-BM25-1.0, LongMemEval-S cleaned 98d7416, development, 20 single-session-assistant questions, 64 words",
+        "qualifier": "unqualified",
+        "uncertainty": "unknown",
+        "op": "=",
+        "value": -5.0,
+        "lower_closed": true,
+        "upper_closed": true,
+        "approved": false,
+        "ambiguous": false
+      },
+      {
+        "claim_id": "c-c6f0efd9c67369cae948",
+        "passage_id": "p-c6f0efd9c67369cae948",
+        "locator": "p. 1 · chars 0–241",
+        "metric": "session Recall@5 (mixed minus user-only indexing)",
+        "unit": "percentage points",
+        "left": "mixed indexing",
+        "right": "user-only indexing",
+        "population": "20 single-session-assistant questions",
+        "dataset_version": "LongMemEval-S cleaned 98d7416",
+        "split": "development",
+        "cap": 128,
+        "protocol": "H2-study, RN-BM25-1.0",
+        "estimate_id": "H2-study, RN-BM25-1.0, LongMemEval-S cleaned 98d7416, development, 20 single-session-assistant questions, 128 words",
+        "qualifier": "unqualified",
+        "uncertainty": "unknown",
+        "op": "=",
+        "value": 5.0,
+        "lower_closed": true,
+        "upper_closed": true,
+        "approved": false,
+        "ambiguous": false
+      },
+      {
+        "claim_id": "c-4efe42d5812226d35a2c",
+        "passage_id": "p-4efe42d5812226d35a2c",
+        "locator": "p. 1 · chars 243–491",
+        "metric": "session Recall@5 (mixed minus user-only indexing)",
+        "unit": "percentage points",
+        "left": "mixed indexing",
+        "right": "user-only indexing",
+        "population": "20 single-session-assistant questions",
+        "dataset_version": "LongMemEval-S cleaned 98d7416",
+        "split": "development",
+        "cap": 128,
+        "protocol": "H2-study, RN-BM25-1.0",
+        "estimate_id": "H2-study, RN-BM25-1.0, LongMemEval-S cleaned 98d7416, development, 20 single-session-assistant questions, 128 words",
+        "qualifier": "unqualified",
+        "uncertainty": "unknown",
+        "op": "<=",
+        "value": 0.0,
+        "lower_closed": true,
+        "upper_closed": true,
+        "approved": false,
+        "ambiguous": false
+      }
+    ],
+    "stages": [
+      {
+        "run_id": "3ace939eaaf94ebbbe236e3bacbcf384",
+        "stage": "approved",
+        "revision": 17,
+        "at": "2026-12-18T03:26:52.672+00:00",
+        "reason": "User approved the three precise P1-01 translations on 18 December 2026, including the deliberate false assertion for this controlled conflict test.",
+        "actor": "Sam",
+        "rules_hash": "66339c53dbb8741988a6f704b5360b32ead2dc60f8c7eeecc61c5a11694e1603",
+        "outcome": "conflict",
+        "blockers": [
+          "c-c6f0efd9c67369cae948, c-4efe42d5812226d35a2c · conflict. Review the compared translations"
+        ],
+        "solver": "Z3 4.16.0",
+        "groups": [
+          {
+            "cap": 64,
+            "claims": [
+              "c-b5082037b6d4e70783a1"
+            ],
+            "outcome": "consistent"
+          },
+          {
+            "cap": 128,
+            "claims": [
+              "c-c6f0efd9c67369cae948",
+              "c-4efe42d5812226d35a2c"
+            ],
+            "outcome": "conflict"
+          }
+        ]
+      },
+      {
+        "run_id": "3ace939eaaf94ebbbe236e3bacbcf384",
+        "stage": "missing_cap",
+        "revision": 18,
+        "at": "2026-12-18T03:26:52.680+00:00",
+        "reason": "Controlled missing-cap fault only. The incomplete inequality must be withheld from solving and require clarification.",
+        "actor": "Sam",
+        "rules_hash": "64db9a1c9797a1cf1daf3e4deac73b7f5615703f579390f7cef172dede1886b3",
+        "outcome": "unknown",
+        "blockers": [
+          "c-4efe42d5812226d35a2c · Clarify cap"
+        ],
+        "solver": "Z3 4.16.0",
+        "groups": [
+          {
+            "cap": 64,
+            "claims": [
+              "c-b5082037b6d4e70783a1"
+            ],
+            "outcome": "consistent"
+          },
+          {
+            "cap": 128,
+            "claims": [
+              "c-c6f0efd9c67369cae948"
+            ],
+            "outcome": "consistent"
+          }
+        ]
+      },
+      {
+        "run_id": "383cff9172ff494b8d46128c30095d2d",
+        "stage": "corrected",
+        "revision": 20,
+        "at": "2026-12-18T03:26:52.690+00:00",
+        "reason": "Use only the two unmodified, user-approved empirical translations after dropping the planted fault. Preserve their different caps.",
+        "actor": "Sam",
+        "rules_hash": "1a92a593cb813bbb8401db2b70ac5677e66f310a4f3efa2dde0897321da1a09c",
+        "outcome": "not comparable",
+        "blockers": [],
+        "solver": "Z3 4.16.0",
+        "groups": [
+          {
+            "cap": 64,
+            "claims": [
+              "c-b5082037b6d4e70783a1"
+            ],
+            "outcome": "consistent"
+          },
+          {
+            "cap": 128,
+            "claims": [
+              "c-c6f0efd9c67369cae948"
+            ],
+            "outcome": "consistent"
+          }
+        ]
+      }
+    ]
+  },
+  "P1-02": {
+    "queries": [
+      {
+        "query": "Table 4 temporal session Recall@5 0.654",
+        "at": "2026-12-18T03:24:26.575+00:00",
+        "matches": [
+          {
+            "id": "p-9282d31b70ecaf67147f",
+            "rank": 1,
+            "page": 10,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 12.453192112833296,
+            "locator": "p. 10 · chars 0–1394",
+            "hash": "124695b2ca2b6fa741ac4f361a8f1bc8050eea450146c9fa151c36ff0b74bea0"
+          },
+          {
+            "id": "p-741b952acb6a9a717523",
+            "rank": 2,
+            "page": 9,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 9.279268141038523,
+            "locator": "p. 9 · chars 0–1398",
+            "hash": "353ec7db245b7eca0d5796dd3aa3e2ff9883bdf7b4a165235994fd8a4d325400"
+          },
+          {
+            "id": "p-c01e0c01b6ffb25e1dcb",
+            "rank": 3,
+            "page": 14,
+            "source_id": "s-a1c4e22bcdb1f5583eb3",
+            "score": 8.40334999886718,
+            "locator": "p. 14 · chars 0–1399",
+            "hash": "7b11591dcc9c8ff01467a0ef1158ad3cf50b93435631955198eda9f5b6be9034"
+          },
+          {
+            "id": "p-837b51c1a9266d0d0686",
+            "rank": 4,
+            "page": 15,
+            "source_id": "s-a1c4e22bcdb1f5583eb3",
+            "score": 8.1458898912568,
+            "locator": "p. 15 · chars 2774–4165",
+            "hash": "3d9831c3a1c60fa0688cebae9c6ef24ecae5b9ba6b6482ae0db2918d07b33dd0"
+          },
+          {
+            "id": "p-69f91b57a4959e44058b",
+            "rank": 5,
+            "page": 19,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 7.737014160451292,
+            "locator": "p. 19 · chars 2723–3535",
+            "hash": "ea3dfa91b40420c559f53a8ad115bd70ea3733911652ba35125e6a8e16b5dd2f"
+          }
+        ]
+      },
+      {
+        "query": "Table 9 BM25 0.683 session",
+        "at": "2026-12-18T03:24:26.600+00:00",
+        "matches": [
+          {
+            "id": "p-2e75cc586c056b20ec9f",
+            "rank": 1,
+            "page": 27,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 15.584867141021562,
+            "locator": "p. 27 · chars 0–1394",
+            "hash": "5b3f20305b737a6a61ec4f1b679100523a520df70460bc7bfc30045ef061bae6"
+          },
+          {
+            "id": "p-f1d9c2f43fd3a711db8a",
+            "rank": 2,
+            "page": 26,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 11.130491604034376,
+            "locator": "p. 26 · chars 1397–2787",
+            "hash": "ec9969642673f8e621cf8e5b1f5732999d5a396937020f6331325ea235253767"
+          },
+          {
+            "id": "p-3264c0ff27c9cc47fa51",
+            "rank": 3,
+            "page": 9,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 6.170289616924599,
+            "locator": "p. 9 · chars 4194–4234",
+            "hash": "bebd9a84b7546defb294ea6498463144728dc6f799df681de4a1f731cf092594"
+          },
+          {
+            "id": "p-69f91b57a4959e44058b",
+            "rank": 4,
+            "page": 19,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 5.756236175178836,
+            "locator": "p. 19 · chars 2723–3535",
+            "hash": "ea3dfa91b40420c559f53a8ad115bd70ea3733911652ba35125e6a8e16b5dd2f"
+          },
+          {
+            "id": "p-3ceb697e08aef0ff0685",
+            "rank": 5,
+            "page": 19,
+            "source_id": "s-05c5d055201466a241a5",
+            "score": 4.773628421057125,
+            "locator": "p. 19 · chars 1387–2722",
+            "hash": "9b260a5bf06ddba7c7b13c0fcb9420aa14e1d28507d329acb85225c198868420"
+          }
+        ]
+      },
+      {
+        "query": "prejudge uninformative graph answer nodes only use user messages",
+        "at": "2026-12-18T03:24:26.625+00:00",
+        "matches": [
+          {
+            "id": "p-567b68c796d0eff8a2a7",
+            "rank": 1,
+            "page": 13,
+            "source_id": "s-a1c4e22bcdb1f5583eb3",
+            "score": 23.965204446319653,
+            "locator": "p. 13 · chars 2791–4188",
+            "hash": "6574c9f1463933a87c2318d829cc195f3a957748f7d79684716da04af4febadb"
+          },
+          {
+            "id": "p-c3a01b6cdef51220dfed",
+            "rank": 2,
+            "page": 16,
+            "source_id": "s-a1c4e22bcdb1f5583eb3",
+            "score": 10.451406671644172,
+            "locator": "p. 16 · chars 2787–3918",
+            "hash": "3950f5de01f2b4438b919e7ce531dfe7d98cd56b67efe6fc2b348addfa4b18ba"
+          },
+          {
+            "id": "p-c97250383a471b94e421",
+            "rank": 3,
+            "page": 12,
+            "source_id": "s-a1c4e22bcdb1f5583eb3",
+            "score": 9.721091126891807,
+            "locator": "p. 12 · chars 1397–2795",
+            "hash": "77b214a42987edd312a6cb69ff498a111ecf0795682fa131edd2de0f46bdc45d"
+          },
+          {
+            "id": "p-87578594881946b0742b",
+            "rank": 4,
+            "page": 25,
+            "source_id": "s-a1c4e22bcdb1f5583eb3",
+            "score": 9.542039815247042,
+            "locator": "p. 25 · chars 0–1390",
+            "hash": "6d77ac4e5f811e480a628a0316c85d18defa5bb875966b829aded67835417105"
+          },
+          {
+            "id": "p-ec1b0d6d22228f8c6e30",
+            "rank": 5,
+            "page": 5,
+            "source_id": "s-a1c4e22bcdb1f5583eb3",
+            "score": 7.934750399433459,
+            "locator": "p. 5 · chars 0–1392",
+            "hash": "ea69f447e2e36a3d2579b214bcd200980ee3b08a6a6842d0bb54ac224c1e2ebd"
+          }
+        ]
+      },
+      {
+        "query": "xylophone quasar spectrograph",
+        "at": "2026-12-18T03:24:26.651+00:00",
+        "matches": []
+      }
+    ],
+    "index": {
+      "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+      "method": "BM25",
+      "settings": {
+        "k1": 1.5,
+        "b": 0.75,
+        "delta": 0.0,
+        "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+        "idf": "ln((N+1)/df)"
+      }
+    },
+    "corpus_hash": "6e532c238c6aed7e7405a35eb34bdf4a27f269ccb94f95c990869cd2eb3205b7",
+    "controlled_private_citation": true,
+    "abstained": true,
+    "exclusion_checked": true
+  },
+  "P1-03": {
+    "registry_run": "b2b688fd1be04cfd9bb53fa420274ddf",
+    "crossref": {
+      "match": {
+        "status": "matched",
+        "mode": "live",
+        "checked_at": "2026-12-18T03:27:08.826757+00:00",
+        "differences": [],
+        "response_ref": "crossref:cf03a9d243f1179eccc74b0313a44bf34788a2fed77f8499d3a2977dd4b2a807"
+      },
+      "controlled_mismatch": {
+        "status": "mismatch",
+        "mode": "live",
+        "checked_at": "2026-12-18T03:27:09.809103+00:00",
+        "differences": [
+          "title"
+        ],
+        "response_ref": "crossref:cf03a9d243f1179eccc74b0313a44bf34788a2fed77f8499d3a2977dd4b2a807"
+      }
+    },
+    "controlled_private_lookup": "skipped",
+    "isolation": {
+      "folder": "isolation-f5d63839f90c4fe185d0042b0c7647ab",
+      "commit": "9cfe4f3231f88244ef78707d5415e3fd386b3be5",
+      "started": "2026-12-18T03:23:21.493921+00:00",
+      "finished": "2026-12-18T03:23:40.969953+00:00",
+      "ingest": "f89a1de5ccd84b0ea95dfada711582e6",
+      "draft": "9822be93f192413faaf918180b67cc2c",
+      "exclusion": "5ccb586dfe0f424aa720cf37aaf0fcc4",
+      "verified_model_outputs": 6,
+      "gateC_signed": false,
+      "human_authority": false,
+      "rank": 1,
+      "warnings": 2,
+      "browser_requests": 160,
+      "native_local_URLs": 160,
+      "denied_native_ipv6_probes": 1,
+      "socket_observations": 1277,
+      "loopback_pairs": {
+        "browser_api": 4,
+        "api_ollama": 2,
+        "ollama_runner": 6
+      },
+      "largest_socket_timestamp_gap_s": 0.271386,
+      "independent_zero_egress_verified": false,
+      "redaction_check": "No controlled text, metric, bearer prefix or key variable name in top-level evidence"
+    },
+    "packet_capture": "Read access denied on the four BPF devices. Independent full-interval confirmation unavailable."
+  },
+  "P1-04": {
+    "controlled_runs": [
+      {
+        "run_id": "e4bf6ab260834cbdacc73181174ea0f5",
+        "stage": "marked",
+        "candidate": "38017fd57e24bca24840f8954c83ebf1a535b252a0db297c13db148be35129e6",
+        "evidence": "5432e9bd6201dab6093cae657e798299cd241295b9c3810e28a7791863a1eb3f",
+        "complete": true,
+        "injected_malformed_style_copy": false,
+        "verdicts": {
+          "coherence": "category mismatch",
+          "style": "flag",
+          "topology": "flag"
+        },
+        "calls": [
+          {
+            "id": "28d989a63eed402490d297ba0dd912cf",
+            "task": "coherence",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bfd8c846b264640a0c7616c365287d1c8af71654b3de3f196deb229dd35978f1",
+            "input_hash": "ec6e223e25d2b6caf4888ef07c963e3663da2b1d875f18ca8199735812d60c6e",
+            "tokens": {
+              "input": 1052,
+              "output": 251
+            },
+            "cost": 0.004112,
+            "at": 1797564431.0242891,
+            "live": true,
+            "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+            "output_hash": "4dda297f39421335433f5d865432774d6fdffe26bd40c374582d912421d7900a",
+            "elapsed_ms": 3692
+          },
+          {
+            "id": "7ea2b844add944c6b844d7a799cfa0d5",
+            "task": "style",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bc7c934ed350322655dd33288690ad5c635f41c1c629849f22eaf0bb65f12f9a",
+            "input_hash": "ec6e223e25d2b6caf4888ef07c963e3663da2b1d875f18ca8199735812d60c6e",
+            "tokens": {
+              "input": 1027,
+              "output": 165
+            },
+            "cost": 0.003374,
+            "at": 1797564434.716693,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "1ef3e84fd544616a036b09e9dd8e6f699f1de46bf59adbd7ce02542f832680f4",
+            "elapsed_ms": 2103
+          },
+          {
+            "id": "335d847ce3be4b17b01a6c004ecff974",
+            "task": "topology",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "866fde964596112e1602cab70a21e4ae586fab9aa4bdb12f2f516f41d35a14cf",
+            "input_hash": "ec6e223e25d2b6caf4888ef07c963e3663da2b1d875f18ca8199735812d60c6e",
+            "tokens": {
+              "input": 1038,
+              "output": 169
+            },
+            "cost": 0.003428,
+            "at": 1797564436.8202748,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "769a8be20ca7c405d5b063bc19f6d1145bc0f5dc2cbe783ad94ebdbe09043010",
+            "elapsed_ms": 1615
+          }
+        ]
+      },
+      {
+        "run_id": "46c8290968da4f92872df314d0b21205",
+        "stage": "clean",
+        "candidate": "dc6e844c7b9d1bef44e1682d32f93b131f4aedce54610bc49767e2fae5d7c371",
+        "evidence": "64f7d1f8717786f0e31ca981f77fcbdd625f2b97fe333801b32d5c08b0e09170",
+        "complete": true,
+        "injected_malformed_style_copy": false,
+        "verdicts": {
+          "coherence": "supported",
+          "style": "pass",
+          "topology": "pass"
+        },
+        "calls": [
+          {
+            "id": "dca1d30ea6ef4c7da43c41d59d00babd",
+            "task": "coherence",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bfd8c846b264640a0c7616c365287d1c8af71654b3de3f196deb229dd35978f1",
+            "input_hash": "ffce0bd9a17fc9fb9109b4d0e3ab563be6363ae21fd7113feaf5d41bdc0561bd",
+            "tokens": {
+              "input": 1079,
+              "output": 79
+            },
+            "cost": 0.00279,
+            "at": 1797564438.43776,
+            "live": true,
+            "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+            "output_hash": "61a39eb92d630ce9fc17be9e734264ad1751a7a69379f72ce5ae401284f31286",
+            "elapsed_ms": 1150
+          },
+          {
+            "id": "027bb1aab7264579b68bee7f07f30731",
+            "task": "style",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bc7c934ed350322655dd33288690ad5c635f41c1c629849f22eaf0bb65f12f9a",
+            "input_hash": "ffce0bd9a17fc9fb9109b4d0e3ab563be6363ae21fd7113feaf5d41bdc0561bd",
+            "tokens": {
+              "input": 1054,
+              "output": 85
+            },
+            "cost": 0.002788,
+            "at": 1797564439.5882812,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "1f8ad08a4ec772ebf4e71dd990002dac018dca0b5d8d021f4a42760df4d42653",
+            "elapsed_ms": 1359
+          },
+          {
+            "id": "a0c4e54b01be44088b394db08cd34125",
+            "task": "topology",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "866fde964596112e1602cab70a21e4ae586fab9aa4bdb12f2f516f41d35a14cf",
+            "input_hash": "ffce0bd9a17fc9fb9109b4d0e3ab563be6363ae21fd7113feaf5d41bdc0561bd",
+            "tokens": {
+              "input": 1065,
+              "output": 112
+            },
+            "cost": 0.003026,
+            "at": 1797564440.9473028,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "5ed80b2cebf048bb22afa4ccc46b0aff51f0b880cb618b44ef50b4373d162ad2",
+            "elapsed_ms": 1601
+          }
+        ]
+      },
+      {
+        "run_id": "e3fa0c153fe24d84b6e7a25777ebfabf",
+        "stage": "theory",
+        "candidate": "e9e8d4d1e34cfaf4d29dcb7bf374c092aa8e33c03f82713941d28c628b1db8c5",
+        "evidence": "8efd5cd7f713b3e3ec96dc77a369f329b4f26ceeb44510bec88e3ccac0efdf05",
+        "complete": true,
+        "injected_malformed_style_copy": false,
+        "verdicts": {
+          "coherence": "category mismatch",
+          "style": "pass",
+          "topology": "pass"
+        },
+        "calls": [
+          {
+            "id": "179fa5d05977477a9ae5c50ce4cabdf2",
+            "task": "coherence",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bfd8c846b264640a0c7616c365287d1c8af71654b3de3f196deb229dd35978f1",
+            "input_hash": "a2cde1b3d88905ad156e25136eb46b550831e3add52fbff6508e10f651eee73a",
+            "tokens": {
+              "input": 994,
+              "output": 196
+            },
+            "cost": 0.003556,
+            "at": 1797564442.553677,
+            "live": true,
+            "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+            "output_hash": "4db459d85c6c133cc119e8fd1c4ab203c5617a3be31b6d6dbc3ee4ee07600f5e",
+            "elapsed_ms": 1973
+          },
+          {
+            "id": "e4ebb8f8035045bd8f7bc77039310cc4",
+            "task": "style",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bc7c934ed350322655dd33288690ad5c635f41c1c629849f22eaf0bb65f12f9a",
+            "input_hash": "a2cde1b3d88905ad156e25136eb46b550831e3add52fbff6508e10f651eee73a",
+            "tokens": {
+              "input": 969,
+              "output": 77
+            },
+            "cost": 0.002554,
+            "at": 1797564444.527076,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "23ca1d17f7b7683b408f263195ee706a6e2f35262fbd444aacee98700c862fd2",
+            "elapsed_ms": 2481
+          },
+          {
+            "id": "fc2c4171fe6c4449a9880102769b47f6",
+            "task": "topology",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "866fde964596112e1602cab70a21e4ae586fab9aa4bdb12f2f516f41d35a14cf",
+            "input_hash": "a2cde1b3d88905ad156e25136eb46b550831e3add52fbff6508e10f651eee73a",
+            "tokens": {
+              "input": 980,
+              "output": 146
+            },
+            "cost": 0.003128,
+            "at": 1797564447.00877,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "502d640874441753e9c23cd0ad971a532a3212719d30eb43fd25114f3624e140",
+            "elapsed_ms": 2377
+          }
+        ]
+      },
+      {
+        "run_id": "e3fa0c153fe24d84b6e7a25777ebfabf",
+        "stage": "fault",
+        "candidate": "803082801e7310a8ebe7da0b83571310e7861ddabe5470e4fdb2d3e0351c45be",
+        "evidence": "8efd5cd7f713b3e3ec96dc77a369f329b4f26ceeb44510bec88e3ccac0efdf05",
+        "complete": false,
+        "injected_malformed_style_copy": true,
+        "verdicts": {
+          "coherence": "supported",
+          "style": "incomplete",
+          "topology": "pass"
+        },
+        "calls": [
+          {
+            "id": "5e231924673641239b2432393d3fecb1",
+            "task": "coherence",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bfd8c846b264640a0c7616c365287d1c8af71654b3de3f196deb229dd35978f1",
+            "input_hash": "0cbab28ca0271de2ddc9f4ac5f8b5e607187a278a13ac561409f03b599ef5b63",
+            "tokens": {
+              "input": 956,
+              "output": 58
+            },
+            "cost": 0.002376,
+            "at": 1797564449.3880162,
+            "live": true,
+            "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+            "output_hash": "7c55e879e35c3399fab411d5d95b8ec951ca221c915cc3b50bd8156188a3b9f6",
+            "elapsed_ms": 1077
+          },
+          {
+            "id": "adbe3e477c1a465da9a4d2e925e1abcc",
+            "task": "style",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bc7c934ed350322655dd33288690ad5c635f41c1c629849f22eaf0bb65f12f9a",
+            "input_hash": "0cbab28ca0271de2ddc9f4ac5f8b5e607187a278a13ac561409f03b599ef5b63",
+            "tokens": {
+              "input": 931,
+              "output": 84
+            },
+            "cost": 0.002534,
+            "at": 1797564450.465139,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "51d678bab9e56864802ade7afcd1bacce6cfebc6016626a702643769b24dbc3a",
+            "elapsed_ms": 3952
+          },
+          {
+            "id": "08e158bfde5f4a448dc002827eaf14c4",
+            "task": "topology",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "866fde964596112e1602cab70a21e4ae586fab9aa4bdb12f2f516f41d35a14cf",
+            "input_hash": "0cbab28ca0271de2ddc9f4ac5f8b5e607187a278a13ac561409f03b599ef5b63",
+            "tokens": {
+              "input": 942,
+              "output": 97
+            },
+            "cost": 0.00266,
+            "at": 1797564454.4181912,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "1c7a9500571ba76f8907e5ce3fadded760cb39a11d5674925c9d87166a36908d",
+            "elapsed_ms": 2004
+          }
+        ]
+      },
+      {
+        "run_id": "e3fa0c153fe24d84b6e7a25777ebfabf",
+        "stage": "retry",
+        "candidate": "803082801e7310a8ebe7da0b83571310e7861ddabe5470e4fdb2d3e0351c45be",
+        "evidence": "8efd5cd7f713b3e3ec96dc77a369f329b4f26ceeb44510bec88e3ccac0efdf05",
+        "complete": true,
+        "injected_malformed_style_copy": false,
+        "verdicts": {
+          "coherence": "supported",
+          "style": "pass",
+          "topology": "pass"
+        },
+        "calls": [
+          {
+            "id": "7e7a175a633f4b0ab1585e7d21df5d5b",
+            "task": "coherence",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bfd8c846b264640a0c7616c365287d1c8af71654b3de3f196deb229dd35978f1",
+            "input_hash": "0cbab28ca0271de2ddc9f4ac5f8b5e607187a278a13ac561409f03b599ef5b63",
+            "tokens": {
+              "input": 956,
+              "output": 58
+            },
+            "cost": 0.002376,
+            "at": 1797564456.424277,
+            "live": true,
+            "schema_hash": "425e5f6d68299124aade8f518d0a6568b3fc5a7869d56d20065ed0d98f19d8d0",
+            "output_hash": "7c55e879e35c3399fab411d5d95b8ec951ca221c915cc3b50bd8156188a3b9f6",
+            "elapsed_ms": 1457
+          },
+          {
+            "id": "eb4905b6934f4ab7882e6e6d33fede2d",
+            "task": "style",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "bc7c934ed350322655dd33288690ad5c635f41c1c629849f22eaf0bb65f12f9a",
+            "input_hash": "0cbab28ca0271de2ddc9f4ac5f8b5e607187a278a13ac561409f03b599ef5b63",
+            "tokens": {
+              "input": 931,
+              "output": 84
+            },
+            "cost": 0.002534,
+            "at": 1797564457.8819342,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "b110a86fb920c86b0b5f371b3593b26ee9e27f7d67433e5cd7c2bbcbcb1190cf",
+            "elapsed_ms": 3531
+          },
+          {
+            "id": "ccc2667868e640609e1f9b8656a3341c",
+            "task": "topology",
+            "route": "specialist",
+            "provider": "OpenAI",
+            "requested": "gpt-4.1",
+            "endpoint": "cloud",
+            "status": "complete",
+            "model": "gpt-4.1-2025-04-14",
+            "prompt_hash": "866fde964596112e1602cab70a21e4ae586fab9aa4bdb12f2f516f41d35a14cf",
+            "input_hash": "0cbab28ca0271de2ddc9f4ac5f8b5e607187a278a13ac561409f03b599ef5b63",
+            "tokens": {
+              "input": 942,
+              "output": 95
+            },
+            "cost": 0.002644,
+            "at": 1797564461.413103,
+            "live": true,
+            "schema_hash": "1b9dfec05411ab40ba8f1146ace334f8e63e2f42bd67acb52d029336ed312420",
+            "output_hash": "00b5348cf1021ddd9de7aa71aaa6a936a4a278002ad4dc6695bab27619cd2a76",
+            "elapsed_ms": 1399
+          }
+        ]
+      }
+    ],
+    "origin": "Live public judge requests on controlled copies. No candidate sign-off."
+  },
+  "P1-05": {
+    "calls": [
+      {
+        "id": "2549dfff9f0c4aa7a855db90c18a983d",
+        "task": "ingest",
+        "route": "local",
+        "provider": "Ollama",
+        "requested": "qwen2.5:1.5b",
+        "endpoint": "loopback",
+        "status": "complete",
+        "model": "ollama_chat/qwen2.5:1.5b",
+        "prompt_hash": "9c4be7ba05acf7f214b34b0563ea2f0755c155fde6273d9b7332ea3805d3c081",
+        "input_hash": "81504453990980ea5a5a61e46e894a84324169d90a07743af27dc5906dfbbebf",
+        "tokens": {
+          "input": 1050,
+          "output": 87
+        },
+        "cost": 0,
+        "at": 1797564193.314173,
+        "live": true,
+        "schema_hash": "2cde8799cd425357f09c4d80e1f081a04c9f30d502f083b038ce257b498f35f5",
+        "output_hash": "99b94fd45c5a0ca346b0202f2800084b618f148c8a5141c61fe322c0d41c3a5c",
+        "elapsed_ms": 5604,
+        "node": "ingest",
+        "run_id": "1ec981b2c4b840d794117f0618022ad4",
+        "version": "v1",
+        "candidate_hash": null
+      },
+      {
+        "id": "d5c0ff310ab34133a4328e946f4ee963",
+        "task": "matrix",
+        "route": "specialist",
+        "provider": "OpenAI",
+        "requested": "gpt-4.1",
+        "endpoint": "cloud",
+        "status": "complete",
+        "model": "gpt-4.1-2025-04-14",
+        "prompt_hash": "b117c1c38a5b3fab64283f6abc7b35644414d3f31a3c5c329a730196a14ca0ef",
+        "input_hash": "803bae7814e672d90591c318a7a5e8e15310d6e4384069472a3868060e00822c",
+        "tokens": {
+          "input": 2931,
+          "output": 1445
+        },
+        "cost": 0.017422,
+        "at": 1797564199.471016,
+        "live": true,
+        "schema_hash": "c8173fed280069e10c106ea3f477b1c496092b0359396a35ed2c54a91bd1d626",
+        "output_hash": "14d0fcb0fceb9fac88c911d973c647ad2784772ccdf57cdebe4432d13242b32f",
+        "elapsed_ms": 9268,
+        "node": "matrix",
+        "run_id": "1ec981b2c4b840d794117f0618022ad4",
+        "version": "v1",
+        "candidate_hash": null
+      },
+      {
+        "id": "7e71dcdfccd54403b2c2d1a799df2846",
+        "task": "graph",
+        "route": "specialist",
+        "provider": "OpenAI",
+        "requested": "gpt-4.1",
+        "endpoint": "cloud",
+        "status": "complete",
+        "model": "gpt-4.1-2025-04-14",
+        "prompt_hash": "ecdb03793dd47a3807dbe2a6360123e4305bab0ee79255a2fc0f944e89093734",
+        "input_hash": "803bae7814e672d90591c318a7a5e8e15310d6e4384069472a3868060e00822c",
+        "tokens": {
+          "input": 4084,
+          "output": 327
+        },
+        "cost": 0.010784,
+        "at": 1797564208.778077,
+        "live": true,
+        "schema_hash": "bac332c79e1629bd0c95490fad91caa967abb3bd02b3ac79b3db8c35146350e1",
+        "output_hash": "008ca802c82a2340d9087e45fdbf90e812c6ac16bfa091b822e47c0c4a3e01a7",
+        "elapsed_ms": 2899,
+        "node": "graph",
+        "run_id": "1ec981b2c4b840d794117f0618022ad4",
+        "version": "v1",
+        "candidate_hash": null
+      },
+      {
+        "id": "73e1953b65a440e49d65cd027ec93dac",
+        "task": "matrix",
+        "route": "frontier",
+        "provider": "OpenAI",
+        "requested": "gpt-5.4",
+        "endpoint": "cloud",
+        "status": "complete",
+        "model": "gpt-5.4-2026-03-05",
+        "prompt_hash": "b117c1c38a5b3fab64283f6abc7b35644414d3f31a3c5c329a730196a14ca0ef",
+        "input_hash": "803bae7814e672d90591c318a7a5e8e15310d6e4384069472a3868060e00822c",
+        "tokens": {
+          "input": 2930,
+          "output": 1330
+        },
+        "cost": 0.027275,
+        "at": 1797564266.7274299,
+        "live": true,
+        "schema_hash": "c8173fed280069e10c106ea3f477b1c496092b0359396a35ed2c54a91bd1d626",
+        "output_hash": "6489634a97286adb1407407c583012177ff9f00e9284ee1ebb0403069430b17d",
+        "elapsed_ms": 16982,
+        "node": "matrix",
+        "run_id": "0ee11a839fe448b5b1181d115f1405a8",
+        "version": "v1",
+        "candidate_hash": null
+      },
+      {
+        "id": "af049c2b01094d1e85be80c7db71d668",
+        "task": "matrix",
+        "route": "specialist",
+        "provider": "OpenAI",
+        "requested": "gpt-4.1",
+        "endpoint": "cloud",
+        "status": "complete",
+        "model": "gpt-4.1-2025-04-14",
+        "prompt_hash": "b117c1c38a5b3fab64283f6abc7b35644414d3f31a3c5c329a730196a14ca0ef",
+        "input_hash": "803bae7814e672d90591c318a7a5e8e15310d6e4384069472a3868060e00822c",
+        "tokens": {
+          "input": 2931,
+          "output": 1440
+        },
+        "cost": 0.017382,
+        "at": 1797564284.3967922,
+        "live": true,
+        "schema_hash": "c8173fed280069e10c106ea3f477b1c496092b0359396a35ed2c54a91bd1d626",
+        "output_hash": "500c2bdf0ecebd834821cc2527d8fb6f20151daaa609c9180aa2fb7b41ea3599",
+        "elapsed_ms": 8347,
+        "node": "matrix",
+        "run_id": "140d1bc5029a4af1bf4a7995af875254",
+        "version": "v1",
+        "candidate_hash": null
+      }
+    ],
+    "reassignments": [
+      {
+        "route": "frontier",
+        "revision": 30,
+        "sibling_hash": "d5406adf346a594476841d914e3d068f691be60fee8d196f9e0842d1c7a338a9",
+        "errors": {}
+      },
+      {
+        "route": "specialist",
+        "revision": 35,
+        "sibling_hash": "d5406adf346a594476841d914e3d068f691be60fee8d196f9e0842d1c7a338a9",
+        "errors": {}
+      }
+    ],
+    "source_and_gateA_unchanged": true
+  },
+  "P1-06": {
+    "scope": "Sizing and deterministic checks only. No held-out calls or ratings.",
+    "preflight": {
+      "revision": 37,
+      "known_payloads": {
+        "baseline": {
+          "calls": 8,
+          "min_bytes": 8990,
+          "max_bytes": 9024,
+          "aggregate_max_reservations_usd": 0.644736
+        },
+        "original": {
+          "calls": 8,
+          "min_bytes": 19112,
+          "max_bytes": 19146,
+          "aggregate_max_reservations_usd": 0.877542
+        },
+        "control": {
+          "calls": 54,
+          "min_bytes": 2757,
+          "max_bytes": 3258,
+          "aggregate_max_reservations_usd": 1.9865583
+        }
+      },
+      "unmeasured": 24,
+      "reason": "Workflow audit requests depend on actual generated draft sizes. Calls reserve and settle serially against the shared cap. Sums of worst-case reservations are not charge forecasts.",
+      "generation_and_control_calls_made": 0
+    },
+    "planned": {
+      "generations": 16,
+      "pairs": 8,
+      "individual": 24,
+      "planted": 12,
+      "clean": 6
+    },
+    "report": null
+  }
+}

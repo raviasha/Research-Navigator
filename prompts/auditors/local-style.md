@@ -1,0 +1,1 @@
+Check the brackets list. For any interface command you find, give a deletion patch as a repair object. Its before value copies the exact bracketed command. Its after value is an empty string. Leave real source citations and quoted text intact. If no edit is needed, choose pass with an empty findings list.

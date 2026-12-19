@@ -1,0 +1,104 @@
+[
+  {
+    "check": "P1-01",
+    "owner": "Assurance",
+    "reviewer": "User · controlled translation review only",
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-18T03:30:52.177+00:00",
+    "build": "f7c16f0",
+    "workflow_hash": "c9df32b71d346dcaa97e48b0ba34cfb9e748ffae66f5ba5efce149f8a186a2cc",
+    "origin": "Live specialist and reviewed controlled Z3 exercise",
+    "status": "passed",
+    "run_id": "383cff9172ff494b8d46128c30095d2d",
+    "evidence": [
+      "assurance-2026-12-18.json",
+      "recheck.json"
+    ],
+    "blocker": null
+  },
+  {
+    "check": "P1-02",
+    "owner": "Product",
+    "reviewer": null,
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-18T03:30:52.177+00:00",
+    "build": "f7c16f0",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Approved PDF index and separate local citation test",
+    "status": "blocked",
+    "run_id": "1ec981b2c4b840d794117f0618022ad4",
+    "evidence": [
+      "assurance-2026-12-18.json",
+      "../../tests/integration/test_synthesis.py"
+    ],
+    "blocker": "All three paper locators ranked first. The unrelated query had no matches. A live public draft citation awaits Gate B."
+  },
+  {
+    "check": "P1-03",
+    "owner": "Product",
+    "reviewer": null,
+    "reviewer_role": "Assurance lead",
+    "at": "2026-12-18T03:30:52.177+00:00",
+    "build": "f7c16f0",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Live Crossref and isolated private workflow",
+    "status": "blocked",
+    "run_id": "b2b688fd1be04cfd9bb53fa420274ddf",
+    "evidence": [
+      "assurance-2026-12-18.json",
+      "../../ops/offline.md"
+    ],
+    "blocker": "Both public lookups behaved as expected. All 160 browser URL jobs stayed local. The OS denied one IPv6 probe. Independent traffic capture is unavailable."
+  },
+  {
+    "check": "P1-04",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-18T03:30:52.177+00:00",
+    "build": "f7c16f0",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Live hosted judgements of controlled cases",
+    "status": "blocked",
+    "run_id": "e3fa0c153fe24d84b6e7a25777ebfabf",
+    "evidence": [
+      "assurance-2026-12-18.json",
+      "../../tests/live/test_auditors.py"
+    ],
+    "blocker": "Marked, clean and theory checks passed. A forced failure blocked completion and the retry succeeded. Review of the live project candidate awaits Gate B."
+  },
+  {
+    "check": "P1-05",
+    "owner": "Execution",
+    "reviewer": null,
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-18T03:30:52.177+00:00",
+    "build": "f7c16f0",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Live reassignment on the approved project",
+    "status": "blocked",
+    "run_id": "140d1bc5029a4af1bf4a7995af875254",
+    "evidence": [
+      "assurance-2026-12-18.json",
+      "../../tests/live/test_reassignment.py"
+    ],
+    "blocker": "Live reassignment succeeded in both directions. The graph and corpus approval stayed unchanged. The reviewed frontier draft and independent offline verification are pending."
+  },
+  {
+    "check": "P1-06",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Two independent reviewers",
+    "at": "2026-12-18T03:30:52.177+00:00",
+    "build": "f7c16f0",
+    "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+    "origin": "Frozen regression tests and preflight sizing",
+    "status": "blocked",
+    "run_id": "347706b0e8c4489e89f8e3eb88866726",
+    "evidence": [
+      "assurance-2026-12-18.json",
+      "../../ops/reproduce-benchmark.md"
+    ],
+    "blocker": "Approval of the Gate B evidence and benchmark confirmation are pending. Two people must independently rate the resulting copies."
+  }
+]

@@ -1,0 +1,358 @@
+{
+  "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+  "origin": "Pinned PDFs, direct BM25 component test",
+  "passages": [
+    87,
+    82
+  ],
+  "unsupported_matches": 0,
+  "results": {
+    "Table 4 temporal session Recall@5 0.654": [
+      {
+        "id": "p-9282d31b70ecaf67147f",
+        "claim_id": "c-9282d31b70ecaf67147f",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "124695b2ca2b6fa741ac4f361a8f1bc8050eea450146c9fa151c36ff0b74bea0",
+        "start": 0,
+        "end": 1394,
+        "page": 10,
+        "locator": "p. 10 · chars 0–1394",
+        "rank": 1,
+        "score": 12.453192112833296,
+        "method": "BM25",
+        "query": "Table 4 temporal session Recall@5 0.654",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-741b952acb6a9a717523",
+        "claim_id": "c-741b952acb6a9a717523",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "353ec7db245b7eca0d5796dd3aa3e2ff9883bdf7b4a165235994fd8a4d325400",
+        "start": 0,
+        "end": 1398,
+        "page": 9,
+        "locator": "p. 9 · chars 0–1398",
+        "rank": 2,
+        "score": 9.279268141038523,
+        "method": "BM25",
+        "query": "Table 4 temporal session Recall@5 0.654",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-c01e0c01b6ffb25e1dcb",
+        "claim_id": "c-c01e0c01b6ffb25e1dcb",
+        "source_id": "s-a1c4e22bcdb1f5583eb3",
+        "hash": "7b11591dcc9c8ff01467a0ef1158ad3cf50b93435631955198eda9f5b6be9034",
+        "start": 0,
+        "end": 1399,
+        "page": 14,
+        "locator": "p. 14 · chars 0–1399",
+        "rank": 3,
+        "score": 8.40334999886718,
+        "method": "BM25",
+        "query": "Table 4 temporal session Recall@5 0.654",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-837b51c1a9266d0d0686",
+        "claim_id": "c-837b51c1a9266d0d0686",
+        "source_id": "s-a1c4e22bcdb1f5583eb3",
+        "hash": "3d9831c3a1c60fa0688cebae9c6ef24ecae5b9ba6b6482ae0db2918d07b33dd0",
+        "start": 2774,
+        "end": 4165,
+        "page": 15,
+        "locator": "p. 15 · chars 2774–4165",
+        "rank": 4,
+        "score": 8.1458898912568,
+        "method": "BM25",
+        "query": "Table 4 temporal session Recall@5 0.654",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-69f91b57a4959e44058b",
+        "claim_id": "c-69f91b57a4959e44058b",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "ea3dfa91b40420c559f53a8ad115bd70ea3733911652ba35125e6a8e16b5dd2f",
+        "start": 2723,
+        "end": 3535,
+        "page": 19,
+        "locator": "p. 19 · chars 2723–3535",
+        "rank": 5,
+        "score": 7.737014160451292,
+        "method": "BM25",
+        "query": "Table 4 temporal session Recall@5 0.654",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      }
+    ],
+    "Table 9 0.634 0.683": [
+      {
+        "id": "p-2e75cc586c056b20ec9f",
+        "claim_id": "c-2e75cc586c056b20ec9f",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "5b3f20305b737a6a61ec4f1b679100523a520df70460bc7bfc30045ef061bae6",
+        "start": 0,
+        "end": 1394,
+        "page": 27,
+        "locator": "p. 27 · chars 0–1394",
+        "rank": 1,
+        "score": 14.521627488712264,
+        "method": "BM25",
+        "query": "Table 9 0.634 0.683",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-3264c0ff27c9cc47fa51",
+        "claim_id": "c-3264c0ff27c9cc47fa51",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "bebd9a84b7546defb294ea6498463144728dc6f799df681de4a1f731cf092594",
+        "start": 4194,
+        "end": 4234,
+        "page": 9,
+        "locator": "p. 9 · chars 4194–4234",
+        "rank": 2,
+        "score": 6.170289616924599,
+        "method": "BM25",
+        "query": "Table 9 0.634 0.683",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-f1d9c2f43fd3a711db8a",
+        "claim_id": "c-f1d9c2f43fd3a711db8a",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "ec9969642673f8e621cf8e5b1f5732999d5a396937020f6331325ea235253767",
+        "start": 1397,
+        "end": 2787,
+        "page": 26,
+        "locator": "p. 26 · chars 1397–2787",
+        "rank": 3,
+        "score": 4.6611770052829264,
+        "method": "BM25",
+        "query": "Table 9 0.634 0.683",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-69f91b57a4959e44058b",
+        "claim_id": "c-69f91b57a4959e44058b",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "ea3dfa91b40420c559f53a8ad115bd70ea3733911652ba35125e6a8e16b5dd2f",
+        "start": 2723,
+        "end": 3535,
+        "page": 19,
+        "locator": "p. 19 · chars 2723–3535",
+        "rank": 4,
+        "score": 3.971309919212719,
+        "method": "BM25",
+        "query": "Table 9 0.634 0.683",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-3ceb697e08aef0ff0685",
+        "claim_id": "c-3ceb697e08aef0ff0685",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "9b260a5bf06ddba7c7b13c0fcb9420aa14e1d28507d329acb85225c198868420",
+        "start": 1387,
+        "end": 2722,
+        "page": 19,
+        "locator": "p. 19 · chars 1387–2722",
+        "rank": 5,
+        "score": 3.542331282549849,
+        "method": "BM25",
+        "query": "Table 9 0.634 0.683",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      }
+    ],
+    "information sourcing ground truth assistant responses only use user messages efficiency": [
+      {
+        "id": "p-567b68c796d0eff8a2a7",
+        "claim_id": "c-567b68c796d0eff8a2a7",
+        "source_id": "s-a1c4e22bcdb1f5583eb3",
+        "hash": "6574c9f1463933a87c2318d829cc195f3a957748f7d79684716da04af4febadb",
+        "start": 2791,
+        "end": 4188,
+        "page": 13,
+        "locator": "p. 13 · chars 2791–4188",
+        "rank": 1,
+        "score": 28.286721468140158,
+        "method": "BM25",
+        "query": "information sourcing ground truth assistant responses only use user messages efficiency",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-dea5874e972277e210ec",
+        "claim_id": "c-dea5874e972277e210ec",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "c8ada284251d7794a38d842ebd849ee3c65f7104b1e0172c7ff05dd5fbaea95e",
+        "start": 0,
+        "end": 1391,
+        "page": 23,
+        "locator": "p. 23 · chars 0–1391",
+        "rank": 2,
+        "score": 12.778665349407643,
+        "method": "BM25",
+        "query": "information sourcing ground truth assistant responses only use user messages efficiency",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-c3735d4095a76af529e1",
+        "claim_id": "c-c3735d4095a76af529e1",
+        "source_id": "s-a1c4e22bcdb1f5583eb3",
+        "hash": "5396357e903c4ee85888c4331ed4d053a29973cb0a1514062113949786fc6fba",
+        "start": 1392,
+        "end": 2790,
+        "page": 13,
+        "locator": "p. 13 · chars 1392–2790",
+        "rank": 3,
+        "score": 11.082075322675907,
+        "method": "BM25",
+        "query": "information sourcing ground truth assistant responses only use user messages efficiency",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-65659faabfd803e47572",
+        "claim_id": "c-65659faabfd803e47572",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "83cd7de9619b0430c4726ca6e295b415852cb090ef15079f46c840e9b208a9d8",
+        "start": 0,
+        "end": 1397,
+        "page": 24,
+        "locator": "p. 24 · chars 0–1397",
+        "rank": 4,
+        "score": 11.07460833973083,
+        "method": "BM25",
+        "query": "information sourcing ground truth assistant responses only use user messages efficiency",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      },
+      {
+        "id": "p-3da1494f6796117e621a",
+        "claim_id": "c-3da1494f6796117e621a",
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "01613442dc3b8fab238f2f6ab46272bef0b69f62f98605177346c28faca6f173",
+        "start": 0,
+        "end": 1393,
+        "page": 2,
+        "locator": "p. 2 · chars 0–1393",
+        "rank": 5,
+        "score": 11.006763867056529,
+        "method": "BM25",
+        "query": "information sourcing ground truth assistant responses only use user messages efficiency",
+        "index_version": "db3884ba3ed007a4fcdff05d94325b808ee7dfd8b617ab6bf2aa545ef13331c0",
+        "settings": {
+          "k1": 1.5,
+          "b": 0.75,
+          "delta": 0.0,
+          "tokenizer": "unicode-casefold-decimal-dehyphenate-2",
+          "idf": "ln((N+1)/df)"
+        }
+      }
+    ]
+  },
+  "isolated_rehearsal": {
+    "run": "d83df2a9f56c4554bd5ff258d663d26b",
+    "origin": "Live local model on controlled inputs and scripted reviews",
+    "assessment": "withheld",
+    "citation_opened": true,
+    "exclusion_verified": true,
+    "unrelated_claim_links": [
+      "qualifies",
+      "qualifies"
+    ]
+  }
+}

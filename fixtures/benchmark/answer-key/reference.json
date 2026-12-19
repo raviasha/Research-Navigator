@@ -1,0 +1,26 @@
+{
+  "D1": [
+    "Wu Tables 4 and 9 report session Recall@5.",
+    "This metric alone cannot establish final answer accuracy."
+  ],
+  "D2": [
+    "Hu et al. discuss assistant omission.",
+    "The discussion appears on PDF page 13."
+  ],
+  "Q1": [
+    "Wu Table 4 temporal subset, unexpanded key, session Recall@5 of 63.9% without expansion and 65.4% with GPT-4o.",
+    "Llama 3.1 8B gives 62.4% in the same comparison, below 63.9%. Improvement varies by setting."
+  ],
+  "Q2": [
+    "Wu Table 9 reports BM25 session Recall@5 of 63.4% with raw text and 68.3% with user facts added.",
+    "The comparison has a direct precedent, so an unchanged repetition tests reproducibility."
+  ],
+  "Q3": [
+    "Hu PDF page 13 connects omitted assistant replies with missed evidence.",
+    "Equal-budget displacement of user words may harm retrieval. The passage does not settle a matched comparison."
+  ],
+  "Q4": [
+    "Wu Table 4 temporal results differ by model and leave conditional filtering open.",
+    "Compare conditional and always-on date filtering with the model, temporal questions and session Recall@5 fixed."
+  ]
+}

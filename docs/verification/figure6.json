@@ -1,0 +1,528 @@
+[
+  {
+    "id": "11e5a390900c44e68b58e7daa455c370",
+    "scope": "publication",
+    "target": "figure6",
+    "kind": "reproduce",
+    "claim": "Do 13 different point patterns share the five published statistics?",
+    "title": "Figure 6 · published statistics",
+    "fingerprint": "82a765815caae9e87eb0d9d2f769cfd289da92101e34429bdbe5c1985a1b20bf",
+    "config": {
+      "version": "RN-PILOT-1",
+      "kind": "reproduce",
+      "cost_usd": 0,
+      "timeout_s": 5,
+      "publication": {
+        "id": "RN-DATASAURUS-F6-1",
+        "title": "Same Stats, Different Graphs · Figure 6",
+        "question": "Do 13 different point patterns share the five published statistics?",
+        "paper": "https://justinmatejka.com/publication/same-stats/",
+        "doi": "10.1145/3025453.3025912",
+        "authors": "Justin Matejka and George Fitzmaurice · CHI 2017",
+        "repository": "https://github.com/jmatejka/same-stats-different-graphs/tree/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370",
+        "commit": "b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370",
+        "data_url": "https://github.com/jmatejka/same-stats-different-graphs/blob/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370/samestats/datasets/generated/DatasaurusDozen.tsv",
+        "data_sha256": "62d417ba1fda3d4ea76f316827df88f9898c9436f70cb3b84130e93b64333096",
+        "method_url": "https://github.com/jmatejka/same-stats-different-graphs/blob/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370/samestats/samestats.py#L110-L151",
+        "method_sha256": "dd2ae015b712f1c406ce8ada766b637840ed8cc930bb7d0f9eb47837ff71356c",
+        "worker_sha256": "18e949f7595b88b4ebaa1e8f774a7d8be8f4f251a49ce155fad115aebf3ab6f4",
+        "license": "MIT · © 2017 jmatejka",
+        "license_url": "https://github.com/jmatejka/same-stats-different-graphs/blob/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370/LICENSE",
+        "method": "Recompute means, sample standard deviations and Pearson’s r from the released coordinates. Apply the authors’ floor rule to each value multiplied by 100.",
+        "scope": "Figure 6 summary statistics across the Datasaurus Dozen, including the dinosaur seed. The check omits the simulated annealing that generated the patterns.",
+        "threshold": "Require all 65 values to match the seed and the caption in exact hundredth bins. Also show truncation toward zero as a separate sensitivity check.",
+        "limits": "One local CPU process, 5 seconds, 65,893 input bytes, no downloads or model calls. Stop on a changed file, incomplete sample or invalid measurement.",
+        "timeout_s": 5,
+        "cost_usd": 0,
+        "expected": {
+          "mean_x": 54.26,
+          "mean_y": 47.83,
+          "sd_x": 16.76,
+          "sd_y": 26.93,
+          "pearson_r": -0.06
+        },
+        "groups": 13,
+        "n": 1846
+      }
+    },
+    "authorised_by": "Sam",
+    "at": "2026-12-19T03:37:30.614+00:00",
+    "revision": 1,
+    "protocol_hash": "249c52fd73f5e825daf40adc7e3b7a51aa13b78e629c694a570080129679d602",
+    "repeat_reason": null,
+    "status": "admitted",
+    "result": {
+      "title": "Same Stats, Different Graphs · Figure 6",
+      "limitation": "Figure 6 summary statistics across the Datasaurus Dozen, including the dinosaur seed. The check omits the simulated annealing that generated the patterns.",
+      "groups": 13,
+      "n": 1846,
+      "elapsed_ms": 26.341,
+      "runtime": "Python 3.12.13 · stdlib statistics",
+      "cost_usd": 0,
+      "verdict": "partial",
+      "metric": "65/65 match the seed, 52/65 match the caption with floor, 65/65 match the caption with truncation.",
+      "interpretation": "The shapes share the same five statistics under the repository’s floor rule. Some values differ from the printed caption. Truncating toward zero matches the caption, including the negative correlation. The caption’s display convention remains unconfirmed.",
+      "comparisons": 65,
+      "equal_to_seed": 65,
+      "matched": 52,
+      "truncated_matches": 65,
+      "rows": [
+        {
+          "dataset": "dino",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26327323943662,
+            "mean_y": 47.83225281690141,
+            "sd_x": 16.76514203911679,
+            "sd_y": 26.935403486939116,
+            "pearson_r": -0.06447185270095164
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "away",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26609978420493,
+            "mean_y": 47.83472062488412,
+            "sd_x": 16.769824954157368,
+            "sd_y": 26.939743418883353,
+            "pearson_r": -0.06412835215474479
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "h_lines",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26144178351409,
+            "mean_y": 47.83025191363521,
+            "sd_x": 16.765897904068492,
+            "sd_y": 26.939876220039835,
+            "pearson_r": -0.061714837956677766
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "v_lines",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26992723102747,
+            "mean_y": 47.8369879881688,
+            "sd_x": 16.769958611355822,
+            "sd_y": 26.937683806973943,
+            "pearson_r": -0.06944556959817212
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "x_shape",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26015033403803,
+            "mean_y": 47.839717279160425,
+            "sd_x": 16.76995769581929,
+            "sd_y": 26.930001686980987,
+            "pearson_r": -0.0655833373100655
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "star",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26734110449507,
+            "mean_y": 47.839545225097886,
+            "sd_x": 16.76895921627654,
+            "sd_y": 26.93027468764851,
+            "pearson_r": -0.06296110022682305
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "high_lines",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26880527974155,
+            "mean_y": 47.83545020393662,
+            "sd_x": 16.76670401616923,
+            "sd_y": 26.939997961212942,
+            "pearson_r": -0.06850422050586688
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "dots",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.2603034512176,
+            "mean_y": 47.83982920875563,
+            "sd_x": 16.76773548843259,
+            "sd_y": 26.93019151808552,
+            "pearson_r": -0.06034144199353861
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "circle",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26731970617394,
+            "mean_y": 47.83771726721831,
+            "sd_x": 16.7600126596722,
+            "sd_y": 26.930036087830345,
+            "pearson_r": -0.06834335645012027
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "bullseye",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.268730022378875,
+            "mean_y": 47.830823155217814,
+            "sd_x": 16.76923949342675,
+            "sd_y": 26.93572668988595,
+            "pearson_r": -0.06858639425794842
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "slant_up",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26588178560211,
+            "mean_y": 47.83149565202444,
+            "sd_x": 16.7688526706285,
+            "sd_y": 26.938608070892247,
+            "pearson_r": -0.06860920644502214
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "slant_down",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.267848823366194,
+            "mean_y": 47.835896330588206,
+            "sd_x": 16.766758947404615,
+            "sd_y": 26.93610493163775,
+            "pearson_r": -0.06897973536063175
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        },
+        {
+          "dataset": "wide_lines",
+          "n": 142,
+          "observed": {
+            "mean_x": 54.26691630125704,
+            "mean_y": 47.831601988006156,
+            "sd_x": 16.76999961796734,
+            "sd_y": 26.93790192771523,
+            "pearson_r": -0.06657523019998102
+          },
+          "floor": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.07
+          },
+          "truncated": {
+            "mean_x": 54.26,
+            "mean_y": 47.83,
+            "sd_x": 16.76,
+            "sd_y": 26.93,
+            "pearson_r": -0.06
+          }
+        }
+      ]
+    },
+    "result_hash": "647c2cf72b6b2a44f46b5bf2ca273533d856e6c41572dd9fdfab8489db7bf0b1",
+    "elapsed_ms": 26.558,
+    "finished": "2026-12-19T03:37:30.641+00:00",
+    "decision": {
+      "actor": "Sam",
+      "at": "2026-12-19T03:41:32.102+00:00",
+      "reason": "Approved as partial for Figure 6 summary statistics on the released data only. All 65 values share the seed bins. The 13 correlations floor to −0.07 and truncate to −0.06, matching the caption only under truncation. The display convention is uncertain. No inference about the data generator."
+    }
+  },
+  {
+    "id": "0f7b0c5b992d42419c3247a74be2c52d",
+    "scope": "publication",
+    "target": "figure6",
+    "kind": "grid",
+    "claim": "Do 13 different point patterns share the five published statistics?",
+    "title": "Shape separation · independent pilot",
+    "fingerprint": "82a765815caae9e87eb0d9d2f769cfd289da92101e34429bdbe5c1985a1b20bf",
+    "config": {
+      "version": "RN-PILOT-1",
+      "kind": "grid",
+      "cost_usd": 0,
+      "timeout_s": 5,
+      "publication": {
+        "id": "RN-DATASAURUS-F6-1",
+        "title": "Same Stats, Different Graphs · Figure 6",
+        "question": "Do 13 different point patterns share the five published statistics?",
+        "paper": "https://justinmatejka.com/publication/same-stats/",
+        "doi": "10.1145/3025453.3025912",
+        "authors": "Justin Matejka and George Fitzmaurice · CHI 2017",
+        "repository": "https://github.com/jmatejka/same-stats-different-graphs/tree/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370",
+        "commit": "b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370",
+        "data_url": "https://github.com/jmatejka/same-stats-different-graphs/blob/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370/samestats/datasets/generated/DatasaurusDozen.tsv",
+        "data_sha256": "62d417ba1fda3d4ea76f316827df88f9898c9436f70cb3b84130e93b64333096",
+        "method_url": "https://github.com/jmatejka/same-stats-different-graphs/blob/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370/samestats/samestats.py#L110-L151",
+        "method_sha256": "dd2ae015b712f1c406ce8ada766b637840ed8cc930bb7d0f9eb47837ff71356c",
+        "worker_sha256": "18e949f7595b88b4ebaa1e8f774a7d8be8f4f251a49ce155fad115aebf3ab6f4",
+        "license": "MIT · © 2017 jmatejka",
+        "license_url": "https://github.com/jmatejka/same-stats-different-graphs/blob/b4d82f3a2ff8ef5849fecbdfab6dccafccbc1370/LICENSE",
+        "method": "Recompute means, sample standard deviations and Pearson’s r from the released coordinates. Apply the authors’ floor rule to each value multiplied by 100.",
+        "scope": "Figure 6 summary statistics across the Datasaurus Dozen, including the dinosaur seed. The check omits the simulated annealing that generated the patterns.",
+        "threshold": "Require all 65 values to match the seed and the caption in exact hundredth bins. Also show truncation toward zero as a separate sensitivity check.",
+        "limits": "One local CPU process, 5 seconds, 65,893 input bytes, no downloads or model calls. Stop on a changed file, incomplete sample or invalid measurement.",
+        "timeout_s": 5,
+        "cost_usd": 0,
+        "expected": {
+          "mean_x": 54.26,
+          "mean_y": 47.83,
+          "sd_x": 16.76,
+          "sd_y": 26.93,
+          "pearson_r": -0.06
+        },
+        "groups": 13,
+        "n": 1846
+      },
+      "method": "10×10 equal bins on [0,100]², overflow clipped to edge bins. Half L1 distance to Dino for each other group.",
+      "threshold": 0.25
+    },
+    "authorised_by": "Sam",
+    "at": "2026-12-19T03:37:30.651+00:00",
+    "revision": 2,
+    "protocol_hash": "036153b64d367300a26a038646bd2c3b7701a7c5742f495903cd526963719e50",
+    "repeat_reason": null,
+    "status": "admitted",
+    "result": {
+      "metric": "Total variation distance between spatial histograms",
+      "n": 12,
+      "rows": [
+        {
+          "dataset": "away",
+          "distance": 0.507042
+        },
+        {
+          "dataset": "h_lines",
+          "distance": 0.422535
+        },
+        {
+          "dataset": "v_lines",
+          "distance": 0.401408
+        },
+        {
+          "dataset": "x_shape",
+          "distance": 0.711268
+        },
+        {
+          "dataset": "star",
+          "distance": 0.612676
+        },
+        {
+          "dataset": "high_lines",
+          "distance": 0.528169
+        },
+        {
+          "dataset": "dots",
+          "distance": 0.746479
+        },
+        {
+          "dataset": "circle",
+          "distance": 0.612676
+        },
+        {
+          "dataset": "bullseye",
+          "distance": 0.556338
+        },
+        {
+          "dataset": "slant_up",
+          "distance": 0.464789
+        },
+        {
+          "dataset": "slant_down",
+          "distance": 0.492958
+        },
+        {
+          "dataset": "wide_lines",
+          "distance": 0.619718
+        }
+      ],
+      "verdict": "measured",
+      "above": 12,
+      "threshold": 0.25,
+      "interpretation": "12 of 12 shapes differ from Dino by at least 0.25 on the fixed grid.",
+      "limitation": "Exploratory threshold chosen for this check. Grid size and alignment matter. This tests spatial differences, not the paper’s generation algorithm."
+    },
+    "result_hash": "48105d29e7cd375836210115dd5efd1ec88d37e4604d98fc9df727953515f3b6",
+    "elapsed_ms": 1.731,
+    "finished": "2026-12-19T03:37:30.653+00:00",
+    "decision": {
+      "actor": "Sam",
+      "at": "2026-12-19T03:41:32.155+00:00",
+      "reason": "Admit as exploratory evidence only for these released data, the fixed 10×10 grid and 0.25 threshold. All 12 comparisons reached the threshold. No generalisation to other grids or samples."
+    }
+  }
+]

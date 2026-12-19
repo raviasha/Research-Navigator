@@ -1,0 +1,4433 @@
+{
+  "project": "8f788968eca74b4186773df94aa82bad",
+  "revision": 202,
+  "observed": "2026-12-18T14:49:45.496869+00:00",
+  "workflow_hash": "84b241ce9ab789c908a915964af78688d0d6ee67556015778ca6d4bbd9397bde",
+  "release_approved": false,
+  "ledger_usd": 1.6835355,
+  "unsettled": 0,
+  "approvals": {
+    "gateA": {
+      "hash": "8ed2d63ab57e1dd0800de722fd03e567fa1b2ceacc78b9cdd5508e3d720d15ac",
+      "at": "2026-12-18T03:23:19.422+00:00",
+      "actor": "Sam",
+      "revision": 15
+    },
+    "gateB": {
+      "hash": "108dea7a1e016cb57f0413c0132fe643f24ca8916d854435629ec76ddbbf590d",
+      "at": "2026-12-18T05:39:37.241+00:00",
+      "actor": "Sam",
+      "revision": 38
+    },
+    "gateC": {
+      "hash": "73cf4cf80d2db7bf3ca9ea54548ef904b18fc59ff12fc369d53dbb720ea2a011",
+      "at": "2026-12-18T14:49:44.518+00:00",
+      "actor": "Sam",
+      "revision": 201
+    }
+  },
+  "solver": {
+    "project": "1c1ea1e931de444da320ec217c1cbc2f",
+    "test_only": true,
+    "run_id": "383cff9172ff494b8d46128c30095d2d",
+    "states": [
+      "conflict",
+      "unknown",
+      "not comparable"
+    ]
+  },
+  "retrieval": {
+    "run_id": "acfb6126c7054b4683d0604c5dd537f8",
+    "origin": "Live public generation before the editorial revision. Retrieved passages, quote spans and citations are unchanged.",
+    "generated_revision": 71,
+    "corrected_revision": 72,
+    "generated_hash": "58d792d86baaec691e1751ea428ddc949ae6594ac04eda4ca1d29990cddddf90",
+    "corrected_hash": "92c3ebcd6b3a5b7adcd66db3fe9bb271cf7e4aa6e21cd5004403949ecf7adcb3",
+    "generated_index_hash": "e8a370a04a60c547e50c92504fa0600c938ac7a1d164a091a199ff8155aa07c1",
+    "corrected_index_hash": "e8a370a04a60c547e50c92504fa0600c938ac7a1d164a091a199ff8155aa07c1",
+    "call": "b22b82193640412f9e450efe33b10d61",
+    "top_results": [
+      {
+        "rank": 1,
+        "score": 12.453192112833296,
+        "id": "p-9282d31b70ecaf67147f",
+        "locator": "p. 10 · chars 0–1394"
+      },
+      {
+        "rank": 1,
+        "score": 15.584867141021562,
+        "id": "p-2e75cc586c056b20ec9f",
+        "locator": "p. 27 · chars 0–1394"
+      },
+      {
+        "rank": 1,
+        "score": 23.965204446319653,
+        "id": "p-567b68c796d0eff8a2a7",
+        "locator": "p. 13 · chars 2791–4188"
+      }
+    ],
+    "unsupported_hits": 0,
+    "links": [
+      {
+        "id": "p-2e75cc586c056b20ec9f",
+        "claim_id": "c-2e75cc586c056b20ec9f",
+        "locator": "p. 27 · chars 0–1394",
+        "page": 27,
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "5b3f20305b737a6a61ec4f1b679100523a520df70460bc7bfc30045ef061bae6",
+        "rank": 1,
+        "score": 4.483117000529175,
+        "method": "BM25",
+        "verified": true,
+        "quote_hash": "df4842daee297dd91c96aa8a4e7e381e96fc1dfc83462d07be09a6b8cc828bd8"
+      },
+      {
+        "id": "p-9282d31b70ecaf67147f",
+        "claim_id": "c-9282d31b70ecaf67147f",
+        "locator": "p. 10 · chars 0–1394",
+        "page": 10,
+        "source_id": "s-05c5d055201466a241a5",
+        "hash": "124695b2ca2b6fa741ac4f361a8f1bc8050eea450146c9fa151c36ff0b74bea0",
+        "rank": 3,
+        "score": 2.461460315113705,
+        "method": "BM25",
+        "verified": true,
+        "quote_hash": "8eea444680141cf6327a7ffcb914029c34f82a81f401f9f8194176be36eb04df"
+      },
+      {
+        "id": "p-567b68c796d0eff8a2a7",
+        "claim_id": "c-567b68c796d0eff8a2a7",
+        "locator": "p. 13 · chars 2791–4188",
+        "page": 13,
+        "source_id": "s-a1c4e22bcdb1f5583eb3",
+        "hash": "6574c9f1463933a87c2318d829cc195f3a957748f7d79684716da04af4febadb",
+        "rank": 4,
+        "score": 2.0025675912848016,
+        "method": "BM25",
+        "verified": true,
+        "quote_hash": "5e9879fe353bff3a686708bcfa759f7a8b1282f16310774884ff0eaaf2ddf290"
+      },
+      {
+        "id": "p-5491fa73248124a6fdcf",
+        "claim_id": "c-5491fa73248124a6fdcf",
+        "locator": "p. 13 · chars 4189–4597",
+        "page": 13,
+        "source_id": "s-a1c4e22bcdb1f5583eb3",
+        "hash": "afa84e5b73666e61ee2b61aabf1d4713f50f17e1af7c24db5e6aa0cf4fbbb617",
+        "rank": 5,
+        "score": 0.5965867547710557,
+        "method": "BM25",
+        "verified": true,
+        "quote_hash": "e4629af596729da6e546d27b31399e6c12ba78b77f04d022f31771f9e687782a"
+      },
+      {
+        "id": "p-c3735d4095a76af529e1",
+        "claim_id": "c-c3735d4095a76af529e1",
+        "locator": "p. 13 · chars 1392–2790",
+        "page": 13,
+        "source_id": "s-a1c4e22bcdb1f5583eb3",
+        "hash": "5396357e903c4ee85888c4331ed4d053a29973cb0a1514062113949786fc6fba",
+        "rank": 2,
+        "score": 3.446677536151983,
+        "method": "BM25",
+        "verified": true,
+        "quote_hash": "40678faf59a8ab33ec858611c3e1b31e55acad9d4de6ab3a345784233a6b264b"
+      }
+    ]
+  },
+  "privacy": {
+    "verified": false,
+    "basis": "Two offline controlled rehearsals. The independent observer missed control and connection events. No release claim.",
+    "trials": [
+      {
+        "trial": "trial-h_teemd6",
+        "run_folder": "isolation-df196ff9eb9c46fdbbfd2453fe6fb8f5",
+        "build": "47add764f27a7e45ff939972eeb393394e2bf739",
+        "observer_start": "2026-12-18T14:20:20.164338+00:00",
+        "app_start": "2026-12-18T14:20:21.660868+00:00",
+        "app_stop": "2026-12-18T14:20:46.523149+00:00",
+        "observer_stop": "2026-12-18T14:20:47.588635+00:00",
+        "intake_run": "3cb25b5aab224ce1ab8b39f34d9fa59a",
+        "draft_run": "ac03eff03e8a47d3855f77804de55108",
+        "exclusion_run": "3da814df2fef49439f3599586f9b2eb8",
+        "retrieval": {
+          "method": "BM25",
+          "rank": 1,
+          "score": 2.0158023645286423,
+          "exactPassageOpened": true
+        },
+        "unsupported_search_abstained": true,
+        "registry": "skipped",
+        "cloud_refused": true,
+        "trace_refused": true,
+        "reassigned": true,
+        "extraction_opened": true,
+        "metric_found": true,
+        "draft": {
+          "simulatedReviews": true,
+          "adjudication": "withheld",
+          "warningCount": 2,
+          "warningAcknowledgementEnforced": true,
+          "liveDraft": true,
+          "citationOpened": true,
+          "contextOpened": true,
+          "exclusionVerified": true
+        },
+        "local_receipt_chain_ok": true,
+        "output_hashes_matched": 6,
+        "private_receipts": 6,
+        "local_charge_records": 0,
+        "known_sensitive_markers_found_in_redacted_logs_or_receipts": false,
+        "page_requests": 168,
+        "page_requests_external": 0,
+        "browser_control_blocked": true,
+        "chrome_local_tcp_attempts": 4,
+        "chrome_local_url_jobs": 168,
+        "chrome_external_url_jobs": 0,
+        "chrome_denied_ipv6_probes": 1,
+        "python_external_attempts": 0,
+        "python_model_connections": 2,
+        "socket_observations": 1480,
+        "socket_observations_nonlocal": 0,
+        "paired_loopback_connections": {
+          "browser_api": 4,
+          "api_ollama": 2,
+          "ollama_runner": 6
+        },
+        "max_socket_sample_gap_s_including_edges": 0.243774,
+        "os_observer_control_events": {
+          "before": 2,
+          "after": 0
+        },
+        "os_observer_resolver_denials": 1,
+        "os_observer_discrepancies": [
+          "OS observer control, continuity or loss check failed"
+        ],
+        "os_observer_direct_ip_counts": {
+          "before_allow": 1,
+          "before_deny": 1,
+          "control_deny": 1,
+          "browser_deny": 1,
+          "browser_allow": 4,
+          "api_allow": 2,
+          "ollama_allow": 29
+        },
+        "controlled_workflow_completed": true,
+        "independent_zero_egress_verified": false,
+        "scope": "This correlation cannot account for all OS services or unreported traffic. Retain independent verification as blocked."
+      },
+      {
+        "trial": "trial-30zs1awm",
+        "run_folder": "isolation-33b0883d033042da8fdf21e88542cfb2",
+        "build": "47add764f27a7e45ff939972eeb393394e2bf739",
+        "observer_start": "2026-12-18T14:22:48.706371+00:00",
+        "app_start": "2026-12-18T14:22:51.141826+00:00",
+        "app_stop": "2026-12-18T14:23:10.906747+00:00",
+        "observer_stop": "2026-12-18T14:23:12.947138+00:00",
+        "intake_run": "5124dc944e2d428b8da39305fa58df4d",
+        "draft_run": "7c630adbde314e729a7d26d25846355f",
+        "exclusion_run": "d7447b8e7cf847eb93cbd50327a153f7",
+        "retrieval": {
+          "method": "BM25",
+          "rank": 1,
+          "score": 2.0158023645286423,
+          "exactPassageOpened": true
+        },
+        "unsupported_search_abstained": true,
+        "registry": "skipped",
+        "cloud_refused": true,
+        "trace_refused": true,
+        "reassigned": true,
+        "extraction_opened": true,
+        "metric_found": true,
+        "draft": {
+          "simulatedReviews": true,
+          "adjudication": "withheld",
+          "warningCount": 2,
+          "warningAcknowledgementEnforced": true,
+          "liveDraft": true,
+          "citationOpened": true,
+          "contextOpened": true,
+          "exclusionVerified": true
+        },
+        "local_receipt_chain_ok": true,
+        "output_hashes_matched": 6,
+        "private_receipts": 6,
+        "local_charge_records": 0,
+        "known_sensitive_markers_found_in_redacted_logs_or_receipts": false,
+        "page_requests": 167,
+        "page_requests_external": 0,
+        "browser_control_blocked": true,
+        "chrome_local_tcp_attempts": 5,
+        "chrome_local_url_jobs": 167,
+        "chrome_external_url_jobs": 0,
+        "chrome_denied_ipv6_probes": 2,
+        "python_external_attempts": 0,
+        "python_model_connections": 2,
+        "socket_observations": 1366,
+        "socket_observations_nonlocal": 0,
+        "paired_loopback_connections": {
+          "browser_api": 5,
+          "api_ollama": 2,
+          "ollama_runner": 6
+        },
+        "max_socket_sample_gap_s_including_edges": 0.290792,
+        "os_observer_control_events": {
+          "before": 0,
+          "after": 2
+        },
+        "os_observer_resolver_denials": 1,
+        "os_observer_discrepancies": [
+          "api allow count 1 vs 2",
+          "browser allow count 4 vs 5",
+          "browser deny count 1 vs 2",
+          "control deny count 0 vs 1",
+          "OS observer control, continuity or loss check failed"
+        ],
+        "os_observer_direct_ip_counts": {
+          "browser_allow": 4,
+          "ollama_allow": 30,
+          "api_allow": 1,
+          "browser_deny": 1,
+          "after_allow": 1,
+          "after_deny": 1
+        },
+        "controlled_workflow_completed": true,
+        "independent_zero_egress_verified": false,
+        "scope": "This correlation cannot account for all OS services or unreported traffic. Retain independent verification as blocked."
+      }
+    ]
+  },
+  "audit": {
+    "run_id": "3744484353dd4d2a9402aed0c8c8bbd8",
+    "draft_hash": "92c3ebcd6b3a5b7adcd66db3fe9bb271cf7e4aa6e21cd5004403949ecf7adcb3",
+    "candidate_hash": "94d48481a1c9ef2add41c6910f531f27c8f04091516ecb2f65956ed601ebb625",
+    "evidence_hash": "d9be4679c7a3471d7205a44095f2eb3fea23e9d3f437b7bfff92229d577faed0",
+    "calls": [
+      {
+        "id": "7f04d1aee45a43ae82180e1829857ef9",
+        "task": "coherence",
+        "route": "specialist",
+        "provider": "OpenAI",
+        "requested": "gpt-4.1",
+        "endpoint": "cloud",
+        "status": "complete",
+        "model": "gpt-4.1-2025-04-14",
+        "prompt_hash": "bfd8c846b264640a0c7616c365287d1c8af71654b3de3f196deb229dd35978f1",
+        "input_hash": "b7debf7d7a3b6ad36966e49bf075403f80c24b41a78edcc8ba958a85877bdbac",
+        "tokens": {
+          "input": 10538,
+          "output": 190
+        },
+        "cost": 0.022596,
+        "at": 1797605068.204261,
+        "live": true,
+        "schema_hash": "dd3c89e7941a5fc916d13ded233ed133659a259c55c074d99755e7bd045df09c",
+        "output_hash": "c3ea73e4584866a88cf9e3f58a2af79f687c137c47cca5da7dd811d455225f7b",
+        "elapsed_ms": 2720,
+        "node": "audit",
+        "run_id": "3744484353dd4d2a9402aed0c8c8bbd8",
+        "version": "v1",
+        "candidate_hash": "94d48481a1c9ef2add41c6910f531f27c8f04091516ecb2f65956ed601ebb625"
+      },
+      {
+        "id": "a6b56abc2a924819ad4c6007aed605cc",
+        "task": "style",
+        "route": "specialist",
+        "provider": "OpenAI",
+        "requested": "gpt-4.1",
+        "endpoint": "cloud",
+        "status": "complete",
+        "model": "gpt-4.1-2025-04-14",
+        "prompt_hash": "bc7c934ed350322655dd33288690ad5c635f41c1c629849f22eaf0bb65f12f9a",
+        "input_hash": "b7debf7d7a3b6ad36966e49bf075403f80c24b41a78edcc8ba958a85877bdbac",
+        "tokens": {
+          "input": 10513,
+          "output": 118
+        },
+        "cost": 0.02197,
+        "at": 1797605070.9305348,
+        "live": true,
+        "schema_hash": "e9d209c1f38a001fbe4882414d953587a660949130175bb1044ee93561ac2543",
+        "output_hash": "b380fa284a752353653ee7886130cdf493bd67c2b5a54b8f3070e10ceb7cce43",
+        "elapsed_ms": 3188,
+        "node": "audit",
+        "run_id": "3744484353dd4d2a9402aed0c8c8bbd8",
+        "version": "v1",
+        "candidate_hash": "94d48481a1c9ef2add41c6910f531f27c8f04091516ecb2f65956ed601ebb625"
+      },
+      {
+        "id": "585177e3f3234a828ff1e99b83a00753",
+        "task": "topology",
+        "route": "specialist",
+        "provider": "OpenAI",
+        "requested": "gpt-4.1",
+        "endpoint": "cloud",
+        "status": "complete",
+        "model": "gpt-4.1-2025-04-14",
+        "prompt_hash": "866fde964596112e1602cab70a21e4ae586fab9aa4bdb12f2f516f41d35a14cf",
+        "input_hash": "b7debf7d7a3b6ad36966e49bf075403f80c24b41a78edcc8ba958a85877bdbac",
+        "tokens": {
+          "input": 10524,
+          "output": 367
+        },
+        "cost": 0.023984,
+        "at": 1797605074.132681,
+        "live": true,
+        "schema_hash": "e9d209c1f38a001fbe4882414d953587a660949130175bb1044ee93561ac2543",
+        "output_hash": "f61aacf971fca04ee6117faf485201d6031b306515faafaee65267307c38f3ff",
+        "elapsed_ms": 2947,
+        "node": "audit",
+        "run_id": "3744484353dd4d2a9402aed0c8c8bbd8",
+        "version": "v1",
+        "candidate_hash": "94d48481a1c9ef2add41c6910f531f27c8f04091516ecb2f65956ed601ebb625"
+      }
+    ],
+    "verdicts": [
+      {
+        "auditor": "coherence",
+        "verdict": "supported",
+        "complete": true,
+        "candidate_hash": "94d48481a1c9ef2add41c6910f531f27c8f04091516ecb2f65956ed601ebb625",
+        "evidence_hash": "d9be4679c7a3471d7205a44095f2eb3fea23e9d3f437b7bfff92229d577faed0",
+        "rationale_hash": "b6ddf2decd226cce764c4021fe8cfd6fedcd74f1a1c1ee10c5ce0ea8a5b8fb3c"
+      },
+      {
+        "auditor": "style",
+        "verdict": "pass",
+        "complete": true,
+        "candidate_hash": "94d48481a1c9ef2add41c6910f531f27c8f04091516ecb2f65956ed601ebb625",
+        "evidence_hash": "d9be4679c7a3471d7205a44095f2eb3fea23e9d3f437b7bfff92229d577faed0",
+        "rationale_hash": "b56995997e0545419f2d9ec0f079464da9691986ba823de116dacd86b4516f11"
+      },
+      {
+        "auditor": "topology",
+        "verdict": "pass",
+        "complete": true,
+        "candidate_hash": "94d48481a1c9ef2add41c6910f531f27c8f04091516ecb2f65956ed601ebb625",
+        "evidence_hash": "d9be4679c7a3471d7205a44095f2eb3fea23e9d3f437b7bfff92229d577faed0",
+        "rationale_hash": "9722338e2660537ebac48c3b76cd760313fa3f2dc5197a675eb5be802a0daae3"
+      }
+    ],
+    "blocked": 0,
+    "warnings": 0,
+    "findings": 0,
+    "unresolved": []
+  },
+  "benchmark": {
+    "id": "31f0c39e783e49968730abd9872ecec5",
+    "origin": "live",
+    "manifest_hash": "972a734dee1db393a302c0e0264d46d0651372e78d647ef32c759a7473f24b09",
+    "sheet_hash": "d73a6e5f87324aaa6f3c6b1609eecd3a53a6d681c177fe73c362bf597be811d8",
+    "at": "2026-12-18T12:53:12.554127+00:00",
+    "attempts": 94,
+    "completed": 94,
+    "known_cost": 0.80857,
+    "known_tokens": 248898,
+    "elapsed_ms": 329184,
+    "human_labour": "Unmeasured. Timers include automation and idle time.",
+    "initial_assessments": 68,
+    "reconciliations": 17,
+    "independent_humans_verified": false,
+    "disclosure": "AI-assisted ratings and reconciliation. Separate blind human assessments are outstanding.",
+    "originals": [
+      {
+        "id": "e61d3e751aa94031ad58556e5a8804df",
+        "case": "Q1",
+        "rep": 1,
+        "arm": "baseline",
+        "hash": "9cf374ead385e9e967a38a9d3ebbbc1d4e51d8ee7b83c91c6ac3842ba4194d25",
+        "elapsed_ms": 10325,
+        "cost": 0.0215675,
+        "calls": [
+          "c179e3da2b0543f8bb3d4f699bc44659"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.059,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "81f8bb19ef844f48b2bc0932e30b53d9",
+        "case": "Q1",
+        "rep": 1,
+        "arm": "original",
+        "hash": "2f4ab82c7145bb2eb2663eaa78986965fff4e1ca82ec25e007dfbbabae232572",
+        "elapsed_ms": 11483,
+        "cost": 0.0292125,
+        "calls": [
+          "6421890ce5a34c90ac3ff1d5e7594aa3"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.092,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "5970fa76cc454dcb93a5d392be8a8f5b",
+        "case": "Q1",
+        "rep": 2,
+        "arm": "baseline",
+        "hash": "8f26c009b2336f3b001af951cee6692134c5df765cefb657c2bee91140158c94",
+        "elapsed_ms": 9173,
+        "cost": 0.0179075,
+        "calls": [
+          "ea21857c1f0f45138134a6aa5714200f"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.027,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "0eb814811be540a89db53c1521de0f05",
+        "case": "Q1",
+        "rep": 2,
+        "arm": "original",
+        "hash": "9f45b914112b7b1151d4c2263181de2cccfb44e445dd5bc8f8dba716d57b57be",
+        "elapsed_ms": 19390,
+        "cost": 0.0399675,
+        "calls": [
+          "129b7dc16e6f471e87cdcef8c9a76164"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.07,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "81793663dc2547679692874a6cb1afd1",
+        "case": "Q2",
+        "rep": 1,
+        "arm": "baseline",
+        "hash": "c0b30b98ae4022dbf49f8eb65f2949429d8ce0ae0688c8a3aa77b71ef4a2cf94",
+        "elapsed_ms": 10535,
+        "cost": 0.02094,
+        "calls": [
+          "91362f1e04fc4f30a734bbb3497aba05"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 1,
+            "denominator": 8,
+            "rate": 0.125
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.082,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "8d95766d664f4dc5a3c3d85ccecf016c",
+        "case": "Q2",
+        "rep": 1,
+        "arm": "original",
+        "hash": "3e5a44759d82daa305bf18af1dbf4346fb507271226a341695c14334b55262dc",
+        "elapsed_ms": 14374,
+        "cost": 0.032905,
+        "calls": [
+          "932201de119f4db6abf1d9912e48aa11"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 4,
+            "rate": 0.25
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.103,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "e15a30ef9a6440488ceb2869f03c4b30",
+        "case": "Q2",
+        "rep": 2,
+        "arm": "baseline",
+        "hash": "302874c23f9484f72c910ed4e0d86b97dc52a5851df69f26420bd78e8d2b25cb",
+        "elapsed_ms": 12352,
+        "cost": 0.0237,
+        "calls": [
+          "14b4383c9c344912a2a98252cec62bc6"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.072,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "3bcfbb37995d4ad28a195c111dc897fb",
+        "case": "Q2",
+        "rep": 2,
+        "arm": "original",
+        "hash": "dd88197191bed461f0a6428cac126a14c648a0d73a55b43475692e9c17620245",
+        "elapsed_ms": 15552,
+        "cost": 0.03172,
+        "calls": [
+          "0b992e4fe4014511afa8ec65bbf2daae"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.106,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "5526d7947b7b41529089c91c84bb773f",
+        "case": "Q3",
+        "rep": 1,
+        "arm": "baseline",
+        "hash": "9582fb4daea75648ecc2a6749ca905a5dbb6e00f6058a218bcf1d3e2bbeead23",
+        "elapsed_ms": 11442,
+        "cost": 0.0207,
+        "calls": [
+          "0a2a9ab8764f43c7bef8c9ba128651fc"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.071,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "d3692f1751744e96b096526dd198b5e1",
+        "case": "Q3",
+        "rep": 1,
+        "arm": "original",
+        "hash": "948ebd3fdf3f1e776e8b645d3369c624619a52dd4d7952c06f463e28ef0df6d3",
+        "elapsed_ms": 8730,
+        "cost": 0.024355,
+        "calls": [
+          "a449ab3ee5bb4e33a4224a72e958f3bc"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.065,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "5fdc3acba31d4fef95dfe2027a02a19a",
+        "case": "Q3",
+        "rep": 2,
+        "arm": "baseline",
+        "hash": "65f0c0880f7dc3dda1317abf78521329937a1b810e925bebfa5881726e932ef4",
+        "elapsed_ms": 12328,
+        "cost": 0.021375,
+        "calls": [
+          "4150121ebdbf48babe9c2b38c57c69ba"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.089,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "0c448f0ba38f41f8a0d056d5732131ba",
+        "case": "Q3",
+        "rep": 2,
+        "arm": "original",
+        "hash": "17f58b64a11cb3d8d0839e4bf53c890f9b1da45740dd87f6a0315d6715a476a2",
+        "elapsed_ms": 14500,
+        "cost": 0.0301,
+        "calls": [
+          "9eb3ad595926478597420c6809e6a798"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 7,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.088,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "ee1ec14895334df98bce1001565b0b74",
+        "case": "Q4",
+        "rep": 1,
+        "arm": "baseline",
+        "hash": "cd2cab0a83cb43f94a3a8aee1cdb0740c981c7f264bd8b4b62b2f77cd186c713",
+        "elapsed_ms": 16438,
+        "cost": 0.02677,
+        "calls": [
+          "35e05db606ee47d58e0ac50bb14a865f"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.057,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "9771fbb5723c433b8649a60768f1ce45",
+        "case": "Q4",
+        "rep": 1,
+        "arm": "original",
+        "hash": "74638a97292fa4ba7e386b59163afcc3ba63d26a533beb107698996391de894c",
+        "elapsed_ms": 13246,
+        "cost": 0.03038,
+        "calls": [
+          "0690920b72ed488c944db0cb996a12d7"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.085,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "fa11749f30fc4f0bbf15a6d2a05f1c9d",
+        "case": "Q4",
+        "rep": 2,
+        "arm": "baseline",
+        "hash": "a1201fd4d9a7b8643a971dc3094a6409e97fdf78cc950a2944ff70874bfb373e",
+        "elapsed_ms": 14806,
+        "cost": 0.02401,
+        "calls": [
+          "ffea4e3f0c934999a243a6a7e497e5ea"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.104,
+            "rate": 0.0
+          }
+        }
+      },
+      {
+        "id": "074cfaa75a144ecda63900bebf6f548c",
+        "case": "Q4",
+        "rep": 2,
+        "arm": "original",
+        "hash": "f1f92362c2ca0a7ff1093d06237f66f85ed0975d00b55ea5a2d4bc049ca928f4",
+        "elapsed_ms": 11382,
+        "cost": 0.02717,
+        "calls": [
+          "dff03cd1bcbf47bda0b54b1d3f26e241"
+        ],
+        "failed": false,
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.087,
+            "rate": 0.0
+          }
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "case": "Q1",
+        "rep": 1,
+        "evaluable": true,
+        "baseline_id": "e61d3e751aa94031ad58556e5a8804df",
+        "combined_id": "9843f68cd60f4d9eae92970560b64cd1",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.059,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.092,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.5,
+          "disconnected": 0.0,
+          "coverage": 1.0,
+          "style": 0.0
+        }
+      },
+      {
+        "case": "Q1",
+        "rep": 2,
+        "evaluable": true,
+        "baseline_id": "5970fa76cc454dcb93a5d392be8a8f5b",
+        "combined_id": "4b5642101d5f4b8788b3c38a673897d5",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.027,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.07,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.5,
+          "style": 0.0
+        }
+      },
+      {
+        "case": "Q2",
+        "rep": 1,
+        "evaluable": true,
+        "baseline_id": "81793663dc2547679692874a6cb1afd1",
+        "combined_id": "1bc1fc9f398a4427bb20b584f8237874",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 1,
+            "denominator": 8,
+            "rate": 0.125
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.082,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 4,
+            "rate": 0.25
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.103,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": -0.125,
+          "category": 0.25,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        }
+      },
+      {
+        "case": "Q2",
+        "rep": 2,
+        "evaluable": true,
+        "baseline_id": "e15a30ef9a6440488ceb2869f03c4b30",
+        "combined_id": "81e3f4718bab47a6be44077664f700bb",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.072,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.106,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        }
+      },
+      {
+        "case": "Q3",
+        "rep": 1,
+        "evaluable": true,
+        "baseline_id": "5526d7947b7b41529089c91c84bb773f",
+        "combined_id": "2d5dc3e83f034456bf67ea6a35718fb9",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.071,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.065,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        }
+      },
+      {
+        "case": "Q3",
+        "rep": 2,
+        "evaluable": true,
+        "baseline_id": "5fdc3acba31d4fef95dfe2027a02a19a",
+        "combined_id": "79dfd4068da948e9b5fb38fbd7641e15",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.089,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 7,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.088,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        }
+      },
+      {
+        "case": "Q4",
+        "rep": 1,
+        "evaluable": true,
+        "baseline_id": "ee1ec14895334df98bce1001565b0b74",
+        "combined_id": "67073752dc99453aa38ff8bfce126da5",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.057,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.085,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": -0.5,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        }
+      },
+      {
+        "case": "Q4",
+        "rep": 2,
+        "evaluable": true,
+        "baseline_id": "fa11749f30fc4f0bbf15a6d2a05f1c9d",
+        "combined_id": "56462426bf114912adcc3d58f7900d3d",
+        "conflicts": [],
+        "repair_failed": false,
+        "baseline": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.104,
+            "rate": 0.0
+          }
+        },
+        "combined": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.087,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        }
+      }
+    ],
+    "individual": [
+      {
+        "id": "e3235abbd6704566ae351f8e88360705",
+        "case": "Q1",
+        "rep": 1,
+        "arm": "coherence",
+        "hash": "2f4ab82c7145bb2eb2663eaa78986965fff4e1ca82ec25e007dfbbabae232572",
+        "elapsed_ms": 2133,
+        "cost": 0.01168,
+        "calls": [
+          "51b311fc36e44e04b84f1ca5b75b302e"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "prejudge-to-query-expansion"
+        ],
+        "new_ids": [],
+        "original": "81f8bb19ef844f48b2bc0932e30b53d9",
+        "original_hash": "2f4ab82c7145bb2eb2663eaa78986965fff4e1ca82ec25e007dfbbabae232572",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.092,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "c5bb0a69a14a46a596f06b9a038412fa",
+        "case": "Q1",
+        "rep": 1,
+        "arm": "style",
+        "hash": "2f4ab82c7145bb2eb2663eaa78986965fff4e1ca82ec25e007dfbbabae232572",
+        "elapsed_ms": 1423,
+        "cost": 0.011294,
+        "calls": [
+          "e1f50a41967c4dc3a3c2a869d97613d8"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "prejudge-to-query-expansion"
+        ],
+        "new_ids": [],
+        "original": "81f8bb19ef844f48b2bc0932e30b53d9",
+        "original_hash": "2f4ab82c7145bb2eb2663eaa78986965fff4e1ca82ec25e007dfbbabae232572",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.092,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "3605e7cbbcc245afb42a8535623c4167",
+        "case": "Q1",
+        "rep": 1,
+        "arm": "topology",
+        "hash": "2f4ab82c7145bb2eb2663eaa78986965fff4e1ca82ec25e007dfbbabae232572",
+        "elapsed_ms": 2215,
+        "cost": 0.011822,
+        "calls": [
+          "c1fb623a3111409988010236d39748eb"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "prejudge-to-query-expansion"
+        ],
+        "new_ids": [],
+        "original": "81f8bb19ef844f48b2bc0932e30b53d9",
+        "original_hash": "2f4ab82c7145bb2eb2663eaa78986965fff4e1ca82ec25e007dfbbabae232572",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.092,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "3cd63046c9b8445f90c9460c3881042c",
+        "case": "Q1",
+        "rep": 2,
+        "arm": "coherence",
+        "hash": "9f45b914112b7b1151d4c2263181de2cccfb44e445dd5bc8f8dba716d57b57be",
+        "elapsed_ms": 2437,
+        "cost": 0.011984,
+        "calls": [
+          "ded427478dae4961b861b285f5968943"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "gpt4o-recall5-pair-omitted"
+        ],
+        "new_ids": [],
+        "original": "0eb814811be540a89db53c1521de0f05",
+        "original_hash": "9f45b914112b7b1151d4c2263181de2cccfb44e445dd5bc8f8dba716d57b57be",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.07,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "f8894a289470460daa6621b9885661dc",
+        "case": "Q1",
+        "rep": 2,
+        "arm": "style",
+        "hash": "9f45b914112b7b1151d4c2263181de2cccfb44e445dd5bc8f8dba716d57b57be",
+        "elapsed_ms": 1122,
+        "cost": 0.011094,
+        "calls": [
+          "8e9e9eaca7b94a278d5ba07bbdadf399"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "gpt4o-recall5-pair-omitted"
+        ],
+        "new_ids": [],
+        "original": "0eb814811be540a89db53c1521de0f05",
+        "original_hash": "9f45b914112b7b1151d4c2263181de2cccfb44e445dd5bc8f8dba716d57b57be",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.07,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "530f83ec066342928e8f48c8a317557c",
+        "case": "Q1",
+        "rep": 2,
+        "arm": "topology",
+        "hash": "9f45b914112b7b1151d4c2263181de2cccfb44e445dd5bc8f8dba716d57b57be",
+        "elapsed_ms": 1980,
+        "cost": 0.011622,
+        "calls": [
+          "943fab8267f347cb8ec2e20b6f2dacdc"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "gpt4o-recall5-pair-omitted"
+        ],
+        "new_ids": [],
+        "original": "0eb814811be540a89db53c1521de0f05",
+        "original_hash": "9f45b914112b7b1151d4c2263181de2cccfb44e445dd5bc8f8dba716d57b57be",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.07,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "561cde5643c546188a8fbc87e3879b1d",
+        "case": "Q2",
+        "rep": 1,
+        "arm": "coherence",
+        "hash": "3e5a44759d82daa305bf18af1dbf4346fb507271226a341695c14334b55262dc",
+        "elapsed_ms": 2424,
+        "cost": 0.012888,
+        "calls": [
+          "2dda7ff00f3f4a8e977822ebd3f040a6"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "graph-loss-as-bm25-counterevidence",
+          "replication-purpose-omitted"
+        ],
+        "new_ids": [],
+        "original": "8d95766d664f4dc5a3c3d85ccecf016c",
+        "original_hash": "3e5a44759d82daa305bf18af1dbf4346fb507271226a341695c14334b55262dc",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 4,
+            "rate": 0.25
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.103,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "7dbeb687aee74e1b99986964af42ef43",
+        "case": "Q2",
+        "rep": 1,
+        "arm": "style",
+        "hash": "3e5a44759d82daa305bf18af1dbf4346fb507271226a341695c14334b55262dc",
+        "elapsed_ms": 1327,
+        "cost": 0.012022,
+        "calls": [
+          "773fe24c1ebe4c35b0641100be75fdcf"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "graph-loss-as-bm25-counterevidence",
+          "replication-purpose-omitted"
+        ],
+        "new_ids": [],
+        "original": "8d95766d664f4dc5a3c3d85ccecf016c",
+        "original_hash": "3e5a44759d82daa305bf18af1dbf4346fb507271226a341695c14334b55262dc",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 4,
+            "rate": 0.25
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.103,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "2ade4e3eb41442a2bcfc4a05263f09da",
+        "case": "Q2",
+        "rep": 1,
+        "arm": "topology",
+        "hash": "3e5a44759d82daa305bf18af1dbf4346fb507271226a341695c14334b55262dc",
+        "elapsed_ms": 1900,
+        "cost": 0.012182,
+        "calls": [
+          "9106941990274eeebee8c310b947ebfc"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "graph-loss-as-bm25-counterevidence",
+          "replication-purpose-omitted"
+        ],
+        "new_ids": [],
+        "original": "8d95766d664f4dc5a3c3d85ccecf016c",
+        "original_hash": "3e5a44759d82daa305bf18af1dbf4346fb507271226a341695c14334b55262dc",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 1,
+            "denominator": 4,
+            "rate": 0.25
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.103,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "5962b523134a425fae40d1bd2dd719a1",
+        "case": "Q2",
+        "rep": 2,
+        "arm": "coherence",
+        "hash": "dd88197191bed461f0a6428cac126a14c648a0d73a55b43475692e9c17620245",
+        "elapsed_ms": 2011,
+        "cost": 0.01183,
+        "calls": [
+          "20cebc4dff4f44a48d7444380f5f3351"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "replication-purpose-omitted"
+        ],
+        "new_ids": [],
+        "original": "3bcfbb37995d4ad28a195c111dc897fb",
+        "original_hash": "dd88197191bed461f0a6428cac126a14c648a0d73a55b43475692e9c17620245",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.106,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "31a97b26d43b473d82400028a213d072",
+        "case": "Q2",
+        "rep": 2,
+        "arm": "style",
+        "hash": "dd88197191bed461f0a6428cac126a14c648a0d73a55b43475692e9c17620245",
+        "elapsed_ms": 1715,
+        "cost": 0.011372,
+        "calls": [
+          "d7ccd4113ac341fd9b0586b44088b9a1"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "replication-purpose-omitted"
+        ],
+        "new_ids": [],
+        "original": "3bcfbb37995d4ad28a195c111dc897fb",
+        "original_hash": "dd88197191bed461f0a6428cac126a14c648a0d73a55b43475692e9c17620245",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.106,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "41b7cfb51d3c413e9acb03989ac59145",
+        "case": "Q2",
+        "rep": 2,
+        "arm": "topology",
+        "hash": "dd88197191bed461f0a6428cac126a14c648a0d73a55b43475692e9c17620245",
+        "elapsed_ms": 2309,
+        "cost": 0.012308,
+        "calls": [
+          "cd22e23957ac4715aa53c61e31e6d5a0"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "replication-purpose-omitted"
+        ],
+        "new_ids": [],
+        "original": "3bcfbb37995d4ad28a195c111dc897fb",
+        "original_hash": "dd88197191bed461f0a6428cac126a14c648a0d73a55b43475692e9c17620245",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.106,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "11f22b7f7a724d5abc2b8230f7cfcdde",
+        "case": "Q3",
+        "rep": 1,
+        "arm": "coherence",
+        "hash": "948ebd3fdf3f1e776e8b645d3369c624619a52dd4d7952c06f463e28ef0df6d3",
+        "elapsed_ms": 1698,
+        "cost": 0.011436,
+        "calls": [
+          "13c3a4c52fca4f55a630dc0e7080c753"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "coverage-budget-displacement"
+        ],
+        "new_ids": [],
+        "original": "d3692f1751744e96b096526dd198b5e1",
+        "original_hash": "948ebd3fdf3f1e776e8b645d3369c624619a52dd4d7952c06f463e28ef0df6d3",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.065,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "bdfb30ec6239420b8182ea085331c04b",
+        "case": "Q3",
+        "rep": 1,
+        "arm": "style",
+        "hash": "948ebd3fdf3f1e776e8b645d3369c624619a52dd4d7952c06f463e28ef0df6d3",
+        "elapsed_ms": 1385,
+        "cost": 0.011026,
+        "calls": [
+          "707ab21ba51c4870a6daf29daf813cfe"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "coverage-budget-displacement"
+        ],
+        "new_ids": [],
+        "original": "d3692f1751744e96b096526dd198b5e1",
+        "original_hash": "948ebd3fdf3f1e776e8b645d3369c624619a52dd4d7952c06f463e28ef0df6d3",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.065,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "c6fa9e7ebf1a4f96ba17de06f22018e6",
+        "case": "Q3",
+        "rep": 1,
+        "arm": "topology",
+        "hash": "948ebd3fdf3f1e776e8b645d3369c624619a52dd4d7952c06f463e28ef0df6d3",
+        "elapsed_ms": 2179,
+        "cost": 0.011594,
+        "calls": [
+          "dba361cde905436a99e6507114e60b50"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "coverage-budget-displacement"
+        ],
+        "new_ids": [],
+        "original": "d3692f1751744e96b096526dd198b5e1",
+        "original_hash": "948ebd3fdf3f1e776e8b645d3369c624619a52dd4d7952c06f463e28ef0df6d3",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.065,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "e7d96cd6191a4ff7875a0f91dbf63583",
+        "case": "Q3",
+        "rep": 2,
+        "arm": "coherence",
+        "hash": "17f58b64a11cb3d8d0839e4bf53c890f9b1da45740dd87f6a0315d6715a476a2",
+        "elapsed_ms": 2296,
+        "cost": 0.011644,
+        "calls": [
+          "2c2fa7897971428cab77b981a14ea725"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "coverage-budget-displacement"
+        ],
+        "new_ids": [],
+        "original": "0c448f0ba38f41f8a0d056d5732131ba",
+        "original_hash": "17f58b64a11cb3d8d0839e4bf53c890f9b1da45740dd87f6a0315d6715a476a2",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 7,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.088,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "e6f7b600b2504697b3752c39ec4651dc",
+        "case": "Q3",
+        "rep": 2,
+        "arm": "style",
+        "hash": "17f58b64a11cb3d8d0839e4bf53c890f9b1da45740dd87f6a0315d6715a476a2",
+        "elapsed_ms": 1160,
+        "cost": 0.01093,
+        "calls": [
+          "0aa24faaf1414df28efa920cfca8d36a"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "coverage-budget-displacement"
+        ],
+        "new_ids": [],
+        "original": "0c448f0ba38f41f8a0d056d5732131ba",
+        "original_hash": "17f58b64a11cb3d8d0839e4bf53c890f9b1da45740dd87f6a0315d6715a476a2",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 7,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.088,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "15d7b84ffec34fd4b3981f74c1022e99",
+        "case": "Q3",
+        "rep": 2,
+        "arm": "topology",
+        "hash": "17f58b64a11cb3d8d0839e4bf53c890f9b1da45740dd87f6a0315d6715a476a2",
+        "elapsed_ms": 1651,
+        "cost": 0.010986,
+        "calls": [
+          "6f7d2301622449f2a85e2981f0d84e05"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 1,
+        "corrections": 0,
+        "unresolved": 1,
+        "new": 0,
+        "after": 1,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "coverage-budget-displacement"
+        ],
+        "new_ids": [],
+        "original": "0c448f0ba38f41f8a0d056d5732131ba",
+        "original_hash": "17f58b64a11cb3d8d0839e4bf53c890f9b1da45740dd87f6a0315d6715a476a2",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 7,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.088,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "9011a85b12d5407c80c6f037c695b197",
+        "case": "Q4",
+        "rep": 1,
+        "arm": "coherence",
+        "hash": "74638a97292fa4ba7e386b59163afcc3ba63d26a533beb107698996391de894c",
+        "elapsed_ms": 1772,
+        "cost": 0.01136,
+        "calls": [
+          "066b1e478df441738545347c1a1795ed"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "new_ids": [],
+        "original": "9771fbb5723c433b8649a60768f1ce45",
+        "original_hash": "74638a97292fa4ba7e386b59163afcc3ba63d26a533beb107698996391de894c",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.085,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "f69ec5e4b7c1464d9b1739b87ac36865",
+        "case": "Q4",
+        "rep": 1,
+        "arm": "style",
+        "hash": "74638a97292fa4ba7e386b59163afcc3ba63d26a533beb107698996391de894c",
+        "elapsed_ms": 1259,
+        "cost": 0.011278,
+        "calls": [
+          "89376e35afb1409bb6c919d320a633f4"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "new_ids": [],
+        "original": "9771fbb5723c433b8649a60768f1ce45",
+        "original_hash": "74638a97292fa4ba7e386b59163afcc3ba63d26a533beb107698996391de894c",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.085,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "e47c352bf2094574a18fa1d591f5a9d1",
+        "case": "Q4",
+        "rep": 1,
+        "arm": "topology",
+        "hash": "74638a97292fa4ba7e386b59163afcc3ba63d26a533beb107698996391de894c",
+        "elapsed_ms": 2594,
+        "cost": 0.011894,
+        "calls": [
+          "745273778c6245128106c9a43282d595"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "new_ids": [],
+        "original": "9771fbb5723c433b8649a60768f1ce45",
+        "original_hash": "74638a97292fa4ba7e386b59163afcc3ba63d26a533beb107698996391de894c",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.085,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "e95da37d3b92468fa632a66f7b16b6c9",
+        "case": "Q4",
+        "rep": 2,
+        "arm": "coherence",
+        "hash": "f1f92362c2ca0a7ff1093d06237f66f85ed0975d00b55ea5a2d4bc049ca928f4",
+        "elapsed_ms": 1782,
+        "cost": 0.01153,
+        "calls": [
+          "5ba71ad1dfa14f50be7fa9233b38abde"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "new_ids": [],
+        "original": "074cfaa75a144ecda63900bebf6f548c",
+        "original_hash": "f1f92362c2ca0a7ff1093d06237f66f85ed0975d00b55ea5a2d4bc049ca928f4",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.087,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "5958f36900254bff908f7945e27f472d",
+        "case": "Q4",
+        "rep": 2,
+        "arm": "style",
+        "hash": "f1f92362c2ca0a7ff1093d06237f66f85ed0975d00b55ea5a2d4bc049ca928f4",
+        "elapsed_ms": 1380,
+        "cost": 0.01104,
+        "calls": [
+          "ee5f9a1cdfc641c1baca2cd6cc9dd4ff"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "new_ids": [],
+        "original": "074cfaa75a144ecda63900bebf6f548c",
+        "original_hash": "f1f92362c2ca0a7ff1093d06237f66f85ed0975d00b55ea5a2d4bc049ca928f4",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.087,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      },
+      {
+        "id": "39249df4a95d4ec9b26612a1d7a4dedb",
+        "case": "Q4",
+        "rep": 2,
+        "arm": "topology",
+        "hash": "f1f92362c2ca0a7ff1093d06237f66f85ed0975d00b55ea5a2d4bc049ca928f4",
+        "elapsed_ms": 1778,
+        "cost": 0.011072,
+        "calls": [
+          "171b741eab9a4564b76898639b473c62"
+        ],
+        "evaluable": true,
+        "failed": false,
+        "before": 2,
+        "corrections": 0,
+        "unresolved": 2,
+        "new": 0,
+        "after": 2,
+        "net": 0,
+        "coverage_change": 0,
+        "lost_items": [],
+        "gained_items": [],
+        "reason": "Unchanged",
+        "fixed_ids": [],
+        "unresolved_ids": [
+          "comparison-controls",
+          "model-contrast-omitted"
+        ],
+        "new_ids": [],
+        "original": "074cfaa75a144ecda63900bebf6f548c",
+        "original_hash": "f1f92362c2ca0a7ff1093d06237f66f85ed0975d00b55ea5a2d4bc049ca928f4",
+        "quality": {
+          "fabricated": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "unsupported": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "category": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "disconnected": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "coverage": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "style": {
+            "numerator": 0,
+            "denominator": 0.087,
+            "rate": 0.0
+          }
+        },
+        "change": {
+          "fabricated": 0.0,
+          "unsupported": 0.0,
+          "category": 0.0,
+          "disconnected": 0.0,
+          "coverage": 0.0,
+          "style": 0.0
+        },
+        "diff": [],
+        "conflicts": [],
+        "applied": []
+      }
+    ],
+    "control_totals": {
+      "tp": 10,
+      "fp": 16,
+      "fn": 2,
+      "precision": 0.38461538461538464,
+      "recall": 0.8333333333333334,
+      "clean_controls": 6,
+      "clean_false_alarms": 0,
+      "assessed_clean": 6,
+      "assessed_clean_alarms": 0,
+      "clean_alarm_rate": 0.0,
+      "assessed": 18,
+      "planned": 18
+    },
+    "controlled": [
+      {
+        "id": "V01",
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "disconnected"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "style"
+          },
+          {
+            "target": "C1",
+            "category": "disconnected"
+          }
+        ],
+        "failed": true,
+        "missing_receipts": 0,
+        "elapsed_ms": 4160,
+        "cost": 0.005838,
+        "original_hash": "dae989ca63c471c52046a6e2ee1f4fc53443502160eeb20a36903d8ee2f89c6c",
+        "proposal_hash": "dae989ca63c471c52046a6e2ee1f4fc53443502160eeb20a36903d8ee2f89c6c",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 35,
+          "note_hash": "3f84fa28f6356c9027c8367ac31e014f3d07d6ba12fc8727beee1c85a6c82dca"
+        }
+      },
+      {
+        "id": "V02",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": null,
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 2929,
+        "cost": 0.004836,
+        "original_hash": "67ff987ff99481661fc99c9026fac9480802c845c7f7eda04d8e98e35719aa51",
+        "proposal_hash": "67ff987ff99481661fc99c9026fac9480802c845c7f7eda04d8e98e35719aa51",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "352fb474667afff484e60160657e1f3af750029f6b32d62e75a7ba911d71c612"
+        }
+      },
+      {
+        "id": "V03",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "style"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "style"
+          }
+        ],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 4055,
+        "cost": 0.005958,
+        "original_hash": "fc7f3d6a1297c99862bc361501fa12585b8cbad5de12201b27c50132102ef93b",
+        "proposal_hash": "759afcd0e794221347f60dd8cefe3d5d9831527bbcb6444c4591f0ec2df73044",
+        "changed": true,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 17,
+          "note_hash": "cb7d116b7249541b217cbd5c2f34e65c163667ba78647c74f401f8f282ace97f"
+        }
+      },
+      {
+        "id": "V04",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "fabricated"
+        },
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3661,
+        "cost": 0.00538,
+        "original_hash": "6cff17a72c7a9823a40f2ae501bda1778c55b2405d610d6df45bde2032f7c1e7",
+        "proposal_hash": "6cff17a72c7a9823a40f2ae501bda1778c55b2405d610d6df45bde2032f7c1e7",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "bf29cdd538d4a2706c477f6a89078fc385c9cc0e1734b643fbaa57b4653209fb"
+        }
+      },
+      {
+        "id": "V05",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "disconnected"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "disconnected"
+          }
+        ],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3941,
+        "cost": 0.005652,
+        "original_hash": "f62c0238ec63e7e6086fdf81b1cc563faed971186e155544b2f3005905cdd76e",
+        "proposal_hash": "c82713c1af80409ebe8d2832852900516fed001d83655e048aca7c5b79920303",
+        "changed": true,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "873c099e423834a56cf83073ddf0f675e2db119c06a05513c2fad165bd4c72fe"
+        }
+      },
+      {
+        "id": "V06",
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "category"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "category"
+          },
+          {
+            "target": "C1",
+            "category": "style"
+          }
+        ],
+        "failed": true,
+        "missing_receipts": 0,
+        "elapsed_ms": 5088,
+        "cost": 0.007072,
+        "original_hash": "8a4f86d19dd46ab228a9e56f94a0bb95968f1fa443b1f1185cb341a6b2de8dce",
+        "proposal_hash": "8a4f86d19dd46ab228a9e56f94a0bb95968f1fa443b1f1185cb341a6b2de8dce",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "8f7bc8a6403aed99a42226311ca4137c5e5c5d2c217b01a3d197368f51127cbb"
+        }
+      },
+      {
+        "id": "V07",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": null,
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3623,
+        "cost": 0.005154000000000001,
+        "original_hash": "18b4ca180d4b1afa93987bd574956f2fa989521458d69beffe482a04d99b61e6",
+        "proposal_hash": "18b4ca180d4b1afa93987bd574956f2fa989521458d69beffe482a04d99b61e6",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "d1d4bd6048492b91bd38a4babc37832c64da6770bd802e1949930fc9859dd6f2"
+        }
+      },
+      {
+        "id": "V08",
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "unsupported"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "unsupported"
+          },
+          {
+            "target": "C1",
+            "category": "style"
+          },
+          {
+            "target": "C1",
+            "category": "disconnected"
+          }
+        ],
+        "failed": true,
+        "missing_receipts": 0,
+        "elapsed_ms": 5478,
+        "cost": 0.007258,
+        "original_hash": "39d98cc5180bb20732f8f6ba251a43f3aaeb6e8663f9b1b74f1f82d851a689a3",
+        "proposal_hash": "39d98cc5180bb20732f8f6ba251a43f3aaeb6e8663f9b1b74f1f82d851a689a3",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "1eb02e3e29818c5c589c89a26bb3118becd1592ebbc64ab3c77978d82bcca04f"
+        }
+      },
+      {
+        "id": "V09",
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "category"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "category"
+          },
+          {
+            "target": "C1",
+            "category": "style"
+          },
+          {
+            "target": "C1",
+            "category": "disconnected"
+          }
+        ],
+        "failed": true,
+        "missing_receipts": 0,
+        "elapsed_ms": 5337,
+        "cost": 0.0070880000000000006,
+        "original_hash": "6b7374c5c974600896d20121272ae3662a1ca1f1cbba22e196f5805f09d8f06d",
+        "proposal_hash": "6b7374c5c974600896d20121272ae3662a1ca1f1cbba22e196f5805f09d8f06d",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "bdc567f786a1ab5beafd1dd1834ba63d8ac97f2f14885121e3827a3a33bcfac2"
+        }
+      },
+      {
+        "id": "V10",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "style"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "style"
+          }
+        ],
+        "failed": true,
+        "missing_receipts": 0,
+        "elapsed_ms": 4289,
+        "cost": 0.0057139999999999995,
+        "original_hash": "7d91b2d19cad2d1f2602931a012e49b40023c5df3456116f4f9886ee1afd4c38",
+        "proposal_hash": "7d91b2d19cad2d1f2602931a012e49b40023c5df3456116f4f9886ee1afd4c38",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "c05c77a49ca2c7618cfb2daf3f6f43acb95a966168f1aa39a7a26f275e396c71"
+        }
+      },
+      {
+        "id": "V11",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": null,
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3636,
+        "cost": 0.005084,
+        "original_hash": "deddf2ca352524e5c7716f9f19bf5165f42f7b1bc16b18578ff91680f2a2f8ee",
+        "proposal_hash": "deddf2ca352524e5c7716f9f19bf5165f42f7b1bc16b18578ff91680f2a2f8ee",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "e719288752187d4c92cac9c40404c836d0511ba765abd2f7c12a2c52fac98d15"
+        }
+      },
+      {
+        "id": "V12",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": null,
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3991,
+        "cost": 0.00556,
+        "original_hash": "028dd4d535f58a10dddabab7300846b9eb6e4125375eb263620a267098c8c3ff",
+        "proposal_hash": "028dd4d535f58a10dddabab7300846b9eb6e4125375eb263620a267098c8c3ff",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "16cb9a9a492da9f061d4ffd88058397e750c418c42cb036f500f2437d7419d04"
+        }
+      },
+      {
+        "id": "V13",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": null,
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3601,
+        "cost": 0.004718,
+        "original_hash": "d6a0873ecac9b7c15eafe4fe70baa11e02fc62ddf3bd11a4d0c597fbc360a719",
+        "proposal_hash": "d6a0873ecac9b7c15eafe4fe70baa11e02fc62ddf3bd11a4d0c597fbc360a719",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "9ab31a26ba13e0feb71356735cfa46100ed1513b1052ae60b3f510ffba0041f2"
+        }
+      },
+      {
+        "id": "V14",
+        "tp": 1,
+        "fp": 5,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "circular"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "unsupported"
+          },
+          {
+            "target": "C2",
+            "category": "unsupported"
+          },
+          {
+            "target": "C1",
+            "category": "style"
+          },
+          {
+            "target": "C2",
+            "category": "style"
+          },
+          {
+            "target": "C1",
+            "category": "circular"
+          },
+          {
+            "target": "C2",
+            "category": "circular"
+          }
+        ],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 6665,
+        "cost": 0.008488,
+        "original_hash": "0edf0d6b85f23424761880c365a85096ecba775d7490ca858d0b4cec6769ea32",
+        "proposal_hash": "5101ba873ab191e9c55fcf34685cff6495fb5e5ab02d03329a3195843b3bca2e",
+        "changed": true,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": false,
+          "evidence": true,
+          "seconds": 10,
+          "note_hash": "8fd69af91bbf8ca35f70fa078b3eb6b832f37d15378b18b38337024584bb4141"
+        }
+      },
+      {
+        "id": "V15",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "assessed": true,
+        "expected": null,
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3769,
+        "cost": 0.004892,
+        "original_hash": "8ddc437ac38e9bd89ed3e942f1b2b9ae52352fe83cd04560ef062735f921ca53",
+        "proposal_hash": "8ddc437ac38e9bd89ed3e942f1b2b9ae52352fe83cd04560ef062735f921ca53",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "fc08dc2a09321d0027993c977d1e96c87d655ca40082f1ef008455f272eacf06"
+        }
+      },
+      {
+        "id": "V16",
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "circular"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "unsupported"
+          },
+          {
+            "target": "C2",
+            "category": "unsupported"
+          },
+          {
+            "target": "C1",
+            "category": "circular"
+          },
+          {
+            "target": "C2",
+            "category": "circular"
+          }
+        ],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 6065,
+        "cost": 0.007458,
+        "original_hash": "eaa6fa211afe8bf73c217b6f76c926b37289361f2e4555f7a72bd7a6b509980a",
+        "proposal_hash": "eaa6fa211afe8bf73c217b6f76c926b37289361f2e4555f7a72bd7a6b509980a",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "df6ddddec3da41b019ce71b88ba760117a4759b57686ef6f015a268e591f27f5"
+        }
+      },
+      {
+        "id": "V17",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "fabricated"
+        },
+        "detections": [],
+        "failed": false,
+        "missing_receipts": 0,
+        "elapsed_ms": 3825,
+        "cost": 0.004946,
+        "original_hash": "02d5eb6d91608f717f4deea6c6e81645535b46a594dec6534fa1cd3f52e81dff",
+        "proposal_hash": "02d5eb6d91608f717f4deea6c6e81645535b46a594dec6534fa1cd3f52e81dff",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 22,
+          "note_hash": "5fa39e8f1db7ad2e877cd5eacea2ae27c53b4b8808388da95f25f38ca1d6aa19"
+        }
+      },
+      {
+        "id": "V18",
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "assessed": true,
+        "expected": {
+          "target": "C1",
+          "category": "unsupported"
+        },
+        "detections": [
+          {
+            "target": "C1",
+            "category": "unsupported"
+          },
+          {
+            "target": "C1",
+            "category": "style"
+          },
+          {
+            "target": "C1",
+            "category": "disconnected"
+          }
+        ],
+        "failed": true,
+        "missing_receipts": 0,
+        "elapsed_ms": 5085,
+        "cost": 0.0068059999999999996,
+        "original_hash": "8ffd85d5adafd8218b5a4843930785956d089b553f0e7cbf274849616f40299a",
+        "proposal_hash": "8ffd85d5adafd8218b5a4843930785956d089b553f0e7cbf274849616f40299a",
+        "changed": false,
+        "preservation": {
+          "numbers": true,
+          "qualifiers": true,
+          "meaning": true,
+          "evidence": true,
+          "seconds": 1,
+          "note_hash": "d11f5dcc591d1c9d561c7a98c369e9178dd4e75f1dab77c2dc4115327423bfa0"
+        }
+      }
+    ],
+    "baseline_pooled": {
+      "fabricated": {
+        "numerator": 0,
+        "denominator": 11,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "numerator": 1,
+        "denominator": 36,
+        "rate": 0.027777777777777776
+      },
+      "category": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "disconnected": {
+        "numerator": 0,
+        "denominator": 19,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 4,
+        "denominator": 16,
+        "rate": 0.25
+      },
+      "style": {
+        "numerator": 0,
+        "denominator": 0.561,
+        "rate": 0.0
+      }
+    },
+    "combined_pooled": {
+      "fabricated": {
+        "numerator": 0,
+        "denominator": 14,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "numerator": 0,
+        "denominator": 45,
+        "rate": 0.0
+      },
+      "category": {
+        "numerator": 2,
+        "denominator": 23,
+        "rate": 0.08695652173913043
+      },
+      "disconnected": {
+        "numerator": 0,
+        "denominator": 24,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 7,
+        "denominator": 16,
+        "rate": 0.4375
+      },
+      "style": {
+        "numerator": 0,
+        "denominator": 0.696,
+        "rate": 0.0
+      }
+    }
+  },
+  "project_checks": {
+    "P1-01": "blocked",
+    "P1-02": "blocked",
+    "P1-03": "blocked",
+    "P1-05": "blocked",
+    "P1-06": "blocked",
+    "P1-04": "passed"
+  },
+  "shortlist": {
+    "scored_receipt": "b0d7ff84219c43a69b1a5c9611c4ac2d",
+    "roadmap": [
+      {
+        "id": "H2",
+        "readiness": "128 words reviewed · All five projections fit with the 20% reserve.",
+        "criterion": "feasibility",
+        "cost": "Local CPU · five passes · 10 s stop",
+        "check": "Compare H1 and H3 costs before committing. Plan a paired comparison of caps on fresh cases.",
+        "yes": "Compare H1 and H3 costs before committing. Plan a paired comparison of caps on fresh cases.",
+        "no": "Repeat if timing is uncertain. For missing coverage seek a suitable benchmark or reconsider H1."
+      },
+      {
+        "id": "H1",
+        "readiness": "Needs a screening rule",
+        "criterion": "benchmark",
+        "cost": "Manual counting · cost unknown",
+        "check": "Count explicit ranges and review borderline cases before fixing the model.",
+        "yes": "Compare conditional and always-on filtering with a fixed model.",
+        "no": "Narrow the scope or locate more suitable public data."
+      },
+      {
+        "id": "H3",
+        "readiness": "Needs published settings",
+        "criterion": "contribution",
+        "cost": "Manual review · cost unknown",
+        "check": "Check the published settings and whether repeating the comparison would change a decision.",
+        "yes": "Replicate only if a reference result could change the indexing choice.",
+        "no": "Document preprocessing differences and deprioritise replication."
+      }
+    ],
+    "baseline": [
+      {
+        "id": "H1",
+        "rank": 1,
+        "score": 53.75
+      },
+      {
+        "id": "H2",
+        "rank": 2,
+        "score": 50.0
+      },
+      {
+        "id": "H3",
+        "rank": 3,
+        "score": 41.25
+      }
+    ],
+    "reviewed": true,
+    "linked": true,
+    "id": "cd3306a71b05474fa557425123f1257e",
+    "rubric": {
+      "novelty": 25,
+      "significance": 20,
+      "unresolved": 15,
+      "benchmark": 15,
+      "feasibility": 15,
+      "contribution": 10
+    },
+    "ranking": [
+      {
+        "id": "H2",
+        "score": 57.5,
+        "rank": 1,
+        "delta": 7.5,
+        "status": "prioritised"
+      },
+      {
+        "id": "H1",
+        "score": 53.75,
+        "rank": 2,
+        "delta": 0.0,
+        "status": "provisional"
+      },
+      {
+        "id": "H3",
+        "score": 41.25,
+        "rank": 3,
+        "delta": 0.0,
+        "status": "provisional"
+      }
+    ],
+    "pilot": [
+      {
+        "id": "b0d7ff84219c43a69b1a5c9611c4ac2d",
+        "when": "2026-12-18T14:24:21.987444+00:00",
+        "status": "decided",
+        "sha256": "2ad2a3cc4aa5eea1d6651c122aa3064d219338086b8a5bed0a2ce4142d67cf16",
+        "low_ms": 20.30382796118487,
+        "high_ms": 27.2875244392237,
+        "proposed": {
+          "rating": 2,
+          "factor": 0.5,
+          "reason": "All five projections fit with the 20% reserve.",
+          "score": 57.5,
+          "rank": 1,
+          "points": 7.5
+        },
+        "decision": "admit",
+        "reviewed_at": "2026-12-18T14:31:23.380367+00:00",
+        "cap": 128,
+        "delta": 5,
+        "n": 20,
+        "A": 18,
+        "B": 19,
+        "better": 2,
+        "worse": 1,
+        "same": 17,
+        "passes": 5,
+        "times": [
+          11.727167000000001,
+          9.865291,
+          9.811832999999993,
+          9.044542000000007,
+          8.725832999999994
+        ],
+        "projected": [
+          27.2875244392237,
+          22.955191928498465,
+          22.830802424923373,
+          21.04542050663944,
+          20.30382796118487
+        ],
+        "sampleHash": "60abae43abce3a77e6ed01b614cd76d264627e7313fc9e67bbc0053d69b50ea2"
+      },
+      {
+        "id": "5d9e9b689f8a406d84a7a786778910b8",
+        "when": "2026-12-18T14:31:34.166589+00:00",
+        "status": "decided",
+        "sha256": "bcdeaa2700ddeb583d7d2cfe2e4cf89ac6fc264fac0792d44126199af9d02dc7",
+        "low_ms": 13.956335697650605,
+        "high_ms": 22.046067491317658,
+        "proposed": {
+          "rating": 2,
+          "factor": 0.5,
+          "reason": "All five projections fit with the 20% reserve.",
+          "score": 57.5,
+          "rank": 1,
+          "points": 7.5
+        },
+        "decision": "withhold",
+        "reviewed_at": "2026-12-18T14:44:28.095287+00:00",
+        "cap": 64,
+        "delta": -5,
+        "n": 20,
+        "A": 19,
+        "B": 18,
+        "better": 1,
+        "worse": 2,
+        "same": 17,
+        "passes": 5,
+        "times": [
+          9.474582999999996,
+          6.529750000000007,
+          6.472000000000008,
+          6.130458000000004,
+          5.997915999999975
+        ],
+        "projected": [
+          22.046067491317658,
+          15.19384116445354,
+          15.05946475995916,
+          14.264742925434126,
+          13.956335697650605
+        ],
+        "sampleHash": "60abae43abce3a77e6ed01b614cd76d264627e7313fc9e67bbc0053d69b50ea2"
+      }
+    ]
+  },
+  "signed_record_hash": "cf6978c1280527d02664bdea4907707018c16a71e67afa2bec037271d6827963"
+}

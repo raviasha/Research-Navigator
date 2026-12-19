@@ -1,0 +1,40 @@
+{
+  "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+  "origin": "Redacted preflight observations, different runs",
+  "frontier": {
+    "id": "7be9b46e21f645838646b1dc116e4027",
+    "task": "evidence extraction",
+    "model": null,
+    "requested": "gpt-5.4-2026-03-05",
+    "elapsed_ms": 4003,
+    "provider": "OpenAI",
+    "gateway": "LiteLLM",
+    "status": "failed",
+    "route": "frontier",
+    "at": 1797521332.899922,
+    "tokens": null,
+    "cost": 0,
+    "error": "Model request failed: AuthenticationError (401)"
+  },
+  "specialist": {
+    "status": "blocked",
+    "reason": "Shared provider authentication refused"
+  },
+  "local": {
+    "id": "5a05704836d64b8cab79d1b94507554f",
+    "task": "evidence extraction",
+    "model": "ollama_chat/qwen2.5:1.5b",
+    "requested": "qwen2.5:1.5b",
+    "elapsed_ms": 11118,
+    "provider": "Ollama",
+    "gateway": "LiteLLM",
+    "status": "complete",
+    "route": "local",
+    "at": 1797520643.197715,
+    "tokens": {
+      "input": 55,
+      "output": 9
+    },
+    "cost": 0
+  }
+}

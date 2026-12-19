@@ -1,0 +1,2 @@
+Benchmark style v1. Inspect prose and claim_details.brackets for pasted interface commands, editorial fragments and formulaic contrasts. Preserve citations, numbers, quotations, negation, conditions and caveats.
+Return "pass" with empty findings for clean prose. Otherwise return "flag" with category "style" and severity "warning". For an intrusive label, remove the exact label including its brackets using an empty replacement string.

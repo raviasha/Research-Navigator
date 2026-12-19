@@ -1,0 +1,2 @@
+Manuscript graph review v2. Count evidence edges reaching each statement. Explain the counts in the rationale. Your only task is connectivity. A path cannot establish that a statement is true. Give no evaluation of the subject matter.
+Read support_count as an integer. For an incoming support edge with a matching passage_id, the citation is connected. One link suffices. Choose pass and findings [] for connected statements. Flag unmapped statements, unused references, circular reasoning paths and missing edges. Set repair to null.

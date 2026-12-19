@@ -1,0 +1,104 @@
+[
+  {
+    "check": "P1-01",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-17T15:46:04.318+00:00",
+    "build": "ab7d42f",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "controlled and blocked preflight",
+    "status": "blocked",
+    "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+    "evidence": [
+      "scope.json",
+      "routes.json"
+    ],
+    "blocker": "The controlled solver behaves as expected. Live specialist translation and faculty review are pending."
+  },
+  {
+    "check": "P1-02",
+    "owner": "Product",
+    "reviewer": null,
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-17T15:46:04.318+00:00",
+    "build": "ab7d42f",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "local inference on controlled inputs and PDF component test",
+    "status": "blocked",
+    "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+    "evidence": [
+      "retrieval.json",
+      "../../ops/offline.md"
+    ],
+    "blocker": "Draft citation, abstention and exclusion observed offline. Cross-claim links were suspect. Awaiting the reviewed public workflow."
+  },
+  {
+    "check": "P1-03",
+    "owner": "Product",
+    "reviewer": null,
+    "reviewer_role": "Assurance lead",
+    "at": "2026-12-17T15:46:04.318+00:00",
+    "build": "ab7d42f",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "live Crossref and isolated controlled rehearsal",
+    "status": "blocked",
+    "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+    "evidence": [
+      "registry.json",
+      "../../ops/offline.md"
+    ],
+    "blocker": "Both public comparisons worked. Independent full-interval zero-egress verification and reviewer confirmation remain open."
+  },
+  {
+    "check": "P1-04",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Faculty reviewer",
+    "at": "2026-12-17T15:46:04.318+00:00",
+    "build": "ab7d42f",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "live inference on marked copy",
+    "status": "failed",
+    "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+    "evidence": [
+      "judges.json",
+      "../../tests/live/test_auditors.py"
+    ],
+    "blocker": "One malformed attempt and errors in the three-call retry. The style judge missed a pasted label and coherence misread the source. Live recheck after human correction remains open."
+  },
+  {
+    "check": "P1-05",
+    "owner": "Execution",
+    "reviewer": null,
+    "reviewer_role": "Canvas lead",
+    "at": "2026-12-17T15:46:04.318+00:00",
+    "build": "ab7d42f",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "live preflight",
+    "status": "blocked",
+    "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+    "evidence": [
+      "routes.json",
+      "../../ops/offline.md"
+    ],
+    "blocker": "OpenAI authentication returned HTTP 401. Local inference succeeded. The two hosted routes and a live reassignment remain unverified."
+  },
+  {
+    "check": "P1-06",
+    "owner": "Assurance",
+    "reviewer": null,
+    "reviewer_role": "Two independent reviewers",
+    "at": "2026-12-17T15:46:04.318+00:00",
+    "build": "ab7d42f",
+    "workflow_hash": "ab753bb6947c8c9d0b8b55a2470c32165fcfb442e81dbf2bc2cb83aefe605c03",
+    "origin": "blocked preflight and controlled arithmetic",
+    "status": "blocked",
+    "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+    "evidence": [
+      "comparison.json",
+      "../../ops/reproduce-benchmark.md"
+    ],
+    "blocker": "No live held-out batch or independent ratings. Hosted access, approved inputs and independent human adjudication remain pending."
+  }
+]

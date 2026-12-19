@@ -1,0 +1,41 @@
+# Verify research
+
+[Choose a task](http://127.0.0.1:8765/#start) · [Verify a section](http://127.0.0.1:8765/#verify) · [Reproduce Figure 6](http://127.0.0.1:8765/#reproduce) · [Create research](discovery.md)
+
+Use this guide to check what an existing report actually establishes. Work in a new unsigned project. Keep confidential material in a private project and enable [offline processing](../ops/offline.md). A complete audit can still contain errors. The researcher's judgement and the original sources matter.
+
+## Check an existing section
+
+1. Open **Verify → Review a section**. Paste an excerpt or choose a UTF-8 text or Markdown file. The initial scope is one section of up to 12,000 characters and 80 statements per project. Keep reference markers in place and confirm that you may use the material. Select **Review section**. This preserves the original and uses local rules only.
+2. Inspect how the app split the text. Abbreviations, equations, multiple citations and unusual reference styles can confuse it. Unmapped claims stay visible. A repository address in the text remains a lead. The app never fetches or executes it automatically.
+3. For AI review choose **Live** before approving sources. Open the source library in **Workflow**, save the research question and add the original cited papers separately. In an offline project select local model routes. Check the documents and resolve identity before using their evidence. Sam reviews Gate A. The manuscript cannot serve as its own source.
+4. Return to **Verify**. Select a statement and find passages. Sam links a passage, records its relationship to the claim and explains the decision. Inspect the locator and surrounding text. Each statement accepts one link. If the text combines findings from different papers, split it before evaluating them. A verified publication identity or connected graph alone says nothing about the correctness of an interpretation.
+5. For short sections with a real Gate A link, Sam can request the three local AI reviews. Each call uses the same frozen text and evidence, with separate instructions. The bundled setup uses a shared Qwen model through LiteLLM. The local request has a 12,000-byte structured evidence limit, which includes passage text and graph data. A failure remains incomplete. Inspect any conflict between rules, the model and the source.
+6. Retain the original, explain corrections and recheck. Changing the section invalidates links and previous AI reviews. The report identifies the current version, unresolved claims, links, findings, experiments, limitations and reviewer notes. In public projects a redacted summary can be saved. Private reports stay on screen. A standalone review cannot sign a recommendation or close an assurance check.
+
+**Controlled exercise.** Use a permitted source reporting session Recall@5. Draft a test sentence that incorrectly describes this measure as final answer accuracy. Keep a genuine numeric reference. Check that the application challenges the measure and preserves the reference. Compare the corrected wording to the paper. Use a separate project from the signed AI-memory record.
+
+## Test a claim independently
+
+Choose **Test a claim independently** and confirm the exact statement. In Discovery the same two options are available for each open hypothesis. Select a method only if the outcome, data, unit and comparison fit. An unsupported design should be left untested. Record why the study cannot run, including missing data, access, software or compute.
+
+| Method | CSV input and design | Limits |
+| --- | --- | --- |
+| Paired outcomes | One row per independent unit with columns `unit,baseline,variant`. Supply observations measured on the same scale under both conditions. Set the preferred direction and a neutral margin in outcome units. | Up to 2,000 rows. This analyses supplied observations. It does not run a model that produced them. |
+| Classification | Use `unit,label` followed by one to eight numeric features. Use stratified folds, with the smaller of five or the least frequent class count. Assign units within class by a stable hash of their IDs. For each held-out row, compare its nearest Euclidean neighbour with the most common training class. | Up to 300 rows, 2–20 classes and at least two usable examples of each. Match feature scales first. Avoid duplicate vectors, class labels in inputs, correlated units and preprocessing fitted to held-out labels. |
+
+The app requires a named sample version, unique unit IDs and a minimum of at least three usable rows. Blank pairs are excluded and counted. The file limit is 500,000 bytes. Computation runs locally with a five-second acceptance limit. The app retains the configuration, digest, counts and aggregate measurements. The original CSV stays with the researcher. Keep synthetic examples out of real comparisons.
+
+A win exceeds the neutral margin in the desired direction. Losses exceed it in the opposite direction. Remaining units tie. The descriptive promise score is 100 times the proportion of wins plus half the proportion of ties. Inspect the mean change separately, because direction alone can conceal a large adverse change. Small or dependent samples can mislead. Neither a sample check nor a pilot can establish a causal effect.
+
+**Sam authorises each run separately.** Review the receipt before admitting or withholding it. A failed attempt supplies no effect estimate. An admitted sample shortfall puts the comparison on hold. Withholding preserves previous evidence. A repeated configuration needs a replication reason. The latest admitted measurement for a method replaces previous credit. Old attempts remain in history.
+
+## Check a published result
+
+Open **Verify → Reproduce a publication** for the [pinned Figure 6 experiment](reproduction.md). Compare the charts and statistic table with the printed values. The second method independently measures spatial differences. It uses a fixed grid and a descriptive cutoff. Its result is independent of the reproduction verdict. The independent receipt preserves the parent publication question. Its method and decision describe spatial separation only. Both run without a hosted service or arbitrary repository execution.
+
+After reviewing and admitting the published statistics, Sam may attach the receipt to an applicable statement in the same project if the manuscript cites the exact DOI or repository. Confirm the statement and record the limits. The demonstration project has both decisions on file. A clean installation can inspect the [saved measurements](verification/figure6.json) without running anything. Repeating a check requires fresh authorisation.
+
+## What the demo proves
+
+The two [recorded checks](reproduction.md#observed-results) use real public data. The [Discovery example](discovery.md) uses fictional studies to illustrate reranking. The local reviewer control exercises a deliberately flawed sentence. These three exercises answer different questions and supply no new evidence for the original Phase 1 release checks.

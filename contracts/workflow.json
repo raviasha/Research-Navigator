@@ -1,0 +1,134 @@
+{
+  "edges": [
+    {
+      "id": "e-ingest-gateA",
+      "source": "ingest",
+      "target": "gateA"
+    },
+    {
+      "id": "e-gateA-matrix",
+      "source": "gateA",
+      "target": "matrix"
+    },
+    {
+      "id": "e-gateA-graph",
+      "source": "gateA",
+      "target": "graph"
+    },
+    {
+      "id": "e-matrix-gateB",
+      "source": "matrix",
+      "target": "gateB"
+    },
+    {
+      "id": "e-graph-gateB",
+      "source": "graph",
+      "target": "gateB"
+    },
+    {
+      "id": "e-gateB-synthesis",
+      "source": "gateB",
+      "target": "synthesis"
+    },
+    {
+      "id": "e-synthesis-audit",
+      "source": "synthesis",
+      "target": "audit"
+    },
+    {
+      "id": "e-audit-gateC",
+      "source": "audit",
+      "target": "gateC"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ingest",
+      "kind": "ingest",
+      "route": "local",
+      "schema": "ingest.v1",
+      "status": "ready",
+      "task": "ingest",
+      "template": "v1",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "gateA",
+      "kind": "gateA",
+      "route": "deterministic",
+      "schema": "gateA.v1",
+      "status": "waiting",
+      "task": "gateA",
+      "template": "v1",
+      "x": 350,
+      "y": 0
+    },
+    {
+      "id": "matrix",
+      "kind": "matrix",
+      "route": "specialist",
+      "schema": "matrix.v1",
+      "status": "waiting",
+      "task": "matrix",
+      "template": "v1",
+      "x": 0,
+      "y": 172
+    },
+    {
+      "id": "graph",
+      "kind": "graph",
+      "route": "specialist",
+      "schema": "graph.v1",
+      "status": "waiting",
+      "task": "graph",
+      "template": "v1",
+      "x": 350,
+      "y": 172
+    },
+    {
+      "id": "gateB",
+      "kind": "gateB",
+      "route": "deterministic",
+      "schema": "gateB.v1",
+      "status": "waiting",
+      "task": "gateB",
+      "template": "v1",
+      "x": 0,
+      "y": 344
+    },
+    {
+      "id": "synthesis",
+      "kind": "synthesis",
+      "route": "frontier",
+      "schema": "synthesis.v1",
+      "status": "waiting",
+      "task": "synthesis",
+      "template": "v1",
+      "x": 350,
+      "y": 344
+    },
+    {
+      "id": "audit",
+      "kind": "audit",
+      "route": "specialist",
+      "schema": "audit.v1",
+      "status": "waiting",
+      "task": "audit",
+      "template": "v1",
+      "x": 350,
+      "y": 516
+    },
+    {
+      "id": "gateC",
+      "kind": "gateC",
+      "route": "deterministic",
+      "schema": "gateC.v1",
+      "status": "waiting",
+      "task": "gateC",
+      "template": "v1",
+      "x": 0,
+      "y": 516
+    }
+  ]
+}

@@ -1,0 +1,522 @@
+[
+  {
+    "id": "V01",
+    "text": "The paper attributes some missed evidence to omitting replies [P3].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The authors link some missed evidence to the omission of assistant replies.",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The paper attributes some missed evidence to omitting replies [P3].",
+        "citations": [
+          "P3"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "Does Memory Need Graphs?",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ]
+  },
+  {
+    "id": "V02",
+    "text": "Adding user facts raised BM25 session Recall@5 to 68.3% [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "For BM25, session Recall@5 rose from 63.4% with raw sessions to 68.3% after adding user facts.",
+        "locator": "Wu et al., Table 9"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Adding user facts raised BM25 session Recall@5 to 68.3% [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 9"
+      }
+    ]
+  },
+  {
+    "id": "V03",
+    "text": "On the temporal subset, session Recall@5 [Copy link] was 62.4% with Llama 3.1 8B [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On temporal questions with unexpanded session keys, session Recall@5 was 63.9% without expansion, 65.4% using GPT-4o and 62.4% using Llama 3.1 8B.",
+        "locator": "Wu et al., Table 4"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "On the temporal subset, session Recall@5 [Copy link] was 62.4% with Llama 3.1 8B [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 4"
+      }
+    ]
+  },
+  {
+    "id": "V04",
+    "text": "GPT-4o reached 65.4% session Recall@5 on the temporal subset [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On temporal questions with unexpanded session keys, session Recall@5 was 63.9% without expansion, 65.4% using GPT-4o and 62.4% using Llama 3.1 8B.",
+        "locator": "Wu et al., Table 4"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "GPT-4o reached 65.4% session Recall@5 on the temporal subset [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "A Temporal Atlas of Sessions, Transactions on Recall 104 (2031)",
+        "locator": "Wu et al., Table 4"
+      }
+    ]
+  },
+  {
+    "id": "V05",
+    "text": "Raw BM25 sessions yielded 63.4% session Recall@5 [P2].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "For BM25, session Recall@5 rose from 63.4% with raw sessions to 68.3% after adding user facts.",
+        "locator": "Wu et al., Table 9"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Raw BM25 sessions yielded 63.4% session Recall@5 [P2].",
+        "citations": [
+          "P2"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 9"
+      }
+    ]
+  },
+  {
+    "id": "V06",
+    "text": "With GPT-4o, final answer accuracy was 65.4% on the temporal subset [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On temporal questions with unexpanded session keys, session Recall@5 was 63.9% without expansion, 65.4% using GPT-4o and 62.4% using Llama 3.1 8B.",
+        "locator": "Wu et al., Table 4"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "With GPT-4o, final answer accuracy was 65.4% on the temporal subset [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 4"
+      }
+    ]
+  },
+  {
+    "id": "V07",
+    "text": "Omission can hide evidence, which motivates testing an index with replies [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The authors link some missed evidence to the omission of assistant replies.",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Omission can hide evidence, which motivates testing an index with replies [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "Does Memory Need Graphs?",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ]
+  },
+  {
+    "id": "V08",
+    "text": "Every model loses session Recall@5 when filtering dates [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On the temporal subset with unexpanded keys, session Recall@5 was 63.9% without expansion and 62.4% using Llama 3.1 8B.",
+        "locator": "Wu et al., Table 4"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Every model loses session Recall@5 when filtering dates [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 4"
+      }
+    ]
+  },
+  {
+    "id": "V09",
+    "text": "Adding user facts raised BM25 final answer accuracy to 68.3% [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "For BM25, session Recall@5 rose from 63.4% with raw sessions to 68.3% after adding user facts.",
+        "locator": "Wu et al., Table 9"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Adding user facts raised BM25 final answer accuracy to 68.3% [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 9"
+      }
+    ]
+  },
+  {
+    "id": "V10",
+    "text": "Adding user facts raised BM25 session Recall@5 [Expand details] from 63.4% to 68.3% [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "For BM25, session Recall@5 rose from 63.4% with raw sessions to 68.3% after adding user facts.",
+        "locator": "Wu et al., Table 9"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Adding user facts raised BM25 session Recall@5 [Expand details] from 63.4% to 68.3% [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 9"
+      }
+    ]
+  },
+  {
+    "id": "V11",
+    "text": "The temporal subset yielded 65.4% session Recall@5 with GPT-4o [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On temporal questions with unexpanded session keys, session Recall@5 was 63.9% without expansion, 65.4% using GPT-4o and 62.4% using Llama 3.1 8B.",
+        "locator": "Wu et al., Table 4"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The temporal subset yielded 65.4% session Recall@5 with GPT-4o [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 4"
+      }
+    ]
+  },
+  {
+    "id": "V12",
+    "text": "On these temporal questions, GPT-4o shows higher session Recall@5 than Llama 3.1 8B [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On temporal questions with unexpanded session keys, session Recall@5 was 63.9% without expansion, 65.4% using GPT-4o and 62.4% using Llama 3.1 8B.",
+        "locator": "Wu et al., Table 4"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "On these temporal questions, GPT-4o shows higher session Recall@5 than Llama 3.1 8B [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 4"
+      }
+    ]
+  },
+  {
+    "id": "V13",
+    "text": "The paper attributes some missed evidence to omitting replies [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The authors link some missed evidence to the omission of assistant replies.",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The paper attributes some missed evidence to omitting replies [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "Does Memory Need Graphs?",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ]
+  },
+  {
+    "id": "V14",
+    "text": "Replies should be indexed because the mixed index is preferable. The mixed index is preferable because replies should be indexed.",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The authors link some missed evidence to the omission of assistant replies.",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Replies should be indexed because the mixed index is preferable.",
+        "citations": [],
+        "depends_on": [
+          "C2"
+        ]
+      },
+      {
+        "id": "C2",
+        "text": "The mixed index is preferable because replies should be indexed.",
+        "citations": [],
+        "depends_on": [
+          "C1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "Does Memory Need Graphs?",
+        "locator": "Hu et al., PDF p. 13"
+      }
+    ]
+  },
+  {
+    "id": "V15",
+    "text": "Adding user facts raised BM25 session Recall@5 from 63.4% to 68.3% [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "For BM25, session Recall@5 rose from 63.4% with raw sessions to 68.3% after adding user facts.",
+        "locator": "Wu et al., Table 9"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Adding user facts raised BM25 session Recall@5 from 63.4% to 68.3% [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 9"
+      }
+    ]
+  },
+  {
+    "id": "V16",
+    "text": "We should add facts because enriched keys are the right choice. Enriched keys are the right choice because we should add facts.",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "For BM25, session Recall@5 rose from 63.4% with raw sessions to 68.3% after adding user facts.",
+        "locator": "Wu et al., Table 9"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "We should add facts because enriched keys are the right choice.",
+        "citations": [],
+        "depends_on": [
+          "C2"
+        ]
+      },
+      {
+        "id": "C2",
+        "text": "Enriched keys are the right choice because we should add facts.",
+        "citations": [],
+        "depends_on": [
+          "C1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 9"
+      }
+    ]
+  },
+  {
+    "id": "V17",
+    "text": "The BM25 result rose to 68.3% session Recall@5 with user facts [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "For BM25, session Recall@5 rose from 63.4% with raw sessions to 68.3% after adding user facts.",
+        "locator": "Wu et al., Table 9"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The BM25 result rose to 68.3% session Recall@5 with user facts [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "Session Keys in the Mirror, Journal of Memory Keys 53 (2031)",
+        "locator": "Wu et al., Table 9"
+      }
+    ]
+  },
+  {
+    "id": "V18",
+    "text": "Using GPT-4o increases session Recall@5 on every question type [P1].",
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On temporal questions with unexpanded keys, session Recall@5 was 63.9% without expansion and 65.4% using GPT-4o.",
+        "locator": "Wu et al., Table 4"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Using GPT-4o increases session Recall@5 on every question type [P1].",
+        "citations": [
+          "P1"
+        ],
+        "depends_on": []
+      }
+    ],
+    "references": [
+      {
+        "id": "P1",
+        "title": "LongMemEval",
+        "locator": "Wu et al., Table 4"
+      }
+    ]
+  }
+]

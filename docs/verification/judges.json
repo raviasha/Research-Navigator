@@ -1,0 +1,38 @@
+{
+  "run_id": "51c0351ed8d4402885a820dcfb83c05d",
+  "origin": "Local live calls on a marked copy. No private content or raw prompts.",
+  "first_complete": false,
+  "retry_complete": true,
+  "retry_verdicts": [
+    {
+      "auditor": "coherence",
+      "candidate_hash": "38017fd57e24bca24840f8954c83ebf1a535b252a0db297c13db148be35129e6",
+      "evidence_hash": "5432e9bd6201dab6093cae657e798299cd241295b9c3810e28a7791863a1eb3f",
+      "verdict": "contradicted",
+      "complete": true,
+      "prompt_version": "fee84fe83dfcaa2dc479fc3e67ff1daaac4002a3ffbed621113ecca542cafc23"
+    },
+    {
+      "auditor": "style",
+      "candidate_hash": "38017fd57e24bca24840f8954c83ebf1a535b252a0db297c13db148be35129e6",
+      "evidence_hash": "5432e9bd6201dab6093cae657e798299cd241295b9c3810e28a7791863a1eb3f",
+      "verdict": "pass",
+      "complete": true,
+      "prompt_version": "b2dfcaaeab010bebd1c9bc4bb4435b62a4b3fb4acc7175a45b9f15450fabc473"
+    },
+    {
+      "auditor": "topology",
+      "candidate_hash": "38017fd57e24bca24840f8954c83ebf1a535b252a0db297c13db148be35129e6",
+      "evidence_hash": "5432e9bd6201dab6093cae657e798299cd241295b9c3810e28a7791863a1eb3f",
+      "verdict": "flag",
+      "complete": true,
+      "prompt_version": "9835e0c456f81c9759c389474dffb82b116bd46a258e6b079506768718b087e4"
+    }
+  ],
+  "assessment": [
+    "The coherence rationale misidentified the metric.",
+    "Style missed the pasted control.",
+    "Topology identified unsupported text.",
+    "Deterministic guards prevented signing."
+  ]
+}

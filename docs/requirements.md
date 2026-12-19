@@ -1,0 +1,140 @@
+# Requirements traceability matrix
+
+[Revision 4](reference/Research_Navigator_Codex_Brief.md) · 17 December 2026 · [Milestones](superpowers/plans/2026-12-17-phase-1.md) · [Test definitions](acceptance.md)
+
+[Verification and milestone status](verification.md) distinguishes tested behaviour, partial live observations, failures and open acceptance. The [six-check register](verification/checks.json) records the build rehearsal. The row IDs are local tracking IDs except for the six PRD check IDs. The source column gives PRD section and original line numbers or a dated change. Each row identifies the accountable workstream, delivery milestone and evidence a reviewer should demand. Test IDs refer to procedures, never to completed runs.
+
+**PR** = Product and research · **CC** = Canvas and collaboration · **EM** = Execution and models · **AE** = Assurance and evaluation
+
+## Sponsor obligations
+
+These eight categories come from §1, lines 19–27. The team also commits to the six checks and the research decision workflow below. Retrieval and external citation checks are sponsor recommendations made mandatory for this build by the team.
+
+| ID | Source | Obligation | Owner / milestone | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| S01 | §§1,3 · 21,66,86–90 | Editable executable DAG with a branch and merge | CC M1 | T02–T03 saved graph, cycle rejection and run history |
+| S02 | §3 · 68–82 | Show all five named operations individually on the canvas | CC M1–M5 | T02, T04, T06–T07 one question completes all five |
+| S03 | §§2–3 · 60–62,87–89 | Inspect and revise actual data on every edge | CC M1 | T02–T03 payload, diff, notes and restored revision |
+| S04 | §§2–3 · 58–82 | Enforce human reviews on exact versions at A, B and C | CC M1, M5 | T03, T06, T08 blocked bypass, two sessions and signature |
+| S05 | §4 · 119–131 | Three real model classes with per-node selection | EM M3 | T05 three receipts and changed assignment, with independent network proof after the hackathon |
+| S06 | §5.1 · 137–153 | Three independent auditors with reviewable findings | AE M5 | T07–T08 three live records and rechecked edits |
+| S07 | §7 · 279–334 | Compare harness quality against a matched single prompt | AE M7 | T12–T14 paired rates and raw drafts, with independent adjudication after the hackathon |
+| S08 | §9 · 374–385 | Reproducible local open-source package | EM M8 | T15 clean installation, offline run, team licence and rerun material |
+
+## Six internal Phase 1 assurance checks
+
+Owner-approved timing change · 19 December 2026. The [sponsor checklist](hackathon.md) governs hackathon review. Independent traffic evidence for P1-03 and P1-05 and independent ratings for P1-06 are scheduled after the hackathon. Keep their recorded statuses and complete the original criteria before claiming full internal assurance.
+
+[T15 demo](demo.md) · [Current evidence and reviewer requirements](verification.md) · [Latest recorded results](verification/phase1-results.json) · [18 December results](verification/assurance-2026-12-18.json) · [17 December records](verification/recheck.json) · [First attempt](verification/checks-first.json)
+
+| ID | Source | Required demonstration | Owner / milestone | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| P1-01 | §§1,5.2 · 35,157–161 | Specialist proposes typed scoped rules, reviewer approves, local Z3 distinguishes incompatible and differently scoped observations | AE M4 | T06 conflict, separate 64-word scope, missing cap, corrected rerun and original history |
+| P1-02 | §§1,3.1 · 36,94–100 | Uploaded-paper BM25 and grounded synthesis with abstention | PR M2, M4 | T04, T07 ranked top five, exact jump, exclusion, unsupported query and offline repeat |
+| P1-03 | §§1,3.2 · 37,104–115 | Live public Crossref lookup, mismatched copy, unresolved states and no private traffic | PR M2, M3 | T04–T05 record comparison, retry, skipped check and network log |
+| P1-04 | §§1,5.1 · 38,137–153 | Independent live LLM judgements on every frozen candidate | AE M5 | T07–T08 hashes, call IDs, evidence, verdicts, rationales, forced failure and retry |
+| P1-05 | §§1,4 · 39,119–131 | LiteLLM routes frontier, distinct specialist and local open-weight model per node | EM M3 | T05 saved map, actual model change, selective invalidation, disconnected local run |
+| P1-06 | §§1,7 · 40,279–334 | Measure each auditor against the same original and combined workflow against baseline | AE M7 | T12–T14 originals, copies, per-auditor diffs, retained failures, six metrics and controls |
+
+## Canvas, sources and generation
+
+| ID | Source | Requirement | Owner / milestone | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| W01 | §2 · 56–62 | Palette/templates, zoom, branch/status/history, inspector with source/schema/route/decisions, results and exports, status by text and shape | CC M1, M8 | T02, T15 tour including an approved section, claims, questions, opportunities and pilots |
+| W02 | §§2–3 · 62,86–89 | Two named sessions, server permissions, proposed change, diff, comment, exact-version decision and stale-write comparison | CC M1 | T02 competing writes and cross-project denial |
+| W03 | §3 · 66,82–90 | Drag, connect, remove, configure, save/reopen, run, prevent cycles, incompatible ports and gate bypass in UI and API | CC M1 | T02 client rejection and independent server rejection |
+| W04 | §3 · 87–90 | Structured and JSON payloads, schema edits, links, notes, provenance, compare and non-destructive restore | CC M1 | T02 new child revision, old bytes readable, actor, time and reason |
+| W05 | §3 · 88–90 | Stop dispatch on pause, show failure cause/retry, quarantine stale completions, resume current approved inputs only | EM M1 | T03 execution transitions, stale descendants and signatures, preserved sibling |
+| W06 | §§3,6 · 70,167 | Capture thesis, hypothesis, contrast, outcome, important effect, setting, tools, time/cost limits and scoped search manifest | PR M2 | T04 terms, databases, dates, screening, inaccessible studies and novelty boundary |
+| W07 | §§3,3.1 · 70–71,94–100 | Corpus Ingestion of readable PDF/text, stable source/version/hash, metadata, passage text, locator/offset, duplicate, exclusion and extraction log | EM M2 | T04 unreadable page isolated, new paper revision, embedded commands treated as text |
+| W08 | §3 · 70–71,94–98 | Gate A admits reviewed versions only after passage/identity inspection and deduplication | PR M2 | T04 rejected sources disappear from fresh index, unresolved identity excluded from support |
+| W09 | §3.1 · 94–100 | Project and revision scoped search, up to five, log method, query, rank, raw score, settings and index version, passage context and rejection | EM M2 | T04 known result opens exact location, rejected result absent on rerun, H2 isolated |
+| W10 | §3.2 · 104–115 | DOI-only public lookup, preserve both records, normalised DOI/title/authors/year, diffs, time, origin and response reference | EM M2 | T04 matched, mismatch, unverified, cached, skipped and offline cases |
+| W11 | §3.2 · 104–115 | Record local identity resolution on a version without overwriting registry status, invalidate changed metadata and recheck before C | PR M2, M5 | T04, T08 no unresolved citation signs, failed lookup alone never proves invention |
+| W12 | §3 · 72–75 | Theoretical Alignment Matrix with every paper/claim field from line 73 and explicit unknowns | EM M4 | T06 row-to-source trace and reviewable correction |
+| W13 | §3 · 66,74–75 | Knowledge Graph Extraction with typed, located relationships and stable paper, passage and claim keys, separate from the DAG | EM M4 | T06 merge with disagreements, missing links and definitions highlighted |
+| W14 | §§3,5.2 · 75,157–161 | Gate B permits schema fixes, source exclusion or qualification, approves translation before solving and combined evidence after revalidation | AE M4 | T06 both branches revalidated, conflicts visible, timeout/ambiguity unresolved |
+| W15 | §§3,3.1 · 76,96–100 | Section Synthesis uses admitted passages and IDs, linked facts, contrary evidence, limits, gaps, hypotheses, proposed tests and computed scores | EM M4, M6 | T07, T09 unsupported assertion omitted, missing or excluded IDs rejected |
+| W16 | §§3,5 · 77–82,137–153 | Adversarial Stress-Testing on actual draft, human edit decisions, new candidate and fresh checks | AE M5 | T07–T08 accepted and rejected changes, no upstream return edge |
+| W17 | §§3,5 · 78–82,153 | Gate C binds draft, scores and roadmap, exposes prerequisites and source, requires current reviews, acknowledged warnings and cleared critical issues | CC M5, M6 | T08, T11 signature invalidated by any relevant revision, no study authority |
+
+## Routing and assurance details
+
+| ID | Source | Requirement | Owner / milestone | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| A01 | §4 · 121–131 | Frontier interprets theoretical tension and drafts, specialist parses schema/ontology/rules, local model extracts offline. Show deterministic work explicitly | EM M3 | T05 live public use of all three plus disconnected extraction |
+| A02 | §4 · 127–131 | Persist task, template, output schema, actual provider, ID, endpoint class, time, usage, cost when available, errors, no silent substitution | EM M3 | T05 save, reopen, change and rerun, compare receipts |
+| A03 | §§4,8 · 129–131,355 | Private derivations stay local across parsing, logs, retrieval, inference, evaluation and export. Block cloud before dispatch, disable telemetry, keep credentials server-side | EM M3 | T05 mixed inputs and private offline demonstration with redacted traffic proof |
+| A04 | §5.1 · 137–139 | Separate prompts and calls, same frozen evidence/draft, no shared answers or self-assessment, disclose reused providers/models, require structured responses | AE M5 | T07 request manifest, receipts and incomplete call blocks |
+| A05 | §5.1 · 143,147 | Mechanistic Coherence Judge evaluates theory, causation, context and measures | AE M5 | T07 catches retrieval vs accuracy and the tacit-expertise premise |
+| A06 | §5.1 · 144 | Forensic Style Scrubber targets formulaic contrasts, commands and UI debris without damaging protected content | AE M5 | T07 targeted diff and preserved quote, negation, numbers, caveats and citations |
+| A07 | §5.1 · 145 | Topological Graph Auditor combines traversal and model reasoning, checks endpoints, unused citations, open premises, cycles and support | AE M5 | T07 orphan and circular pair found, valid single reference passes |
+| A08 | §5.1 · 149–153 | Code checks references, spans, locators, schema, IDs, paths, units, metric and approvals. Preserve full finding contract and require adjudication | AE M5 | T07–T08 structural failure cannot be overruled by a model |
+| A09 | §5.2 · 157–161 | Compare ordered numerical measures under identical scope, retain intervals and rounding, build allowlisted expressions only | AE M4 | T06 four outcome states, claim IDs, incompatible constraints and source links |
+
+## Research decision and live pilot
+
+| ID | Source | Requirement | Owner / milestone | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| R01 | §§1,6 · 22–25,171–190 | Three ranked testable hypotheses, each with comparator, outcome, conditions, pro/con evidence, unresolved question, assumption, score change and next test | PR M6 | T09 expand any score and trace judgement to evidence |
+| R02 | §6 · 173–190 | Configurable six-term ROS, frozen rubric, reviewed ratings and factors, explicit unknowns, no double penalty, full-precision ties and one-step sensitivity | PR M6 | T09 reproduce H1/H2/H3, H1 tie, reversal and unknown/hold cases |
+| R03 | §6 · 192–226 | Explain H3 replication, rank checks by decision impact and cost, show ranges, readiness, uncertainty and conditional branches for each hypothesis | PR M6 | T09 qualitative roadmap, no unsupported probability claims |
+| R04 | §§3,6 · 78–80,224–238 | Offer bounded H2 coverage then timing, display protocol, tool, cost, data, criterion and stop rule, require explicit authorisation | EM M6 | T10 coverage/exclusions, blocked alternative and cancel with no side effects |
+| R05 | §6 · 228–236 | Reuse pinned RN-BM25-1.0, fixed 20 questions/979 sessions with 27 sealed, per-session word parity, label-free ranking and exact BM25/ties | EM M6 | T10 three cap regressions, label mutation and per-session counts |
+| R06 | §6 · 236–264 | Five alternating repeats, scale by 2,278/979, bounded execution, use fresh device timing, keep retrieval direction separate | EM M6 | T10–T11 compare 128 and 64, retain 256 check, stalled run no credit |
+| R07 | §6 · 238–250,266–273 | Separate admissibility decision, configurable budget and 20% reserve, no duplicate points, withholding preserves old decision | PR M6 | T11 threshold boundaries, smaller budget, reversed outcomes, failed attempt and explicit repeat |
+| R08 | §§3,6 · 79–90,264–275 | Accepted evidence starts linked run, recompute affected grades, rerank all, refresh roadmap and audit before new signature | CC M6 | T08, T11 changed and unchanged ranking explanations, old signature unusable |
+| R09 | §6 · 266–275 | Save attempts with configuration and provenance, distinguish unavailable, invalid, inconclusive and negative outcomes, reopen, reconsider or replicate deliberately | EM M6 | T11 history, receipt import/export, idempotence and changed-resource proposal |
+
+## Evaluation, packaging and hand-off
+
+| ID | Source | Requirement | Owner / milestone | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| E01 | §§1,7A · 25–27,281–283 | System benchmark separate from H2. Licensed corpus or import recipe, hash and passage sheet, proposed two development and four held-out prompts | PR M0, M7 | T01, T12 frozen rights, inputs and split |
+| E02 | §7A · 282–285 | Matched synthesis settings in both arms, two attempts per held-out prompt per arm. Preserve baseline, raw workflow, combined machine and signed versions separately | AE M7 | T12 sixteen original slots, eight matched pairs, conflicting spans untouched and all extra work logged |
+| E03 | §§7A,7C · 285–296,328–332 | Two independent shuffled reviews, original labels, reconciliation, six denominators, completion, cost, time and labour, failed/empty drafts explicit | AE M7 | T12 raw counts, changes, N/A and zero coverage on failure |
+| E04 | §7B · 300–311 | Separate hidden challenge with two variants and one clean control per defect family | PR M7 | T13 twelve faulty and six clean, target/type detection, false alarms and preservation |
+| E05 | §7C · 315–332 | Freeze eight workflow originals, three independent repair copies per original, no regeneration, no addition of overlapping gains | AE M7 | T14 twenty-four planned pairs, per-copy harm and coverage |
+| E06 | §7C · 328–334 | Verified correction and net error arithmetic, keep failed, unchanged and unevaluable rows, distinguish warning from fix | AE M7 | T14 calculation and failure tests, export hashes, diffs, provenance and adjudication |
+| E07 | §§1,8 · 42,338–355 | Stable IDs, append-only records, full contracts, server-validated operations, access-controlled data | EM M1–M8 | T02–T15 inspect persisted records and reject invalid writes |
+| E08 | §§1,9 · 31–52,359–383 | One public workflow and local private example, six evidence records, live demonstration and clearly marked replay | CC M8 | T15 release checklist with owners, reviewers, run IDs, links, status and blockers |
+| E09 | §9 · 361–385 | Four workstreams, 25-hour checkpoints, clean install and complete reproducibility bundle, publication only by team authorisation | EM M8 | T01, T15 release inventory and two separate rerun guides |
+
+## Approved scope change
+
+On 18 December 2026 the project owner designated **Phase 2** for Discovery and moved the full studies described as Phase 2 in Revision 4 §10 to **Phase 3**. The owner subsequently requested concise questions, satellite image readiness and help with mismatched report IDs. These extend M9. The original PRD and Phase 1 obligations remain intact. The following requirements come from this decision. See [M9](superpowers/plans/2026-12-17-phase-1.md#phase-2-discovery) and [T16](acceptance.md#phase-2-discovery).
+
+| ID | Source | Phase 2 requirement | Owner / milestone | Acceptance evidence |
+| --- | --- | --- | --- | --- |
+| W18 | 18 Dec · Discovery | Turn a rough idea into a copyable prompt for a manual literature search. Import a matching `RN-DISCOVERY-1` report and guide recovery within authorised projects without rebinding | CC M9 | T16 public prompt, valid JSON and Markdown imports, stale or malformed report rejection, privacy checks |
+| R10 | 18 Dec · Literature | Show the search boundary, supporting and contrary findings, limitations and proposed gap. Distinguish reported studies from admitted primary sources | PR M9 | T16 unresolved lead, library and registry status before Gate A, link to a current approved paper, exclusion and counterexample |
+| R11 | 18 Dec · Feasibility | Review reported data access and required fields. Offer an optional local CSV or EuroSAT GeoTIFF readiness check with separate authorisation and evidence decisions | EM M9 | T16 missing columns, incomplete rows, invalid rasters, duplicate images, met and unmet thresholds, withheld and admitted results, no H2 credit |
+| R12 | 18 Dec · Refinement | Create a bounded workflow question and retain the source protocol and separate saved drafts. Explain how study limits and reviewed feasibility affect the question and next step | PR M9 | T16 contrasting outcomes, explicit adoption into Workflow, stale dependencies and preserved signatures |
+
+## Phase boundaries
+
+X01 retains the Phase 1 exclusions. Phase 2 adds the manual report exchange and a bounded data check only. X02–X04 belong to the Phase 3 roadmap.
+
+| ID | Source | Boundary | Design consequence |
+| --- | --- | --- | --- |
+| X01 | §§1,6 · 25,167 | Phase 1 excludes exhaustive search, synthetic datasets, user trials, reinforcement learning, full-paper generation, additional execution tools and external discovery | Keep the approved paper workflow and fixed H2 protocol. The researcher conducts any external search separately in Phase 2 |
+| X02 | §§10.1–10.2 · 389–414 | Full-study designs, sizing, registered analysis and Gate D | Retain versioned hypotheses, decisions and hashes. Gate C cannot launch anything |
+| X03 | §§10.3–10.4 · 416–430 | Tool registry, connected or manual full jobs, inference, study report and Gate E | Preserve provenance, attempt IDs and dispositions. Keep ROS separate from future scientific inference |
+| X04 | §§10.5–10.7 · 432–485 | Adaptive study history, follow-ups, protected splits, power examples and future release checks | Phase 3 should preserve failed attempts and revisit a branch through a new linked run. Keep workflow graphs acyclic and reserved cases sealed |
+
+## Phase 2 extension approved on 19 December
+
+The owner requested both entry points, three separate scores, bounded independent experiments and one published GitHub reproduction. The original Revision 4 and the signed Phase 1 record remain unchanged. The [Create](discovery.md) and [Verify](verify-research.md) flows share a local catalogue. Study automation remains deferred to Phase 3.
+
+| ID | Milestone | Required behaviour | Evidence |
+| --- | --- | --- | --- |
+| R13 | M10 | Accept ranked, literature-only hypotheses and cited evidence with a documented search boundary. Preserve v1, no-gap and settled reports. | T17 · report validation and wrong-brief tests |
+| R14 | M10 | Collect resources and explain feasibility, blockers and uncertainty. Compare opportunity, feasibility and pilot promise separately. | T17 · resource and missing-value tests |
+| R15 | M10 | Recompute provisional priorities with ties and show the reason for changes. Keep signed ROS separate. | T17 · paired example and handoff |
+| V01 | M11 | Preserve an existing section, extract claims, references and repository leads, retain unsupported statements. | T18 · import, permissions and self-evidence tests |
+| V02 | M11 | Map exact Gate A passages, separate deterministic and independent AI reviews, revise and recheck. | T18 · missing, invalid, stale or late reviews |
+| V03 | M11 | Separate local evidence summary, reviewer notes, changes, scoped receipt attachments and redaction. | T18 · public versus private tests |
+| P01 | M11 | Propose scoped experiments with limits, require separate execution and evidence decisions. | T18 · permissions, stale or duplicate actions, privacy |
+| P02 | M11 | Run paired CSV and nearest-neighbour pilots with measured completeness, promise, exclusions and adverse outcomes. | T18 · score, integrity and threshold tests |
+| P03 | M11 | Reproduce the published Figure 6 measurements from an immutable GitHub release and compare spatial patterns independently. | T19 · [reviewed receipts](verification/figure6.json) and supply-chain checks |
+| D01 | M11 | Present creation, manuscript verification, publication reproduction and system evaluation in one recorded tour. Preserve the paused satellite pilot and distinguish each evidence scope. | T15, T17–T19 · joint tour browser test and offline replay |

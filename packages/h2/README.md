@@ -1,0 +1,11 @@
+# H2 development measurement
+
+M6 · R04–R09 · RN-BM25-1.0 · T10 and T11
+
+The supplied `Research_Navigator_Pilot_Source.zip` has SHA-256 `a964a664dc3bdda89a9fb682b3397d35d97964710bb1bf11bc70e85557796d0f`. Its 11 payloads matched the supplied checksums before import. `upstream.SHA256SUMS` records that original inventory, including files omitted from this package. The unmodified files here are `data.json`, `reference-run.json`, `prepare.py` and the LongMemEval data notice `LICENCE`, © 2024 Di Wu. The original preparation utility is provenance only. Never run it in this application or download the full dataset into the demo.
+
+[LongMemEval-S cleaned](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/tree/98d7416c24c778c2fee6e6f3006e7a073259d48f) is pinned to commit `98d7416c24c778c2fee6e6f3006e7a073259d48f`. The preparation manifest reports a source digest of `d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442`, 56 non-abstention assistant questions, one repeated ID, eight incomplete speaker histories, 47 eligible cases and 2,278 session records. These upstream counts cannot be rederived from the transformed sample. The exclusion map is in `data.json`. The worker verifies the actual 20 development questions and 979 session records. No reserved questions are present.
+
+`engine.cjs` adapts the supplied `engine.js` ranking and alternating paired measurement. It verifies the pinned development split, enforces equal lengths for each session, isolates references from BM25, and retains every raw and projected timing. The server validates and pins the Node worker, enforces the separate ten-second safety stop and verifies all deterministic fields against the recorded case-level reference. No client score or generated code is accepted. A checksum supports integrity checks. Imported records are replays and cannot serve as live evidence.
+
+With authorised development use, run `node --test packages/h2/parity.test.cjs` from the project root on Node 24 to check all three caps. These regression timings do not enter the live decision history. For a reviewed measurement use Opportunities in the application. Approve the grades, inspect one proposal, authorise one run and make a separate decision on its timing. Review the resulting child version. The measurement uses equal regex word counts. Model-token equivalence remains open.

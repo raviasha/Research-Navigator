@@ -1,0 +1,1408 @@
+{
+  "runtime": "v24.24.0",
+  "arch": "x64",
+  "platform": "linux",
+  "runs": [
+    {
+      "protocol": "RN-BM25-1.0",
+      "source": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "sampleHash": "60abae43abce3a77e6ed01b614cd76d264627e7313fc9e67bbc0053d69b50ea2",
+      "cap": 128,
+      "passes": 5,
+      "times": [
+        55.162559000000016,
+        17.231160000000017,
+        16.432446999999996,
+        14.482590999999985,
+        15.884605999999991
+      ],
+      "low": 33.699021754851856,
+      "median": 38.23607177323799,
+      "high": 128.35578079877428,
+      "tokenCount": 104362,
+      "A": 18,
+      "B": 19,
+      "n": 20,
+      "better": 2,
+      "worse": 1,
+      "same": 17,
+      "delta": 5,
+      "cases": [
+        {
+          "question": "18dcd5a5",
+          "sessions": 50,
+          "words": 4926,
+          "rankA": 2,
+          "rankB": 1,
+          "reference": "591d1f9e88f3",
+          "topA": [
+            "2502d3bca79f",
+            "591d1f9e88f3",
+            "8208348b0f3e",
+            "0da5f98cd9e5",
+            "1daa4f082982"
+          ],
+          "topB": [
+            "591d1f9e88f3",
+            "b01e17b4f8bf",
+            "2502d3bca79f",
+            "8208348b0f3e",
+            "f1789ba1978b"
+          ]
+        },
+        {
+          "question": "dc439ea3",
+          "sessions": 47,
+          "words": 5071,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "687143946ad4",
+          "topA": [
+            "687143946ad4",
+            "11a55554943f",
+            "50cc4d0c9f2b",
+            "faa7daf9cc24",
+            "801b2917ab2c"
+          ],
+          "topB": [
+            "687143946ad4",
+            "88c6e7d942bf",
+            "11a55554943f",
+            "d1d4f589f0f1",
+            "52af33f54013"
+          ]
+        },
+        {
+          "question": "e9327a54",
+          "sessions": 50,
+          "words": 5269,
+          "rankA": 3,
+          "rankB": 3,
+          "reference": "e521b1c5d8e6",
+          "topA": [
+            "51d36d8fa33c",
+            "f9cc770ce167",
+            "e521b1c5d8e6",
+            "2ad9a9a854e6",
+            "daed8e4f566a"
+          ],
+          "topB": [
+            "51d36d8fa33c",
+            "f9cc770ce167",
+            "e521b1c5d8e6",
+            "3c4fc8c6ab33",
+            "1597d4335c14"
+          ]
+        },
+        {
+          "question": "778164c6",
+          "sessions": 50,
+          "words": 4959,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "3ac67a4fa639",
+          "topA": [
+            "3ac67a4fa639",
+            "3397868486ae",
+            "448ed3194949",
+            "911f735b9eae",
+            "e63dc717ac27"
+          ],
+          "topB": [
+            "3ac67a4fa639",
+            "63e38ce9a69b",
+            "911f735b9eae",
+            "58bbe813eed1",
+            "9f866af37731"
+          ]
+        },
+        {
+          "question": "7161e7e2",
+          "sessions": 48,
+          "words": 5238,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "f6fe380a522a",
+          "topA": [
+            "f6fe380a522a",
+            "14dd2b90094f",
+            "d467a2547bd4",
+            "8330aa8d7e4e",
+            "c6fc91688037"
+          ],
+          "topB": [
+            "f6fe380a522a",
+            "c6fc91688037",
+            "3218749f3ebb",
+            "8330aa8d7e4e",
+            "6855b979214c"
+          ]
+        },
+        {
+          "question": "2bf43736",
+          "sessions": 44,
+          "words": 4986,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "c5d2b340d94f",
+          "topA": [
+            "c5d2b340d94f",
+            "3ee53a31f00e",
+            "df3f42660559",
+            "34812bd8b2e2",
+            "cbcc233d97e7"
+          ],
+          "topB": [
+            "c5d2b340d94f",
+            "26ac29270d36",
+            "65d388ae5968",
+            "34812bd8b2e2",
+            "fad8d3b3c58a"
+          ]
+        },
+        {
+          "question": "89527b6b",
+          "sessions": 45,
+          "words": 5050,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "15e5d1a01509",
+          "topA": [
+            "15e5d1a01509",
+            "e20f7cc51813",
+            "1ce8ebfe3cd0",
+            "40a350db85aa",
+            "c4e3686547d7"
+          ],
+          "topB": [
+            "15e5d1a01509",
+            "e20f7cc51813",
+            "d7c2345639bc",
+            "64020963f0c6",
+            "e68b43e0ebd0"
+          ]
+        },
+        {
+          "question": "7e00a6cb",
+          "sessions": 62,
+          "words": 5920,
+          "rankA": 6,
+          "rankB": 4,
+          "reference": "3b11f2178521",
+          "topA": [
+            "7e026307c791",
+            "b23cdae0cfce",
+            "644fc7677e22",
+            "bb0974ef2ffb",
+            "b3848af1a23f"
+          ],
+          "topB": [
+            "644fc7677e22",
+            "7e026307c791",
+            "bb0974ef2ffb",
+            "3b11f2178521",
+            "b23cdae0cfce"
+          ]
+        },
+        {
+          "question": "8752c811",
+          "sessions": 56,
+          "words": 5616,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "348bf2b768dc",
+          "topA": [
+            "348bf2b768dc",
+            "74ca8eea536c",
+            "242c79d5c670",
+            "67120f56e819",
+            "34487603b753"
+          ],
+          "topB": [
+            "348bf2b768dc",
+            "67120f56e819",
+            "161916bce7ad",
+            "afb940ba68b6",
+            "1bde949855a3"
+          ]
+        },
+        {
+          "question": "e8a79c70",
+          "sessions": 44,
+          "words": 5204,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "4b4566fa9eaa",
+          "topA": [
+            "4b4566fa9eaa",
+            "0d8c5d6ccbd8",
+            "3cebc11c23ec",
+            "cadb5a403674",
+            "20903b5a1564"
+          ],
+          "topB": [
+            "4b4566fa9eaa",
+            "0d8c5d6ccbd8",
+            "d12e30143d53",
+            "3c4fc8c6ab33",
+            "c8fe52b8de8c"
+          ]
+        },
+        {
+          "question": "41275add",
+          "sessions": 53,
+          "words": 5513,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "22b0d7a44b03",
+          "topA": [
+            "22b0d7a44b03",
+            "9333c47ea0da",
+            "a27b8d85f26a",
+            "b83f24cc077f",
+            "371110d6dcb7"
+          ],
+          "topB": [
+            "22b0d7a44b03",
+            "a27b8d85f26a",
+            "9333c47ea0da",
+            "0df7db5260e7",
+            "1fee2c780cbd"
+          ]
+        },
+        {
+          "question": "0e5e2d1a",
+          "sessions": 46,
+          "words": 5100,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "1c170521836d",
+          "topA": [
+            "1c170521836d",
+            "81cc502e5bb9",
+            "b2df426b5749",
+            "d5d711a9c4dd",
+            "899e07ffce9b"
+          ],
+          "topB": [
+            "1c170521836d",
+            "b2df426b5749",
+            "f4535a1f3cb2",
+            "eb1b97c19cfb",
+            "81cc502e5bb9"
+          ]
+        },
+        {
+          "question": "b759caee",
+          "sessions": 53,
+          "words": 5339,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "6be08e1a7ef0",
+          "topA": [
+            "6be08e1a7ef0",
+            "5705c27b7e60",
+            "cc71e6e1bf6c",
+            "ec047ea9c00d",
+            "ca75e81776c2"
+          ],
+          "topB": [
+            "6be08e1a7ef0",
+            "5705c27b7e60",
+            "cc71e6e1bf6c",
+            "ec047ea9c00d",
+            "4294e68d72b8"
+          ]
+        },
+        {
+          "question": "4388e9dd",
+          "sessions": 43,
+          "words": 5049,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "7e78e2871965",
+          "topA": [
+            "7e78e2871965",
+            "7bc16956b5a0",
+            "aa52169259c9",
+            "b9781706718a",
+            "2be1ed99253a"
+          ],
+          "topB": [
+            "7e78e2871965",
+            "aa52169259c9",
+            "54ab6c402056",
+            "bfe4f2a26d25",
+            "b9781706718a"
+          ]
+        },
+        {
+          "question": "ac031881",
+          "sessions": 47,
+          "words": 5560,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "1a6b65edca92",
+          "topA": [
+            "1a6b65edca92",
+            "a587ccecf509",
+            "a41bdac13e98",
+            "fbdfe45584c5",
+            "c64324ba38e9"
+          ],
+          "topB": [
+            "1a6b65edca92",
+            "a587ccecf509",
+            "a41bdac13e98",
+            "4fda5247c2d9",
+            "7f29b5c39422"
+          ]
+        },
+        {
+          "question": "488d3006",
+          "sessions": 47,
+          "words": 5166,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "f283756f5e72",
+          "topA": [
+            "f283756f5e72",
+            "9a556deb725f",
+            "8c21b70547e1",
+            "6d30247d9915",
+            "a8ef2c9c9ab0"
+          ],
+          "topB": [
+            "f283756f5e72",
+            "9a556deb725f",
+            "5916375ed9f1",
+            "dd66f26e0fcd",
+            "411cce31ba0b"
+          ]
+        },
+        {
+          "question": "1568498a",
+          "sessions": 47,
+          "words": 5010,
+          "rankA": 45,
+          "rankB": 2,
+          "reference": "b79a42662777",
+          "topA": [
+            "6d8f01406b98",
+            "c6e4c900e5e1",
+            "cb638ec27dca",
+            "110e588ab44e",
+            "11faa8dfaf14"
+          ],
+          "topB": [
+            "6d8f01406b98",
+            "b79a42662777",
+            "11faa8dfaf14",
+            "3f19cef2c79d",
+            "f6640a778ff3"
+          ]
+        },
+        {
+          "question": "3e321797",
+          "sessions": 50,
+          "words": 5169,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "6aeacf905851",
+          "topA": [
+            "6aeacf905851",
+            "67f39bf6e8f3",
+            "bcafe1689109",
+            "5bfe958eb0b0",
+            "f96df9c3b945"
+          ],
+          "topB": [
+            "6aeacf905851",
+            "c1a880b87502",
+            "f4927ef99563",
+            "67f39bf6e8f3",
+            "4aed30c04327"
+          ]
+        },
+        {
+          "question": "1903aded",
+          "sessions": 47,
+          "words": 4968,
+          "rankA": 1,
+          "rankB": 8,
+          "reference": "a3ebaf062d3e",
+          "topA": [
+            "a3ebaf062d3e",
+            "8018ce3b6981",
+            "f54eda9e6115",
+            "3ef802ed1919",
+            "cc6cc4ea8577"
+          ],
+          "topB": [
+            "5f53af81ab9a",
+            "0b5a4d80f950",
+            "4a16ed4c7ea4",
+            "61c9d59caff4",
+            "f54eda9e6115"
+          ]
+        },
+        {
+          "question": "e48988bc",
+          "sessions": 50,
+          "words": 5249,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "69c94087ab4d",
+          "topA": [
+            "69c94087ab4d",
+            "9195b92e1363",
+            "46d3288b6c52",
+            "23c27e08fdf6",
+            "f4543c60afa4"
+          ],
+          "topB": [
+            "69c94087ab4d",
+            "23c27e08fdf6",
+            "3260257b089c",
+            "9195b92e1363",
+            "f4543c60afa4"
+          ]
+        }
+      ]
+    },
+    {
+      "protocol": "RN-BM25-1.0",
+      "source": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "sampleHash": "60abae43abce3a77e6ed01b614cd76d264627e7313fc9e67bbc0053d69b50ea2",
+      "cap": 64,
+      "passes": 5,
+      "times": [
+        10.970581000000038,
+        10.342441000000008,
+        10.040323999999998,
+        9.989427999999975,
+        10.855460999999991
+      ],
+      "low": 23.24404186312558,
+      "median": 24.06545515628194,
+      "high": 25.52705160163441,
+      "tokenCount": 58028,
+      "A": 19,
+      "B": 18,
+      "n": 20,
+      "better": 1,
+      "worse": 2,
+      "same": 17,
+      "delta": -5,
+      "cases": [
+        {
+          "question": "18dcd5a5",
+          "sessions": 50,
+          "words": 2862,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "591d1f9e88f3",
+          "topA": [
+            "591d1f9e88f3",
+            "2502d3bca79f",
+            "f1789ba1978b",
+            "8208348b0f3e",
+            "272182405054"
+          ],
+          "topB": [
+            "591d1f9e88f3",
+            "b01e17b4f8bf",
+            "8208348b0f3e",
+            "272182405054",
+            "f3078f45f895"
+          ]
+        },
+        {
+          "question": "dc439ea3",
+          "sessions": 47,
+          "words": 2861,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "687143946ad4",
+          "topA": [
+            "687143946ad4",
+            "11a55554943f",
+            "801b2917ab2c",
+            "52af33f54013",
+            "50cc4d0c9f2b"
+          ],
+          "topB": [
+            "687143946ad4",
+            "11a55554943f",
+            "801b2917ab2c",
+            "88c6e7d942bf",
+            "2191d1b8d2f9"
+          ]
+        },
+        {
+          "question": "e9327a54",
+          "sessions": 50,
+          "words": 2880,
+          "rankA": 3,
+          "rankB": 8,
+          "reference": "e521b1c5d8e6",
+          "topA": [
+            "51d36d8fa33c",
+            "f9cc770ce167",
+            "e521b1c5d8e6",
+            "6cce3cb0a43b",
+            "753704b0f610"
+          ],
+          "topB": [
+            "51d36d8fa33c",
+            "f9cc770ce167",
+            "6e497b0cc25b",
+            "0dadb4ce228e",
+            "5bf1199349a5"
+          ]
+        },
+        {
+          "question": "778164c6",
+          "sessions": 50,
+          "words": 2812,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "3ac67a4fa639",
+          "topA": [
+            "3ac67a4fa639",
+            "911f735b9eae",
+            "575298c050bb",
+            "3397868486ae",
+            "21d9c59d79a9"
+          ],
+          "topB": [
+            "3ac67a4fa639",
+            "6224be14d7e3",
+            "63e38ce9a69b",
+            "2c3fdae31cdc",
+            "575298c050bb"
+          ]
+        },
+        {
+          "question": "7161e7e2",
+          "sessions": 48,
+          "words": 2930,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "f6fe380a522a",
+          "topA": [
+            "f6fe380a522a",
+            "c6fc91688037",
+            "49dc6a364880",
+            "5ea41fe638b9",
+            "5d0db7eb3a46"
+          ],
+          "topB": [
+            "f6fe380a522a",
+            "c6fc91688037",
+            "5ea41fe638b9",
+            "6855b979214c",
+            "6496b36d581b"
+          ]
+        },
+        {
+          "question": "2bf43736",
+          "sessions": 44,
+          "words": 2735,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "c5d2b340d94f",
+          "topA": [
+            "c5d2b340d94f",
+            "9972ac77aac8",
+            "c9117b9e6726",
+            "d15ae3757ebb",
+            "26ac29270d36"
+          ],
+          "topB": [
+            "c5d2b340d94f",
+            "65d388ae5968",
+            "c9117b9e6726",
+            "34812bd8b2e2",
+            "b5c9afd9cf03"
+          ]
+        },
+        {
+          "question": "89527b6b",
+          "sessions": 45,
+          "words": 2714,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "15e5d1a01509",
+          "topA": [
+            "15e5d1a01509",
+            "e20f7cc51813",
+            "d7c2345639bc",
+            "e68b43e0ebd0",
+            "101f4b446e2f"
+          ],
+          "topB": [
+            "15e5d1a01509",
+            "d7c2345639bc",
+            "3bad09f535b0",
+            "5c7e095077ea",
+            "df7a29924a87"
+          ]
+        },
+        {
+          "question": "7e00a6cb",
+          "sessions": 62,
+          "words": 3513,
+          "rankA": 5,
+          "rankB": 4,
+          "reference": "3b11f2178521",
+          "topA": [
+            "7e026307c791",
+            "644fc7677e22",
+            "b23cdae0cfce",
+            "bb0974ef2ffb",
+            "3b11f2178521"
+          ],
+          "topB": [
+            "644fc7677e22",
+            "bb0974ef2ffb",
+            "7e026307c791",
+            "3b11f2178521",
+            "ef1fb2a729f7"
+          ]
+        },
+        {
+          "question": "8752c811",
+          "sessions": 56,
+          "words": 3228,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "348bf2b768dc",
+          "topA": [
+            "348bf2b768dc",
+            "74ca8eea536c",
+            "67120f56e819",
+            "1a690601c5e2",
+            "c8ccdb9db37c"
+          ],
+          "topB": [
+            "348bf2b768dc",
+            "161916bce7ad",
+            "afb940ba68b6",
+            "67120f56e819",
+            "c8ccdb9db37c"
+          ]
+        },
+        {
+          "question": "e8a79c70",
+          "sessions": 44,
+          "words": 2751,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "4b4566fa9eaa",
+          "topA": [
+            "4b4566fa9eaa",
+            "c8fe52b8de8c",
+            "ce5dc47a4fca",
+            "0d8c5d6ccbd8",
+            "20903b5a1564"
+          ],
+          "topB": [
+            "4b4566fa9eaa",
+            "47f2922197c6",
+            "3c4fc8c6ab33",
+            "cef19bb8cf56",
+            "0d8c5d6ccbd8"
+          ]
+        },
+        {
+          "question": "41275add",
+          "sessions": 53,
+          "words": 3116,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "22b0d7a44b03",
+          "topA": [
+            "22b0d7a44b03",
+            "a27b8d85f26a",
+            "9333c47ea0da",
+            "0df7db5260e7",
+            "371110d6dcb7"
+          ],
+          "topB": [
+            "22b0d7a44b03",
+            "0779e72eaa30",
+            "371110d6dcb7",
+            "1fee2c780cbd",
+            "1715e6740b8e"
+          ]
+        },
+        {
+          "question": "0e5e2d1a",
+          "sessions": 46,
+          "words": 2754,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "1c170521836d",
+          "topA": [
+            "1c170521836d",
+            "d5d711a9c4dd",
+            "81cc502e5bb9",
+            "f4535a1f3cb2",
+            "14b935d397f5"
+          ],
+          "topB": [
+            "1c170521836d",
+            "b2df426b5749",
+            "f4535a1f3cb2",
+            "5556833ce596",
+            "d5d711a9c4dd"
+          ]
+        },
+        {
+          "question": "b759caee",
+          "sessions": 53,
+          "words": 3047,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "6be08e1a7ef0",
+          "topA": [
+            "6be08e1a7ef0",
+            "5705c27b7e60",
+            "cc71e6e1bf6c",
+            "ec047ea9c00d",
+            "f0fef4391cb8"
+          ],
+          "topB": [
+            "6be08e1a7ef0",
+            "5705c27b7e60",
+            "2c5ac1b02b9e",
+            "d3f02e8c45d6",
+            "2dfb907bfc8d"
+          ]
+        },
+        {
+          "question": "4388e9dd",
+          "sessions": 43,
+          "words": 2728,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "7e78e2871965",
+          "topA": [
+            "7e78e2871965",
+            "7bc16956b5a0",
+            "54ab6c402056",
+            "2be1ed99253a",
+            "b9781706718a"
+          ],
+          "topB": [
+            "7e78e2871965",
+            "aa52169259c9",
+            "bc840ab3f562",
+            "bfe4f2a26d25",
+            "2be1ed99253a"
+          ]
+        },
+        {
+          "question": "ac031881",
+          "sessions": 47,
+          "words": 2991,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "1a6b65edca92",
+          "topA": [
+            "1a6b65edca92",
+            "a41bdac13e98",
+            "a587ccecf509",
+            "c64324ba38e9",
+            "7f29b5c39422"
+          ],
+          "topB": [
+            "1a6b65edca92",
+            "a587ccecf509",
+            "c64324ba38e9",
+            "7f29b5c39422",
+            "81bc21dffcc6"
+          ]
+        },
+        {
+          "question": "488d3006",
+          "sessions": 47,
+          "words": 2734,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "f283756f5e72",
+          "topA": [
+            "f283756f5e72",
+            "9a556deb725f",
+            "411cce31ba0b",
+            "d870406c9852",
+            "6d30247d9915"
+          ],
+          "topB": [
+            "f283756f5e72",
+            "9a556deb725f",
+            "6d30247d9915",
+            "411cce31ba0b",
+            "8c21b70547e1"
+          ]
+        },
+        {
+          "question": "1568498a",
+          "sessions": 47,
+          "words": 2714,
+          "rankA": 45,
+          "rankB": 3,
+          "reference": "b79a42662777",
+          "topA": [
+            "6d8f01406b98",
+            "3f19cef2c79d",
+            "11faa8dfaf14",
+            "cb638ec27dca",
+            "110e588ab44e"
+          ],
+          "topB": [
+            "11faa8dfaf14",
+            "bf4ebe6bd508",
+            "b79a42662777",
+            "3f19cef2c79d",
+            "af5e6818fb98"
+          ]
+        },
+        {
+          "question": "3e321797",
+          "sessions": 50,
+          "words": 2887,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "6aeacf905851",
+          "topA": [
+            "6aeacf905851",
+            "67f39bf6e8f3",
+            "02b7acef6189",
+            "f922396682fb",
+            "4aed30c04327"
+          ],
+          "topB": [
+            "6aeacf905851",
+            "c1a880b87502",
+            "67f39bf6e8f3",
+            "b3529a1661dd",
+            "52e5f9cb6ca5"
+          ]
+        },
+        {
+          "question": "1903aded",
+          "sessions": 47,
+          "words": 2727,
+          "rankA": 1,
+          "rankB": 6,
+          "reference": "a3ebaf062d3e",
+          "topA": [
+            "a3ebaf062d3e",
+            "0b5a4d80f950",
+            "5f53af81ab9a",
+            "61c9d59caff4",
+            "f54eda9e6115"
+          ],
+          "topB": [
+            "5f53af81ab9a",
+            "61c9d59caff4",
+            "0b5a4d80f950",
+            "f54eda9e6115",
+            "5f388381ec8f"
+          ]
+        },
+        {
+          "question": "e48988bc",
+          "sessions": 50,
+          "words": 3044,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "69c94087ab4d",
+          "topA": [
+            "69c94087ab4d",
+            "23c27e08fdf6",
+            "3260257b089c",
+            "9195b92e1363",
+            "46d3288b6c52"
+          ],
+          "topB": [
+            "69c94087ab4d",
+            "23c27e08fdf6",
+            "3260257b089c",
+            "9195b92e1363",
+            "58a092bc29b8"
+          ]
+        }
+      ]
+    },
+    {
+      "protocol": "RN-BM25-1.0",
+      "source": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "sampleHash": "60abae43abce3a77e6ed01b614cd76d264627e7313fc9e67bbc0053d69b50ea2",
+      "cap": 256,
+      "passes": 5,
+      "times": [
+        20.03680300000002,
+        19.588799999999992,
+        19.52076900000003,
+        19.119254000000012,
+        19.904586999999992
+      ],
+      "low": 44.48790665168542,
+      "median": 45.58047640449436,
+      "high": 46.62291852298268,
+      "tokenCount": 169394,
+      "A": 18,
+      "B": 19,
+      "n": 20,
+      "better": 2,
+      "worse": 1,
+      "same": 17,
+      "delta": 5,
+      "cases": [
+        {
+          "question": "18dcd5a5",
+          "sessions": 50,
+          "words": 7508,
+          "rankA": 3,
+          "rankB": 1,
+          "reference": "591d1f9e88f3",
+          "topA": [
+            "0da5f98cd9e5",
+            "8208348b0f3e",
+            "591d1f9e88f3",
+            "2502d3bca79f",
+            "70d634861547"
+          ],
+          "topB": [
+            "591d1f9e88f3",
+            "0da5f98cd9e5",
+            "2502d3bca79f",
+            "8208348b0f3e",
+            "b01e17b4f8bf"
+          ]
+        },
+        {
+          "question": "dc439ea3",
+          "sessions": 47,
+          "words": 8064,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "687143946ad4",
+          "topA": [
+            "687143946ad4",
+            "faa7daf9cc24",
+            "801b2917ab2c",
+            "11a55554943f",
+            "50cc4d0c9f2b"
+          ],
+          "topB": [
+            "687143946ad4",
+            "88c6e7d942bf",
+            "11a55554943f",
+            "50cc4d0c9f2b",
+            "5eb5b0b28953"
+          ]
+        },
+        {
+          "question": "e9327a54",
+          "sessions": 50,
+          "words": 8363,
+          "rankA": 1,
+          "rankB": 3,
+          "reference": "e521b1c5d8e6",
+          "topA": [
+            "e521b1c5d8e6",
+            "51d36d8fa33c",
+            "f9cc770ce167",
+            "6e497b0cc25b",
+            "54abdbecbdfc"
+          ],
+          "topB": [
+            "51d36d8fa33c",
+            "f9cc770ce167",
+            "e521b1c5d8e6",
+            "3c4fc8c6ab33",
+            "6e497b0cc25b"
+          ]
+        },
+        {
+          "question": "778164c6",
+          "sessions": 50,
+          "words": 7935,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "3ac67a4fa639",
+          "topA": [
+            "3ac67a4fa639",
+            "e63dc717ac27",
+            "448ed3194949",
+            "3397868486ae",
+            "575298c050bb"
+          ],
+          "topB": [
+            "3ac67a4fa639",
+            "63e38ce9a69b",
+            "58bbe813eed1",
+            "3397868486ae",
+            "9f866af37731"
+          ]
+        },
+        {
+          "question": "7161e7e2",
+          "sessions": 48,
+          "words": 8124,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "f6fe380a522a",
+          "topA": [
+            "f6fe380a522a",
+            "14dd2b90094f",
+            "8330aa8d7e4e",
+            "d467a2547bd4",
+            "6db6226a1dfd"
+          ],
+          "topB": [
+            "f6fe380a522a",
+            "8330aa8d7e4e",
+            "14dd2b90094f",
+            "d467a2547bd4",
+            "3f2e8f73c05c"
+          ]
+        },
+        {
+          "question": "2bf43736",
+          "sessions": 44,
+          "words": 8494,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "c5d2b340d94f",
+          "topA": [
+            "c5d2b340d94f",
+            "34812bd8b2e2",
+            "26ac29270d36",
+            "d15ae3757ebb",
+            "3ee53a31f00e"
+          ],
+          "topB": [
+            "c5d2b340d94f",
+            "34812bd8b2e2",
+            "3ee53a31f00e",
+            "65d388ae5968",
+            "26ac29270d36"
+          ]
+        },
+        {
+          "question": "89527b6b",
+          "sessions": 45,
+          "words": 8155,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "15e5d1a01509",
+          "topA": [
+            "15e5d1a01509",
+            "1ce8ebfe3cd0",
+            "e20f7cc51813",
+            "5c7e095077ea",
+            "40a350db85aa"
+          ],
+          "topB": [
+            "15e5d1a01509",
+            "e20f7cc51813",
+            "c4e3686547d7",
+            "40a350db85aa",
+            "d7c2345639bc"
+          ]
+        },
+        {
+          "question": "7e00a6cb",
+          "sessions": 62,
+          "words": 9216,
+          "rankA": 7,
+          "rankB": 5,
+          "reference": "3b11f2178521",
+          "topA": [
+            "b23cdae0cfce",
+            "bb0974ef2ffb",
+            "7e026307c791",
+            "644fc7677e22",
+            "b3848af1a23f"
+          ],
+          "topB": [
+            "7e026307c791",
+            "644fc7677e22",
+            "bb0974ef2ffb",
+            "b23cdae0cfce",
+            "3b11f2178521"
+          ]
+        },
+        {
+          "question": "8752c811",
+          "sessions": 56,
+          "words": 9006,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "348bf2b768dc",
+          "topA": [
+            "348bf2b768dc",
+            "b3c145c875af",
+            "74ca8eea536c",
+            "b2fe1408a98d",
+            "67120f56e819"
+          ],
+          "topB": [
+            "348bf2b768dc",
+            "67120f56e819",
+            "161916bce7ad",
+            "afb940ba68b6",
+            "34487603b753"
+          ]
+        },
+        {
+          "question": "e8a79c70",
+          "sessions": 44,
+          "words": 8607,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "4b4566fa9eaa",
+          "topA": [
+            "4b4566fa9eaa",
+            "0d8c5d6ccbd8",
+            "ce5dc47a4fca",
+            "6235c968670f",
+            "20903b5a1564"
+          ],
+          "topB": [
+            "4b4566fa9eaa",
+            "0d8c5d6ccbd8",
+            "3cebc11c23ec",
+            "ce5dc47a4fca",
+            "805c7c93fd7b"
+          ]
+        },
+        {
+          "question": "41275add",
+          "sessions": 53,
+          "words": 9178,
+          "rankA": 3,
+          "rankB": 1,
+          "reference": "22b0d7a44b03",
+          "topA": [
+            "b83f24cc077f",
+            "371110d6dcb7",
+            "22b0d7a44b03",
+            "43a3c9e75914",
+            "a27b8d85f26a"
+          ],
+          "topB": [
+            "22b0d7a44b03",
+            "a27b8d85f26a",
+            "c0dfb4fcccc5",
+            "0df7db5260e7",
+            "371110d6dcb7"
+          ]
+        },
+        {
+          "question": "0e5e2d1a",
+          "sessions": 46,
+          "words": 8762,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "1c170521836d",
+          "topA": [
+            "1c170521836d",
+            "b2df426b5749",
+            "60f98269fb26",
+            "eb070f8e9b48",
+            "f4535a1f3cb2"
+          ],
+          "topB": [
+            "1c170521836d",
+            "b2df426b5749",
+            "eb1b97c19cfb",
+            "f4535a1f3cb2",
+            "81cc502e5bb9"
+          ]
+        },
+        {
+          "question": "b759caee",
+          "sessions": 53,
+          "words": 8175,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "6be08e1a7ef0",
+          "topA": [
+            "6be08e1a7ef0",
+            "cc71e6e1bf6c",
+            "5705c27b7e60",
+            "81114b21f9e1",
+            "4294e68d72b8"
+          ],
+          "topB": [
+            "6be08e1a7ef0",
+            "5705c27b7e60",
+            "ec047ea9c00d",
+            "cc71e6e1bf6c",
+            "4294e68d72b8"
+          ]
+        },
+        {
+          "question": "4388e9dd",
+          "sessions": 43,
+          "words": 8544,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "7e78e2871965",
+          "topA": [
+            "7e78e2871965",
+            "7bc16956b5a0",
+            "82bf52d56721",
+            "b9781706718a",
+            "aa52169259c9"
+          ],
+          "topB": [
+            "7e78e2871965",
+            "bc840ab3f562",
+            "94da1d33352c",
+            "54ab6c402056",
+            "aa52169259c9"
+          ]
+        },
+        {
+          "question": "ac031881",
+          "sessions": 47,
+          "words": 9135,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "1a6b65edca92",
+          "topA": [
+            "1a6b65edca92",
+            "b0af995c48b4",
+            "4fda5247c2d9",
+            "a41bdac13e98",
+            "a587ccecf509"
+          ],
+          "topB": [
+            "1a6b65edca92",
+            "a587ccecf509",
+            "a41bdac13e98",
+            "fbdfe45584c5",
+            "c64324ba38e9"
+          ]
+        },
+        {
+          "question": "488d3006",
+          "sessions": 47,
+          "words": 8798,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "f283756f5e72",
+          "topA": [
+            "f283756f5e72",
+            "9a556deb725f",
+            "8c43e2445820",
+            "dd66f26e0fcd",
+            "5916375ed9f1"
+          ],
+          "topB": [
+            "f283756f5e72",
+            "9a556deb725f",
+            "5916375ed9f1",
+            "6d30247d9915",
+            "8c21b70547e1"
+          ]
+        },
+        {
+          "question": "1568498a",
+          "sessions": 47,
+          "words": 8325,
+          "rankA": 26,
+          "rankB": 3,
+          "reference": "b79a42662777",
+          "topA": [
+            "6d8f01406b98",
+            "cb638ec27dca",
+            "c6e4c900e5e1",
+            "9d3a22134fd4",
+            "11faa8dfaf14"
+          ],
+          "topB": [
+            "6d8f01406b98",
+            "cb638ec27dca",
+            "b79a42662777",
+            "11faa8dfaf14",
+            "c6e4c900e5e1"
+          ]
+        },
+        {
+          "question": "3e321797",
+          "sessions": 50,
+          "words": 8551,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "6aeacf905851",
+          "topA": [
+            "6aeacf905851",
+            "67f39bf6e8f3",
+            "bcafe1689109",
+            "2da14b1d7fc6",
+            "5bfe958eb0b0"
+          ],
+          "topB": [
+            "6aeacf905851",
+            "bcafe1689109",
+            "86079b5e0706",
+            "f4927ef99563",
+            "c1a880b87502"
+          ]
+        },
+        {
+          "question": "1903aded",
+          "sessions": 47,
+          "words": 8116,
+          "rankA": 1,
+          "rankB": 19,
+          "reference": "a3ebaf062d3e",
+          "topA": [
+            "a3ebaf062d3e",
+            "8018ce3b6981",
+            "f54eda9e6115",
+            "0b5a4d80f950",
+            "cc6cc4ea8577"
+          ],
+          "topB": [
+            "0b5a4d80f950",
+            "cc6cc4ea8577",
+            "5f53af81ab9a",
+            "1a8c70790a19",
+            "3ef802ed1919"
+          ]
+        },
+        {
+          "question": "e48988bc",
+          "sessions": 50,
+          "words": 8338,
+          "rankA": 1,
+          "rankB": 1,
+          "reference": "69c94087ab4d",
+          "topA": [
+            "69c94087ab4d",
+            "46d3288b6c52",
+            "9195b92e1363",
+            "f4543c60afa4",
+            "2e60e892b371"
+          ],
+          "topB": [
+            "69c94087ab4d",
+            "9195b92e1363",
+            "f4543c60afa4",
+            "5cd7e8c5a4a3",
+            "46d3288b6c52"
+          ]
+        }
+      ]
+    }
+  ]
+}
