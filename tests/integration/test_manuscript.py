@@ -461,3 +461,181 @@ def test_local_section_schema_protects_citations_and_allows_style_flags():
     data["draft"]["claims"][0]["text"] = "A result [Copy link] [12]."
     assert repair()["anyOf"][1]["properties"]["before"]["enum"] == ["[Copy link]"]
     assert repair()["anyOf"][1]["properties"]["after"]["const"] == ""
+
+
+def paper(c, s, body, name="study.txt"):
+    import base64
+
+    return action(
+        c,
+        s,
+        "manuscript_import",
+        title="Paper",
+        filename=name,
+        data=base64.b64encode(body).decode(),
+        permitted=True,
+    )
+
+
+def test_whole_paper_review_context_and_refresh(api, monkeypatch):
+    v = paper(
+        api,
+        make(api, gate=True),
+        ("Sample body. " * 1100 + "Final answer accuracy increased to 68.3% [1].").encode(),
+    )
+    m = v["manuscript"]
+    assert len(m["claims"]) == 1101 and not m.get("download")
+    last = m["claims"][-1]["id"]
+    v = action(api, v, "manuscript_scan")
+    assert v["manuscript"]["screen"][last][0]["passage"] == v["sources"][0]["passages"][0]["id"]
+    assert not v["manuscript"]["links"]
+    login(api, "Sam")
+    ids = [p["id"] for p in v["sources"][0]["passages"]]
+    link = {"claim": last, "passage": ids[0], "relation": "unclear", "reason": "Check both"}
+    action(api, v, "manuscript_link", 422, context=["bogus"], **link)
+    v = action(api, v, "manuscript_link", context=ids[1:], **link)
+    assert "Other result." in v["manuscript"]["report"]
+
+    def ask(route, task, system, payload, private, receipts):
+        assert private and route == "local" and len(payload["draft"]["claims"]) == 1
+        assert {p["id"] for p in payload["passages"]} == set(ids)
+        receipts.append({"id": task})
+        return {
+            "verdict": "insufficient" if task == "coherence" else "pass",
+            "rationale": "Check source",
+            "evidence_ids": ids,
+            "findings": [
+                {
+                    "claim_id": last,
+                    "category": "missing",
+                    "severity": "critical",
+                    "rationale": "Not measured",
+                    "repair": None,
+                }
+            ]
+            if task == "coherence"
+            else [],
+        }
+
+    monkeypatch.setattr(api.app.state.service.gateway, "ask", ask)
+    action(api, v, "manuscript_audit", claim=last, confirm=True)
+    m = wait(api, v)
+    assert m["reviews"][last]["complete"] and "Not measured" in m["report"]
+    v = api.get("/api/projects/" + v["id"]).json()
+    v = action(api, v, "manuscript_revise", text=m["text"] + " New.", reason="New version")
+    assert not any(v["manuscript"].get(k) for k in ["reviews", "screen", "links"])
+
+
+def test_pdf_pages_and_unreadable_file(api):
+    from io import BytesIO
+
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    pdf = PdfWriter()
+    for i in (1, 2):
+        page = pdf.add_blank_page(300, 300)
+        font = DictionaryObject(
+            {
+                NameObject("/Subtype"): NameObject("/Type1"),
+                NameObject("/BaseFont"): NameObject("/Helvetica"),
+            }
+        )
+        page[NameObject("/Resources")] = DictionaryObject(
+            {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
+        )
+        stream = DecodedStreamObject()
+        stream.set_data(f"BT /F1 12 Tf (Result {i}.) Tj ET".encode())
+        page[NameObject("/Contents")] = stream
+    buf = BytesIO()
+    pdf.write(buf)
+    s = make(api)
+    action(
+        api,
+        s,
+        "manuscript_import",
+        422,
+        title="Bad",
+        data="xxxx",
+        filename="broken.pdf",
+        permitted=True,
+    )
+    m = paper(api, s, buf.getvalue(), "full.pdf")["manuscript"]
+    assert [r["page"] for r in m["claims"]] == [1, 2]
+    assert "Result 2." in m["report"] and "p. 2" in m["report"]
+
+
+def test_challenge_distinguishes_universal_from_fragile_mean(api):
+    v = action(api, make(api), "manuscript_import", **IMPORT)
+    payload = {
+        "op": "run",
+        "scope": "manuscript",
+        "target": v["manuscript"]["claims"][0]["id"],
+        "kind": "challenge",
+        "source": "Matched units v1",
+        "content": "unit,baseline,variant\nsecret-x,10,9\nb,10,11\nc,10,20",
+        "metric": "Accuracy",
+        "direction": "higher",
+        "margin": 0,
+        "minimum": 3,
+        "confirm": True,
+        "permitted": True,
+        "criterion": "every",
+        "scenario": "Include high-noise observations.",
+    }
+    action(api, v, "pilot_lab", 403, **payload)
+    login(api, "Sam")
+    v = action(api, v, "pilot_lab", **payload)
+    run = v["pilot_runs"][-1]
+    assert run["status"] == "pending" and run["result"]["verdict"] == "counterexample"
+    assert run["result"]["witness_row"] == 1 and "secret-x" not in json.dumps(v)
+    v = action(api, v, "pilot_lab", op="admit", id=run["id"], reason="Only this sample")
+    assert (
+        "counterexample" in v["manuscript"]["report"] and "high-noise" in v["manuscript"]["report"]
+    )
+    v = action(api, v, "pilot_lab", **(payload | {"criterion": "mean"}))
+    assert v["pilot_runs"][-1]["result"]["verdict"] == "fragile mean"
+    assert v["pilot_runs"][-1]["result"]["score"] is None
+
+
+def test_screen_preserves_suspected_conflicts_without_approving_links(api):
+    v = paper(api, make(api, gate=True), b"Final answer accuracy was 68.3% [1].")
+    v = action(api, v, "manuscript_scan")
+    m = v["manuscript"]
+    assert m["leads"][m["claims"][0]["id"]][0]["category"] == "category mismatch"
+    assert "Unconfirmed" in m["report"] and not m["links"]
+    v = action(api, v, "exclude", id=v["sources"][0]["id"])
+    assert not v["manuscript"].get("leads") and not v["manuscript"].get("screen")
+
+
+def test_challenge_lower_boundaries_and_missing_pairs():
+    from research_navigator.pilot_lab import _measure
+
+    cfg = {
+        "metric": "Error",
+        "minimum": 3,
+        "margin": 0.1,
+        "direction": "lower",
+        "kind": "challenge",
+        "criterion": "every",
+    }
+    csv = "unit,baseline,variant\na,2,1\nmissing,2,\nb,0.3,0.2\nc,1,0.7"
+    r = _measure(cfg, csv)
+    assert r["below"] == 1 and r["witness_row"] == 2 and r["excluded"] == 1
+    assert _measure(cfg | {"minimum": 4}, csv)["verdict"] == "insufficient"
+    assert _measure(cfg | {"criterion": "mean"}, csv)["verdict"] == "mean survives stress test"
+    assert (
+        _measure(cfg | {"criterion": "mean", "direction": "higher"}, csv)["verdict"]
+        == "sample mean falls short"
+    )
+
+
+def test_local_manuscript_coherence_cannot_patch_the_source():
+    from research_navigator.models.format import output
+
+    data = {
+        "section_review": True,
+        "draft": {"claims": [{"id": "C1", "text": "An assertion [1]."}]},
+    }
+    schema = output("coherence", data)["anyOf"][1]
+    assert schema["properties"]["findings"]["items"]["properties"]["repair"] == {"type": "null"}

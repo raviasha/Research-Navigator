@@ -120,14 +120,61 @@ footer .primary{min-width:170px}
 #deliverables li:before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:13px;color:var(--blue);font:600 13px ui-monospace,monospace}
 #deliverables span{display:block;font-size:14px;color:var(--soft)}
 #internal{margin-top:16px}#page7 .grid{align-items:start}
+#comparison h1{font-size:clamp(38px,5vw,71px)}
+.arms{margin:18px 0}
+.arms>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
+.arms strong{color:var(--blue);font-size:21px}
+.arms small{grid-column:1/-1;color:var(--soft)}
+#match{background:var(--mint);color:var(--ink)}
+#verdict{margin:7px 0;font-size:24px}
+#gains>div{display:grid;grid-template-columns:64px 1fr 50px;gap:6px;font-size:14px;padding:3px 0}
+#gains b{text-align:right}
+#gains div div{position:relative;background:linear-gradient(90deg,transparent calc(50% - 1px),#84a49b 50%,transparent calc(50% + 1px))}
+#gains i{position:absolute;top:22%;height:56%;background:var(--mint);border-radius:2px}
+#sources{margin-top:16px}
+#sources summary{font-weight:650;padding:12px 0}
+#sources[open]{padding-bottom:18px}
 </style></head>
 <body>
 <header><div class="wrap">
 <div class="row"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#112f31"/><path d="M10 26L19 11L30 26H10L28 15" stroke="#b4f3cc" stroke-width="2"/><g fill="#f5f5ed"><circle cx="10" cy="26" r="3.5"/><circle cx="19" cy="11" r="3.5"/><circle cx="30" cy="26" r="3.5"/></g></svg>Research Navigator</div><div class="tag"><span class="wide">BMS REBOOT 2.0 &nbsp; / &nbsp; Seismic &nbsp; · &nbsp; </span>Recorded demo</div></div>
 <nav aria-label="Demo chapters"></nav></div></header>
-<noscript>Open this file with JavaScript enabled for the eight interactive chapters. All data is embedded.</noscript>
+<noscript>Open this file with JavaScript enabled for the nine interactive chapters. All data is embedded.</noscript>
 <main class="wrap">
-<section id="page0">
+<section id="comparison">
+<div class="tag">Verify research &nbsp; / &nbsp; GPT-6.3 Astra · Two papers · Corrections withheld</div>
+<h1>Can we trust a <em>15.7-point gain?</em></h1>
+<div class="grid">
+<div>
+<p class="lead">A sentiment paper compares 51.3% error on whole sentences with 35.6% on all phrases. What happens when both sides use the same unit?</p>
+<div class="arms">
+<div><b>Single prompt</b><strong>1 / 2</strong><small>Original paper only · 2 calls · $0.33</small></div>
+<div><b>Navigator</b><strong>2 / 2</strong><small>Earlier references and three audits per paper · 8 calls · $1.46</small></div>
+<div><b>Navigator + experiments</b><strong>2 / 2</strong><small>Same findings, two numerical challenges · 10 calls total · $1.93</small></div>
+</div>
+<p class="sub">Hits count known errors in the first three flags. With the same references, a single prompt also found <b>2 / 2</b>. The experiments quantify the impact of each error.</p>
+</div>
+<div class="dark">
+<div class="tag">Seven other baselines · Error difference (pp)</div>
+<h3 id="verdict" aria-live="polite"></h3>
+<div id="gains"></div>
+<div class="row sub"><span>← Baseline better</span><span>EDD-LG better →</span></div>
+<div class="row gap"><span id="units"></span><button id="match">Match the units</button></div>
+<p class="note">Positive values favor shared EDD-LG. Test splits may differ. This checks sensitivity to the unit, without retraining.</p>
+</div>
+</div>
+<details id="sources"><summary>Inspect both papers, arithmetic and model records</summary>
+<h3>Language identification · W16-6212, Tables 3–4</h3>
+<p>75.3 − 2.7 implies 72.6 F1. The printed 75.6 is 3.0 points away, beyond a 0.15 rounding allowance. The TweetLID 2014 leaderboard reports 0.726. Both screens flagged this second. The earlier source resolves which number to trust.</p>
+<h3 class="gap">Sentiment · C18-1230, Table 2</h3>
+<p>Le and Mikolov’s Paragraph Vector score uses whole sentences. Subtracting 35.6 from 51.3 gives 15.7 points across different units. For seven other models, convert Socher et al. (D13-1170, Table 1) accuracy to error with 100 − accuracy. RNTN goes from 54.3 to 19.3, changing the apparent gain from +18.7 to −16.3 points. These rows cannot estimate a corrected Paragraph Vector gain.</p>
+<p>Navigator flagged the mismatch first. Its coherence auditor lacked the methods passage and could not confirm it. The paper-only prompt missed it. The challenge used operator-written arithmetic on earlier sources.</p>
+<p class="note">One run per condition on two selected errors. The operator knew the targets. Model memory is unknown. No clean controls or false-positive estimate. Costs reuse the same eight Navigator calls in both totals. Download includes source paths, all seven rows, token counts, costs and hashes. Raw responses stay private.</p>
+<button id="downloadEvidence" class="primary gap">Download evidence</button>
+</details>
+</section>
+<section id="page0" hidden>
+
 <div class="tag">Create research &nbsp; / &nbsp; Satellite imagery &nbsp; / &nbsp; Recorded · 19 December</div>
 <h1>Which research direction deserves a pilot?</h1>
 <div class="grid">

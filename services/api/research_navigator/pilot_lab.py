@@ -20,11 +20,12 @@ MAX_BYTES = 500000
 PUBLIC = "figure6"
 TITLES = {
     "paired": "Paired outcomes",
+    "challenge": "Challenge this claim",
     "classify": "Stratified classification",
     "reproduce": "Figure 6 · published statistics",
     "grid": "Shape separation · independent pilot",
 }
-LIMITS = {"paired": 2000, "classify": 300}
+LIMITS = {"challenge": 2000, "paired": 2000, "classify": 300}
 FIELDS = {"op", "scope", "target", "kind", "confirm", "permitted"}
 CSV_FIELDS = {"content", "source", "metric", "minimum", "direction", "margin"}
 
@@ -241,7 +242,7 @@ def _classify(rows):
 
 def _measure(config, content):
     kind = config["kind"]
-    rows, n = _rows(content, kind)
+    rows, n = _rows(content, "paired" if kind == "challenge" else kind)
     base = {
         "metric": config["metric"],
         "complete": len(rows),
@@ -261,6 +262,35 @@ def _measure(config, content):
     sign = 1 if config["direction"] == "higher" else -1
     margin = Decimal(str(config["margin"]))
     differences = [sign * (b - a) for a, b in rows]
+    if kind == "challenge":
+        # A universal inequality and a population-average claim have different falsifiers.
+        worst = min(differences)
+        total = sum(differences)
+        below = sum(x <= margin for x in differences)
+        remaining = total - max(differences)
+        count = len(rows)
+        if config["criterion"] == "every":
+            verdict = "counterexample" if below else "no counterexample observed"
+            note = f"{below} of {count} usable pairs fail the strict improvement threshold. Check that each exception is valid and in scope. A clean sample cannot prove a universal claim."
+        else:
+            verdict = (
+                "sample mean falls short"
+                if total <= margin * count
+                else "fragile mean"
+                if remaining <= margin * (count - 1)
+                else "mean survives stress test"
+            )
+            note = "Remove the single most favourable observation. A threshold reversal indicates sensitivity. Sample means alone cannot establish or refute a population effect."
+        return {
+            **base,
+            "verdict": verdict,
+            "interpretation": note,
+            "below": below,
+            "worst": float(worst),
+            "witness_row": differences.index(worst) + 1,
+            "mean_gain": float(total / count),
+            "stress_mean": float(remaining / (count - 1)),
+        }
     wins = sum(x > margin for x in differences)
     losses = sum(x < -margin for x in differences)
     ties = len(rows) - wins - losses
@@ -320,6 +350,12 @@ def _config(p):
     kind = p["kind"]
     check(kind in TITLES, "Unsupported pilot protocol.")
     fields = FIELDS | (CSV_FIELDS if kind in LIMITS else {"protocol"})
+    if kind == "challenge":
+        check(
+            p.get("scope") == "manuscript" and p.get("criterion") in ("every", "mean"),
+            "Choose the manuscript claim and a testable failure rule.",
+        )
+        fields = fields | {"scenario", "criterion"}
     check(
         set(p) == fields or set(p) == fields | {"repeat_reason"},
         "Use only the fields in the chosen pilot protocol.",
@@ -359,6 +395,12 @@ def _config(p):
             margin=p["margin"],
             minimum=p["minimum"],
         )
+        if kind == "challenge":
+            config.update(
+                method="RN-Counterexample-1",
+                criterion=p["criterion"],
+                scenario=project.text(p["scenario"], "In-scope stress condition", 600),
+            )
     else:
         from .reproduction import protocol
 

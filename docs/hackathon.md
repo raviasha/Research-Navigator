@@ -2,6 +2,8 @@
 
 BMS REBOOT 2.0 Faculty Hackathon · 19 December 2026 · Team review copy
 
+**Featured result** · [Recheck two published claims](comparison.md). Open Compare, then choose **Match the units**. The same model with matched evidence tied Navigator on discovery. Show what the numerical checks add.
+
 A faculty researcher has two decisions to make. Which idea deserves the next experiment? Which claims in an existing report can the evidence support? Research Navigator gives both decisions an inspectable workflow, with separate model tasks and human approval.
 
 **Start here.** Open the standalone Demo.html in the submission folder for recorded evidence. For the working application, follow [setup](../ops/setup.md), open [Start](http://127.0.0.1:8765/#start) and use a disposable Preview project. Follow the [presenter guide](demo.md). Reviewers of the blind benchmark must avoid the demo, source tree and reports until their returns are complete.

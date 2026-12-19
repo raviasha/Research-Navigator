@@ -211,3 +211,11 @@ M11 · P03. Inspect the [paper, dataset and method](reproduction.md). Check hash
 ### D01 · Combined demonstration rehearsal
 
 T15 and T17–T19. From Start open the recorded tour, reveal the adverse satellite finding, inspect the Figure 6 caption discrepancy and navigate to the six release records. Check that only local presentation assets load. Verify the standalone copy offline with no live actions. The tour must preserve historical scores, the scope of each human decision and outstanding independent checks. Keep all blind reviewers away from the demo until both independent returns are complete.
+
+## T20 · Paper verification and challenge (M12, V04–06)
+
+Exercise the full upload path in tests/integration/test_manuscript.py and tests/e2e/research.spec.ts. Require page numbers, file digest, no links without Gate A, no automatic promotion of retrieved evidence, context invalidation after edits, local-only judging, no private download, and explicit reviewer admission before reporting measured results. Check both threshold directions, ties, insufficient rows and a leave-one-out reversal. Open the recorded comparison in Benchmark. Confirm both prompt and input digests match within each pair, and inspect the source, correction, counterexample and scope. Neither these cases nor simulated tests count toward P1-06.
+
+### M12 · V07 · T20 — Historical verification demo
+
+Use the [three-way comparison](comparison.md) as the first chapter. Verify the original-only, retrieved and challenged results against the frozen records. Check both unit settings, the seven differences and the downloadable evidence in the joint tour test. Keep the matched single-prompt control visible. This recorded demonstration cannot satisfy P1-06 or independent human review.

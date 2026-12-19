@@ -2,10 +2,11 @@
 
 import json
 import re
+from bisect import bisect_right
 from hashlib import sha256
 from uuid import uuid4
 
-from . import assurance, evidence
+from . import assurance, evidence, paper_review
 from .assurance.findings import finding
 from .assurance.structural import structural
 from .evidence.registry import resolved
@@ -24,10 +25,13 @@ def _fingerprint(text):
     return sha256(text.encode()).hexdigest()
 
 
-def _parse(text, sequence=0):
+def _parse(text, sequence=0, paper=None):
     check(
-        isinstance(text, str) and 0 < len(text) <= 12000 and text.strip() and "\0" not in text,
-        "Use readable section text of up to 12,000 characters.",
+        isinstance(text, str)
+        and 0 < len(text) <= (300000 if paper else 12000)
+        and text.strip()
+        and "\0" not in text,
+        "Use readable text up to 300,000 characters for files or 12,000 for pasted sections.",
     )
     claims = []
     start = 0
@@ -60,7 +64,13 @@ def _parse(text, sequence=0):
                 }
             )
         start = boundary.end()
-    check(0 < len(claims) <= 80, "Review a smaller section with up to 80 statements.")
+    check(
+        0 < len(claims) <= (3000 if paper else 80),
+        "Use up to 3,000 statements per file or 80 per pasted section.",
+    )
+    if paper and not sequence:
+        for c in claims:
+            c["page"] = bisect_right(paper["offsets"], c["start"])
     repos = [url.rstrip(".").removesuffix(".git") for url in REPO.findall(text)]
     return {
         "text": text,
@@ -79,12 +89,18 @@ def _docs(s):
     """Exclude manuscript copies, including files with only wrapping differences."""
     m = s["manuscript"]
     blocked = {_fingerprint(m["original"]), m["sha256"]}
+    if m.get("paper"):
+        blocked.add(m["paper"]["hash"])
     words = [m[key].split() for key in ("original", "text")]
 
     def independent(doc):
         if doc["hash"] in blocked or not resolved(doc):
             return False
         # Stop at the first token that differs from both versions of this section.
+        if m.get("paper"):
+            normalize = lambda v: re.sub(r"\s+", "", re.sub(r"(?<=\w)-\s+(?=[a-z])", "", v))
+            corpus = normalize(" ".join(p["text"] for p in doc["passages"]))
+            return all(corpus != normalize(m[key]) for key in ("original", "text"))
         possible = words
         count = 0
         for p in doc["passages"]:
@@ -107,6 +123,9 @@ def _current(s):
     m = dict(s["manuscript"])
     if m.get("gate") != _gate(s):
         _clear(m)
+        m.pop("screen", None)
+        m.pop("leads", None)
+        m.pop("reviews", None)
         m.update(links={}, gate=_gate(s), stale=True)
     return m
 
@@ -158,6 +177,19 @@ def _frozen(s, m):
         ref = {"source": pid, "passage_id": pid, "locator": passage["locator"]}
         edges.append(dict(ref, target=sid, type="derived-from"))
         edges.append(dict(ref, target=cid, type=link["relation"]))
+        for other in link.get("context", []):
+            q = index[other]
+            qsid = q["source_id"]
+            alias = other + "-context-" + cid if other in nodes else other
+            extra_passage = {**q, "id": alias, "canonical_id": other, "claim_id": cid}
+            selected.setdefault(qsid, {**docs[qsid], "passages": []})["passages"].append(
+                extra_passage
+            )
+            nodes[qsid] = "paper"
+            nodes[alias] = "passage"
+            secondary = {"source": alias, "passage_id": alias, "locator": q["locator"]}
+            edges.append(dict(secondary, target=qsid, type="derived-from"))
+            edges.append(dict(secondary, target=cid, type="context"))
         if link["relation"] != "supports":
             extra.append(finding("coherence", claim, link["relation"], link["reason"]))
         for doi in row["dois"]:
@@ -179,7 +211,7 @@ def _frozen(s, m):
                     "identity",
                     claim,
                     "multiple references",
-                    "Only one passage is mapped. Inspect the other references separately.",
+                    "One primary passage is mapped. Inspect the other references separately.",
                     "warning",
                 )
             )
@@ -207,7 +239,10 @@ def _inspect(s, m):
 
 
 def _revision(m, text, actor, reason):
-    updated = _parse(text, len(m["changes"]) + 1)
+    updated = _parse(text, len(m["changes"]) + 1, m.get("paper"))
+    m.pop("screen", None)
+    m.pop("leads", None)
+    m.pop("reviews", None)
     check(updated["text"] != m["text"], "Change the section before saving a revision.")
     m["changes"].append(
         {
@@ -271,11 +306,13 @@ def handle(s, action, p, actor, engine):
     if action == "manuscript_import":
         check(p.get("permitted") is True, "Confirm permission for local review.")
         check(not s.get("manuscript"), "Use a new project for another manuscript.")
+        text, paper = paper_review.extract(p) if "data" in p else (p.get("text"), None)
         m = {
-            **_parse(p.get("text")),
+            **_parse(text, paper=paper),
+            "paper": paper,
             "title": project.text(p.get("title"), "Title", 180),
             "id": uuid4().hex,
-            "original": p["text"],
+            "original": text,
             "actor": actor,
             "at": now(),
             "links": {},
@@ -287,6 +324,12 @@ def handle(s, action, p, actor, engine):
     else:
         check(s.get("manuscript"), "Import a section first.")
         m = s["manuscript"] = _current(s)
+        if action == "manuscript_scan":
+            docs = _docs(s)
+            m["screen"] = paper_review.screen(docs, m["claims"])
+            m["leads"] = paper_review.leads(docs, m["claims"], m["screen"])
+            m["findings"] = _inspect(s, m)
+            return
         if action != "manuscript_search":
             project.reviewer(actor)
         if action in ("manuscript_search", "manuscript_link"):
@@ -309,7 +352,19 @@ def handle(s, action, p, actor, engine):
             else:
                 passage = available(docs).get(p.get("passage"))
                 check(passage, "Choose a current, independent Gate A passage.")
+                context = p.get("context", [])
+                check(
+                    isinstance(context, list)
+                    and len(context) <= 2
+                    and all(
+                        isinstance(q, str) and q in available(docs) and q != passage["id"]
+                        for q in context
+                    )
+                    and len(set(context)) == len(context),
+                    "Choose up to two distinct Gate A context passages.",
+                )
                 m["links"][row["id"]] = {
+                    "context": context,
                     "passage": passage["id"],
                     "source": passage["source_id"],
                     "locator": passage["locator"],
@@ -318,6 +373,7 @@ def handle(s, action, p, actor, engine):
                     "actor": actor,
                     "at": now(),
                 }
+            m.get("reviews", {}).pop(row["id"], None)
             _clear(m)
         elif action == "manuscript_revise":
             _revision(m, p.get("text"), actor, project.reason(p))
@@ -336,8 +392,16 @@ def handle(s, action, p, actor, engine):
                 and (s.get("benchmark") or {}).get("status") != "running",
                 "Wait for active work to finish.",
             )
+            target = p.get("claim")
+            if m.get("paper") or target is not None:
+                check(
+                    isinstance(target, str) and target in m["links"],
+                    "Link the selected statement before reviewing.",
+                )
+                m.get("reviews", {}).pop(target, None)
             _clear(m)
             m["running"] = {
+                "claim": target,
                 "id": uuid4().hex,
                 "actor": actor,
                 "at": now(),
@@ -389,7 +453,10 @@ def review(engine, pid, actor, frozen):
         return engine.gateway.ask("local", task, system, payload, True, receipts)
 
     try:
-        candidate, sources, graph, _ = _frozen(frozen, frozen["manuscript"])
+        scope = frozen["manuscript"]
+        if stage.get("claim"):
+            scope = {**scope, "claims": [c for c in scope["claims"] if c["id"] == stage["claim"]]}
+        candidate, sources, graph, _ = _frozen(frozen, scope)
         audit = assurance.audit(candidate, sources, graph, ask, local=True)
         status = "complete" if audit["complete"] else "incomplete"
     except Exception:  # noqa: BLE001 - fail closed without exposing private review text
@@ -408,7 +475,15 @@ def review(engine, pid, actor, frozen):
             m.pop("running")
             m["attempts"].append(dict(stage, status=status, finished=now(), receipts=receipts))
             if status != "quarantined":
-                m.update(receipts=receipts, audit=audit, audit_error=issue)
+                if stage.get("claim"):
+                    m.setdefault("reviews", {})[stage["claim"]] = audit or {
+                        "complete": False,
+                        "audits": [],
+                        "findings": [],
+                        "error": issue,
+                    }
+                else:
+                    m.update(receipts=receipts, audit=audit, audit_error=issue)
         engine.store.save(s, actor, "Local manuscript review · " + status)
 
 
@@ -429,11 +504,11 @@ def _report(s, m, *, redacted=False):
     lines = [
         "RESEARCH NAVIGATOR  /  LOCAL VERIFICATION REPORT",
         "Redacted local summary · manuscript " + m["id"] if redacted else m["title"],
-        f"Project revision {s['revision']} · section SHA-256 {m['sha256']}",
+        f"Project revision {s['revision']} · text SHA-256 {m['sha256']}",
         "Advisory review only. No research approval or certification of truth.",
-        "Sentence boundaries and citation markers are estimates. Inspect the full section.",
+        "Sentence boundaries and citation markers are estimates. Inspect the original paper.",
         f"Gate A links · {len(m['links'])} of {len(m['claims'])} statements",
-        f"Rule checks · {len(m['findings'])} findings",
+        f"Rule checks · {sum(f['category'] != 'unmapped' for f in m['findings'])} findings · {len(m['claims']) - len(m['links'])} unmapped statements (unverified, not errors)",
         "Local AI review · "
         + (
             "in progress"
@@ -445,12 +520,66 @@ def _report(s, m, *, redacted=False):
             else "not run on this version"
         ),
     ]
+    reviews = m.get("reviews", {})
+    if m.get("paper") or reviews:
+        lines[-1] = (
+            f"Local AI review · {sum(bool(v['complete']) for v in reviews.values())} of {len(m['claims'])} statements completed · {len(reviews)} attempted"
+        )
+        if m.get("paper"):
+            lines.append(
+                f"Original file SHA-256 {m['paper']['hash']} · {m['paper']['pages']} page(s). Page markers apply to original extraction only."
+            )
+        if m.get("running"):
+            lines.append("Review in progress")
     if m.get("audit_error"):
         lines.append(m["audit_error"])
     findings = m["findings"] + [f for f in audit.get("findings", []) if f["origin"] == "model"]
     pilots = _experiments(s, m)
+    if m.get("paper"):
+        lines.extend(["", "REVIEW PRIORITIES"])
+        for num, c in enumerate(m["claims"], 1):
+            cid = c["id"]
+            if cid in m["links"]:
+                lines.append(f"Statement {num} · reviewer marked {m['links'][cid]['relation']}")
+            elif cid in m.get("leads", {}):
+                lines.append(f"Statement {num} · Unconfirmed · inspect retrieved passages")
+            for run in pilots.get(cid, []):
+                lines.append(f"Statement {num} · {run['title']} · {run['result']['verdict']}")
+            if cid in reviews:
+                lines.append(
+                    f"Statement {num} · "
+                    + (" / ".join(a["verdict"] for a in reviews[cid]["audits"]) or "incomplete")
+                )
+        if lines[-1] == "REVIEW PRIORITIES":
+            lines.append("No reviewed evidence or suggested flags yet. Review source coverage.")
+        lines += ["", "STATEMENT REGISTER"]
+    grouped = {}
+    for f in findings:
+        grouped.setdefault(f["claim_id"], []).append(f)
+    passages = available(_docs(s)) if m["links"] or m.get("leads") else {}
     for i, c in enumerate(m["claims"], 1):
-        lines += ["", f"{i}. {c['id'] if redacted else c['text']}"]
+        page = f"p. {c['page']} · " if c.get("page") else ""
+        lines += ["", f"{i}. {page}{c['id'] if redacted else c['text']}"]
+        if c["id"] not in m["links"]:
+            lines.append("  Unverified · no reviewed link")
+            for lead in m.get("leads", {}).get(c["id"], []):
+                q = passages[lead["passage"]]
+                lines.append(
+                    f"  Unconfirmed · {lead['category']} · {q['source_id']} · {q['locator']} · {q['id']}"
+                )
+                if not redacted:
+                    lines.append("  " + docs[q["source_id"]]["title"] + " · " + lead["reason"])
+        if review := reviews.get(c["id"]):
+            if not review["complete"]:
+                lines.append("  Incomplete AI checks")
+            for judgement in review["audits"]:
+                lines.append(
+                    f"  {judgement['auditor']} · {judgement['verdict']}"
+                    + ("" if redacted else " · " + judgement["rationale"])
+                )
+            grouped.setdefault(c["id"], []).extend(
+                f for f in review["findings"] if f.get("origin") == "model"
+            )
         if link := m["links"].get(c["id"]):
             d = docs[link["source"]]
             status = (d.get("check") or {}).get("status", "unverified")
@@ -459,7 +588,17 @@ def _report(s, m, *, redacted=False):
                 f"  {link['actor']} · {link['relation']}"
                 + ("" if redacted else " · " + link["reason"]),
             ]
-        for f in findings:
+            for n, pid in enumerate([link["passage"], *link.get("context", [])]):
+                q = passages[pid]
+                source = docs[q["source_id"]]
+                if n:
+                    lines.append(f"  Context · {q['source_id']} · {q['locator']} · {pid}")
+                if not redacted:
+                    lines.append(
+                        f"  {source['title']} · {source.get('doi') or source.get('url') or source['id']} · {q['locator']}"
+                    )
+                    lines.append("  | " + q["text"].replace("\n", "\n  | "))
+        for f in grouped.get(c["id"], []):
             if f["claim_id"] == c["id"]:
                 label = "AI" if f.get("origin") == "model" else "Rule"
                 category = "model finding" if redacted and label == "AI" else f["category"]
@@ -494,6 +633,17 @@ def _report(s, m, *, redacted=False):
                 f"  {r['result']['interpretation']}",
             ]
             result = r["result"]
+            if r["kind"] == "challenge":
+                cfg = r["config"]
+                lines += [
+                    f"  Stress condition · {cfg['scenario']}",
+                    f"  {cfg['criterion']} · {cfg['direction']} is better · required improvement > {cfg['margin']} · minimum {cfg['minimum']}",
+                    f"  Input SHA-256 {cfg['sha256']} · {cfg['source']}",
+                ]
+                if "worst" in result:
+                    lines += [
+                        f"  Worst gain {result['worst']:.6g} at usable pair {result['witness_row']} · mean gain {result['mean_gain']:.6g} · excluding strongest pair {result['stress_mean']:.6g}"
+                    ]
             if result["score"] is not None:
                 lines += [
                     (
@@ -502,6 +652,13 @@ def _report(s, m, *, redacted=False):
                         f" · promise {result['score']}/100"
                     ),
                 ]
+    for run in s.get("pilot_runs", []):
+        if (
+            run["scope"] == "manuscript"
+            and run["status"] != "admitted"
+            and run["fingerprint"] == digest([m["id"], m["version"]])
+        ):
+            lines.append(f"Excluded pilot · {run['target']} · {run['status']}")
     if audit:
         lines += ["", "Local judges · shared model. Check each response against its sources."]
         for a in audit["audits"]:
@@ -533,6 +690,7 @@ def refresh(s):
             for key, r in receipts.items()
         }
     m["report"] = _report(s, m)
+
     # Keep the full manuscript, quoted passages, free-text notes and model prose local.
     if not s["private"] and not any(d.get("private") for d in s["sources"]):
         m["download"] = _report(s, m, redacted=True)

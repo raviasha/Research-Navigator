@@ -6,11 +6,12 @@ BMS REBOOT 2.0 · Seismic · Five-minute presentation · Recorded evidence
 
 | Time | Chapter | Presenter action and takeaway |
 |---|---|---|
-| 0:00–1:00 | Create | Start with scarce satellite labels. A prompt and external survey returned three opportunities. Compare the three component scores, then select **Review later evidence**. Even the best tie resolution cannot meet the stability rule. Pause this selector. The historical score describes a different version. |
-| 1:00–1:45 | Verify | Select **Check the caption**. Recomputing statistics from released data uncovers a precision caveat. Explain what the human reviewer admitted, what the independent grid test adds and why the algorithm remains unverified. |
-| 1:45–2:45 | Workflow and Evidence | Switch explicitly to the separate AI-memory case. Show the five operations, human gates and three auditor receipts. Reveal the metric correction in Table 9. A correct citation can still accompany an incorrect claim. |
-| 2:45–3:35 | Pilot and Shortlist | Switch from 128 to 64 words and show the direction change. Only the approved timing result moved the ranking. Alternative scoring choices are illustrations. |
-| 3:35–4:30 | Benchmark | Compare workflow and single-prompt coverage. Show missed fabricated references and unchanged edits. The ratings used AI assistance and await independent review. |
+| 0:00–1:30 | Compare | Ask whether a 15.7-point gain is credible. Read the three results. Select **Match the units**. Show RNTN moving from +18.7 to −16.3 and six reversals across seven other baselines. Expand the evidence for the independent 72.6 F1 check. Download the JSON. Explain the matched single-prompt tie and the [study limits](comparison.md). |
+| 1:30–2:00 | Create | Start with scarce satellite labels. A prompt and external survey returned three opportunities. Compare the three component scores, then select **Review later evidence**. Even the best tie resolution cannot meet the stability rule. Pause this selector. The historical score describes a different version. |
+| 2:00–2:25 | Verify | Select **Check the caption**. Recomputing statistics from released data uncovers a precision caveat. Explain what the human reviewer admitted, what the independent grid test adds and why the algorithm remains unverified. |
+| 2:25–3:10 | Workflow and Evidence | Switch explicitly to the separate AI-memory case. Show the five operations, human gates and three auditor receipts. Reveal the metric correction in Table 9. A correct citation can still accompany an incorrect claim. |
+| 3:10–3:45 | Pilot and Shortlist | Switch from 128 to 64 words and show the direction change. Only the approved timing result moved the ranking. Alternative scoring choices are illustrations. |
+| 3:45–4:30 | Benchmark | Compare workflow and single-prompt coverage. Show missed fabricated references and unchanged edits. The ratings used AI assistance and await independent review. |
 | 4:30–5:00 | Deliverables | Walk through the six [Seismic deliverables](hackathon.md). Open the internal register if asked. Describe the deferred network checks and independent benchmark ratings. |
 
 For a live interface demonstration, use **Create research** and **Verify research** in separate disposable projects. Use the [verification guide](verify-research.md) to show a statement and its source. The earlier example below is an optional deeper walkthrough of the signed project.

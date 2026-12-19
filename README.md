@@ -2,6 +2,12 @@
 
 BMS REBOOT 2.0 Faculty Hackathon · Seismic · Create and verify research
 
+## Can we trust a 15.7-point gain?
+
+**[Open the offline demo after downloading the repository](submission/Demo.html)** · [Read the comparison and inspect the sources](docs/comparison.md)
+
+Try **Match the units**. Six of seven apparent advantages reverse. On two papers with corrections withheld, GPT-6.3 Astra flagged one known issue from the originals alone. Navigator and a single prompt supplied with the same earlier research both flagged two. The numerical experiments show how much the errors matter.
+
 **[Review the six sponsor deliverables](docs/hackathon.md)** · [Five-minute presenter guide](docs/demo.md) · [Recorded tour after setup](http://127.0.0.1:8765/demo.html)
 
 Decide which research direction deserves a pilot, then check what the source evidence supports. Use the visual workflow to inspect claims, route model tasks and approve a recommendation. The prototype also checks an existing manuscript and reproduces a published calculation from a fixed dataset.

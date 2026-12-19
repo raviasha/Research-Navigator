@@ -186,6 +186,16 @@ export default function Benchmark({state,act,busy}: Props) {
       <div><div className="eyebrow">System evaluation · P1-06</div><h2>Matched benchmark</h2></div>
       <span className="badge">{(b?.origin || state.mode)==="live" ? "Live" : "Controlled preview"}</span>
     </header>
+    <aside className="rn-tile">
+      <b>Two papers · Corrections withheld</b>
+      <p>Compare one Astra prompt, Navigator with earlier sources and Navigator with numerical challenges. A single prompt with those same sources also flagged both errors.</p>
+      <a href="/demo.html" target="_blank" rel="noreferrer">Explore the three-way comparison and download evidence</a>
+    </aside>
+    <details className="card stack">
+      <summary>Separate example · Checks with corrections available</summary>
+      <p>Recorded comparison on two published papers. Both arms found both corrected issues. The same model, prompt and evidence were used for the first pass. Three extra checks recorded reasoning, style and graph verdicts.</p>
+      <a href="/verification-benchmark.html" target="_blank" rel="noreferrer">Inspect both responses and the numerical challenge</a>
+    </details>
     {!b?.report && <Progress items={[[16,"Original slots"],[8,"Matched pairs"],[24,"Auditor comparisons"],[18,"Controlled cases"]]}/>}
     {(!b || b.status==="failed" || b.report) && <section className="card stack">
       <div className="row"><Scale/><h3>{b ? "Start a separate batch" : "Compare the workflow with a single prompt"}</h3></div>

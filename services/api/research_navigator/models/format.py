@@ -49,6 +49,10 @@ def output(task, data, *, hosted=False):
                 verdict=enum(verdicts),
                 findings=array(issue),
             )
+        if data.get("section_review") and task == "coherence":
+            # A factual diagnosis can cite the source but cannot rewrite it.
+            # Leave factual edits to the reviewer on the manuscript revision path.
+            issue["properties"]["repair"] = {"type": "null"}
         if data.get("section_review") and task == "style":
             # Only a human can rewrite free text in a submitted manuscript. Constrain
             # small-model deletion proposals to unquoted, unique UI commands.

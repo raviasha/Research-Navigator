@@ -138,3 +138,12 @@ The owner requested both entry points, three separate scores, bounded independen
 | P02 | M11 | Run paired CSV and nearest-neighbour pilots with measured completeness, promise, exclusions and adverse outcomes. | T18 · score, integrity and threshold tests |
 | P03 | M11 | Reproduce the published Figure 6 measurements from an immutable GitHub release and compare spatial patterns independently. | T19 · [reviewed receipts](verification/figure6.json) and supply-chain checks |
 | D01 | M11 | Present creation, manuscript verification, publication reproduction and system evaluation in one recorded tour. Preserve the paused satellite pilot and distinguish each evidence scope. | T15, T17–T19 · joint tour browser test and offline replay |
+
+## M12 · Verify a paper (owner extension, 19 December 2026)
+
+| ID | Milestone | Obligation | Acceptance evidence |
+|---|---|---|---|
+| V04 | M12 | Review a full PDF or UTF-8 paper locally, screen reviewed sources, preserve additional context and scoped verdicts, and distinguish unverified statements from supported ones. | T20 · extraction, isolation, review invalidation and full report download |
+| V05 | M12 | Challenge every-unit or average claims using approved paired observations and a separate admission decision. | T20 · direction, exclusions, margin equality, sensitivity and admitted witness |
+| V06 | M12 | Compare a single prompt with the audited route using the same model and evidence. | T20 · [recorded Astra comparison](../apps/web/public/verification-benchmark.html). Separate from P1-06. |
+| V07 | M12 | Lead the recorded demo with the [three-way historical comparison](comparison.md), inspect both numerical challenges and export redacted evidence. | T20 · unit toggle, source arithmetic, offline export and matched control |

@@ -177,7 +177,7 @@ function App() {
     {section === "Start" ? <Start select={choose} projects={()=>show("projects")}/> :
      section === "Verify" ? <>
        <div className="pl-top row">
-         <button aria-pressed={!published} onClick={()=>publication(false)}>Review a section</button>
+         <button aria-pressed={!published} onClick={()=>publication(false)}>Review a paper</button>
          <button aria-pressed={published} onClick={()=>publication(true)}>Reproduce a publication</button>
        </div>
        {published ? <Published state={state} act={act} busy={busy}/> :

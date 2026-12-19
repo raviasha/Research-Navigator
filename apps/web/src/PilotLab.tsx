@@ -56,6 +56,10 @@ function Measurement({run:r,act,disabled,active}:{run:any,act:Props["act"],disab
           <b>{count(v.wins,"win")} · {count(v.losses,"loss")} · {count(v.ties,"tie")}</b>
         </>}
       </>}
+      {r.kind==="challenge"&&<div className="pl-guide stack">
+        <b>{r.config.scenario}</b><p>{r.config.criterion==="every"?"Every pair":"Mean gain"} must exceed {r.config.margin} · {r.config.direction} is better</p>
+        {v.worst!=null&&<p>{v.below} pairs at or below threshold. Worst gain {shown(v.worst)} at usable pair {v.witness_row}. Mean gain {shown(v.mean_gain)}. Without the strongest pair {shown(v.stress_mean)}.</p>}
+      </div>}
       <p>{v.interpretation}</p>{v.limitation&&<p className="muted">{v.limitation}</p>}
     </>}
     <details><summary>Protocol and measurement receipt</summary><pre>{JSON.stringify(r,null,2)}</pre>
@@ -90,12 +94,17 @@ function Trial({state:s,act,busy,scope,target,kind,existing}:LabProps & {kind:st
   const [reading,setReading]=useState(false)
   const [confirmed,confirm]=useState(false)
   const published=scope==="publication",classify=kind==="classify"
+  const challenge=kind==="challenge"
+  const statement=s.manuscript?.claims.find((c:any)=>c.id===target)?.text||""
+  const absolute=/\b(always|every|all|never|each|consistently)\b/i.test(statement)
+  const stress=/\b(latency|time|faster|speed)\b/i.test(statement)?"Compare matched requests under peak load with the same cache policy.":/\b(retrieval|recall|ranking)\b/i.test(statement)?"Include long queries with plausible distractors and keep the retrieval cutoff fixed.":/\b(classification|accuracy|precision|F1)\b/i.test(statement)?"Include rare classes and difficult examples using the same held-out labels.":"Include difficult cases near the edge of the stated population. Hold the comparator and measurement procedure fixed."
   const meta=s.lab.publication
   const design=scope==="discovery"?s.lab.plans?.[target]:null
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
     const d=new FormData(e.currentTarget)
     const payload:any={op:"run",scope,target,kind,confirm:confirmed,permitted:confirmed}
+    if(challenge)Object.assign(payload,{scenario:d.get("scenario"),criterion:d.get("criterion")})
     if(d.get("repeat"))payload.repeat_reason=d.get("repeat")
     setError("")
     if(published)payload.protocol=s.lab.hash
@@ -126,6 +135,17 @@ function Trial({state:s,act,busy,scope,target,kind,existing}:LabProps & {kind:st
       </>}
       <small>{meta.limits}</small>
     </>:<>
+      {challenge&&<div className="pl-guide stack">
+        <h4>What would break this claim?</h4>
+        <p>{stress}</p>
+        <label>Stress condition and scope<textarea name="scenario" required maxLength={600} rows={3} defaultValue={stress}/></label>
+        <label>Claim to challenge<select name="criterion" defaultValue={absolute?"every":"mean"}>
+          <option value="every">Every unit improves beyond the threshold</option>
+          <option value="mean">Mean improvement exceeds the threshold</option>
+        </select></label>
+        <p>For every-unit claims, a tie or loss can be a counterexample. For averages, remove the strongest pair and check whether the conclusion changes.</p>
+        <small>Confirm the scope before choosing observations. Supply matched measurements collected under these conditions. The app tests the data you supply and cannot verify how they were collected.</small>
+      </div>}
       {design&&<div className="pl-guide stack">
         <b>Suggested design for {target}</b>
         {classify?<p>Use labelled observations from {design.unit}. Test whether local features carry more class information than a majority prediction. Count this towards the hypothesis only when classification is the proposed outcome.</p>:<>
@@ -145,17 +165,17 @@ function Trial({state:s,act,busy,scope,target,kind,existing}:LabProps & {kind:st
         {!classify&&<>
           <label>Outcome name<input name="metric" defaultValue={design?.metric?.length<=100?design.metric:""} maxLength={100} required placeholder="e.g. Retrieval recall"/></label>
           <label>Preferred direction<select name="direction"><option value="higher">Higher is better</option><option value="lower">Lower is better</option></select></label>
-          <label>Neutral margin in outcome units<input name="margin" type="number" required step="any" min={0} defaultValue={0}/></label>
+          <label>{challenge?"Strict improvement threshold in outcome units":"Neutral margin in outcome units"}<input name="margin" type="number" required step="any" min={0} defaultValue={0}/></label>
         </>}
         <label>Minimum usable units<input name="minimum" type="number" min={3} max={classify?300:2000} defaultValue={5} required/></label>
       </div>
-      <small>Promise = 100 × (wins + half of ties) / usable units. A win must exceed the neutral margin. Below the minimum, promise stays pending. This describes the sample only.</small>
+      {!challenge&&<small>Promise = 100 × (wins + half of ties) / usable units. A win must exceed the neutral margin. Below the minimum, promise stays pending. This describes the sample only.</small>}
     </>}
     {existing&&<label>Reason for replication if inputs are unchanged<input name="repeat" maxLength={300}/></label>}
     <label className="row"><input name="confirm" type="checkbox" required checked={confirmed} onChange={e=>confirm(e.target.checked)} disabled={!!disabled}/>
       I have permission to use these data and approve this protocol for one local run.</label>
     {error&&<span role="alert" className="error">{error}</span>}
-    <div className="row"><button className="primary" disabled={!!disabled||!confirmed}><FlaskConical/>{kind==="reproduce"?"Run reproduction":"Run independent pilot"}</button></div>
+    <div className="row"><button className="primary" disabled={!!disabled||!confirmed}><FlaskConical/>{kind==="reproduce"?"Run reproduction":challenge?"Run challenge":"Run independent pilot"}</button></div>
   </form>
 }
 
@@ -170,7 +190,7 @@ export function PilotLab(props:LabProps){
   return <div className="pl-panel stack">
     <div className="spread"><h3>{published?"Choose a check":"Independent pilots"}</h3><small><LockKeyhole/> Local only · $0 API cost</small></div>
     <div className="pl-methods">{(published?[["reproduce","Published statistics","Recompute Figure 6"],["grid","Independent pilot","Measure spatial differences"]]:
-       [["paired","Paired outcomes","Compare two measurements per unit"],["classify","Classification","Test a predictor against a baseline"]]).map(([key,name,description])=>
+       [...(scope==="manuscript"?[["challenge","Challenge this claim","Search for counterexamples"]]:[]),["paired","Paired outcomes","Compare two measurements per unit"],["classify","Classification","Test a predictor against a baseline"]]).map(([key,name,description])=>
       <button key={key} aria-pressed={kind===key} onClick={()=>setKind(key)}><b>{name}</b><small>{description}</small></button>)}</div>
     {locked?<p className="notice">Open an unsigned project to run new experiments.</p>:s.role!=="reviewer"&&<p className="notice">Switch to Sam to authorise or review a measurement.</p>}
     {!matching.some((r:any)=>r.status==="pending")&&!locked&&<Trial {...props} kind={kind} key={kind+target+s.revision} existing={matching.length>0}/>}
@@ -179,15 +199,15 @@ export function PilotLab(props:LabProps){
   </div>
 }
 
-export function ClaimPilot(props:Props){
+export function ClaimPilot(props:Props & {selected?:string}){
   const {state:s}=props
-  const [id,select]=useState("")
+  const [id,select]=useState(props.selected||"")
   const claims=s.manuscript?.claims
   if(!claims?.length)return null
   const target=claims.find((c:any)=>c.id===id)||claims.find((c:any)=>c.testable)||claims[0]
-  return <details className="pl-box"><summary>Test a claim independently</summary>
-    <div className="stack"><label>Statement to test<select value={target.id} onChange={e=>select(e.target.value)}>
-      {claims.map((c:any,i:number)=><option value={c.id} key={c.id}>{i+1}. {c.text.slice(0,80)}</option>)}</select></label>
+  return <details className="pl-box"><summary>{props.selected?"Challenge this claim or run a pilot":"Test a claim independently"}</summary>
+    <div className="stack">{!props.selected&&<label>Statement to test<select value={target.id} onChange={e=>select(e.target.value)}>
+      {claims.map((c:any,i:number)=><option value={c.id} key={c.id}>{i+1}. {c.text.slice(0,80)}</option>)}</select></label>}
     <p>{target.text}</p>
     <p className="muted">Match the outcome, comparator and units to the statement. If neither method fits, leave the claim untested and record the missing data or method in your review.</p>
     <PilotLab {...props} scope="manuscript" target={target.id} key={target.id}/></div></details>
@@ -238,10 +258,15 @@ export function Start({select,projects}:{select:(v:"Verify"|"Discovery")=>void,p
   return <div className="pl-home stack">
     <span className="eyebrow">Research Navigator</span><h2>What would you like to investigate?</h2>
     <p>Work in the selected project or <button onClick={projects}>open a new project</button> to keep studies separate.</p>
-    <p><a href="/demo.html">Open the hackathon demo</a> · Recorded examples from both workflows. No live calls or project changes.</p>
+    <section className="rn-tile stack">
+      <span className="eyebrow">Hackathon demo · GPT-6.3 Astra · Corrections withheld</span>
+      <h3>Can we trust a 15.7-point gain?</h3>
+      <p>One prompt flagged 1 of 2 known errors from the papers alone. Navigator flagged both with earlier sources. Explore why six comparisons reverse when we match the units.</p>
+      <p><a href="/demo.html">Open the hackathon demo</a> · Recorded evidence · No live calls</p>
+    </section>
     <div className="pl-methods">
       <button onClick={()=>select("Discovery")} aria-label="Create research"><FlaskConical/><b>Create research <ArrowRight/></b><span>Start with an idea, compare research gaps and run small experiments before choosing a direction.</span></button>
-      <button onClick={()=>select("Verify")} aria-label="Verify research"><LockKeyhole/><b>Verify research <ArrowRight/></b><span>Inspect an existing section, trace claims to sources or reproduce a published measurement.</span></button>
+      <button onClick={()=>select("Verify")} aria-label="Verify research"><LockKeyhole/><b>Verify research <ArrowRight/></b><span>Upload a paper, trace its claims, challenge a result or reproduce a published measurement.</span></button>
     </div>
   </div>
 }
