@@ -1,5 +1,6 @@
 """T35. Trace scientific meaning across two frozen candidates for human review."""
 
+import re
 from collections import Counter
 from copy import deepcopy
 
@@ -13,8 +14,14 @@ PROMPT = (
     "revision key of the same type, or none if absent. Cite the best source sentence ID in span. "
     "For claims cite the original passage. For predictions and tests cite the motivation, not proof. "
     "Use preserved only for equivalent scientific content, merged only when multiple old items "
-    "are fully expressed together in one new item. Use changed for a material alteration, even "
-    "a beneficial correction, lost for an omission and uncertain when support is ambiguous. "
+    "are fully expressed together in one new item. Use corrected ONLY for a claim whose original "
+    "overstates or contradicts its source, when the revision repairs that error while preserving every "
+    "supported qualification. Supply exact short substrings: unsupported from the original (include "
+    "enough context to identify the error), replacement from the revision and evidence from its cited "
+    "source sentence. Explain why the original fails and the replacement follows. Also record an "
+    "addition in gains for that same target and span. Otherwise leave those three fields empty. "
+    "Use changed for other alterations, lost for omissions and uncertain for ambiguous support. "
+    "Judge what changed. Unchanged predictions are preserved even if their merits need review. "
     "Check direction, magnitude, population, comparator, conditions, uncertainty, exceptions, "
     "gap scope, outcome and falsifier. A broader or stronger claim can lose a qualification. "
     "In gains list every unmatched revision key and any important additions to matched items. "
@@ -33,6 +40,57 @@ def units(draft):
         for field in ("claims", "limitations", "gaps", "hypotheses", "tests")
         for i, item in enumerate(draft.get(field, []))
     }
+
+
+QUALIFIERS = re.compile(
+    r"\b(?:approximate(?:ly)?|may|might|only|unless|except|up to|at most|at least|not|no|without|conditional on|subject to|estimated|potentially)\b",
+    re.IGNORECASE,
+)
+
+
+def qualifiers(text):
+    return {x.lower() for x in QUALIFIERS.findall(text)}
+
+
+def inspect_changes(rows, extras, counts, old, new):
+    from ..assurance.metrics import compare
+
+    corrected = []
+    for r in rows:
+        if r["kind"] != "claims" or r["target"] == "none":
+            continue
+        prior = old["claims"][int(r["key"][6:])]
+        current = new["claims"][int(r["target"][6:])]
+        dropped = (qualifiers(prior["text"]) & qualifiers(prior["quote"])) - qualifiers(
+            current["text"]
+        )
+        if dropped:
+            r["hold"] = "Check missing source qualification: " + ", ".join(sorted(dropped))
+        if r["status"] != "corrected":
+            continue
+        corrected.append(r)
+        bad, fix, proof = (r[k] for k in ("unsupported", "replacement", "evidence"))
+        gain = any(
+            g["status"] == "addition" and g["target"] == r["target"] and g["span"] == r["span"]
+            for g in extras
+        )
+        if not (
+            counts[r["target"]] == 1
+            and prior["passage_id"] == current["passage_id"]
+            and bad
+            and bad in prior["text"]
+            and bad.casefold() not in current["text"].casefold()
+            and fix
+            and fix in current["text"]
+            and fix.casefold() not in prior["text"].casefold()
+            and proof
+            and proof in r["quote"]
+            and proof in current["quote"]
+            and gain
+            and not compare(current["text"], current["quote"])
+        ):
+            r.setdefault("hold", "Check original, replacement, source excerpt and matching gain")
+    return corrected
 
 
 def assess(question, old, new, ask):
@@ -65,7 +123,8 @@ def assess(question, old, new, ask):
         status = item.get("status")
         check(key or status in ("addition", "uncertain", "unsupported"), "Invalid gain status")
         check(
-            not key or status in ("merged", "preserved", "lost", "changed", "uncertain"),
+            not key
+            or status in ("merged", "preserved", "lost", "changed", "uncertain", "corrected"),
             "Invalid status",
         )
         check(
@@ -83,9 +142,18 @@ def assess(question, old, new, ask):
             (a or b).get("passage_id", source["passage_id"]) == source["passage_id"],
             "Wrong passage",
         )
+        check(status != "corrected" or a.get("kind") == "claims", "Only a claim can be corrected")
         if status in ("merged", "preserved"):
             check(a.get("passage_id") == b.get("passage_id"), "Claim source changed")
         return {
+            **(
+                {
+                    field: item[field].strip() if isinstance(item.get(field), str) else ""
+                    for field in ("unsupported", "replacement", "evidence")
+                }
+                if status == "corrected"
+                else {}
+            ),
             "key": key,
             "target": target,
             "kind": (a or b)["kind"],
@@ -102,8 +170,15 @@ def assess(question, old, new, ask):
     counts = Counter(x["target"] for x in rows)
     extras = [row(None, x) for x in gains]
     check(set(after) <= (set(counts) | {x["target"] for x in extras}), "Unreviewed new content")
-    safe = all(r["status"] == "addition" for r in extras) and all(
-        r["status"] == ("merged" if counts[r["target"]] > 1 else "preserved") for r in rows
+    corrections = inspect_changes(rows, extras, counts, old, new)
+    safe = (
+        all(r["status"] == "addition" for r in extras)
+        and not any(r.get("hold") for r in rows)
+        and all(
+            r["status"] == "corrected"
+            or r["status"] == ("merged" if counts[r["target"]] > 1 else "preserved")
+            for r in rows
+        )
     )
     return {
         "before": digest(old),
@@ -111,5 +186,6 @@ def assess(question, old, new, ask):
         "rows": rows,
         "gains": extras,
         "question": note(result.get("question")),
-        "preserved": safe,
+        "preserved": safe and not corrections,
+        "corrections_verified": bool(corrections and safe),
     }

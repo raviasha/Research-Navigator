@@ -24,7 +24,7 @@ PROMPT = (
 CHECK = (
     " This is an independent assessment of a targeted edit. Compare directly with the original. "
     "Preserved means every scientifically warranted original assertion and design control remains. "
-    "Removing a source-disproved overstatement or adding supported detail can preserve the warranted "
+    "Use corrected for a source-disproved overstatement. Added detail may preserve warranted "
     "meaning. Explain the correction and list each improvement in gains. Flag any lost control, "
     "incompatible endpoint, altered prediction, unsupported generalization or weakened qualification. "
     "Only credit explicit improvements supported by the sources or a valid proposed design."

@@ -225,3 +225,7 @@ S02–S04 restrict one merge to evidence-linked original items while preserving 
 | S02–S06 | A distinct same-passage recovery must improve evidence coverage without losing prior coverage. Assess independently, retain all versions and reserve up to five more routed calls. | workflow/recovery.py, workflow/correction.py, ResearchGuide.test.tsx and tests/e2e/m20.spec.ts |
 | S01, S03, S04 | Optional local F1 validation requires an exact plan, separate execution and evidence decisions, stale-result protection and Gate C acknowledgement. Preserve direct audit paths. | workflow/experiment.py, Experiment.tsx, tests/seismic/test_m25.py and tests/e2e/m16.spec.ts |
 | T37 · S07 | Retain the frozen scoring key, invalid outputs and denominators. Separate proposed changes from retained drafts and local experiments. | [M25 evaluation](verification/m25.md) |
+
+## M26 · T38 · Correcting unsupported assertions
+
+S02, S03 and S06 require a visible distinction between lost scientific qualifications and corrections of unsupported claims. Require an exact original fragment, replacement, same-passage excerpt and a matching guide gain. Hold missing markers or uncertain mappings. A correction cannot excuse a switched hypothesis, missing control or new audit issue. S04 keeps all human gates. S05 uses the existing comparison route. S07 repeats the frozen evaluation. See [M26 results](verification/m26.md).

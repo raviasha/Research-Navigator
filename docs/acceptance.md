@@ -258,3 +258,7 @@ The owner approved seven changes on 20 December. The [Seismic statement](referen
 7. **S08.** Test a clean checkout. Check hashes, offline demo, API import, UI build and release contents before publishing to the review branch.
 
 Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommendation.py, apps/web/src/Results.test.tsx and tests/e2e/{m15,canvas,evidence}.spec.ts. Controlled tests and recordings cannot certify live gates or network isolation.
+
+### T38 · M26
+
+Run tests/seismic/test_m26.py and apps/web/src/ResearchGuide.test.tsx. Verify a supported narrowing may be proposed while a missing hedge, false anchor or hypothesis relabelled as a correction cannot clear review. Confirm pending human decisions remain unsigned. Report invalid baseline outputs with the frozen denominator and valid pairs separately.

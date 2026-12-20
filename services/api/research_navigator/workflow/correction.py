@@ -89,7 +89,9 @@ def decide(old, new, a, b, e, f, review=None):
     elif quality.risks(new) - quality.risks(old):
         reason = "New unsupported number, attribution or style risk"
     elif review is not None and (
-        review["before"] != digest(old) or review["after"] != digest(new) or not review["preserved"]
+        review["before"] != digest(old)
+        or review["after"] != digest(new)
+        or not (review["preserved"] or review.get("corrections_verified"))
     ):
         reason = "Scientific meaning changed, was lost or remains uncertain"
     elif set(quality.compare("synthesis", old, new)["lost"]) - (
@@ -100,7 +102,12 @@ def decide(old, new, a, b, e, f, review=None):
         reason = "Unlinked gap"
     return {
         "choice": "retain" if reason else "propose",
-        "reason": reason or "Eligible for human review only",
+        "reason": reason
+        or (
+            "Source correction eligible for human review"
+            if review and review.get("corrections_verified")
+            else "Eligible for human review only"
+        ),
     }
 
 

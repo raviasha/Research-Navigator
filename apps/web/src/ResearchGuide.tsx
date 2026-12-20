@@ -89,13 +89,21 @@ export function Outcome({s,id}:{s:any,id:string}){
 
 function MeaningReview({review:m,state}:{review:any,state?:any}){
  const rows=[...m.rows,...m.gains]
- const flags=rows.filter(r=>!["preserved","merged","addition"].includes(r.status))
+ const flags=rows.filter(r=>r.hold||!["preserved","merged","addition"].includes(r.status))
  return <article className="stack">
-  <b>Scientific meaning · {m.preserved?"appears preserved":"review changes"}</b>
+  <b>Scientific meaning · {m.corrections_verified?"Source correction proposed":m.preserved?"appears preserved":"review changes"}</b>
   <small>{m.rows.length} original items · {m.gains.length} additions · {flags.length} flagged. Verify each interpretation against the cited source.</small>
   <strong>{m.question}</strong>
   {[...flags,...rows.filter(r=>!flags.includes(r))].map((r,i)=>
-   <details key={i}><summary>{r.status} · {r.kind} · {r.reason}</summary>
+   <details key={i} open={r.status==="corrected"||!!r.hold}><summary>{r.status} · {r.kind} · {r.reason}</summary>
+    {r.hold&&<p className="error">{r.hold}</p>}
+    {r.status==="corrected"&&<div className="rn-evidence stack">
+     <b>Confirm the correction against the source</b>
+     {!m.gains.some((g:any)=>g.status==="addition"&&g.target===r.target&&g.span===r.span)&&<p className="error">Missing matching improvement in the guide record. Check the source separately from the other proposed changes.</p>}
+     <p><del>{r.unsupported||"Missing original wording"}</del> → <ins>{r.replacement||"Missing replacement"}</ins></p>
+     <p>Source excerpt · {r.evidence||"Missing excerpt"}</p>
+     <small>Check whether the original overstated the result and whether the new wording retains every supported limit.</small>
+    </div>}
     {r.before&&<p><b>Original</b> {r.before}</p>}
     <p><b>Revision</b> {r.after||"Omitted"}</p>
     <blockquote>{r.quote}</blockquote>

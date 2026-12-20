@@ -156,3 +156,7 @@ S02–S04 restrict one merge to evidence-linked original items while preserving 
 ## M25 · T37 · Selective recovery and experimental validation
 
 S01, S03 and S04 retain all five mandatory operations and versioned human gates. Experimental Validation is an optional team extension in parallel with the auditors. S02 and S06 add measurement warnings, partial diagnosis without clearance and a separately judged claim recovery. S05 preserves route and privacy policy and estimates five possible reassessment calls. S07 preserves the fixed comparison and separates diagnostic variants from retained outputs. See [acceptance and test mapping](requirements.md#m25--t37--selective-recovery-and-experimental-validation) and [results](verification/m25.md).
+
+## M26 · T38 · Correcting unsupported assertions
+
+S02–S04 and S06 link original wording, replacement and source evidence in [the review pane](../apps/web/src/ResearchGuide.tsx). The [guide validator](../services/api/research_navigator/workflow/meaning.py) and [selector](../services/api/research_navigator/workflow/correction.py) enforce the distinction before human review. S05 retains the selected guide model. S07 retains the frozen key. See [controlled checks](../tests/seismic/test_m26.py), [UI check](../apps/web/src/ResearchGuide.test.tsx) and [comparison](verification/m26.md).

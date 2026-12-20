@@ -31,3 +31,14 @@ test("Targeted merge budgets six more calls and displays three candidates",async
 test("Recovery reserves an evaluator, three auditors and the guide",()=>{
  expect(estimate(s,"frontier","specialist",true,false,true,true,true).counts).toEqual({specialist:23,frontier:5})
 })
+test("A source correction shows the exact change and leaves approval pending",async()=>{
+ const {Correction}=await import("./ResearchGuide")
+ const row={kind:"claims",status:"corrected",unsupported:"fully valid",replacement:"approximately valid",evidence:"approximately valid intervals",quote:"The algorithm produces approximately valid intervals.",reason:"The original claimed certainty."}
+ const meaning={preserved:false,corrections_verified:true,rows:[row],gains:[],question:"Which guarantee applies?"}
+ const render=()=>renderToStaticMarkup(<Correction record={{decision:{choice:"retain"},meaning}}/>)
+ for(const t of ["Source correction proposed","fully valid","approximately valid intervals","Confirm the correction"])expect(render()).toContain(t)
+ expect(render()).toContain("Missing matching improvement")
+ Object.assign(row,{status:"preserved",hold:"Check missing source qualification"})
+ meaning.corrections_verified=false
+ expect(render()).toContain("Check missing source qualification")
+})
