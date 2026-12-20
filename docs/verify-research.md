@@ -7,7 +7,7 @@ Use this guide to check what an existing report actually establishes. Work in a 
 ## Verify a full paper
 
 1. Start an unsigned project. Open **Verify → Review a paper**. Choose a searchable PDF, UTF-8 TXT or Markdown file up to 10 MiB, 300,000 characters and 3,000 statements. Confirm local use and choose **Review paper**. Verify table layout, columns, references and equations against the original. Apply OCR first if any page is unreadable. Text files count as one page.
-2. Use **Open source library** to add original supporting papers or errata separately, choose Live for local model checks and complete Gate A. Back in Verify, **Find evidence across the paper** searches reviewed sources for each statement using the first 1,200 characters. Inspect **Possible conflicts** and the candidate passages. Wording overlap, measurement mismatches and correction notices provide leads only. Sources are supplied locally. The tool does not automatically fetch the bibliography.
+2. Use **Open source library** to add original supporting papers or errata separately, choose Live for local model checks and complete Gate A. Back in Verify, **Find evidence across the paper** searches reviewed sources for each statement using the first 1,200 characters. Inspect **Possible conflicts** and the candidate passages. Wording overlap, measurement mismatches and correction notices provide leads only. For public papers you can also discover candidate sources before Gate A as described below.
 3. Select a statement. Sam chooses a primary passage, adds up to two context passages and records a relationship and rationale. The three local checks evaluate that statement alone. A large context may exceed 12,000 bytes and remain incomplete. Inspect all three verdicts. Repeating for a different statement preserves prior results. Relinking invalidates the affected review. Changing manuscript text or Gate A invalidates old links and verdicts. Original page numbers do not carry over to rewritten text.
 4. For numerical claims choose **Challenge this claim or run a pilot**. Review the proposed stress condition, choose a claim type and provide observations. A pilot does not replace evidence review. Record reviewer notes or save a corrected version and recheck.
 5. In a nonprivate project, expand **Download evidence-backed report** to save local text with the statement register, evidence passages, references, reasons, incomplete checks and admitted results. Protect this file like the originals. Use the redacted summary for a narrower record. Private reviews remain on screen only.
@@ -53,6 +53,19 @@ Open **Verify → Reproduce a publication** for the [pinned Figure 6 experiment]
 
 After reviewing and admitting the published statistics, Sam may attach the receipt to an applicable statement in the same project if the manuscript cites the exact DOI or repository. Confirm the statement and record the limits. The demonstration project has both decisions on file. A clean installation can inspect the [saved measurements](verification/figure6.json) without running anything. Repeating a check requires fresh authorisation.
 
+## Experimental reproduction
+
+Open **Verify → VADER lab** for the [fixed reproduction and adversarial tests](vader.md). A manuscript upload cannot launch code. Lab receipts and their human assessments have a separate download and never classify unrelated uploaded text.
+
 ## What the demo proves
 
 The two [recorded checks](reproduction.md#observed-results) use real public data. The [Discovery example](discovery.md) uses fictional studies to illustrate reranking. The local reviewer control exercises a deliberately flawed sentence. These three exercises answer different questions and supply no new evidence for the original Phase 1 release checks.
+
+
+## Discover earlier research
+
+After uploading a full paper, switch to Sam and enter the publication year. **Preview searches locally** shows up to eight citation titles and four topic terms drawn from the original. Check each string. The parser favors author-year bibliographies and repeated citations close to numerical results. It may miss numbered references or split a title incorrectly.
+
+In a public, network-enabled project only, consent to send the displayed searches and cutoff to OpenAlex. Choose **Find up to five public papers**. Citation queries run first. A topic query can fill remaining slots. Only earlier publication years qualify. Candidate downloads are restricted to ACL Anthology, CEUR, PMLR and first-version arXiv PDFs. The app checks for notice markers, title overlap and readability. Metadata and date filters cannot guarantee an unchanged historical version. A failed lookup does not establish lack of evidence.
+
+Review retrieved sources, exclude irrelevant documents, and verify versions and passages before Gate A. Changing project revision during the search discards late results. The downloaded local verification report records each search outcome. The [Astra evaluation](../apps/web/public/automatic-comparison.html) is separate from the local interactive workflow.

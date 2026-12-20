@@ -1,0 +1,480 @@
+{
+  "model": "GPT-6.3 Astra",
+  "scope": "Fresh historical comparison, original paper and year only. Operator scored two known targets after sealing. No corrections supplied. No retraining.",
+  "results": {
+    "A": {
+      "alone_rank": 2,
+      "nav_rank": 2,
+      "challenge_pick": 2,
+      "audit_complete": true
+    },
+    "B": {
+      "alone_rank": null,
+      "nav_rank": 1,
+      "challenge_pick": 1,
+      "audit_complete": false
+    }
+  },
+  "measurements": {
+    "A": {
+      "reported": "75.6",
+      "other_track": "75.3",
+      "delta": "2.7",
+      "implied": "72.6",
+      "prior": "72.600",
+      "discrepancy": "3.0",
+      "maximum_rounding_gap": "0.15"
+    },
+    "B": {
+      "quoted_baseline": "51.3",
+      "reported_method": "35.6",
+      "apparent_difference": "15.7",
+      "rows": [
+        {
+          "model": "NB",
+          "quoted": "59.0",
+          "root_error": "59.0",
+          "all_error": "32.8",
+          "apparent_gain": "23.4",
+          "all_gain": "-2.8"
+        },
+        {
+          "model": "SVM",
+          "quoted": "59.3",
+          "root_error": "59.3",
+          "all_error": "35.7",
+          "apparent_gain": "23.7",
+          "all_gain": "0.1"
+        },
+        {
+          "model": "BiNB",
+          "quoted": "58.1",
+          "root_error": "58.1",
+          "all_error": "29.0",
+          "apparent_gain": "22.5",
+          "all_gain": "-6.6"
+        },
+        {
+          "model": "VecAvg",
+          "quoted": "67.3",
+          "root_error": "67.3",
+          "all_error": "26.7",
+          "apparent_gain": "31.7",
+          "all_gain": "-8.9"
+        },
+        {
+          "model": "RNN",
+          "quoted": "56.8",
+          "root_error": "56.8",
+          "all_error": "21.0",
+          "apparent_gain": "21.2",
+          "all_gain": "-14.6"
+        },
+        {
+          "model": "MV-RNN",
+          "quoted": "55.6",
+          "root_error": "55.6",
+          "all_error": "21.3",
+          "apparent_gain": "20.0",
+          "all_gain": "-14.3"
+        },
+        {
+          "model": "RNTN",
+          "quoted": "54.3",
+          "root_error": "54.3",
+          "all_error": "19.3",
+          "apparent_gain": "18.7",
+          "all_gain": "-16.3"
+        }
+      ],
+      "reversals": 6
+    }
+  },
+  "lookups": {
+    "A": {
+      "original": "https://aclanthology.org/W16-6212.pdf",
+      "original_sha256": "b72535d3b539ef1f23bab6605fff5950f10deea86743c8f426697516178e7a7a",
+      "year": 2016,
+      "log": [
+        {
+          "query": {
+            "title": "Overview of TweetLID: Tweet language identification at SEPLN 2014",
+            "year": 2014,
+            "kind": "citation",
+            "score": 34
+          },
+          "status": "Retrieved",
+          "url": "https://ceur-ws.org/Vol-1228/tweetlid-0-overview.pdf",
+          "title": "Overview of TweetLID: Tweet Language Identification at SEPLN 2014",
+          "year": "2014",
+          "sha256": "be64f434cf6f32675c98aa159c11e48089e3c5628e94970da25f39d4f8719f94",
+          "passage_ids": [
+            "A1p5s0",
+            "A1p8s0",
+            "A1p8s1382",
+            "A1p10s1382",
+            "A1p10s2780"
+          ]
+        },
+        {
+          "query": {
+            "title": "ELiRF-UPV en TweetLID: Identificaci\u00f3n del idioma en Twitter",
+            "year": 2014,
+            "kind": "citation",
+            "score": 24
+          },
+          "status": "Retrieved",
+          "url": "https://ceur-ws.org/Vol-1228/tweetlid-6-hurtado.pdf",
+          "title": "ELiRF-UPV en TweetLID: Identificaci\u00f3n del Idioma en Twitter.",
+          "year": "2014",
+          "sha256": "3d81e51121a99d8112b65f62b3fbf8920ebf29109335478ca85036244ed5ccdd",
+          "passage_ids": [
+            "A2p4s0",
+            "A2p2s2799",
+            "A2p2s0",
+            "A2p4s2793"
+          ]
+        },
+        {
+          "query": {
+            "title": "Comparing ranking-based and naive Bayes approaches to language detection on tweets",
+            "year": 2014,
+            "kind": "citation",
+            "score": 22
+          },
+          "status": "Retrieved",
+          "url": "https://ceur-ws.org/Vol-1228/tweetlid-1-gamallo.pdf",
+          "title": "Comparing Ranking-based and Naive Bayes Approaches to Language Detection on Tweets.",
+          "year": "2014",
+          "sha256": "ceb5c80d539f7be7ac2c1eb19b730ee2cf55a1d8308e5f59fdfbb68ca47bf624",
+          "passage_ids": [
+            "A3p5s0",
+            "A3p3s1399",
+            "A3p4s0",
+            "A3p5s2782"
+          ]
+        },
+        {
+          "query": {
+            "title": "Finding function in form: Compositional character models for open vocabulary word representation",
+            "year": 2015,
+            "kind": "citation",
+            "score": 6
+          },
+          "status": "Retrieved",
+          "url": "https://arxiv.org/pdf/1508.02096v1",
+          "title": "Finding Function in Form: Compositional Character Models for Open Vocabulary Word Representation",
+          "year": "2015",
+          "sha256": "f00bb78d7e7479cc6574003869dc0de892f5d483d0f3c3f0b983b712dc41c254",
+          "passage_ids": [
+            "A4p5s1397",
+            "A4p8s0",
+            "A4p7s1399",
+            "A4p10s0"
+          ]
+        },
+        {
+          "query": {
+            "title": "Character-based neural machine translation",
+            "year": 2015,
+            "kind": "citation",
+            "score": 6
+          },
+          "status": "Retrieved",
+          "url": "https://arxiv.org/pdf/1511.04586v1",
+          "title": "Character-based Neural Machine Translation",
+          "year": "2015",
+          "sha256": "d1680396061a69ada9dd63a9c937a7533b3505387728431f9b0b4c5323664f21",
+          "passage_ids": [
+            "A5p10s2761",
+            "A5p10s1398",
+            "A5p8s0",
+            "A5p11s0"
+          ]
+        }
+      ]
+    },
+    "B": {
+      "original": "https://aclanthology.org/C18-1230.pdf",
+      "original_sha256": "7d8fb107f8334d29ffa2fb250ee1ac188782615f041256c06f052debbceca417",
+      "year": 2018,
+      "log": [
+        {
+          "query": {
+            "title": "A deep generative framework for paraphrase generation",
+            "year": 2017,
+            "kind": "citation",
+            "score": 98
+          },
+          "status": "Retrieved",
+          "url": "https://arxiv.org/pdf/1709.05074v1",
+          "title": "A Deep Generative Framework for Paraphrase Generation",
+          "year": "2017",
+          "sha256": "6082fb9ff56651bb39e5ce08c77e983b550446848db3ccbbf1e297214d00be71",
+          "passage_ids": [
+            "B1p6s0",
+            "B1p5s0",
+            "B1p7s2794"
+          ]
+        },
+        {
+          "query": {
+            "title": "Recursive deep models for semantic compositionality over a sentiment treebank",
+            "year": 2013,
+            "kind": "citation",
+            "score": 87
+          },
+          "status": "Retrieved",
+          "url": "https://aclanthology.org/D13-1170.pdf",
+          "title": "Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank",
+          "year": "2013",
+          "sha256": "c08f19ffc32b2ba8d9c5d528475bd3048b21f8b1bbc43d7ab3fd95294ccd4c15",
+          "passage_ids": [
+            "B2p7s1397",
+            "B2p9s0",
+            "B2p1s0"
+          ]
+        },
+        {
+          "query": {
+            "title": "Sequence to sequence learning with neural networks",
+            "year": 2014,
+            "kind": "citation",
+            "score": 20
+          },
+          "status": "Retrieved",
+          "url": "https://arxiv.org/pdf/1409.3215v1",
+          "title": "Sequence to Sequence Learning with Neural Networks",
+          "year": "2014",
+          "sha256": "ca63cbfdacb6788f426cc26cae14b5f670378c2cce53f38e57ef2ec9336e7348",
+          "passage_ids": [
+            "B3p6s0",
+            "B3p5s0",
+            "B3p4s1387"
+          ]
+        },
+        {
+          "query": {
+            "title": "Distributed representations of sentences and documents",
+            "year": 2014,
+            "kind": "citation",
+            "score": 15
+          },
+          "status": "PDF unavailable"
+        },
+        {
+          "query": {
+            "title": "Seeing stars: Exploiting class relationships for sentiment categorization with respect to rating scales",
+            "year": 2005,
+            "kind": "citation",
+            "score": 5
+          },
+          "status": "No eligible open match"
+        },
+        {
+          "query": {
+            "title": "Statistical comparisons of classifiers over multiple data sets",
+            "year": 2006,
+            "kind": "citation",
+            "score": 3
+          },
+          "status": "No eligible open match"
+        },
+        {
+          "query": {
+            "title": "Long text generation via adversarial training with leaked information",
+            "year": 2017,
+            "kind": "citation",
+            "score": 3
+          },
+          "status": "No eligible open match"
+        },
+        {
+          "query": {
+            "title": "Recurrent topic-transition gan for visual paragraph generation",
+            "year": 2017,
+            "kind": "citation",
+            "score": 3
+          },
+          "status": "Retrieved",
+          "url": "https://arxiv.org/pdf/1703.07022v1",
+          "title": "Recurrent Topic-Transition GAN for Visual Paragraph Generation",
+          "year": "2017",
+          "sha256": "4639529d5ece7ba3730e37d9176bc8f5f9ef44f4322725347aabccd11524e5bf",
+          "passage_ids": [
+            "B4p6s0",
+            "B4p9s0"
+          ]
+        },
+        {
+          "query": {
+            "title": "sentence embeddings paraphrase encoder",
+            "kind": "topic",
+            "year": null,
+            "score": 0
+          },
+          "status": "Retrieved",
+          "url": "https://arxiv.org/pdf/1511.08198v1",
+          "title": "Towards Universal Paraphrastic Sentence Embeddings",
+          "year": "2015",
+          "sha256": "f3b8a906558089e884f33866caa58dad8518ac0841000a1e38eca8d38ce1f004",
+          "passage_ids": [
+            "B5p6s1398",
+            "B5p12s1397",
+            "B5p15s2791"
+          ]
+        }
+      ]
+    }
+  },
+  "calls": {
+    "A-alone": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 11536,
+        "output": 902
+      },
+      "cost": 0.15144,
+      "input_hash": "9dd69cea17295c3b1177a455af355d554d29240e29420955fdc2b06b9da8c1f1",
+      "prompt_hash": "222d65475589e2dcf35fa24773fac1dae4b50cdec9000046f5363d74781620a7",
+      "output_hash": "2fe2227e43bac1b2c2a1dcec3b9e8f0d587dba0531aaa39471523b648ee6fcb9"
+    },
+    "A-nav": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 23132,
+        "output": 947
+      },
+      "cost": 0.2692,
+      "input_hash": "7018f8beb2e3cb7c0625404125fa2b0aff4a295d90e9ec4b333c2e0df60e7f38",
+      "prompt_hash": "cd6123b7bd310f9c305209fc75e868c943df9454c65e8e3bc4d990af14a5541f",
+      "output_hash": "8650c9a5aa6f08ff4eb49c52002ed040e7fa9d64ff4d2b1f30c8bace323403ab"
+    },
+    "A-coherence": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 12749,
+        "output": 724
+      },
+      "cost": 0.15645,
+      "input_hash": "3cab1b2625ad5910ecff0bdb1bbcf329f92fd64c8e2689c399f6c089fabeeb9e",
+      "prompt_hash": "fb91fbc54f058b347b7e801e4b0679a3833b86e827d81f400e0fe5d53c739377",
+      "output_hash": "1f63adac6b8f0cb2e4f85b7ebe23a90898b110dffa52e3117a434229e46adfcd"
+    },
+    "A-topology": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 12735,
+        "output": 722
+      },
+      "cost": 0.15623,
+      "input_hash": "3cab1b2625ad5910ecff0bdb1bbcf329f92fd64c8e2689c399f6c089fabeeb9e",
+      "prompt_hash": "6af44127af87af18d7da58f368066fa7b6a921a4258226737e51993b85dcdb83",
+      "output_hash": "c7d90f6d38c10193864ebd20faff201edec17b2dcd305fc125ad70e3e2960a52"
+    },
+    "A-style": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 12724,
+        "output": 529
+      },
+      "cost": 0.1484,
+      "input_hash": "3cab1b2625ad5910ecff0bdb1bbcf329f92fd64c8e2689c399f6c089fabeeb9e",
+      "prompt_hash": "d7313e638977254076ef0ee9a2854495fdd3eb517fd23707f4a53a739a83ea18",
+      "output_hash": "47dfc9def55ca3d70cad3f7804378c7797c1981c51233ecd0bf15611b280398d"
+    },
+    "A-stress": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 23227,
+        "output": 517
+      },
+      "cost": 0.25295,
+      "input_hash": "45d0e8d9c6412eba836e71cc7e6fd803ee8b3eb783bb830460724fd5f5bc6d2f",
+      "prompt_hash": "8b9b23551600e3dff7a209e5c3dcfda6a11995054e4a8e25dfee68303afbf691",
+      "output_hash": "19b945be773b1f2517dcda2d7d52f7a5cf8b18c5ecb382dc15665876b18a2b54"
+    },
+    "B-alone": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 13462,
+        "output": 1026
+      },
+      "cost": 0.17566,
+      "input_hash": "ac6fc2a80d31c955098c802dc5e070106284c2fb6db20252971abb61e82c73c3",
+      "prompt_hash": "222d65475589e2dcf35fa24773fac1dae4b50cdec9000046f5363d74781620a7",
+      "output_hash": "f4cc4aeb18756bfe0e0699f3090ccf99179d28a829f621f7c1203113e21bb07e"
+    },
+    "B-nav": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 23902,
+        "output": 1117
+      },
+      "cost": 0.2837,
+      "input_hash": "cfe02c64bc8c830b342addf901114d2b0ae178797995d1506b841ab960526139",
+      "prompt_hash": "cd6123b7bd310f9c305209fc75e868c943df9454c65e8e3bc4d990af14a5541f",
+      "output_hash": "bdcc4571591edcaf041d5e6f1c4f4cbe3744a2a9a20cd6ef21cfab238bacc047"
+    },
+    "B-coherence": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 12826,
+        "output": 853
+      },
+      "cost": 0.16238,
+      "input_hash": "139997b3edafd37c20b86eccd31942466d050a707f2fe73d1734f0a6c31e9721",
+      "prompt_hash": "fb91fbc54f058b347b7e801e4b0679a3833b86e827d81f400e0fe5d53c739377",
+      "output_hash": "174041d3728f6234177098b4abb9df9c4728fb4a5fbd6f862c97b883930afba1"
+    },
+    "B-topology": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 12812,
+        "output": 704
+      },
+      "cost": 0.15628,
+      "input_hash": "139997b3edafd37c20b86eccd31942466d050a707f2fe73d1734f0a6c31e9721",
+      "prompt_hash": "6af44127af87af18d7da58f368066fa7b6a921a4258226737e51993b85dcdb83",
+      "output_hash": "d55156c4e968f320ee185913222d652aab261dcee757a0e195264be09a5745e8"
+    },
+    "B-style": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 12801,
+        "output": 618
+      },
+      "cost": 0.15273,
+      "input_hash": "139997b3edafd37c20b86eccd31942466d050a707f2fe73d1734f0a6c31e9721",
+      "prompt_hash": "d7313e638977254076ef0ee9a2854495fdd3eb517fd23707f4a53a739a83ea18",
+      "output_hash": "70613763bd773b56407b96bfefa4ad7cd914cebff489cf7f82fffc894cd96299"
+    },
+    "B-stress": {
+      "model": "gpt-6.3-astra",
+      "tokens": {
+        "input": 24022,
+        "output": 446
+      },
+      "cost": 0.25806,
+      "input_hash": "d805404c21a2e8ea370b19594ab2baad3852ca171bf89693db9d5632fa236615",
+      "prompt_hash": "8b9b23551600e3dff7a209e5c3dcfda6a11995054e4a8e25dfee68303afbf691",
+      "output_hash": "44da317ec740b052616e292bd2c4c4dd83aca467cb6c44d6e9d6c705f0230cd8"
+    }
+  },
+  "cost": 2.32348,
+  "post_run_excluded": [
+    {
+      "query": {
+        "title": "Distributed representations of sentences and documents",
+        "year": 2014,
+        "kind": "citation",
+        "score": 15
+      },
+      "status": "Retrieved",
+      "url": "https://proceedings.mlr.press/v32/le14.pdf",
+      "title": "Distributed Representations of Sentences and Documents",
+      "year": "2014",
+      "sha256": "8bd9fc3b2adfde60ab377ec01956f8b6cf033ff3e41ce77d391daa15df69f518"
+    }
+  ]
+}

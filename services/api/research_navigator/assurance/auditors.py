@@ -21,6 +21,7 @@ DRAFT_FIELDS = (
     "counterevidence",
     "limitations",
     "gaps",
+    "gap_evidence",
     "hypotheses",
     "tests",
     "references",
@@ -54,6 +55,8 @@ def _checked(auditor, answer, draft, passages):
         for key in result.evidence_ids
     ]
     claims = {c["id"]: c for c in draft["claims"]}
+    for i, _ in enumerate(draft.get("gaps", []), 1):
+        claims[f"gap-{i}"] = {"id": f"gap-{i}"}
     findings = []
     for item in result.findings:
         claim = claims[item.claim_id]
@@ -149,11 +152,14 @@ def audit(candidate: dict, sources: list, graph: dict, call, *, local=False) -> 
     draft = candidate.get("draft", candidate)
     passages = available(sources)
     candidate_hash = digest(candidate)
-    evidence_hash = digest([sources, graph])
+    context = {k: candidate[k] for k in ("question", "scope", "matrix") if k in candidate}
+    evidence_hash = digest([sources, graph, context] if context else [sources, graph])
     issues, singles = structural(draft, sources, passages, graph)
     # Restrict the context to the actual graph, references and linked passages.
     wanted = {e["passage_id"] for e in graph["edges"]} | {c["passage_id"] for c in draft["claims"]}
     wanted.update(draft.get("counterevidence", []))
+    for link in draft.get("gap_evidence", []):
+        wanted.update(link["support"] + link["against"])
     refs = [
         {k: s.get(k) for k in ("id", "title", "authors", "doi", "year", "version")}
         for s in sources
@@ -161,6 +167,7 @@ def audit(candidate: dict, sources: list, graph: dict, call, *, local=False) -> 
     ]
     selected = {k: v for k, v in passages.items() if k in wanted}
     payload = {
+        **context,
         "candidate_hash": candidate_hash,
         "evidence_hash": evidence_hash,
         "draft": {k: draft[k] for k in DRAFT_FIELDS if k in draft},
@@ -188,6 +195,8 @@ def audit(candidate: dict, sources: list, graph: dict, call, *, local=False) -> 
                 + "\n"
                 + (PROMPTS / "response.md").read_text()
             )
+        if draft.get("gaps"):
+            system += "\nCheck each gap against its linked evidence, contrary passages and search boundary. For a gap finding use claim_id gap-1, gap-2 etc in order, with null repair."
         record = {
             "auditor": role,
             "candidate_hash": candidate_hash,

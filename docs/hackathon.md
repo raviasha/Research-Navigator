@@ -2,7 +2,13 @@
 
 BMS REBOOT 2.0 Faculty Hackathon · 19 December 2026 · Team review copy
 
-**Featured result** · [Recheck two published claims](comparison.md). Open Compare, then choose **Match the units**. The same model with matched evidence tied Navigator on discovery. Show what the numerical checks add.
+[Sponsor wording and implementation map](seismic-matrix.md) · [Inspect a synthesis in the application](demo.md#inspect-the-evidence). The independent traffic and human checks remain separate from this review.
+
+**Main demonstration** · Open the [synthesis walkthrough](../submission/Demo.html). Challenge an overclaim, trace its denominator and identify the missing head-to-head test. Inspect the [matched evaluation](verification/m15.md).
+
+**Optional experiment** · [Reproduce VADER](vader.md) and change only an apostrophe. Show the tie on evidence coverage, Astra’s extra finding and the difference between a mismatch and a reviewer-confirmed error.
+
+**Second case** · [Recheck two published claims](comparison.md). Open Compare, then choose **Match the units**. The same model with matched evidence tied Navigator on discovery. Show what the numerical checks add.
 
 A faculty researcher has two decisions to make. Which idea deserves the next experiment? Which claims in an existing report can the evidence support? Research Navigator gives both decisions an inspectable workflow, with separate model tasks and human approval.
 

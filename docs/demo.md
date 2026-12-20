@@ -1,22 +1,22 @@
-# Research Navigator | Create and verify research
+# Research Navigator · Five-minute Seismic demo
 
-BMS REBOOT 2.0 · Seismic · Five-minute presentation · Recorded evidence
+Open [Demo.html](../submission/Demo.html) locally. It is a recorded teaching example. Use a separate preview project for live interaction. Keep the demonstration and ratings away from blind reviewers.
 
-**Open [the interactive tour](http://127.0.0.1:8765/demo.html) from Start, or open the packaged Demo.html without a server.** Use the arrow keys or chapter buttons. Pair the replay with a live Preview project. In Workflow, select an edge, inspect its state and show a per-node model assignment. Keep this presentation and the benchmark results away from prospective blind reviewers. No demonstration step authorises an experiment or changes a decision.
+| Time | Action | Point |
+| --- | --- | --- |
+| 0:00–0:40 | Ask which method forecasts better. | The selected evidence may leave the question open. |
+| 0:40–1:30 | Show the canvas, two evidence branches and Gate A. Inspect an edge. | The researcher can follow the sources and pause execution. |
+| 1:30–2:15 | Compare the linear and transformer results. Expand the paths. | A shared topic does not imply a matched comparison. |
+| 2:15–3:10 | Choose **Check the denominator** and **Revise the conclusion**. | The planted error changes a win frequency into an effect size and invents a comparator. |
+| 3:10–4:00 | Show the gap, search limits and proposed test. Inspect the three judges in Results. | A revision reopens review. No approval occurs in the replay. |
+| 4:00–4:40 | Select **Inspect model calls**. | Show roles, cost and limitations. Separate coverage from scientific quality. |
+| 4:40–5:00 | Open the optional verification example. | Reproduction can challenge a premise before it enters a synthesis. |
 
-| Time | Chapter | Presenter action and takeaway |
-|---|---|---|
-| 0:00–1:30 | Compare | Ask whether a 15.7-point gain is credible. Read the three results. Select **Match the units**. Show RNTN moving from +18.7 to −16.3 and six reversals across seven other baselines. Expand the evidence for the independent 72.6 F1 check. Download the JSON. Explain the matched single-prompt tie and the [study limits](comparison.md). |
-| 1:30–2:00 | Create | Start with scarce satellite labels. A prompt and external survey returned three opportunities. Compare the three component scores, then select **Review later evidence**. Even the best tie resolution cannot meet the stability rule. Pause this selector. The historical score describes a different version. |
-| 2:00–2:25 | Verify | Select **Check the caption**. Recomputing statistics from released data uncovers a precision caveat. Explain what the human reviewer admitted, what the independent grid test adds and why the algorithm remains unverified. |
-| 2:25–3:10 | Workflow and Evidence | Switch explicitly to the separate AI-memory case. Show the five operations, human gates and three auditor receipts. Reveal the metric correction in Table 9. A correct citation can still accompany an incorrect claim. |
-| 3:10–3:45 | Pilot and Shortlist | Switch from 128 to 64 words and show the direction change. Only the approved timing result moved the ranking. Alternative scoring choices are illustrations. |
-| 3:45–4:30 | Benchmark | Compare workflow and single-prompt coverage. Show missed fabricated references and unchanged edits. The ratings used AI assistance and await independent review. |
-| 4:30–5:00 | Deliverables | Walk through the six [Seismic deliverables](hackathon.md). Open the internal register if asked. Describe the deferred network checks and independent benchmark ratings. |
+For a live section, open Gate C as Sam, choose **Section only**, inspect the wording and findings and record a reason only after reviewing them. Preview cannot sign.
 
-For a live interface demonstration, use **Create research** and **Verify research** in separate disposable projects. Use the [verification guide](verify-research.md) to show a statement and its source. The earlier example below is an optional deeper walkthrough of the signed project.
+The [earlier tour](../submission/Verification.html) preserves VADER and the three-way comparison.
 
-## Research Navigator | Five-minute demonstration
+## Alternative · AI-memory rehearsal
 
 BMS REBOOT 2.0 · Seismic · Phase 1 · T15
 
@@ -61,3 +61,14 @@ If a service fails, show the failed receipt and its blocker. Move to the labelle
 4. In **Verify → Reproduce a publication** show the released coordinates, paper targets, matched counts and the negative-correlation caveat. Compare a different shape with Dino. Keep the spatial pilot and the authors' five statistics separate. On a fresh installation, show the [recorded measurements](verification/figure6.json) as replay evidence. A live repeat requires new approval.
 
 Keep the original [Phase 1 assurance record](verification.md) visible. Neither entry point implies independent benchmark acceptance.
+
+## Inspect the evidence
+
+In the running app, use a fresh preview with no evidence yet and open **Evidence → Explore example**. The example is fictional and read only. Its three studies ask whether a handbook can replace mentoring.
+
+1. Choose **Only differences**. The checklist study measures documentation time. The second study measures diagnostic errors. A speed gain says little about diagnostic skill.
+2. In the second column choose **Trace in graph**. Claim 3 qualifies claim 2. The mentoring group received twice as much practice. The difference in exposure makes the effect of the handbook uncertain.
+3. In **Evidence relationship** select the supporting passage. Inspect its exact wording and locator. Choose **Focus on selection**, then follow a passage back to its paper. The appropriate open question is how trainees perform when both groups receive equal practice.
+4. Use **Close example** when finished. This illustration cannot become project evidence.
+
+For editable evidence, use a disposable project after Gate A. In **Results**, choose **Trace evidence** beneath a claim. Use **Compare linked claim in matrix** to inspect all fields. Change an outcome with **Edit selected row** and record the reason. In the graph select a claim, choose **Link another passage** and record a qualification or contradiction only when the cited text warrants it. Gate B shows the affected claim and opens its evidence. Review both branches and rerun affected work before any approval. Signed views stay read only here.

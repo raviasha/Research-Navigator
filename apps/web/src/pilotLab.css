@@ -40,3 +40,16 @@
 .pl-graphs svg { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; color:var(--teal); }
 .pl-graphs figure + figure svg { color:#2c5b91; }
 .pl-guide { background: var(--wash); border-left: 3px solid var(--teal); padding: 14px 16px; border-radius: 0 8px 8px 0; }
+.vr progress {width:100%;height:8px;accent-color:var(--teal)}
+.vr-case {border:1px solid #e5cba0;background:#fffbf3;border-radius:12px;padding:16px}
+.vr-case .eyebrow {color:#835023}
+.vr-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px}
+.vr-pair > div {display:grid;gap:8px;background:white;border:1px solid var(--line);border-radius:9px;padding:12px}
+.vr-pair span {font:22px/1.3 Georgia,serif}
+.vr-pair strong {color:#006452;align-self:end;font-variant-numeric:tabular-nums}
+.vr-pair strong.vr-negative {color:#a13d20}
+.vr-pair mark {color:#803812;background:#ffe0a1;padding:0 3px}
+.vr .vr-confirm {display:block;line-height:1.6}
+.vr [role=status] {color:var(--teal);font-weight:600}
+.vr select,.vr textarea {display:block;width:100%;margin-top:5px}
+.vr button {white-space:normal;height:auto;min-height:40px}

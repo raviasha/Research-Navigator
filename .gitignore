@@ -1,5 +1,6 @@
 # Local state, inputs, labels and private evidence
 /.local/
+/.intent/
 /runtime/
 /uploads/
 /private/

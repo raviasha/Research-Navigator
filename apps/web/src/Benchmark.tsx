@@ -187,9 +187,11 @@ export default function Benchmark({state,act,busy}: Props) {
       <span className="badge">{(b?.origin || state.mode)==="live" ? "Live" : "Controlled preview"}</span>
     </header>
     <aside className="rn-tile">
+      <h3>From a question to a defensible synthesis</h3><p>Inspect the two-topic model comparison and test an inference against its sources.</p>
+      <a href="/demo.html" target="_blank" rel="noreferrer">Explore the synthesis walkthrough</a> · <a href="/m15.json" download>Download model evidence</a><hr/>
       <b>Two papers · Corrections withheld</b>
       <p>Compare one Astra prompt, Navigator with earlier sources and Navigator with numerical challenges. A single prompt with those same sources also flagged both errors.</p>
-      <a href="/demo.html" target="_blank" rel="noreferrer">Explore the three-way comparison and download evidence</a>
+      <a href="/verification.html" target="_blank" rel="noreferrer">Explore the three-way comparison and download evidence</a>
     </aside>
     <details className="card stack">
       <summary>Separate example · Checks with corrections available</summary>

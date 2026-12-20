@@ -1,3 +1,4 @@
+import {GraphReview,RouteEvidence} from './SectionReview'
 import {useState,type FormEvent} from 'react'
 import {ArrowUpRight, Check, ChevronRight, FileText, LibraryBig, MessageSquare, Search, SlidersHorizontal, UploadCloud} from 'lucide-react'
 import {type Act,type State} from './api'
@@ -7,7 +8,7 @@ import Shortlist from './Shortlist'
 import Benchmark from './Benchmark'
 import './inspector.css'
 
-export type Props={state:State,act:Act,busy:boolean}
+export type Props={state:State,act:Act,busy:boolean,onTrace?:(target:import('./Evidence').Trace)=>void}
 type Inspect=Props & {selected:string,section:string}
 const json=(v:any)=>JSON.stringify(v,null,2)
 const label=(k:Kind)=>names[k]
@@ -155,6 +156,8 @@ function Logic({state:s,act}:Props){
 
 function Gate({id,...p}:Props&{id:string}){
   const {state:s,act}=p, a=s.approvals[id],n=s.nodes.find((x:any)=>x.id===id)
+  const [scope,choose]=useState('recommendation')
+  const section=(a?.scope||scope)==='section'
   const ready=n?.status==='review'&&!s.running
   const canReviewRules=id==='gateB'&&s.reconciliation&&!s.running&&s.approvals.gateA&&
     s.nodes.filter((node:any)=>['matrix','graph'].includes(node.kind)).every((node:any)=>s.results[node.id])
@@ -167,16 +170,41 @@ function Gate({id,...p}:Props&{id:string}){
     {id==='gateA'&&<>{s.sources.map((src:any)=><Source key={src.version} src={src} {...p}/>)}{a&&<SearchPanel {...p}/>}</>}
     {id==='gateB'&&s.reconciliation&&<>
       {s.reconciliation.blockers.map((x:string)=><p className="error" key={x}>{x}</p>)}
+      {s.nodes.filter((n:any)=>n.kind==="graph").map((node:any)=>{
+        const graph=s.results[node.id]
+        return graph?.edges?.filter((e:any)=>e.type==="contradicts"||e.type==="qualifies").map((e:any,i:number)=>{
+          const conflict=e.type==="contradicts"
+          const claim=graph.nodes.find((n:any)=>n.id===e.target)
+          const src=s.sources.find((paper:any)=>paper.passages.some((v:any)=>v.id===e.passage_id))
+          return <div className="rn-tile stack" key={node.id+"-"+i}>
+            <b>{conflict?"Review contradictory evidence":"Review a qualification"}</b>
+            <p>{claim?.label}</p>
+            <small>{src?.title} · {e.locator} · {node.id}</small>
+            {p.onTrace&&<button onClick={()=>p.onTrace?.({view:"graph",branch:node.id,claim:e.target,edge:graph.edges.indexOf(e)})}>
+              {conflict?"Inspect conflicting passage":"Inspect qualifying passage"}</button>}
+          </div>
+        })
+      })}
       <Raw value={s.reconciliation.warnings} title={s.reconciliation.warnings.length+' review notes'}/>
       {canReviewRules&&<Logic {...p}/>}
     </>}
     {id==='gateC'&&<>
+      {!a&&<label>Sign-off scope<select value={scope} onChange={e=>choose(e.target.value)}>
+        <option value="recommendation">Recommendation and roadmap</option>
+        <option value="section">Section only</option></select></label>}
+      {s.nodes.filter((n:any)=>n.kind==='synthesis'&&s.results[n.id]).map((n:any)=>
+        <div key={n.id} className="stack"><p>{s.results[n.id].text}</p>
+          <GraphReview state={s} draft={s.results[n.id]}/>
+          {s.results[n.id].gaps?.map((q:string,i:number)=><details key={i}><summary>{q}</summary>
+          {s.results[n.id].gap_evidence?.[i]?<Raw title="Review evidence links and scope" value={s.results[n.id].gap_evidence[i]}/>:<p className="error">Link this gap in Results and rerun audits.</p>}</details>)}
+        </div>)}
+      {section?<p>Section only · Covers the reviewed text and evidence. No priority ranking, pilot or study approval.</p>:<>
       <p>Sign only this version of the recommendation, grades and plan. Study execution requires separate approval.</p>
       {(!s.decisions.bundle.reviewed||!s.decisions.bundle.ranking.every((r:any)=>r.binding?.claim)||!s.decisions.resolution)&&<p className="notice">Link each opportunity to a claim, review grades and record the pilot decision in Opportunities.</p>}
+      <Raw title="Review shortlist and roadmap" value={s.decisions.bundle}/></>}
       {blocks.map((v,i)=><p className="error" key={i}>{v}</p>)}
-      <Raw title="Review shortlist and roadmap" value={s.decisions.bundle}/>
     </>}
-    {!a&&<form className="stack" onSubmit={e=>{const data=fields(e);void act('approve',{...data,id,ack:!!data.ack})}}>
+    {!a&&<form className="stack" onSubmit={e=>{const data=fields(e);void act('approve',{...data,id,...(id==='gateC'?{scope}:{}),ack:!!data.ack})}}>
       {id==='gateB'&&['matrix','graph'].map(kind=>{
         const choices=s.nodes.filter((n:any)=>n.kind===kind)
         return choices.length>1&&<label key={kind}>Primary {kind} for synthesis
@@ -187,8 +215,8 @@ function Gate({id,...p}:Props&{id:string}){
       <label>Decision reason<textarea disabled={!ready} name="reason" required rows={2} placeholder="What did you verify?"/></label>
       {id!=='gateA'&&<label className="row"><input type="checkbox" name="ack"/> Acknowledge warnings</label>}
       {s.role!=='reviewer'&&<p className="muted">Switch to Sam to record a review.</p>}
-      <button className="primary" disabled={!ready||evidenceBlocked||s.role!=='reviewer'||(id==='gateC'&&(s.mode!=='live'||!!blocks.length||!s.decisions.bundle.reviewed))}>
-        <Check/>{id==='gateA'?'Approve corpus':id==='gateB'?'Approve evidence':'Sign recommendation'}</button>
+      <button className="primary" disabled={!ready||evidenceBlocked||s.role!=='reviewer'||(id==='gateC'&&(s.mode!=='live'||!!blocks.length||(!section&&!s.decisions.bundle.reviewed)))}>
+        <Check/>{id==='gateA'?'Approve corpus':id==='gateB'?'Approve evidence':section?'Sign section only':'Sign recommendation'}</button>
     </form>}
   </>
 }
@@ -282,14 +310,26 @@ export function Inspector({section,selected,...p}:Inspect){
       {edge&&<small>Output of {id} · {node.schema} · r{s.revision}</small>}
     </div>
     {s.errors[id]&&<p className="error">{s.errors[id]}</p>}
+    {p.onTrace&&((['matrix','graph'].includes(kind)&&s.results[id])||(id==='gateB'&&s.reconciliation))&&
+      <button onClick={()=>p.onTrace?.({view:kind==='graph'?'graph':'matrix',branch:id==='gateB'?undefined:id})}>
+        {kind==='graph'?'Explore knowledge graph':'Compare evidence'} <ArrowUpRight/></button>}
+    {edge&&kind==='gateB'&&s.results[edge.target]&&<details><summary>Inputs used for this section</summary>
+      <Raw title="Selected branches" value={s.results[id].primary}/>
+      {s.results[edge.target].retrieval.map((item:any)=><Cited key={item.id} state={s} id={item.id}/>)}
+      <Raw title="Matrix passages outside the selection" value={s.results[id].matrix[0].rows.filter((r:any)=>!s.results[edge.target].retrieval.some((p:any)=>p.id===r.passage_id)).map((r:any)=>r.passage_id)}/>
+    </details>}
     {edge?<Artifact s={s} id={id} act={act}/>:isGate?<Gate id={id} {...p}/>:<>
       {kind==='ingest'&&<Corpus {...p}/>}
       {kind==='ingest'&&s.id==='demo'&&s.results[id]&&s.mode==='preview'&&<button onClick={()=>act('mode',{mode:'preview'})}>Reset preview</button>}
       <div className="group">
+        <RouteEvidence state={s} node={node}/>
         <label>Model route<select value={node.route} disabled={busy} onChange={e=>act('route',{id,route:e.target.value})}>
           {Object.keys(s.models).map(k=><option key={k} value={k} disabled={(s.private||s.offline)&&k!=='local'}>{k[0].toUpperCase()+k.slice(1)} · {s.models[k]}</option>)}
         </select></label>
         <small>{s.mode==='preview'?'Preview uses local fixtures. No model calls.':node.route!=='local'&&!s.hosted?'Hosted route disabled. Select local or configure access.':'Live via LiteLLM · '+s.models[node.route]}</small>
+        {s.budget_summary && !s.offline && !s.private && node.route!=="local"&&<small>
+          Hosted budget · ${s.budget_summary.remaining.toFixed(2)} available of ${s.budget_summary.limit} · ${s.budget_summary.reserved.toFixed(2)} reserved
+        </small>}
         {kind==='audit'&&<small>Three independent prompts share this route and provider. Graph checks run locally.</small>}
         <details><summary>Task and schema</summary><p>{node.task} · template {node.template} · {node.schema}</p><Raw value={node}/></details>
       </div>

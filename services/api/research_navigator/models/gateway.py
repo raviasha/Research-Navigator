@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 import sqlite3
 import time
@@ -28,6 +29,23 @@ SNAPSHOTS = {"frontier": "gpt-5.4-2026-03-05", "specialist": "gpt-4.1-2025-04-14
 RATES = {"frontier": (2.50, 15), "specialist": (2.00, 8.00)}
 LOCAL_URL = "http://127.0.0.1:11439"
 LIMIT = 5.0
+MAX_APPROVED_USD = 35.0
+
+
+def _limit(home):
+    # Local operator policy only. A project, upload or API request cannot raise it.
+    path = home / "approved-total-usd"
+    try:
+        raw = path.read_text(encoding="ascii").strip()
+    except FileNotFoundError:
+        return LIMIT
+    try:
+        value = float(raw)
+    except ValueError:
+        raise ValueError("Invalid local budget limit") from None
+    if not 0 < value <= MAX_APPROVED_USD:
+        raise ValueError("Invalid local budget limit")
+    return value
 
 
 def digest(obj):
@@ -41,6 +59,7 @@ def digest(obj):
 class Gateway:
     def __init__(self, home: Path):
         home.mkdir(parents=True, exist_ok=True)
+        self.limit = _limit(home)
         self.path = home / "cost.sqlite3"
         self._refused = None
         with sqlite3.connect(self.path) as db:
@@ -52,13 +71,26 @@ class Gateway:
         with sqlite3.connect(self.path) as db:
             return db.execute("SELECT COALESCE(SUM(amount),0) FROM charges").fetchone()[0]
 
+    def summary(self):
+        with sqlite3.connect(self.path) as db:
+            settled, reserved = db.execute(
+                "SELECT COALESCE(SUM(amount * settled), 0), "
+                "COALESCE(SUM(amount * (1-settled)), 0) FROM charges"
+            ).fetchone()
+        return {
+            "limit": self.limit,
+            "settled": settled,
+            "reserved": reserved,
+            "remaining": max(0, self.limit - settled - reserved),
+        }
+
     def reserve(self, identifier, amount):
         # Keep uncertain charges even after a transport failure or process restart.
         with sqlite3.connect(self.path) as db:
             db.execute("BEGIN IMMEDIATE")
             total = db.execute("SELECT COALESCE(SUM(amount),0) FROM charges").fetchone()[0]
-            if amount <= 0 or total + amount > LIMIT:
-                raise ValueError("The USD 5 total budget would be exceeded")
+            if not math.isfinite(amount) or amount <= 0 or total + amount > self.limit:
+                raise ValueError(f"The USD {self.limit:g} total budget would be exceeded")
             db.execute("INSERT INTO charges VALUES(?,?,0)", (identifier, amount))
 
     def _complete(self, **options):

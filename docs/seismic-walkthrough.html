@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Research Navigator · Seismic design review</title>
+<style>
+:root{--ink:#102f30;--soft:#516865;--line:#d2ddd5;--paper:#fffefa;--pale:#edf3ee;--mint:#bbf4d4;--green:#006854;--rust:#933b24;--peach:#fce5d9}
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main,header,footer{width:min(1230px,92%);margin:auto}
+header,footer,.spread,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:-.5px;font-size:19px;display:flex;align-items:center;gap:12px}
+.brand svg{background:var(--ink);border-radius:9px;width:36px;height:36px}
+small,.label,dt{font:650 12px/1.35 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3,p,blockquote{margin:0}h1,h2,.quote{font:normal clamp(32px,3.3vw,50px)/1.12 Georgia,serif;letter-spacing:-.03em;text-wrap:balance}
+h1{margin:26px 0 10px}h1 em{color:var(--green)}
+h2{font-size:clamp(26px,2.4vw,36px)}h3{font-size:17px}
+.sub{color:var(--soft);max-width:86ch}
+button{font:inherit;font-size:14px;font-weight:620;cursor:pointer;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--paper);padding:10px 15px}
+button:hover{box-shadow:0 0 0 2px #72af9c}
+button:focus-visible,summary:focus-visible{outline:3px solid #be5c32;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
+nav{justify-content:start;gap:7px;margin:22px 0 16px}
+.flow{background:var(--ink);color:var(--mint);padding:20px 26px;border-radius:15px;display:flex;align-items:center;gap:7px}
+.flow .branch{display:grid;gap:7px;flex:1.28}
+.flow button{flex:1;text-align:left;padding:12px 14px;background:#1b4242;border-color:#4f726c;color:white;font-size:15px}
+.flow button small{display:block;color:#c3ddd4;font-size:10px;margin-top:5px}
+.flow button.active{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.flow .active small{color:var(--green)}
+.flow .guard{font:600 12px ui-monospace,monospace;color:#e0f6ed;text-align:center;white-space:nowrap}
+.flow .guard b{display:block;font-size:17px;color:#f6bd97}
+.flow i{font-style:normal;color:#94b4ab}
+#explanation{padding:11px 4px;font-size:14px;color:var(--soft);min-height:46px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch}
+article,aside,details{background:var(--paper);padding:clamp(18px,2.3vw,32px);border:1px solid var(--line);border-radius:15px;min-width:0}
+article,aside{display:flex;flex-direction:column;gap:17px}
+aside{background:var(--pale)}
+.quote{font-size:clamp(23px,2vw,30px);line-height:1.34;letter-spacing:-.02em}
+mark{color:#74301c;background:var(--peach);border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pill{border-radius:20px;background:var(--peach);color:var(--rust);padding:5px 11px;font-size:13px;font-weight:650}
+.pill.safe{background:#d1f5df;color:var(--green)}
+.rule{border-top:1px solid var(--line);padding-top:15px}
+.actions{justify-content:start;margin-top:auto;padding-top:5px}
+.evidence{padding-left:14px;border-left:3px solid var(--green)}
+.evidence.warn{border-color:#ae5536}
+.evidence small{display:block;margin-bottom:5px}
+.note{font-size:14px;color:var(--soft)}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:0;gap:13px}dd{margin:5px 0 0}
+#checks{margin:18px 0 0}summary{cursor:pointer;font-weight:680}
+ol{padding-left:21px;margin:12px 0 0}li{margin:6px 0}
+footer{padding:20px 0 30px;font-size:13px;color:var(--soft)}a{color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:960px){.flow{gap:5px;padding:16px}.flow button{padding:9px;font-size:13px}.flow i{display:none}.flow button small{font-size:9px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:7px}.flow .branch{display:contents}.flow .guard{align-self:center}.flow button small{font-size:10px}.flow button{font-size:14px}.flow .guard b{display:inline}.flow .guard b:after{content:' '}nav button{padding:8px 10px;font-size:13px}header{gap:6px}.brand{font-size:16px}h1{font-size:34px;margin-top:17px}dl{grid-template-columns:1fr}}
+@media print{.actions,nav{display:none} .grid{display:block}article,aside{margin-bottom:10px}.flow{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 28L19 10L30 28H10L29 15" fill="none" stroke="#bbf4d4" stroke-width="2"/><g fill="#fff"><circle cx="10" cy="28" r="3"/><circle cx="19" cy="10" r="3"/><circle cx="30" cy="28" r="3"/></g></svg>Research Navigator</div>
+<span class="label">Design prototype · Synthetic studies · No live calls</span>
+</header>
+<main>
+<h1>Can a manual <em>replace mentoring?</em></h1>
+<p class="sub">A reviewer follows one disputed sentence back to its sources. Explore the proposed interaction below. Nothing is saved or signed.</p>
+<nav aria-label="Review steps">
+<button data-stage="0" aria-pressed="true">01 &nbsp; Challenge</button>
+<button data-stage="1" aria-pressed="false">02 &nbsp; Compare</button>
+<button data-stage="2" aria-pressed="false">03 &nbsp; Revise</button>
+</nav>
+<div class="flow" aria-label="Proposed workflow. Select any operation for details.">
+<button data-node="0">Corpus ingestion<small>Local · 2 studies</small></button>
+<span class="guard"><b>A</b> Sources</span><i>→</i>
+<div class="branch">
+<button data-node="1">Alignment matrix<small>Specialist · Outcomes</small></button>
+<button data-node="2">Knowledge graph<small>Specialist · Premises</small></button>
+</div>
+<i>→</i><span class="guard"><b>B</b> Evidence</span><i>→</i>
+<button class="active" data-node="3">Section synthesis<small>Frontier · Draft</small></button>
+<i>→</i><button data-node="4">Adversarial review<small>3 judges · Recheck</small></button>
+<i>→</i><span class="guard"><b>C</b> Decision</span>
+</div>
+<p id="explanation" aria-live="polite">Choose any operation to inspect its role. The model assignments illustrate a proposed public workflow.</p>
+<div id="content" aria-live="polite">
+<div class="grid" id="s0">
+<article>
+<div class="spread"><small>Draft · Revision 1</small><span class="pill">Missing premise</span></div>
+<blockquote class="quote">“A checklist cut documentation time by 12%, so <mark>novices can replace mentoring with a manual</mark> when diagnosing unfamiliar faults.”</blockquote>
+<p class="rule"><b>The number is real within this example.</b> Study A measured documentation time. The claim makes a leap to diagnostic skill.</p>
+<div class="actions"><button class="primary" data-next="1">Trace the inference →</button></div>
+</article>
+<aside>
+<small>Coherence review · Illustrative finding</small>
+<h2>What would the claim require?</h2>
+<p>A comparison of novices using a manual alone with novices receiving mentoring, tested on unfamiliar faults under comparable conditions.</p>
+<p class="rule"><b>Human decision</b><br>Inspect the other study before deciding whether to narrow the claim.</p>
+</aside>
+</div>
+<div class="grid" id="s1" hidden>
+<article>
+<div class="spread"><small>Source passages · Synthetic</small><span class="pill">Different outcomes</span></div>
+<div class="evidence"><small>Study A · Supervised workshop</small><blockquote class="quote">“A checklist reduced documentation time by 12% in supervised workshops.”</blockquote></div>
+<div class="evidence warn"><small>Study B · Unfamiliar faults</small><blockquote class="quote">“Handbook-only apprentices made more errors diagnosing unfamiliar faults.”</blockquote></div>
+<div class="actions"><button class="primary" data-next="2">Preview a narrower claim →</button><button data-next="0">Back to draft</button></div>
+</article>
+<aside>
+<small>Alignment matrix · Proposed view</small>
+<dl><div><dt>A · Measure</dt><dd>Documentation time</dd></div><div><dt>B · Measure</dt><dd>Diagnostic errors</dd></div><div><dt>A · Setting</dt><dd>Supervised</dd></div><div><dt>B · Setting</dt><dd>Handbook alone</dd></div></dl>
+<p class="rule"><b>These findings can coexist.</b> B raises a concern about the inference. Its excerpt does not identify the comparator. Treating it as a direct contradiction would add another error.</p>
+<p class="note">Formal check · No common measure. A solver cannot resolve this comparison.</p>
+</aside>
+</div>
+<div class="grid" id="s2" hidden>
+<article>
+<div class="spread"><small>Proposed revision 2</small><span class="pill">Unsigned</span></div>
+<blockquote class="quote">“A checklist reduced documentation time under supervision [A]. The handbook-only study reported more diagnostic errors [B]. Neither excerpt establishes whether manuals can replace mentoring.”</blockquote>
+<p class="rule"><b>Scoped research gap</b><br>For novices facing unfamiliar faults, how do error rates compare with a manual alone versus mentoring at equal practice time?</p>
+<div class="actions"><button data-next="1">Compare again</button><button class="primary" data-next="0">Restart example</button></div>
+</article>
+<aside>
+<small>Impact preview · Proposed behavior</small>
+<h2>What needs a fresh decision?</h2>
+<p><span class="pill safe">Keep</span> &nbsp;Reviewed sources and unchanged evidence.</p>
+<p><span class="pill">Recheck</span> &nbsp;Revised synthesis, gap, three audits and final decision.</p>
+<p class="rule">The reviewer can inspect the earlier draft and the reason for the edit. A new approval requires fresh findings. This prototype performs no audit or approval.</p>
+</aside>
+</div>
+</div>
+<details id="checks"><summary>Before M13 · 11 passed · 9 open &nbsp; / &nbsp; After M13 · 20 passed</summary>
+<p class="rule">This is the original design walkthrough. Open Evidence in the application for the interactive matrix and graph. The entries below describe the original failures, now covered by regression checks. The separate 20-check review used synthetic inputs and a model double. The following nine targets are still open.</p>
+<ol>
+<li>Send the research question to the coherence judge.</li>
+<li>Exclude unrelated memory-project examples.</li>
+<li>Keep a reviewed contrary passage citable beyond the top five lexical matches.</li>
+<li>Require evidence or a warning for unbounded gap statements.</li>
+<li>Prevent an edit from reversing the effect direction.</li>
+<li>Handle the extra interface label “Expand details”.</li>
+<li>Detect unbound inline references.</li>
+<li>Flag an imperative hook when the model misses it.</li>
+<li>Flag a formulaic contrast while preserving scientific negation.</li>
+</ol>
+</details>
+</main>
+<footer>Seismic · Product design review <a href="seismic-review.md">Read the full assessment and test plan</a></footer>
+<script>
+const instructions=[
+ "Open each source version, locator and inclusion decision. A reviewer chooses the corpus before extraction.",
+ "Compare the two measured outcomes and conditions. Replacing a measure changes the conclusion.",
+ "Follow the arrows from passage to claim. Show the missing comparison explicitly. Keep the evidence graph separate from the scheduling DAG.",
+ "Select a sentence to inspect its supporting evidence, competing explanation and scope.",
+ "Check mechanism, language and graph connections separately on the same version. A failed check leaves sign-off unavailable."
+]
+function highlight(step){
+ document.querySelectorAll('[data-node]').forEach(el=>{
+  const chosen=Number(el.dataset.node)===step
+  el.classList.toggle('active',chosen)
+  el.setAttribute('aria-pressed',String(chosen))
+ })
+ document.getElementById('explanation').textContent=instructions[step]
+}
+function show(stage,focus){
+ document.querySelectorAll('.grid').forEach((e,i)=>e.hidden=i!==stage)
+ document.querySelectorAll('[data-stage]').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===stage)))
+ highlight([3,1,4][stage])
+ if(focus){
+  const target=document.getElementById('s'+stage)
+  target.tabIndex=-1
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:'nearest'})
+ }
+}
+document.querySelectorAll('[data-stage]').forEach(el=>el.onclick=()=>show(Number(el.dataset.stage),false))
+document.querySelectorAll('[data-next]').forEach(el=>el.onclick=()=>show(Number(el.dataset.next),true))
+document.querySelectorAll('[data-node]').forEach(el=>el.onclick=()=>highlight(Number(el.dataset.node)))
+highlight(3)
+</script>
+</body>
+</html>

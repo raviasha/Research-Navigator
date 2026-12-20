@@ -78,3 +78,13 @@ npx playwright test
 ```
 
 With approved use of the development subset, also run `node --test packages/h2/parity.test.cjs`. On this prepared Mac the launcher is `./Start\ Navigator.command`. Set `RN_OPEN_BROWSER=0` to run without opening a browser. The launcher uses only the existing environment, client build and runtime. Private project selection and disconnected startup are separate controls.
+
+### Optional VADER experiment
+
+Follow [the VADER setup and review protocol](../docs/vader.md). The self-contained submission/Demo.html works without a checkout of the authors’ repository or API access.
+
+## Check the Seismic workflow
+
+Run `npm run check:seismic` after the locked setup. This uses the installed environment, tests the sponsor register and original 20 probes, runs frontend tests, builds the app and exercises the canvas and evidence views in Chrome. The server runs in a fresh, offline test workspace on port 8877. For the full offline suites, also run the Python and browser commands in [the matrix](../docs/seismic-matrix.md). Keep live and separately provisioned tests opt-in.
+
+Open [Evidence](http://127.0.0.1:8765/#evidence) in a new project and choose **Explore example**. Follow [the review walkthrough](../docs/demo.md#inspect-the-evidence).

@@ -1,7 +1,9 @@
+import {GapReview,GraphReview,RouteEvidence} from './SectionReview'
 import { useState } from 'react'
 import { Download, ListChecks, ShieldCheck, FileText, ChevronRight } from 'lucide-react'
 import { Audit, Cited, Raw, type Props } from './Inspector'
 import { download } from './api'
+import {Traceability} from './Traceability'
 import rehearsal from '../../../docs/verification/checks.json'
 const obligations=['Scoped formal verification','Uploaded-paper retrieval','Citation identity','Three live auditor calls','Per-node model routing','Before-and-after measurement']
 function Exports({state:s,types}:{state:any,types:string[]}){
@@ -19,9 +21,13 @@ function Exports({state:s,types}:{state:any,types:string[]}){
     onClick={()=>save(k)}><Download/>{k[0].toUpperCase()+k.slice(1)} JSON</button>)}</div>
     {s.private&&<small>Private project · Exports disabled</small>}{error&&<p className="error">{error}</p>}</>
 }
-export function Results({state:s,act}:Props){
+export function Results({state:s,act,onTrace}:Props){
   const steps=(kind:string)=>s.nodes.filter((n:any)=>n.kind===kind&&s.results[n.id])
   const drafts=steps('synthesis'),audits=steps('audit'),signed=s.approvals.gateC
+  const section=signed?.scope==='section'
+  const ranking=s.decisions.bundle.ranking
+  const priorities=s.id==="demo"?ranking:ranking.filter((r:any)=>r.binding?.claim)
+  const partial=priorities.length<ranking.length
   return <>
     <div className="spread"><div><span className="eyebrow">Research output · r{s.revision}</span><h2>{s.question||'Results'}</h2></div><span className="badge">{signed?'Signed':'Provisional'}</span></div>
     <div className="rn-results">
@@ -35,23 +41,27 @@ export function Results({state:s,act}:Props){
             {d.abstained&&<p className="notice">Insufficient evidence. This question remains open.</p>}
             {d.claims.map((c:any)=><article className="rn-tile" key={c.id}><p>{c.text}</p>
               <small>{s.sources.find((x:any)=>x.id===c.source_id)?.title} · {c.locator}</small>
-              <Cited state={s} id={c.passage_id}/></article>)}
+              <Cited state={s} id={c.passage_id}/>
+              {onTrace&&<button onClick={()=>onTrace({view:"graph",claim:c.id})}>Trace evidence</button>}</article>)}
+            <GraphReview state={s} draft={d}/>
+            <GapReview state={s} id={n.id} act={act}/>
             {d.counterevidence?.length>0&&<><b>Counterevidence</b>{d.counterevidence.map((x:string)=><Cited key={x} state={s} id={x}/>)}</>}
-            {['limitations','gaps','hypotheses','tests'].map((k,i)=>d[k]?.length>0&&<div key={k}><b>{['Limitations','Open questions','Hypotheses','Next experiments'][i]}</b>
+            {['limitations','hypotheses','tests'].map((k,i)=>d[k]?.length>0&&<div key={k}><b>{['Limitations','Hypotheses','Next experiments'][i]}</b>
               <ul>{d[k].map((x:string,j:number)=><li key={j}>{x}</li>)}</ul></div>)}
+            {d.retrieval?.filter((p:any)=>p.method==="reviewed-contradiction").map((p:any)=><div className="notice" key={p.id}>Additional reviewed counterevidence · Outside the ranked search results<Cited state={s} id={p.id}/></div>)}
             <Raw title="Ranked passages and scores" value={d.retrieval}/>
           </section>})}
-        <section className="card stack"><h3>Investigation priorities</h3>
-          <p className="muted">{s.decisions.bundle.reviewed?'Reviewed grades':'Illustrative grades · review in Opportunities'}</p>
-          {s.decisions.bundle.ranking.map((r:any)=><div className="spread" key={r.id}>
-            <span>{r.rank}. {r.id} · {r.title}</span><b>{r.score.toFixed(2)}</b></div>)}
+        {!section&&!!priorities.length&&<section className="card stack"><h3>Investigation priorities</h3>
+          <p className="muted">{partial?'Only source-linked comparisons are shown. Link the remaining sources in Opportunities to see ranks.':s.decisions.bundle.reviewed?'Reviewed grades':'Illustrative grades · review in Opportunities'}</p>
+          {priorities.map((r:any)=><div className="spread" key={r.id}>
+            <span>{!partial&&`${r.rank}. `}{r.id} · {r.title}</span><b>{r.score.toFixed(2)}</b></div>)}
           <Raw title="Review history and experiments" value={s.decisions.attempts}/>
-        </section>
+        </section>}
       </div>
       <div className="stack">
         <section className="card stack"><div className="row"><ShieldCheck color="var(--teal)"/><h3>Sign-off</h3></div>
           {['gateA','gateB','gateC'].map((g,i)=><div key={g} className="spread">
-            <span>Gate {g.slice(-1)} · {['Corpus','Evidence','Recommendation'][i]}</span>
+            <span>Gate {g.slice(-1)} · {['Corpus','Evidence',section?'Section only':'Recommendation'][i]}</span>
             <span className="badge">{s.approvals[g]?.actor||'Pending'}</span>
           </div>)}
           {signed?<Raw title="Signature" value={signed}/>:<p className="notice">Unsigned work stays provisional. Check all findings before final review.</p>}
@@ -63,7 +73,8 @@ export function Results({state:s,act}:Props){
             <p>{a.rationale}</p><Raw title="Source and prompt records" value={a}/></div>)}
           <Audit state={s} act={act} id={n.id}/>
         </section>)}
-        <section className="card stack"><h3>Run details</h3>
+        <section className="card stack"><h3>Model assignments and call history</h3>
+          {s.nodes.map((n:any)=><RouteEvidence key={n.id} state={s} node={n}/>)}
           <Raw title="Model receipts" value={s.receipts}/><Raw title="Attempts and timing" value={s.attempts}/>
           <Raw title="Research constraints" value={s.limits}/><Raw title="Run history" value={s.run_history}/>
         </section>
@@ -80,6 +91,7 @@ export function Release({state:s,act,busy}:Props){
   return <>
     <div className="spread"><div><span className="eyebrow">Hackathon · team review</span><h2>Seismic deliverables</h2></div>
       <a href="/demo.html">Open the recorded demo</a></div>
+    <Traceability/>
     <div className="rn-results rn-release"><div className="stack">
       <section className="card stack">
         <h3>Prototype and evidence</h3>
@@ -126,7 +138,7 @@ export function Release({state:s,act,busy}:Props){
         <p className="muted">These checks remain open for production assurance. They do not block hackathon review.</p>
         <h3>Selected project</h3>
         <p>Product readiness is separate from a signed report. Replays and previews cannot close live checks.</p>
-        <p>Signed recommendation · {s.approvals.gateC?'Yes':'Pending'}</p>
+        <p>{s.approvals.gateC?.scope==="section"?"Signed section only":"Signed recommendation"} · {s.approvals.gateC?'Yes':'Pending'}</p>
         <p>H2 attempts · {s.decisions.attempts.length}</p>
         <p>Benchmark · {s.benchmark?.status||'Not started'}</p>
         <p>Recorded hosted cost and reservations · ${s.budget.toFixed(3)}</p>

@@ -58,6 +58,36 @@ function ImportSection({act, busy}: Props) {
   </form>
 }
 
+function Literature({state:s,act,busy}:Props) {
+  const m=s.manuscript
+  const [year,setYear]=useState(String(m.lookup_plan?.year||""))
+  const [consent,setConsent]=useState(false)
+  const run=m.lookups?.at(-1)
+  const plan=m.lookup_plan
+  const blocked=s.offline||s.private
+  return <section className="card stack">
+    <h3>Discover earlier research</h3>
+    <p>Review suggested searches from the original bibliography and topic. Only papers from earlier years are eligible. Source coverage is limited.</p>
+    {run&&<details open><summary>{run.status} · {run.added} added before Gate A</summary>
+      {run.log.map((r:any,i:number)=><p key={i}>{r.query.title} · <b>{r.status}</b> {r.title} {r.year}</p>)}
+      <small>Review the candidates in the source library. Check the PDF version and publication date before admission.</small>
+    </details>}
+    {m.running?.kind==='literature'&&<p role="status">Searching public sources… Changing the project will discard late results.</p>}
+    {s.approvals.gateA?<small>Library reviewed. Use a separate project for another search.</small>:
+    s.role!=='reviewer'?<small>Switch to Sam to preview literature searches.</small>:<>
+      <label>Publication year of this paper<input type="number" min="1900" max={new Date().getFullYear()} value={year} onChange={e=>{setYear(e.target.value);setConsent(false)}}/></label>
+      <button disabled={busy||!year} onClick={()=>{setConsent(false);act("manuscript_plan",{year:Number(year)})}}>Preview searches locally</button>
+      {plan&&plan.year===Number(year)&&<>
+        <ol>{plan.queries.map((q:any,i:number)=><li key={i}>{q.kind} · {q.title}</li>)}</ol>
+        {blocked?<small>External search is disabled for private or offline projects.</small>:<>
+          <label><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>This paper is public. Send the displayed queries and cutoff to OpenAlex and fetch open PDFs from ACL, CEUR, PMLR or arXiv.</label>
+          <button disabled={busy||!consent} onClick={()=>{setConsent(false);act("manuscript_discover",{public:true})}}>Find up to five public papers</button>
+        </>}
+      </>}
+    </>}
+  </section>
+}
+
 function SourceHelp({state:s,onSources,busy}:View) {
   const gate=s.approvals.gateA
   return <section className="card stack">
@@ -295,9 +325,10 @@ export function Manuscript({state:s, act, busy, onSources, children}:View){
       <h2>{m?.title||'Check an existing manuscript'}</h2>
     </header>
     <aside className="rn-tile">
-      <b>Two papers · Corrections withheld</b>
-      <p>Compare one Astra prompt, Navigator with earlier sources and Navigator with numerical challenges. A single prompt with those same sources also flagged both errors.</p>
-      <a href="/demo.html" target="_blank" rel="noreferrer">Explore the three-way comparison and download evidence</a>
+      <b>Automatic discovery · Corrections withheld</b>
+      <p><a href="/automatic-comparison.html" target="_blank" rel="noreferrer">Inspect the original-only rerun and all ten retrieved papers</a> · Two flags found, one audit incomplete.</p>
+      <p>Earlier comparison with preselected sources. Compare one Astra prompt, Navigator with earlier sources and Navigator with numerical challenges. A single prompt with those same sources also flagged both errors.</p>
+      <a href="/verification.html" target="_blank" rel="noreferrer">Explore the three-way comparison and download evidence</a>
     </aside>
     <details className="rn-tile">
       <summary>Separate example · Checks with corrections available</summary>
@@ -316,6 +347,7 @@ export function Manuscript({state:s, act, busy, onSources, children}:View){
       </div>
     </div>}
     {m&&<>
+      {m.paper&&<Literature {...props} key={m.id}/>}
       {m.stale&&<p className="notice">Source review has changed. Recheck links before relying on earlier findings.</p>}
       <div className="ms-grid" key={m.version}>
         <Statements {...props}/>

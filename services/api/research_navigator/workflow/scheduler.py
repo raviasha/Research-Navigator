@@ -32,6 +32,49 @@ class DispatchStopped(Exception):
     """A collaborator changed the pending work between two model calls."""
 
 
+def _audit_candidate(s, draft):
+    """Bind the research context and isolate example grades from actual evidence."""
+    question = s["question"]
+    corpus = s["results"].get("gateA", {})
+    check(
+        question and corpus.get("question", question) == question,
+        "Reapprove the question at Gate A",
+    )
+    matrices = s["results"]["gateB"].get("matrix", [])
+    check(matrices or "gateB" not in s["approvals"], "Review the missing matrix at Gate B")
+    d = s["decisions"]
+    bundle = d["bundle"]
+    candidate = {
+        "draft": draft,
+        "question": question,
+        # Keep operational constraints and resource notes out of the review.
+        "scope": {
+            k: s["limits"][k]
+            for k in (
+                "comparison",
+                "outcome",
+                "effect",
+                "setting",
+                "terms",
+                "databases",
+                "dates",
+                "criteria",
+                "inaccessible",
+            )
+            if k in s["limits"]
+        },
+        "matrix": matrices[0] if matrices else None,
+        # A review or pilot decision invalidates the prior receipt even if the
+        # shortlist is not yet eligible to be shown to the model.
+        "decision_version": digest([bundle["id"], d.get("resolution")]),
+    }
+    if bundle["reviewed"] and decisions.grounded(d):
+        draft_hash = decisions.pilot.digest(draft)
+        if all(row["binding"]["draft_hash"] == draft_hash for row in bundle["ranking"]):
+            candidate.update(scores=bundle, pilot=d.get("resolution"), roadmap=bundle["roadmap"])
+    return candidate
+
+
 def execute(s, k, gateway, receipts, before_call=None):
     n = nodes(s)[k]
     kind = n["kind"]
@@ -74,12 +117,7 @@ def execute(s, k, gateway, receipts, before_call=None):
     if kind == "audit":
         drafts = inputs(s, k)
         check(len(drafts) == 1, "Audit one frozen draft per node")
-        candidate = {
-            "draft": drafts[0],
-            "pilot": s["decisions"].get("resolution"),
-            "scores": s["decisions"]["bundle"],
-            "roadmap": s["decisions"]["bundle"]["roadmap"],
-        }
+        candidate = _audit_candidate(s, drafts[0])
         return assurance.audit(
             candidate,
             docs,

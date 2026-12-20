@@ -175,6 +175,9 @@ test("two accounts inspect every preview edge, annotate, revise and invalidate s
   await click("Approve evidence");
   await expect(node("gateC")).toContainText("In review");
 
+  await node("gateC").click()
+  await page.getByLabel("Sign-off scope").selectOption("section")
+  await expect(page.getByRole("button",{name:"Sign section only"})).toBeDisabled()
   const focusWire = async (id: string) => {
     await page.locator(`.react-flow__edge[data-id="${id}"]`).focus();
     await page.keyboard.press("Enter");

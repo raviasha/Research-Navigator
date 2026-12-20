@@ -219,3 +219,42 @@ Exercise the full upload path in tests/integration/test_manuscript.py and tests/
 ### M12 · V07 · T20 — Historical verification demo
 
 Use the [three-way comparison](comparison.md) as the first chapter. Verify the original-only, retrieved and challenged results against the frozen records. Check both unit settings, the seven differences and the downloadable evidence in the joint tour test. Keep the matched single-prompt control visible. This recorded demonstration cannot satisfy P1-06 or independent human review.
+
+## T21 · M12 / V08 · Original-only public lookup
+
+Verify local preview, reviewer permission, version checks, no dispatch for private or offline projects, explicit public consent, domain and date filtering, notice rejection, late-result quarantine and no implied approval. Run the literature unit and manuscript integration tests plus the research browser suite. For the separate live comparison, start with original extractions and publication years, freeze automatically retrieved packets and log missing sources. Score top-three detection separately from auditing and local numerical checks. No correction documents, handpicked references or retry of adverse judgements.
+
+### T22 · M12 / V09 · VADER
+
+Run tests/integration/test_vader.py and tests/e2e/research.spec.ts. Include RN_TEST_VADER=1 only on the provisioned host. Check actor, consent, altered inputs, failed receipt, separate admission, invalid or repeated verdicts, rationale, confirmation and downloaded decision. Expect 0.881166 archived tweet correlation, 34 reversals, the unchanged repeated-word score and twelve warnings. Check that model findings retain their scope, drafts stay separate when changing warnings and saving advances to an unresolved warning. Verify offline navigation and both evidence downloads. Synthetic reviewer actions in isolated tests confer no real approvals.
+
+### T23 · M12 · Sponsor intent review
+
+Run `.venv/bin/python -m pytest -q --runxfail tests/seismic/test_intent.py`. All 20 original probes must pass without expected failures or skips. The [review](seismic-review.md) separates deterministic checks, model input inspection and prior live observations. A successful rehearsal supplies no new live evidence or human approval.
+
+### T24 · M13 · Research integrity
+
+Run tests/seismic and tests/integration/test_audit_context.py. Require identical submitted questions, scope, matrix and frozen evidence across judges. Reject stale context. Keep unrelated example material out. Retain approved contrary evidence outside the five ranked hits with its own provenance. Abstain when there are no hits. Check the nine I01–I09 regressions against clean controls, including a reversed effect with the number unchanged, a fabricated inline reference, scientific negation and a legitimate citation. Verify the gateway respects settled costs and all unresolved reservations after a restart. Use a disposable ledger.
+
+### T25 · M14 · Evidence workspace
+
+Run the frontend tests, build and run tests/e2e/evidence.spec.ts with Chrome. Explore the clearly labelled mentoring example and compare claim 2 with the qualifying passage. Require no project writes. In a separate disposable two-paper preview, follow a result to its graph and inspect the original passage. Edit a matrix field with a reason and observe the preserved graph and stale B and C. Add a contradictory relationship, prevent duplicates, retain the matrix and inspect that conflict from Gate B. Check inaccessible passages, missing graph nodes, multiple claims and narrow layouts. No test approves real evidence.
+
+### T26 · M13–14 · Traceability
+
+Run tests/seismic/test_traceability.py and the T26 browser test in tests/e2e/evidence.spec.ts. Verify that Release reads the same rows, searches all four groups and keeps build coverage separate from project approval. The [matrix](seismic-matrix.md) must cover all S and P1 IDs in the owner register, all nine fixes and all three interactive tasks exactly once. Reject absent files, misdirected links, missing test functions, disabled original probes, mismatched assurance status or missing T24–26 references. Review the original clauses for semantic coverage whenever scope changes.
+
+
+## M15 · T27 · Sponsor alignment
+
+The owner approved seven changes on 20 December. The [Seismic statement](reference/Seismic.md) governs sponsor scope. The recommendation workflow and its historical signatures remain intact. V09 is an optional verification demonstration.
+
+1. **S02, S06 · W15.** Review each gap’s supporting and contrary passages, search boundary and missing comparison. Reject unknown or overlapping references. Allow no gap. Reassess edits.
+2. **S02–04 · W13.** Inspect graph and draft wording together. Amend a claim or connect it to a construct using its supporting passage. Reopen Gate B on edits and preserve the matrix. Flag isolated concepts for review.
+3. **S04 · W17.** Sam may approve a reviewed section with no shortlist or pilot. Keep live evidence, version checks, complete audits and warning dispositions mandatory. A recommendation still requires its original prerequisites.
+4. **S05 · A01–03.** Inspect per-node task, configured route, returned model, timing and cost. Demonstrate local extraction, frontier reasoning and specialist graph extraction. Never substitute a hosted route for private work.
+5. **S07.** Compare unedited outputs with a strong single prompt using the same four papers, eight passages and schema. Count missing outputs, review effort and cost. Preserve P1-06 independent human ratings.
+6. **S01–07.** Challenge a planted change of denominator, trace the missing link and present an open question. Preserve the verification tour separately.
+7. **S08.** Test a clean checkout. Check hashes, offline demo, API import, UI build and release contents before publishing to the review branch.
+
+Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommendation.py, apps/web/src/Results.test.tsx and tests/e2e/{m15,canvas,evidence}.spec.ts. Controlled tests and recordings cannot certify live gates or network isolation.

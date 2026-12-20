@@ -639,3 +639,78 @@ def test_local_manuscript_coherence_cannot_patch_the_source():
     }
     schema = output("coherence", data)["anyOf"][1]
     assert schema["properties"]["findings"]["items"]["properties"]["repair"] == {"type": "null"}
+
+
+def test_public_search_consent_gate_and_privacy(api, monkeypatch):
+    from research_navigator.evidence import literature
+
+    body = b"Authors report a numerical finding (Frost, 2010). References Jane Frost. 2010. Earlier numerical research report."
+    login(api, "Sam")
+    service = api.app.state.service
+    hits = []
+
+    def search(queries, year, active, limit):
+        assert active()
+        hits.append(queries)
+        return [evidence.ingest("earlier.txt", SOURCE.encode(), {})], []
+
+    monkeypatch.setattr(literature, "discover", search)
+    for private in (True, False):
+        service.offline = True
+        s = api.post("/api/projects", json={"name": "Public search", "private": private}).json()
+        s = paper(api, s, body)
+        s = action(api, s, "manuscript_plan", year=2015)
+        action(api, s, "manuscript_discover", 422, public=True)
+        service.offline = False
+        if private:
+            action(api, s, "manuscript_discover", 422, public=True)
+            continue
+        action(api, s, "manuscript_discover", 422, public=False)
+        assert not hits
+        action(api, s, "manuscript_discover", public=True)
+        for _ in range(100):
+            result = service.store.load(s["id"], "Sam")
+            if result["manuscript"].get("lookups"):
+                break
+            time.sleep(0.02)
+        assert hits == [s["manuscript"]["lookup_plan"]["queries"]]
+        assert len(result["sources"]) == 1 and not result["approvals"]
+        assert result["manuscript"]["lookups"][0]["added"] == 1
+
+
+def test_late_literature_result_is_quarantined(api, monkeypatch):
+    from research_navigator.evidence import literature
+
+    login(api, "Sam")
+    service = api.app.state.service
+    service.offline = False
+    start, finish = Event(), Event()
+
+    def search(*args):
+        start.set()
+        finish.wait(4)
+        return [evidence.ingest("late.txt", SOURCE.encode(), {})], []
+
+    monkeypatch.setattr(literature, "discover", search)
+    s = api.post("/api/projects", json={"name": "Version check", "private": False}).json()
+    s = paper(
+        api,
+        s,
+        b"Sample experiment results support earlier findings in several independent studies.",
+    )
+    s = action(api, s, "manuscript_plan", year=2016)
+    s = action(api, s, "manuscript_discover", public=True)
+    assert start.wait(3)
+    try:
+        with service.lock:
+            v = service.store.load(s["id"], "Sam")
+            service.store.save(v, "Sam", "Unrelated revision")
+    finally:
+        finish.set()
+    for _ in range(100):
+        result = service.store.load(s["id"], "Sam")
+        if result["manuscript"].get("lookups"):
+            break
+        time.sleep(0.02)
+    assert result["manuscript"]["lookups"][0]["status"] == "superseded"
+    assert not result["sources"]

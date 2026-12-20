@@ -125,3 +125,7 @@ T20 follow-up · 19 December 2026. The live Qwen fixture used one selected state
 ### M12 · V07 · T20 — Historical verification demo
 
 Use the [three-way comparison](comparison.md) as the first chapter. Verify the original-only, retrieved and challenged results against the frozen records. Check both unit settings, the seven differences and the downloadable evidence in the joint tour test. Keep the matched single-prompt control visible. This recorded demonstration cannot satisfy P1-06 or independent human review.
+
+### M12 · V08 / T21 · Original-only rerun
+
+[Recorded comparison](../apps/web/public/automatic-comparison.html) · [Redacted evidence](../apps/web/public/automatic-evidence.json). Twelve live GPT-6.3 Astra calls cost $2.32348. One prompt found one of two known issues. The retrieved screen found two. The numerical tests examined those same flags. The sentiment style edit touched protected numbers and was rejected. That audit is incomplete. The earlier PMLR path failed in this run. A later retrieval-only check succeeded after adding the legacy path. No post-run evidence entered the model packets. This isolated comparison carries no gate authority.

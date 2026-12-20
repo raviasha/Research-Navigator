@@ -143,3 +143,9 @@ M10 and M11 share one service and revision log. The Discovery report parser chec
 The pilot catalogue receives either a hypothesis and profile version, a statement and manuscript version, or the fixed publication protocol. Reviewer authorisation binds each local measurement to the input digest and its scope. Uploaded rows are ephemeral. The service records aggregate output, attempts, decisions and score changes. The fixed publication worker checks GitHub release data using local arithmetic. It accepts no URL, code or command from a report. Its evidence can be attached only after separate admission, paper identification and human confirmation. The [method guide](reproduction.md) records its limits.
 
 Discovery priorities remain provisional. The original workflow receives the reviewed question, search context and applicable limits. Only the existing Gates A–C and audited shortlist can produce a signed recommendation. A manuscript report, data check or published reproduction supplies no gate approval.
+
+## M13–14 • Reviewed evidence and projections
+
+The scheduler binds the question, research scope, selected matrix and eligible decisions to the audit candidate. The three auditors receive the same frozen context. Reviewed contradictory passages outside the lexical cutoff are supplied separately without a fabricated rank. The application checks unbound inline citations, unscoped novelty and the safety of proposed style changes alongside the judges.
+
+Evidence renders workflow results by branch, claim and passage ID. The graph reads stored typed edges. The matrix compares fields and retains unknowns. The server still validates every edit, records a reason and invalidates dependent outputs. The synthetic illustration stays entirely in the client. See the [Seismic traceability matrix](seismic-matrix.md).

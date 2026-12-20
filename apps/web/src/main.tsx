@@ -1,14 +1,16 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
 import {
-  Compass, FileSearch, ArrowRight, ChartNoAxesColumn, Check, ChevronDown, CircleAlert, CircleCheck, ClipboardCheck, FilePen,
+  Compass, BookOpen, FileSearch, ArrowRight, ChartNoAxesColumn, Check, ChevronDown, CircleAlert, CircleCheck, ClipboardCheck, FilePen,
   FileText, FlaskConical, FolderOpen, History as HistoryIcon, Lightbulb, LockKeyhole,
   Network, Pause, Play, Plus, Radio, WifiOff, X,
 } from "lucide-react";
 import { command, createProject, getState, switchAccount, type Act, type State } from "./api";
 import { ClaimPilot, Published, Start } from "./PilotLab";
+import { Vader } from "./Vader";
 import { Manuscript } from "./Manuscript";
 import { Discovery } from "./Discovery";
+import { Evidence, type Trace } from "./Evidence";
 import { Canvas } from "./Canvas";
 import { ConflictReview, Dialog, History, type Conflict } from "./History";
 import { Inspector } from "./Inspector";
@@ -17,12 +19,13 @@ import "@xyflow/react/dist/style.css";
 import "./styles.css";
 
 const sections = {
-  Discovery: Compass, Verify: FileSearch, Workflow: Network, Results: FileText, Opportunities: Lightbulb,
+  Workflow: Network, Evidence: BookOpen, Discovery: Compass, Verify: FileSearch, Results: FileText, Opportunities: Lightbulb,
   Benchmark: ChartNoAxesColumn, Release: ClipboardCheck,
 };
 type Section = keyof typeof sections | "Start";
 function entry():Section {
-  return location.hash === "#discovery" ? "Discovery" : ["#verify","#reproduce"].includes(location.hash) ? "Verify" : location.hash === "#start" ? "Start" : "Workflow";
+  if(location.hash==="#requirements")return "Release"
+  return location.hash === "#evidence" ? "Evidence" : location.hash === "#discovery" ? "Discovery" : ["#verify","#reproduce","#vader"].includes(location.hash) ? "Verify" : location.hash === "#start" ? "Start" : "Workflow";
 }
 type Menu = "projects" | "account" | "history" | "mode";
 type Project = { id: string; name: string };
@@ -44,7 +47,8 @@ function App() {
   const [state, setState] = useState<State>(null);
   const [busy, setBusy] = useState(false);
   const [section, setSection] = useState<Section>(entry);
-  const [published, publication] = useState(location.hash==="#reproduce");
+  const [published, publication] = useState(location.hash==="#vader"?"vader":location.hash==="#reproduce"?"figure":"");
+  const [trace, traceTo] = useState<Trace>()
   const [selected, setSelected] = useState("ingest");
   const [menu, setMenu] = useState<Menu | null>(null);
   const [error, setError] = useState("");
@@ -75,7 +79,8 @@ function App() {
       const value = await load();
       install(value);
       setMenu(null);
-      setSection(["Discovery","Verify","Start"].includes(section) ? section : "Workflow");
+      traceTo(undefined);
+      setSection(["Discovery","Verify","Start","Evidence","Release"].includes(section) ? section : "Workflow");
       setSelected(value.nodes.find((n: Step) => n.kind === "ingest")?.id ?? "");
       setRetained(null);
     } catch (err) {
@@ -89,7 +94,7 @@ function App() {
   useEffect(() => {
     const linked = new URLSearchParams(location.search).get("project") || "";
     void open(() => getState(/^[a-f0-9]{32}$/.test(linked) ? linked : sessionStorage.getItem("rn-project") || undefined));
-    const jump = () => { setSection(entry()); publication(location.hash==="#reproduce"); };
+    const jump = () => { setSection(entry()); publication(location.hash==="#vader"?"vader":location.hash==="#reproduce"?"figure":""); };
     window.addEventListener("hashchange", jump);
     return () => window.removeEventListener("hashchange", jump);
   }, []);
@@ -134,7 +139,7 @@ function App() {
       const { current, message } = err as Error & { current?: State };
       if (current) {
         setMenu(null);
-        setConflict({ current, proposal: { action, payload: action === "discovery" || action === "pilot_lab" || action.startsWith("manuscript_") ? { op: payload.op, note: "Reopen this step and select any local file again." } : payload } });
+        setConflict({ current, proposal: { action, payload: action === "discovery" || action === "pilot_lab" || action === "vader" || action.startsWith("manuscript_") ? { op: payload.op, note: "Reopen this step and select any local file again." } : payload } });
         setReview(true);
       } else setError(message);
       return null;
@@ -170,24 +175,28 @@ function App() {
     setError("");
     if(section!==next)setEditing(null);
     setSection(next);
-    if(next==="Verify")publication(false);
+    traceTo(undefined);
+    if(next==="Verify")publication("");
   }
   const inspector = <div className="inspector-content" key={`${state.id}-${state.actor}-${selected}-${section}-${formRevision}`}
     onChangeCapture={event => setEditing((event.target as Element).closest("form"))}>
     {section === "Start" ? <Start select={choose} projects={()=>show("projects")}/> :
+     section === "Evidence" ? <Evidence state={state} act={act} busy={busy} initial={trace}
+       openNode={id=>{choose("Workflow");select(id)}}/> :
      section === "Verify" ? <>
        <div className="pl-top row">
-         <button aria-pressed={!published} onClick={()=>publication(false)}>Review a paper</button>
-         <button aria-pressed={published} onClick={()=>publication(true)}>Reproduce a publication</button>
+         <button aria-pressed={!published} onClick={()=>publication("")}>Review a paper</button>
+         <button aria-pressed={published==="figure"} onClick={()=>publication("figure")}>Reproduce a publication</button>
+         <button aria-pressed={published==="vader"} onClick={()=>publication("vader")}>VADER lab</button>
        </div>
-       {published ? <Published state={state} act={act} busy={busy}/> :
+       {published==="vader" ? <Vader state={state} act={act} busy={busy}/> : published ? <Published state={state} act={act} busy={busy}/> :
         <Manuscript state={state} act={act} busy={busy} onSources={sources}>
           <ClaimPilot state={state} act={act} busy={busy}/>
         </Manuscript>}
      </> : section === "Discovery"
       ? <Discovery state={state} act={act} busy={busy} projects={()=>show("projects")}
           workflow={sources} />
-      : <Inspector state={state} act={act} busy={busy} section={section} selected={selected} />}
+      : <Inspector onTrace={target=>{choose("Evidence");traceTo(target)}} state={state} act={act} busy={busy} section={section} selected={selected} />}
   </div>;
 
   function run() {

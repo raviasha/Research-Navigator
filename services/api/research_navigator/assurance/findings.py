@@ -48,6 +48,77 @@ PROTECTED = re.compile(
 )
 
 
+# Production edits use an allow-list. PROTECTED above stays frozen for the M7
+# benchmark copy protocol, whose edited copies never become signed candidates.
+UI_LABEL = re.compile(
+    r"\[(?:Copy link|Copy code|Show more|Edit citation|Expand details|View sources|"
+    r"Regenerate response)\]",
+    re.IGNORECASE,
+)
+_LITERAL = re.compile(QUOTED + r"|(?<!\w)'[^'\n]+'(?!\w)")
+_HOOK = re.compile(
+    r"^(?:imagine (?:a |the )?world\b|picture (?:this|a world)\b|"
+    r"let['’]s (?:dive|delve|explore|unpack)\b|buckle up\b)[^.!?\n]{0,140}[.!?]",
+    re.IGNORECASE,
+)
+_CONTRAST = re.compile(
+    r"^(?:this is|it is|it['’]s|we are|we['’]re) not (?:just |merely |simply )?"
+    r"[^.!?\n]{1,100}?,?\s+but\s+(?:a |an |the )?"
+    r"(?:revolution|transformation|paradigm shift|game[- ]changer|breakthrough)\b[^.!?\n]{0,60}[.!?]",
+    re.IGNORECASE,
+)
+# Only remove a self-contained editorial lead when the rest of the claim
+# stands alone. Negation in a scientific statement is never a style edit.
+_SLOGAN = re.compile(
+    r"(?:this is|it is|it['’]s) not (?:just |merely |simply )?(?:a |an )?"
+    r"(?:change|shift|step|improvement|advance),? but (?:a |an )?"
+    r"(?:revolution|transformation|paradigm shift|game[- ]changer|breakthrough)[.!]",
+    re.IGNORECASE,
+)
+
+
+def unquoted(text):
+    """Mask literals without moving offsets into reviewer-visible prose."""
+    return _LITERAL.sub(lambda m: " " * len(m.group()), text)
+
+
+def style_spans(text):
+    """Yield the exact target, explanation and a conservative permission to delete."""
+    visible = unquoted(text)
+    for m in UI_LABEL.finditer(visible):
+        left, right = text[: m.start()], text[m.end() :]
+        embedded = left[-1:].isalnum() and right[:1].isalnum()
+        yield m.group(), "Review the pasted interface label.", not embedded
+    hook = _HOOK.match(visible)
+    match = hook or _CONTRAST.match(visible)
+    if match:
+        before = text[: match.end()]
+        # Never delete measured facts or qualified claims hidden inside a hook.
+        removable = bool(
+            _SLOGAN.fullmatch(before)
+            or re.fullmatch(
+                r"(?:picture this|buckle up|imagine a world (?:of|with) [\w -]{1,60})[.!]",
+                before,
+                re.IGNORECASE,
+            )
+            and not PROTECTED.search(before)
+        )
+        reason = "Review the imperative opening." if hook else "Review the formulaic contrast."
+        yield before, reason, removable
+
+
+def safe_style_edit(text, patch):
+    if patch.after or text.count(patch.before) != 1:
+        return False
+    left, _, right = text.partition(patch.before)
+    if left[-1:].isalnum() and right[:1].isalnum():
+        return False
+    return any(
+        safe and span == patch.before.strip() and text.count(span) == 1
+        for span, _, safe in style_spans(text)
+    )
+
+
 def apply_repair(draft, finding):
     patch = Repair.model_validate(finding["repair"])
     result = deepcopy(draft)
@@ -59,7 +130,7 @@ def apply_repair(draft, finding):
     new = old.replace(patch.before, patch.after, 1).strip()
     if not new or new == old:
         raise ValueError("A repair must preserve the claim and change the selected span")
-    if finding["auditor"] == "style" and PROTECTED.findall(old) != PROTECTED.findall(new):
+    if finding["auditor"] == "style" and not safe_style_edit(old, patch):
         raise ValueError("Style edit touches a protected span")
     claim["text"] = new
     result["text"] = "\n".join(c["text"] for c in result["claims"])

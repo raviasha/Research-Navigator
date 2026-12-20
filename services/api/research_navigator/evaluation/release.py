@@ -268,6 +268,11 @@ def _redact(value, restricted, field=None):
     # Preview drafts are extracts. Live proposals and reviewer notes can copy input too.
     if isinstance(value, str) and field in {
         "text",
+        "original",
+        "draft",
+        "scope",
+        "missing",
+        "gaps",
         "combined_text",
         "before",
         "after",
@@ -375,7 +380,7 @@ def export(s, kind):
         )
         return {**header, "redacted": True, "evaluation": _comparison(s["benchmark"])}
     if kind == "report":
-        check("gateC" in s["approvals"], "Only signed recommendations are exportable")
+        check("gateC" in s["approvals"], "Only signed sections or recommendations are exportable")
         signed = s["results"]["gateC"]
         restricted = _restricted(p for d in signed["drafts"] for p in d.get("retrieval", []))
         return {**header, "redacted": True, "signed": _redact(signed, restricted)}

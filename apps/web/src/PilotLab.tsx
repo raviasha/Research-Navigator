@@ -259,10 +259,10 @@ export function Start({select,projects}:{select:(v:"Verify"|"Discovery")=>void,p
     <span className="eyebrow">Research Navigator</span><h2>What would you like to investigate?</h2>
     <p>Work in the selected project or <button onClick={projects}>open a new project</button> to keep studies separate.</p>
     <section className="rn-tile stack">
-      <span className="eyebrow">Hackathon demo · GPT-6.3 Astra · Corrections withheld</span>
-      <h3>Can we trust a 15.7-point gain?</h3>
-      <p>One prompt flagged 1 of 2 known errors from the papers alone. Navigator flagged both with earlier sources. Explore why six comparisons reverse when we match the units.</p>
-      <p><a href="/demo.html">Open the hackathon demo</a> · Recorded evidence · No live calls</p>
+      <span className="eyebrow">Seismic · Collaborative literature synthesis</span>
+      <h3>What does the evidence actually establish?</h3>
+      <p>Trace two forecasting studies through a human review, correct a misleading statistic and identify the comparison the papers leave open.</p>
+      <p><a href="/demo.html">Open the hackathon demo</a> · <a href="#evidence">Inspect the evidence workspace</a> · <a href="#vader">Optional VADER lab</a></p>
     </section>
     <div className="pl-methods">
       <button onClick={()=>select("Discovery")} aria-label="Create research"><FlaskConical/><b>Create research <ArrowRight/></b><span>Start with an idea, compare research gaps and run small experiments before choosing a direction.</span></button>

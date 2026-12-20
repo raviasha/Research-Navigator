@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import assurance, decisions, evidence, manuscript, pilot_lab
+from . import assurance, decisions, evidence, manuscript, pilot_lab, vader
 from .evaluation import release
 from .models import access
 from .models.gateway import MODELS, Gateway, digest
@@ -126,12 +126,14 @@ class Service:
                 field: list(dict.fromkeys(item for pair in checks for item in pair[field]))
                 for field in ("blockers", "warnings")
             }
+        budget = self.gateway.summary()
         return {
             **s,
             "rehearsals": self.rehearsals if s["id"] == "demo" and not s["private"] else [],
             "offline": self.offline,
             "models": MODELS,
-            "budget": self.gateway.total(),
+            "budget": budget["settled"] + budget["reserved"],
+            "budget_summary": budget,
             "example": assurance.example_rules(),
             "hosted": not self.offline and not s["private"] and bool(access.key()),
         }
@@ -157,6 +159,8 @@ class Service:
                     s["benchmark"] = reviews.apply(s["benchmark"], p["op"], p, actor)
             elif c.action.startswith("manuscript_"):
                 manuscript.handle(s, c.action, p, actor, self)
+            elif c.action == "vader":
+                vader.apply(s, actor, p)
             elif c.action == "pilot_lab":
                 pilot_lab.apply(s, actor, p)
             elif c.action == "check":
@@ -172,6 +176,8 @@ class Service:
                 ("Discovery · " + p["op"] if c.action == "discovery" else c.action)
                 + (" · " + str(p["reason"]) if c.action != "benchmark" and p.get("reason") else ""),
             )
+            if c.action == "manuscript_discover":
+                self.pool.submit(manuscript.search_public, self, pid, actor, s)
             if c.action == "manuscript_audit":
                 self.pool.submit(manuscript.review, self, pid, actor, s)
             if schedule:

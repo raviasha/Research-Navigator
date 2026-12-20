@@ -22,11 +22,41 @@ class Claim(Record):
     quote: str
 
 
+class GapEvidence(Record):
+    support: list[str] = Field(min_length=1)
+    against: list[str]
+    scope: str
+    missing: str
+
+
+def review_map(draft, graph):
+    """Keep the reviewed branch intact and bind its exact labels to the new prose."""
+    from ..models.gateway import digest
+
+    labels = {n["id"]: n["label"] for n in graph["nodes"] if n["type"] == "claim"}
+    touched = {e[k] for e in graph["edges"] for k in ("source", "target")}
+    return {
+        "graph_hash": digest(graph),
+        "draft_hash": digest(draft),
+        "differences": [
+            {"id": c["id"], "original": labels.get(c["id"]), "draft": c["text"]}
+            for c in draft["claims"]
+            if labels.get(c["id"]) != c["text"]
+        ],
+        "isolated": [
+            n["id"]
+            for n in graph["nodes"]
+            if n["type"] in {"construct", "hypothesis", "experiment"} and n["id"] not in touched
+        ],
+    }
+
+
 class Draft(Record):
     claims: list[Claim]
     counterevidence: list[str]
     limitations: list[str]
     gaps: list[str]
+    gap_evidence: list[GapEvidence] = Field(default_factory=list)
     hypotheses: list[str]
     tests: list[str]
     text: str
@@ -49,6 +79,20 @@ def _draft(data, passages):
             raise ValueError("Quote must match an exact passage span")
     if not set(checked["counterevidence"]) <= set(passages):
         raise ValueError("Missing contrary passage")
+    anchors = checked["gap_evidence"]
+    if anchors and len(anchors) != len(checked["gaps"]):
+        raise ValueError("Provide one evidence record per open question")
+    for row in anchors:
+        ids = row["support"] + row["against"]
+        if (
+            not row["scope"].strip()
+            or not row["missing"].strip()
+            or len(set(ids)) != len(ids)
+            or not set(ids) <= set(passages)
+        ):
+            raise ValueError(
+                "Use distinct reviewed passages and describe the search scope and missing evidence"
+            )
     return checked
 
 
@@ -130,6 +174,18 @@ def generate(kind: str, sources: list, question: str, inputs: dict, call) -> dic
         if reconcile(inputs.get("matrix"), inputs.get("graph"), sources)["blockers"]:
             raise ValueError("Reconcile the evidence branches before synthesis")
         passages = {p["id"]: p for p in retrieval}
+        # T24. The lexical top five and reviewer-approved contrary evidence
+        # serve different purposes. Never assign an invented rank or score.
+        reviewed_by_id = available(reviewed)
+        for link in inputs["graph"]["edges"]:
+            if link["type"] != "contradicts" or link["passage_id"] in passages:
+                continue
+            pid = link["passage_id"]
+            if pid not in reviewed_by_id:
+                raise ValueError("Reconcile the contrary passage with the approved matrix first")
+            extra = {**reviewed_by_id[pid], "method": "reviewed-contradiction"}
+            passages[pid] = extra
+            retrieval.append(extra)
         payload.update(matrix=inputs["matrix"], graph=inputs["graph"])
     else:
         passages = _selection(sources, question)

@@ -9,6 +9,7 @@ from uuid import uuid4
 from . import assurance, evidence, paper_review
 from .assurance.findings import finding
 from .assurance.structural import structural
+from .evidence import literature
 from .evidence.registry import resolved
 from .evidence.retrieval import available
 from .models.gateway import digest
@@ -324,6 +325,29 @@ def handle(s, action, p, actor, engine):
     else:
         check(s.get("manuscript"), "Import a section first.")
         m = s["manuscript"] = _current(s)
+        if action in ("manuscript_plan", "manuscript_discover"):
+            project.reviewer(actor)
+            check(m.get("paper") and not _gate(s), "Use a full paper before Gate A.")
+            if action == "manuscript_plan":
+                queries = literature.plan(m["original"], p.get("year"))
+                check(queries, "No usable title or topic found.")
+                m["lookup_plan"] = {"year": p["year"], "queries": queries}
+                return
+            check(public_search(engine, s), "Public online projects only.")
+            check(len(s["sources"]) < 20, "Source library full.")
+            check(
+                p.get("public") is True and m.get("lookup_plan"),
+                "Preview and authorise public search.",
+            )
+            m["running"] = {
+                "id": uuid4().hex,
+                "kind": "literature",
+                "actor": actor,
+                "at": now(),
+                "revision": s["revision"] + 1,
+                "version": m["version"],
+            }
+            return
         if action == "manuscript_scan":
             docs = _docs(s)
             m["screen"] = paper_review.screen(docs, m["claims"])
@@ -415,6 +439,61 @@ def handle(s, action, p, actor, engine):
     m["findings"] = _inspect(s, m)
     if action == "manuscript_revise":
         m["changes"][-1]["findings_after"] = len(m["findings"])
+
+
+def public_search(engine, s):
+    return not (engine.offline or s["private"] or any(d.get("private") for d in s["sources"]))
+
+
+def search_public(engine, pid, actor, frozen):
+    stage = frozen["manuscript"]["running"]
+    plan = frozen["manuscript"]["lookup_plan"]
+
+    def valid(s):
+        return (
+            s["revision"] == stage["revision"]
+            and public_search(engine, s)
+            and (s.get("manuscript") or {}).get("running") == stage
+            and not _gate(s)
+        )
+
+    def active():
+        with engine.lock:
+            return valid(engine.store.load(pid, actor))
+
+    try:
+        docs, log = literature.discover(
+            plan["queries"], plan["year"], active, min(5, 20 - len(frozen["sources"]))
+        )
+        status = "completed"
+    except Exception:  # noqa: BLE001 - Do not expose URLs, query strings or transport errors.
+        docs, log, status = [], [], "failed"
+    with engine.lock:
+        s = engine.store.load(pid, actor)
+        m = s.get("manuscript") or {}
+        if m.get("running") != stage:
+            s.setdefault("quarantined_manuscripts", []).append(dict(stage, status="superseded"))
+        else:
+            if not valid(s):
+                status, docs, log = "superseded", [], []
+            existing = {d["hash"] for d in s["sources"]} | {m["paper"]["hash"]}
+            added = [d for d in docs if d["hash"] not in existing]
+            if added:
+                s["sources"].extend(added)
+                project.invalidate(s, project.ids(s, "ingest"))
+                s["retrieval"] = []
+            m.pop("running")
+            m.setdefault("lookups", []).append(
+                dict(
+                    stage,
+                    status=status,
+                    finished=now(),
+                    year=plan["year"],
+                    log=log,
+                    added=len(added),
+                )
+            )
+        engine.store.save(s, actor, "Public literature search · " + status)
 
 
 def recover(s):
@@ -671,6 +750,15 @@ def _report(s, m, *, redacted=False):
             lines.append(
                 f"{change['before'][:10]} → {change['after'][:10]} · {change['actor']} · {change['reason']}"
             )
+    if not redacted:
+        for run in m.get("lookups", []):
+            lines.append(
+                f"OpenAlex · before {run['year']} · {run['status']} · {run['added']} candidates added, subject to Gate A"
+            )
+            for row in run["log"]:
+                lines.append(
+                    f"{row['query']['title']} · {row['status']} · {row.get('url', '')} {row.get('sha256', '')}"
+                )
     if not redacted and (note := m.get("note")):
         lines += ["", f"Reviewer note · {note['actor']} · {note['reason']}"]
     return "\n".join(lines)

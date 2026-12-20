@@ -28,3 +28,7 @@ shasum -a 256 .local/handoff/Research-Navigator-Phase-1.zip
 ```
 
 Before preparing a public release, review permissions for the supplied reference brief and any excerpts, separate any restricted evaluation material, complete human and live checks, verify the distribution inventory and obtain team publication approval.
+
+### VADER
+
+Hutto & Gilbert, ICWSM 2014. [VADER source and materials](https://github.com/cjhutto/vaderSentiment/tree/44fc044cd877310ee8278a0eadf34bcd50d41d06). Code copyright © 2016 C.J. Hutto, MIT. Retain upstream LICENSE.txt and follow corpus and publication terms. The optional checkout remains local. No third-party VADER implementation, paper or raw datasets are included in the demo.

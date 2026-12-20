@@ -54,7 +54,10 @@ def controlled_gateway(route, task, system, payload, private, receipts):
     }
 
 
-def test_gate_c_signs_one_grounded_version_and_keeps_prior_signature(tmp_path, monkeypatch):
+@pytest.mark.parametrize("section", [True, False])
+def test_gate_c_signs_one_grounded_version_and_keeps_prior_signature(
+    tmp_path, monkeypatch, section
+):
     monkeypatch.setenv("RN_HOME", str(tmp_path))
     monkeypatch.setenv("RN_OFFLINE", "1")
     monkeypatch.setenv("RN_ENABLE_OPENAI", "0")
@@ -115,6 +118,66 @@ def test_gate_c_signs_one_grounded_version_and_keeps_prior_signature(tmp_path, m
             ack=True,
         )
         draft = state["results"]["synthesis"]
+        if section:
+            revised = {**draft, "gaps": ["Which comparator is missing?"]}
+            act("edit", id="synthesis", value=revised, reason="Check evidence binding")
+            assert "audit" not in state["results"]
+            act("run")
+            response = client.post(
+                path,
+                json={
+                    "revision": state["revision"],
+                    "action": "approve",
+                    "payload": {
+                        "id": "gateC",
+                        "scope": "section",
+                        "ack": True,
+                        "reason": "Unlinked draft",
+                    },
+                },
+            )
+            assert response.status_code == 422 and "Link each gap" in response.text
+            revised["gap_evidence"] = [
+                {
+                    "scope": "Admitted passages",
+                    "missing": "Matched comparison",
+                    "support": [draft["claims"][0]["passage_id"]],
+                    "against": [],
+                }
+            ]
+            act("edit", id="synthesis", value=revised, reason="Link reviewed passage")
+            act("run")
+            for scope in ("unknown", "recommendation"):
+                assert (
+                    client.post(
+                        path,
+                        json={
+                            "revision": state["revision"],
+                            "action": "approve",
+                            "payload": {"id": "gateC", "scope": scope, "reason": "Review"},
+                        },
+                    ).status_code
+                    == 422
+                )
+            act(
+                "approve",
+                id="gateC",
+                scope="section",
+                reason="Reviewed only this section.",
+                ack=True,
+            )
+            signed = state["results"]["gateC"]
+            assert signed["scope"] == "section" and "opportunities" not in signed
+            assert signed["graphs"][0]["graph_hash"]
+            assert signed["decision"]["scope"] == "section"
+            export = client.get(path + "/export/report").json()["signed"]
+            assert export["scope"] == "section" and "opportunities" not in export
+            assert export["drafts"][0]["gap_evidence"] == revised["gap_evidence"]
+            assert all(t not in str(export) for t in PASSAGES.values())
+            act("edit", id="synthesis", value=draft, reason="Withdraw proposed question")
+            assert "gateC" not in state["approvals"]
+            assert client.get(path + "/export/report").status_code == 422
+            return
         ids = {claim["text"]: claim["id"] for claim in draft["claims"]}
         assert set(ids) == set(PASSAGES.values())
         for candidate, passage in PASSAGES.items():

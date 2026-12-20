@@ -243,14 +243,33 @@ def gate(s, k, actor, p):
             all(resolved(x) and not x.get("fixture") for x in admitted(s)),
             "Replace exercise summaries with verified sources",
         )
-        check(
-            s["approvals"].keys() >= {"gateA", "gateB"} and decisions.ready(s["decisions"]),
-            "Resolve prerequisites and review the shortlist and pilot decision",
-        )
-        check(
-            decisions.grounded(s["decisions"]),
-            "Link every opportunity to the reviewed shortlist evidence",
-        )
+        from ..evidence.synthesis import review_map
+
+        scope = p.get("scope", "recommendation")
+        check(scope in ("section", "recommendation"), "Choose a sign-off scope")
+        check(s["approvals"].keys() >= {"gateA", "gateB"}, "Review the evidence first")
+        if scope == "recommendation":
+            check(
+                decisions.ready(s["decisions"]),
+                "Resolve prerequisites and review the shortlist and pilot decision",
+            )
+            check(
+                decisions.grounded(s["decisions"]),
+                "Link every opportunity to the reviewed shortlist evidence",
+            )
+        drafts = by_kind(s, "synthesis")
+        check(bool(drafts), "A section is required")
+        graphs = [review_map(d, s["results"]["gateB"]["graph"][0]) for d in drafts]
+        for d, review in zip(drafts, graphs):
+            check(
+                len(d.get("gap_evidence", [])) == len(d["gaps"]),
+                "Link each gap to reviewed evidence",
+            )
+            check(
+                not any(x["original"] is None for x in review["differences"]), "Missing graph claim"
+            )
+            if review["differences"] or review["isolated"]:
+                check(p.get("ack") is True, "Acknowledge graph differences")
         check(not s["logic"]["result"]["blockers"], "Unresolved solver findings")
         check(
             all(d["claims"] and not d["abstained"] for d in by_kind(s, "synthesis")),
@@ -265,13 +284,18 @@ def gate(s, k, actor, p):
             for f in result["findings"]:
                 check(f["id"] in s["dispositions"], "Review each finding first")
         value = {
-            "drafts": by_kind(s, "synthesis"),
-            "opportunities": s["decisions"]["bundle"],
-            "resolution": s["decisions"].get("resolution"),
+            "scope": scope,
+            "drafts": drafts,
+            "graphs": graphs,
             "evidence": s["approvals"]["gateB"],
             "dispositions": s["dispositions"],
         }
+        if scope == "recommendation":
+            value.update(
+                opportunities=s["decisions"]["bundle"], resolution=s["decisions"].get("resolution")
+            )
     record = {
+        **({"scope": scope} if k == "gateC" else {}),
         "actor": actor,
         "at": now(),
         "reason": note,
@@ -296,6 +320,12 @@ def edit(s, p, actor):
     value["fixture"] = s["mode"] == "preview"
     if kind == "synthesis":
         value["retrieval"] = s["results"][k]["retrieval"]
+        allowed = {r["id"] for r in value["retrieval"]}
+        for link in value["gap_evidence"]:
+            check(
+                set(link["support"] + link["against"]) <= allowed,
+                "Link gaps only to retrieved evidence",
+            )
     check(
         set(s["schemas"].get(k, {}).get("required", [])) <= value.keys(),
         "Missing required artifact fields",

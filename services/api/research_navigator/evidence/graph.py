@@ -104,6 +104,10 @@ def reconcile(matrix_data, graph_data, sources):
         checked = graph(graph_data, passages)
         claims = {n["id"]: n["label"] for n in checked["nodes"] if n["type"] == "claim"}
         edges = {(e["source"], e["type"], e["target"]) for e in checked["edges"]}
+        attached = {v for a, _, b in edges for v in (a, b)}
+        for n in checked["nodes"]:
+            if n["type"] in ("construct", "experiment", "hypothesis") and n["id"] not in attached:
+                warnings.append(f"{n['id']} · Unlinked concept. Check its role before using it.")
         for edge in checked["edges"]:
             if (
                 edge["type"] in {"measures", "qualifies"}

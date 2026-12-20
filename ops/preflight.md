@@ -22,7 +22,7 @@ The saved key is an owner-readable file at `~/.config/research-navigator/openai-
 
 For HTTP 401, reconfigure the project key. The gateway stops repeated use of a rejected key in that process. For HTTP 403, check project permissions for the requested model. Authentication and model availability are separate checks. Both routes below produced live receipts under the configured account. An earlier specialist choice returned HTTP 403. There is no automatic model substitution.
 
-Preserve `.local/cost.sqlite3` across restarts. Use a single workspace and ledger for all hosted activity. The US$5 limit is enforced by this gateway using reserved costs and reported token usage. It cannot account for external use of the account or activity in a copied workspace. Never reset or replace the ledger to retry a request.
+Preserve `.local/cost.sqlite3` across restarts. Use a single workspace and ledger for all hosted activity. The gateway defaults to US$5. After a documented change in owner authorisation, the operator can set the cumulative limit in the ignored ledger directory using `approved-total-usd` and restart the server. This workspace has a US$30 authorised total. The maximum accepted setting is 30. Existing charges and open reservations both count. A configuration change alone grants no permission for new calls. It cannot account for external use of the account or activity in a copied workspace. Never reset or replace the ledger to retry a request.
 
 | Route | Model | Intended use |
 | --- | --- | --- |

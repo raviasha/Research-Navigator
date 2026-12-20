@@ -1,10 +1,22 @@
-# Research Navigator
+# Research Navigator · Seismic
 
-BMS REBOOT 2.0 Faculty Hackathon · Seismic · Create and verify research
+Inspect how two theories compare, challenge an inference and follow an open question back to its evidence. Researchers control each decision on an editable visual workflow.
 
-## Can we trust a 15.7-point gain?
+**[Open the five-minute walkthrough after download](submission/Demo.html)** · [Review the new benchmark](docs/verification/m15.md) · [Run the application](ops/setup.md)
 
-**[Open the offline demo after downloading the repository](submission/Demo.html)** · [Read the comparison and inspect the sources](docs/comparison.md)
+The application supports section-only review and full recommendation review. The standalone demo is an illustration. Verification and reproduction are optional extensions.
+
+[Sponsor requirements and executable tests](docs/seismic-matrix.md) · [Run the application](ops/setup.md) · [Evidence walkthrough](docs/demo.md#inspect-the-evidence)
+
+In the app, **Release → Requirements traceability** opens the searchable register. After setup, run `npm run check:seismic` to validate the original sponsor probes, traceability, interactive review and workflow. Open **Evidence → Explore example** on a fresh project to compare papers and trace a qualification without uploading a document or calling a model.
+
+## Can one apostrophe reverse sentiment?
+
+Open the [standalone hackathon demo](submission/Verification.html) and choose **Use a curly apostrophe**. The archived VADER model changes its verdict. Navigator and GPT-6.3 Astra choosing its own tests each covered eight of eight evidence criteria. The recorded demo separates this tie from later experiments and human review. [Run the local experiment](docs/vader.md) to inspect four corpora, controls and warnings.
+
+### Second case · Can we trust a 15.7-point gain?
+
+**[Open the offline demo after downloading the repository](submission/Verification.html)** · [Read the comparison and inspect the sources](docs/comparison.md)
 
 Try **Match the units**. Six of seven apparent advantages reverse. On two papers with corrections withheld, GPT-6.3 Astra flagged one known issue from the originals alone. Navigator and a single prompt supplied with the same earlier research both flagged two. The numerical experiments show how much the errors matter.
 

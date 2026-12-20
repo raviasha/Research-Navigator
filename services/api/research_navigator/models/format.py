@@ -30,6 +30,7 @@ def output(task, data, *, hosted=False):
         from ..assurance.auditors import observations
 
         claims = [v["id"] for v in data.get("draft", data).get("claims", []) if "id" in v]
+        claims.extend(f"gap-{i + 1}" for i, _ in enumerate(data.get("draft", data).get("gaps", [])))
         verdicts = (
             ["supported", "contradicted", "category mismatch", "insufficient"]
             if task == "coherence"
@@ -56,14 +57,12 @@ def output(task, data, *, hosted=False):
         if data.get("section_review") and task == "style":
             # Only a human can rewrite free text in a submitted manuscript. Constrain
             # small-model deletion proposals to unquoted, unique UI commands.
-            from ..assurance.findings import QUOTED
+            from ..assurance.findings import UI_LABEL, unquoted
 
             labels = set()
             for claim in data["draft"]["claims"]:
                 text = claim["text"]
-                for label in re.findall(
-                    r"\[(?:Copy link|Copy code|Show more|Edit citation)\]", re.sub(QUOTED, "", text)
-                ):
+                for label in UI_LABEL.findall(unquoted(text)):
                     if text.count(label) == 1:
                         labels.add(label)
             patch = {"type": "null"}
@@ -188,6 +187,11 @@ def output(task, data, *, hosted=False):
             counterevidence=array(pid),
             limitations=array(string),
             gaps=array(string),
+            gap_evidence=array(
+                obj(
+                    support=array(pid, minItems=1), against=array(pid), scope=string, missing=string
+                )
+            ),
             hypotheses=array(string),
             tests=array(string),
         )
