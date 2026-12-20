@@ -266,3 +266,7 @@ Run tests/seismic/test_m26.py and apps/web/src/ResearchGuide.test.tsx. Verify a 
 ### T39 · M27
 
 Confirm a grounded correction works without a second gain and missing source anchors still fail. Verify generated edits cannot reverse the original predictions. Inspect the scorecard for separate format and scientific results with every planned output represented, including malformed submissions. Run the T38/T39 tests, review UI checks and browser regressions.
+
+### T40 · M28
+
+Run tests/seismic/test_m28.py with the guided and team regressions. Confirm one-source, uncited, missing-only and answered cases cannot qualify. Check reversed refutations, changed metrics and missing controls. Preserve incomplete and adverse outputs. Inspect the new-paper benchmark exercise in tests/e2e/m28.spec.ts.

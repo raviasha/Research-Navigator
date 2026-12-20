@@ -113,6 +113,10 @@ def execute(s, k, gateway, receipts, before_call=None):
                 s["active"]["evidence_checklist"] = rows
                 payload = dict(payload, evidence_checklist=rows)
                 system += COVERAGE
+            if s.get("guided") and not s.get("team_route"):
+                from .opportunity import GUIDANCE
+
+                system += GUIDANCE
             return rounds.anchored(system, payload, ask)
         start = len(receipts)
         try:

@@ -51,3 +51,7 @@ test("The direction check includes changed tests even for a held draft",async()=
  expect(html).toContain("Which result would refute the prediction?")
  expect(html.split("First correction ·")[0]).toContain("Failure if B does not beat A.")
 })
+test("Guided research asks for the missing comparison and opposite outcome",()=>{
+ const html=renderToStaticMarkup(<Hypothesis d={{hypotheses:["A beats B"]}}/>)
+ for(const field of ["Refuting relation","What does this literature establish?","Missing evidence only","Shared controls","Measured endpoint"])expect(html).toContain(field)
+})

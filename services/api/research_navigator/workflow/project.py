@@ -329,6 +329,11 @@ def gate(s, k, actor, p):
                     scope != "recommendation" or outcome["status"] == "reviewed",
                     "Withheld hypotheses permit only section sign-off",
                 )
+                if outcome["status"] == "reviewed":
+                    check(
+                        outcome.get("design", {}).get("kind") == "opportunity",
+                        "Revisit the comparison and refuting observation",
+                    )
                 value["refinements"][i] = outcome
     record = {
         **({"scope": scope} if k == "gateC" else {}),

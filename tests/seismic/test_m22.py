@@ -150,17 +150,29 @@ def test_refinement_binds_existing_gap_test_and_hypothesis():
         gap_evidence=[
             {"scope": "Two studies", "support": ["p"], "against": [], "missing": "Matched data"}
         ],
-        hypotheses=["A will beat B"],
-        tests=["Compare accuracy"],
+        hypotheses=["A will beat B on accuracy"],
+        tests=["Compare accuracy under fixed controls. Refute if A scores below B."],
     )
+    d["retrieval"] = [{"id": "p", "source_id": "src"}, {"id": "q", "source_id": "other"}]
+    d["claims"].append({"passage_id": "q", "source_id": "other"})
+    d["gap_evidence"][0]["support"].append("q")
     p = {
+        "design": {
+            "kind": "opportunity",
+            "outcome": "accuracy",
+            "controls": "fixed controls",
+            "prediction": "higher",
+            "refutation": "at_most",
+            "failure": "A scores below B",
+            "aligned": True,
+        },
         "hypothesis": 0,
         "gap": 0,
         "test": 0,
         "falsifier": "A scores below B",
         "basis": "No matched controls in the two studies.",
     }
-    assert rounds.refinement(d, p)["hypothesis"] == "A will beat B"
+    assert rounds.refinement(d, p)["hypothesis"] == "A will beat B on accuracy"
     for change in [{"gap": -1}, {"test": 1}, {"hypothesis": True}, {"falsifier": " "}]:
         with pytest.raises(ValueError):
             rounds.refinement(d, dict(p, **change))

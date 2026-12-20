@@ -100,6 +100,17 @@ def output(task, data, *, hosted=False):
         return obj(objection=string, test=string, evidence=array(pid, minItems=1))
     if task == "team_evaluate":
         return obj(
+            design=obj(
+                kind=enum(["opportunity", "missing", "answered", "uncertain"]),
+                prediction=enum(["higher", "lower", "equal", "unknown"]),
+                refutation=enum(
+                    ["at_most", "at_least", "different", "higher", "lower", "equal", "unknown"]
+                ),
+                aligned={"type": "boolean"},
+                outcome=string,
+                controls=string,
+                failure=string,
+            ),
             verdict=enum(["ready", "revise"]),
             reason=string,
             action=string,

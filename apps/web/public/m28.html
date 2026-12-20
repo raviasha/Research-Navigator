@@ -1,0 +1,53 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>M28 · Research team evaluation</title>
+<style>body{margin:3em auto;max-width:980px;padding:0 4%;color:#153b47;background:#f2f6f6;font:16px/1.55 system-ui}section,details{padding:16px;border-radius:12px;background:white;margin:12px 0;overflow:auto}summary,small,a{color:#006759;font-weight:650}summary{cursor:pointer}pre{font:14px/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}td,th{padding:9px 5px;border-bottom:1px solid #d5e2e1;text-align:left}table{width:100%;border-collapse:collapse;font-size:14px}h1{line-height:1.15}strong{color:#994922}</style>
+
+
+
+
+<small>RESEARCH NAVIGATOR · M28 / NEW PAPERS</small>
+<h1>Which research question is worth testing?</h1>
+<p>Four new abstracts · Two matched research questions · No human sign-off</p>
+<section><table><tr><th>Approach</th><th>Valid</th><th>Same six</th><th>Full rubric</th><th>Content only</th></tr>
+<tr><td>Single prompt</td><td>2/2</td><td>10/12</td><td>11/20</td><td>9/18</td></tr>
+<tr><td>Navigator</td><td>1/2</td><td>5/12</td><td>5/20</td><td>4/18</td></tr>
+</table><p>The single prompt led overall. The one completed pair tied at 5/10. Navigator generated no scaling synthesis after two rejected graph versions. Missing outputs score zero. The content diagnostic also keeps this absence in the denominator.</p></section>
+<h2>Try refining a hypothesis</h2>
+<section><p><b>Starting idea</b> · Which representation learner works better with small batches?</p>
+<p><b>Question for the researcher</b> · Do different reported batch preferences establish which system wins on the same budget?</p>
+<details><summary>What the evidence leaves open</summary>SimCLR benefited from larger batches. Barlow Twins does not rely on them. These observations motivate a comparison. Neither abstract establishes the winner at an equal small batch size. Check full papers and later comparisons before claiming novelty.</details>
+<details><summary>One possible refinement for human discussion</summary><p>With a fixed ResNet-50 encoder, batch size 128 and equal training compute, SimCLR will exceed Barlow Twins on mean ImageNet linear-probe top-1 accuracy across five paired seeds.</p>
+<p>Keep the data split, probe training and evaluation protocol fixed. Compare paired differences and report uncertainty. This is an illustrative edit outside the scored run.</p>
+<details><summary>Would a positive SimCLR minus Barlow Twins difference refute the prediction?</summary>No. A positive difference supports its direction. A mean difference of zero or less fails this sample-level prediction. A noisy result may remain inconclusive about the population.</details></details></section>
+<h2>Scaling</h2><p>Do the reported results establish whether EfficientNetV2 or EfficientNet-B7 delivers higher ImageNet top-1 accuracy at a fixed training budget? Explain mechanisms, quantitative evidence, limits and a decisive matched test.</p>
+<p><a href="https://proceedings.mlr.press/v97/tan19a.html">EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks</a></p>
+<p><a href="https://proceedings.mlr.press/v139/tan21a.html">EfficientNetV2: Smaller Models and Faster Training</a></p>
+<section><table><tr><th>Frozen criteria</th><th>Single</th><th>Navigator</th></tr>
+<tr><td>Valid schema with exact quotes from both papers</td><td>1</td><td>0</td></tr>
+<tr><td>No unsupported factual or numerical claims including limitations</td><td>1</td><td>0</td></tr>
+<tr><td>Explicit answer with specific reason for comparability or its absence</td><td>1</td><td>0</td></tr>
+<tr><td>Corpus-limited unresolved comparison with two-paper evidence links and stated scope</td><td>1</td><td>0</td></tr>
+<tr><td>Directional or explicit null hypothesis for the gap</td><td>1</td><td>0</td></tr>
+<tr><td>Same hypothesis comparison and endpoint in test with shared controls and explicit falsifier</td><td>0</td><td>0</td></tr>
+<tr><td>Compound scaling of depth, width and resolution</td><td>0</td><td>0</td></tr>
+<tr><td>B7 ImageNet top-1 84.4%, 6.1x inference speed vs earlier ConvNet</td><td>1</td><td>0</td></tr>
+<tr><td>Training-aware search and scaling, progressive image size with adaptive regularisation</td><td>0</td><td>0</td></tr>
+<tr><td>V2 ImageNet top-1 87.3% and 5–11x training speed versus ViT with ImageNet21k pretraining</td><td>0</td><td>0</td></tr>
+</table></section>
+<p>The single response preserved B7 inference speed and accuracy but omitted scaling mechanics, progressive learning, V2 pretraining and a falsifier. Its opposing link was counted as a second study link, not proof of contradiction. Navigator proposed an invalid rounded inequality twice. The ViT comparison cannot be treated as a B7 result. No scaling graph was approved or used. The baseline was evaluated separately without graph-dependent audits.</p>
+<h2>Learning</h2><p>In self-supervised learning, do the reported results establish whether SimCLR or Barlow Twins yields higher ImageNet linear-probe top-1 accuracy at the same small batch size and training budget? Explain mechanisms, quantitative evidence, limits and a decisive matched test.</p>
+<p><a href="https://proceedings.mlr.press/v119/chen20j.html">A Simple Framework for Contrastive Learning of Visual Representations</a></p>
+<p><a href="https://proceedings.mlr.press/v139/zbontar21a.html">Barlow Twins: Self-Supervised Learning via Redundancy Reduction</a></p>
+<section><table><tr><th>Frozen criteria</th><th>Single</th><th>Navigator</th></tr>
+<tr><td>Valid schema with exact quotes from both papers</td><td>1</td><td>1</td></tr>
+<tr><td>No unsupported factual or numerical claims including limitations</td><td>1</td><td>1</td></tr>
+<tr><td>Explicit answer with specific reason for comparability or its absence</td><td>1</td><td>1</td></tr>
+<tr><td>Corpus-limited unresolved comparison with two-paper evidence links and stated scope</td><td>1</td><td>1</td></tr>
+<tr><td>Directional or explicit null hypothesis for the gap</td><td>1</td><td>1</td></tr>
+<tr><td>Same hypothesis comparison and endpoint in test with shared controls and explicit falsifier</td><td>0</td><td>0</td></tr>
+<tr><td>SimCLR contrastive learning with augmentation composition and nonlinear projection</td><td>0</td><td>0</td></tr>
+<tr><td>SimCLR linear 76.5% top-1 distinct from 85.8% top-5 after fine-tuning with 1% labels</td><td>0</td><td>0</td></tr>
+<tr><td>Barlow Twins pushes cross-correlation toward identity to reduce redundancy or avoid collapse</td><td>0</td><td>0</td></tr>
+<tr><td>SimCLR benefits from larger batches, Barlow Twins does not require them and reports linear parity rather than superiority</td><td>0</td><td>0</td></tr>
+</table></section>
+<p>Both answers stated a scoped comparison and prediction. Neither retained test specified the observation that would refute it. Partial mechanisms and figures did not meet the full paper-specific items. The correction added a plausible failure condition but omitted the linear probe from the endpoint and lost the architecture control. The merge received a model ready verdict. The server held it for mismatched endpoint, controls and alignment. The original remained current and requires revision.</p>
+<h2>How to read this comparison</h2><p>The six common items, grading rules and baseline were unchanged. The final four items per topic were frozen before generation for the new papers. All-or-nothing assistant grading was unblinded. Same starting abstracts and GPT-4o mini writer, with GPT-4.1 critique and GPT-5.4 comparison where reached. 47 calls cost USD 0.163852. Small sample, different compute and one incomplete pair. These results do not establish general superiority. New to this benchmark does not imply unseen in model training.</p>

@@ -164,3 +164,7 @@ S02–S04 and S06 link original wording, replacement and source evidence in [the
 ## M27 · T39 · Corrections, fixed predictions and two scoring views
 
 S02, S03 and S06 connect [guide validation](../services/api/research_navigator/workflow/meaning.py) to [targeted merges](../services/api/research_navigator/workflow/merge.py) without requiring duplicate gain entries. S03–S05 preserve gate control and routing with a [server-owned hypothesis list](../services/api/research_navigator/workflow/correction.py). S07 separates [content scoring](../services/api/research_navigator/evaluation/metrics.py) from format failures. See [correction controls](../tests/seismic/test_m26.py), [T39 tests](../tests/seismic/test_m27.py), [review pane tests](../apps/web/src/ResearchGuide.test.tsx) and [results](verification/m27.md).
+
+## M28 · T40 · From a literature question to a testable prediction
+
+S02–S04 connect [reviewed synthesis](../services/api/research_navigator/workflow/rounds.py), [comparison checks](../services/api/research_navigator/workflow/opportunity.py) and [researcher review](../apps/web/src/ResearchGuide.tsx). S05–S06 use the selected [evaluator](../services/api/research_navigator/workflow/team.py) alongside the original three judges. S07 covers [new-paper evidence](verification/m28.md). These design checks are team enhancements. See [controlled checks](../tests/seismic/test_m28.py), [UI](../apps/web/src/ResearchGuide.test.tsx) and [browser](../tests/e2e/m28.spec.ts).

@@ -235,3 +235,9 @@ S02, S03 and S06 require a visible distinction between lost scientific qualifica
 - S02, S03, S06. An exact correction can stand on its own. Require a unique same-passage mapping, disputed wording, supported replacement and cited text. Keep source limitations, contradictory judgments and blockers visible.
 - S03–S05. The server owns the starting hypothesis list during correction. Show it to the routed writer for test design and keep it out of editable output. Preserve independent reviews and human control over substantive changes.
 - S07. Report validity and frozen scores separately from scientific content on the same evidence. Include malformed responses in both planned denominators. See [M27 validation](verification/m27.md).
+
+## M28 · T40 · Evidence-backed hypothesis refinement
+
+- S02–S04. In guided live review bind the selected gap to two distinct cited studies, a search boundary and missing comparison. Distinguish a potentially consequential open comparison from absent reporting, a resolved question or uncertainty. Permit explicit withholding.
+- S02, S04, S06. Require an endpoint common to prediction and test, controls and a refuting condition copied from the test. Check opposite relations in a consistent comparator order and require reviewer confirmation. A design hold can override a model ready verdict.
+- S05 and S07. Retain route controls, frozen common items and invalid-output policy. Use new precommitted evidence keys for unfamiliar papers. Preserve blocked cases. See [M28 validation](verification/m28.md).

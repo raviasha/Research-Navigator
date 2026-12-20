@@ -113,7 +113,10 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     {draft&&<details><summary>Chair’s section · current version</summary><p>{draft.text}</p>{["limitations","gaps","hypotheses","tests"].map(field=><p key={field}><b>{field}</b> · {draft[field]?.join(" ")||"Missing"}</p>)}</details>}
     {tip?.omissions?.length>0&&<article><b>Numbers to recheck</b><p>These values appear in the selected excerpts and are absent from claims citing the same passage. Check whether each matters.</p>
       {tip.omissions.map((v:any)=><div key={v.passage_id}><strong>{v.quantities.join(" · ")}</strong><Cited state={s} id={v.passage_id}/></div>)}</article>}
-    {evaluation?<article><strong>Evaluator · {evaluation.verdict}</strong><p>{evaluation.reason}</p><p>{evaluation.action}</p>
+    {evaluation?<article><strong>Evaluator · {evaluation.verdict}</strong>{evaluation.model_verdict&&evaluation.model_verdict!==evaluation.verdict&&<p>The model suggested {evaluation.model_verdict}. The design checks require revision.</p>}<p>{evaluation.reason}</p><p>{evaluation.action}</p>
+      {evaluation.opportunity&&<div className="rn-evidence stack"><b>First comparison · {evaluation.opportunity.kind}</b>
+      {evaluation.opportunity.holds.map((v:string)=><p key={v}>{v}</p>)}
+      <small>Check the interpretation yourself before choosing a hypothesis.</small></div>}
       {evaluation.evidence.map((pid:string)=><Cited state={s} id={pid} key={pid}/>)}</article>:s.mode==="live"&&draft&&<p>No evaluator assessment for this version. Review manually or request a fresh revision.</p>}
     {draft&&!draft.gaps?.length&&<small>No structured gap. Check whether the limitations identify an unresolved comparison.</small>}
    </section>}

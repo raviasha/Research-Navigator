@@ -98,13 +98,19 @@ def context(s, k):
     )
 
 
-def refinement(draft, p):
+def refinement(draft, p, passages=None):
+    from .opportunity import confirm
     from .project import text
 
     check(isinstance(p, dict), "Review the hypothesis and evidence")
     basis = text(p.get("basis"), "Research gap rationale", 1200)
     if p.get("withhold") is True:
-        return {"status": "withheld", "rationale": basis, "version": digest(draft)}
+        kind = p.get("kind", "uncertain")
+        check(
+            kind in ("missing", "answered", "uncertain", "opportunity"),
+            "Choose an evidence assessment",
+        )
+        return {"status": "withheld", "kind": kind, "rationale": basis, "version": digest(draft)}
     for field in ("gap", "test", "hypothesis"):
         i = p.get(field)
         key = "hypotheses" if field == "hypothesis" else field + "s"
@@ -114,7 +120,10 @@ def refinement(draft, p):
     check(
         link["support"] and link["scope"].strip() and link["missing"].strip(), "Missing gap scope"
     )
+    design = confirm(draft, draft.get("retrieval", []) if passages is None else passages, p)
+    check(design["failure"] == p.get("falsifier"), "Use the exact refuting observation")
     return {
+        "design": design,
         "status": "reviewed",
         "version": digest(draft),
         "hypothesis": draft["hypotheses"][p["hypothesis"]],
@@ -295,7 +304,11 @@ def apply(s, actor, op, p, store=None):
     if s.get("guided") and choice == "accept":
         check(last == "answer", "Record a question and answer for this version first")
         if kind == "synthesis" and s["mode"] == "live":
-            outcome = refinement(s["results"][k], p.get("refinement"))
+            from ..evidence.retrieval import available
+
+            outcome = refinement(
+                s["results"][k], p.get("refinement"), list(available(working_sources(s)).values())
+            )
     coverage = None
     if (
         choice == "accept"

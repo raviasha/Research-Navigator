@@ -61,18 +61,41 @@ export function Prompt({text}:{text:string}){
 
 export function hypothesisFields(form:FormData){
  const index=(k:string)=>form.get(k)?Number(form.get(k)):null
- return {hypothesis:index("hypothesis"),gap:index("gap"),test:index("test"),falsifier:form.get("falsifier"),basis:form.get("basis"),withhold:form.has("withhold")}
+ const kind=form.get("kind")
+ const design={kind,prediction:form.get("prediction"),refutation:form.get("refutation"),outcome:form.get("outcome"),controls:form.get("controls"),failure:form.get("falsifier"),aligned:form.has("aligned")}
+ return {kind,design,hypothesis:index("hypothesis"),gap:index("gap"),test:index("test"),falsifier:form.get("falsifier"),basis:form.get("basis"),withhold:form.has("withhold")}
 }
 
 export function Hypothesis({d}:{d:any}){
  const [hold,setHold]=useState(false)
+ const [classification,setClassification]=useState("uncertain")
+ const [selection,pick]=useState<Record<string,string>>({})
+ const selectedGap=selection.gap
+ const link=selectedGap?d.gap_evidence?.[Number(selectedGap)]:null
  return <fieldset className="stack"><legend>Refined hypothesis</legend>
  <p>Choose the exact wording to audit. Request revision if the comparison, prediction or test needs changing.</p>
+ <label>What does this literature establish?
+ <select name="kind" value={classification} onChange={e=>{setClassification(e.target.value);setHold(e.target.value!=="opportunity")}}>
+ <option value="uncertain">Unclear · check search coverage</option>
+ <option value="missing">Missing evidence only · look for additional sources</option>
+ <option value="answered">Already answered within scope</option>
+ <option value="opportunity">Open comparison · worth testing</option>
+ </select></label>
+ <small>A missing number is a reason to search further. Explain which two findings leave competing predictions open and why resolving them matters.</small>
  <label><input type="checkbox" name="withhold" checked={hold} onChange={e=>setHold(e.target.checked)}/> Withhold the hypothesis because evidence is insufficient</label>
  {!hold&&<>
- {["gap","hypothesis","test"].map(k=><label key={k}>Reviewed {k}<select name={k} defaultValue=""><option value="">Choose from the current draft</option>
+ {["gap","hypothesis","test"].map(k=><label key={k}>Reviewed {k}<select name={k} value={selection[k]||""} onChange={e=>pick({...selection,[k]:e.target.value})}><option value="">Choose from the current draft</option>
  {(d[k==="hypothesis"?"hypotheses":k+"s"]||[]).map((t:string,i:number)=><option key={i} value={i}>{t}</option>)}</select></label>)}
- <label>What observation would refute this prediction?<textarea name="falsifier" maxLength={1200}/></label></>}
+ {["gap","hypothesis","test"].map(k=>selection[k]&&<p key={k}><b>Selected {k}</b> · {d[k==="hypothesis"?"hypotheses":k+"s"][Number(selection[k])]}</p>)}
+ {link&&<article className="rn-evidence stack"><b>Search boundary · {link.scope}</b><p>{link.missing}</p>
+ {[...link.support,...link.against].map((id:string)=><p key={id}>{link.against.includes(id)?"Contrary":"Supporting"} · {id} · {d.claims?.find((c:any)=>c.passage_id===id)?.quote||"Review citation"}</p>)}</article>}
+ <label>Measured endpoint · copy from both prediction and test<input name="outcome"/></label>
+ <label>Shared controls · copy from the test<input name="controls"/></label>
+ <small>Keep the methods in the same order. Compare the first method to the second.</small>
+ <label>Predicted relation<select name="prediction"><option value="">Choose</option><option value="higher">Higher</option><option value="lower">Lower</option><option value="equal">Equal</option></select></label>
+ <label>Refuting relation<select name="refutation"><option value="">Choose</option><option value="at_most">At most</option><option value="at_least">At least</option><option value="different">Different</option></select></label>
+ <label>What observation would refute this prediction? Copy the exact condition from the test.<textarea name="falsifier" maxLength={1200}/></label>
+ <label><input type="checkbox" name="aligned"/> I checked both methods, their order, the population and the endpoint against the test.</label></>}
  <label>{hold?"Why withhold?":"Which evidence leaves this question open? What did the search cover?"}<textarea name="basis" maxLength={1200}/></label>
  </fieldset>
 }
@@ -83,8 +106,9 @@ export function Outcome({s,id}:{s:any,id:string}){
  return <article className="rn-evidence stack"><strong>{r.status==="withheld"?"Hypothesis withheld":"Refined hypothesis · "+(s.approvals.gateC?"signed":"pending sign-off")}</strong>
  {r.hypothesis&&<><p>{r.hypothesis}</p><p><b>Gap</b> {r.gap}</p><p><b>Search scope</b> {r.evidence.scope}</p>
  {[...r.evidence.support,...r.evidence.against].map((p:string)=><Cited key={p} state={s} id={p}/>)}
+ {r.design&&<p><b>{r.design.outcome}</b> · {r.design.controls} · prediction {r.design.prediction} · refutation {r.design.refutation.replace("_"," ")}</p>}
  <p><b>Test</b> {r.test}</p><p><b>Would refute</b> {r.falsifier}</p></>}
- <p>{r.rationale}</p><small>Limited to reviewed sources. Global novelty remains unverified.</small></article>
+ {r.kind&&<p>Evidence assessment · {r.kind}</p>}<p>{r.rationale}</p><small>Limited to reviewed sources. Global novelty remains unverified.</small></article>
 }
 
 function MeaningReview({review:m,state}:{review:any,state?:any}){
@@ -117,6 +141,9 @@ function Candidate({title,draft:d,evaluation:e,audit:a}:{title:string,draft:any,
  if(!d)return null
  return <details><summary>{title} · {e?.verdict||"pending"} · {a?.blockers.length??"?"} blockers</summary>
  <p>{d.text}</p>{["limitations","gaps","hypotheses","tests"].map(k=><p key={k}><b>{k}</b> {d[k]?.join(" ")}</p>)}
+ {e?.opportunity&&<article className="rn-evidence stack"><b>Evidence assessment · {e.opportunity.kind}</b>
+ {e.model_verdict!==e.verdict&&<p>The model suggested {e.model_verdict}. The design checks require revision.</p>}
+ {e.opportunity.holds.map((h:string)=><p key={h}>{h}</p>)}</article>}
  <p>{e?.reason}</p><p>{e?.action}</p>{a?.blockers.map((b:string,i:number)=><p key={i}>{b}</p>)}
  {a?.audits?.map((v:any)=><p key={v.auditor}><b>{v.auditor} · {v.verdict}</b> {v.rationale}</p>)}
  </details>

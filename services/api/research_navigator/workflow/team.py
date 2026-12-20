@@ -4,6 +4,7 @@ from copy import deepcopy
 
 from ..models.gateway import digest
 from .graph import check
+from .opportunity import GUIDANCE, inspect
 from .quality import spans
 
 CHAIR = (
@@ -12,7 +13,7 @@ CHAIR = (
     "Distinguish evidence of absence from an unanswered comparison. Preserve the original comparator, "
     "mechanism, conditions, denominators and measured boundaries. State what is unknown within this "
     "corpus. Match hypothesis direction, population, comparator, test outcome and falsifier. "
-    "Each claim must use a different passage. Omit an unsupported clause."
+    "Each claim must use a different passage. Omit an unsupported clause." + GUIDANCE
 )
 
 
@@ -101,12 +102,23 @@ def evaluate(question, ps, draft, ask):
     version = digest(draft)
     result = ask(
         "team_evaluate",
-        "Independently evaluate this frozen section against the sources. Cite passage IDs in evidence. Check factual support, scope and whether the proposed test could falsify the hypothesis. A justified unresolved comparison can be valid. Return ready or revise, reason and suggested action. No approval.",
+        "Independently evaluate this frozen section against the sources. Cite passage IDs in evidence. Check factual support, scope and whether the proposed test could falsify the hypothesis. A justified unresolved comparison can be valid. Return ready or revise, reason and suggested action. No approval. "
+        "Classify the comparison as opportunity only for a consequential open comparison grounded in both papers. "
+        "Use missing for absent detail only, answered for settled within scope, uncertain otherwise. "
+        "Assess the first gap, first hypothesis and first test. Keep the first method as reference in BOTH comparisons. "
+        "Classify the actual predicted relation and the actual stated refutation, never repair the direction. "
+        "Quote exact short phrases for the shared outcome, controls and failure condition. Use empty strings and "
+        "unknown when missing. Set aligned true only for matching comparators, population, metric and conditions.",
         {"question": question, "passages": ps, "draft": deepcopy(draft)},
     )
     check(result.get("verdict") in ("ready", "revise"), "Invalid evaluator verdict")
+    report = inspect(draft, ps, result.get("design"))
     return dict(
-        version=version, verdict=result["verdict"], **checked(result, ps, "reason", "action")
+        version=version,
+        verdict=result["verdict"] if report["eligible"] else "revise",
+        model_verdict=result["verdict"],
+        opportunity=report,
+        **checked(result, ps, "reason", "action"),
     )
 
 
