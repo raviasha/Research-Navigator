@@ -14,6 +14,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const [team,setTeam]=useState(false)
  const [route,setRoute]=useState("specialist")
  const [guide,setGuide]=useState("frontier"),[guided,setGuided]=useState(false),[correct,setCorrect]=useState(false)
+ const [meaning,setMeaning]=useState(true)
  const local=s.private||s.offline
  const passage=sources.some((p:any)=>p.id===picked)?picked:tip?.passage_id||sources[0]?.id
  if(!s.iterative)return id===s.nodes?.find((n:any)=>n.kind==="ingest")?.id&&!Object.keys(s.results).length?
@@ -36,6 +37,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
       <small>Full live sections add one call per retrieved paper plus four calls. The planner uses the guide. Readers, analyst and writer use the section route. Local sections keep every role local. Preview makes no calls.</small>
       <label><input type="checkbox" checked={correct} onChange={e=>setCorrect(e.target.checked)}/> Automatic correction and reassessment</label>
       <small>Up to eight extra calls per live section. You review the result before continuing.</small>
+      {correct&&<><label><input type="checkbox" checked={meaning} onChange={e=>setMeaning(e.target.checked)}/> Compare scientific meaning with the guide</label>
+      <small>One additional call per corrected section. Check the claims, qualifications and proposed test against the original sources.</small></>}
     </div>:<label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> Check passage coverage before drafting · one extra call per live synthesis</label>}
     <details><summary>Choose models by operation</summary>
      {s.nodes.filter((n:any)=>["ingest","graph","matrix","synthesis","audit"].includes(n.kind)).map((n:any)=><label key={n.id}>{n.id}
@@ -44,11 +47,12 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        </select></label>)}
      <small>Each change saves to the canvas. The external literature survey runs in your chosen research service.</small>
     </details>
-    <Budget s={s} guide={local?"local":guide} review={team?(local?"local":route):""} correct={correct&&team} coverage={coverage}/>
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
+    <Budget s={s} guide={local?"local":guide} review={team?(local?"local":route):""} meaning={meaning} correct={correct&&team} coverage={coverage}/>
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
+ const repair=tip?.correction_attempt?s.attempts?.find((a:any)=>a.id===tip.correction_attempt)?.correction:null
  const report=tip?.team
  const evaluation=tip?.evaluation
  const section=audit?s.edges.find((e:any)=>e.target===id)?.source:id
@@ -65,7 +69,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    <b>Iterative review</b>
    <details><summary>Guide and estimated cost</summary>
     <p>Guide · {local?"Local":s.models?.[s.guide_route]||"Follow each operation"}</p>
-    <Budget s={s} guide={s.guide_route||""} review={s.team_route||""} correct={s.auto_correct} coverage={s.coverage_plan}/>
+    <Budget s={s} guide={s.guide_route||""} review={s.team_route||""} meaning={s.meaning_review} correct={s.auto_correct} coverage={s.coverage_plan}/>
    </details>
    {!entry&&waiting&&waiting.id!==id&&<button onClick={()=>open(waiting.id)}>Review {names[waiting.kind as Kind]}</button>}
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
@@ -109,12 +113,12 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
       {evaluation.evidence.map((pid:string)=><Cited state={s} id={pid} key={pid}/>)}</article>:s.mode==="live"&&draft&&<p>No evaluator assessment for this version. Review manually or request a fresh revision.</p>}
     {draft&&!draft.gaps?.length&&<small>No structured gap. Check whether the limitations identify an unresolved comparison.</small>}
    </section>}
-   {tip?.correction_attempt&&<Correction record={s.attempts?.find((a:any)=>a.id===tip.correction_attempt)?.correction}/>}
+   {repair&&<Correction record={repair} state={s}/>}
    {entry&&<form className="stack" key={s.revision} onSubmit={e=>{
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -123,6 +127,11 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        if(!box.value)box.value=tip?.question||entry.question
        box.focus()
      }}>Use suggested question</button>}
+     {repair?.meaning&&!answering&&<button type="button" disabled={busy||s.running} onClick={e=>{
+       const box=e.currentTarget.form?.elements.namedItem("reason") as HTMLTextAreaElement
+       if(!box.value)box.value=repair.meaning.question
+       box.focus()
+     }}>Use guide’s comparison question</button>}
      {needsQuestion&&<small>Ask and answer a question about this version before continuing.</small>}
      {draft?.gaps?.length>0&&draft.gap_evidence?.length!==draft.gaps.length&&<p className="error">A research gap lacks an evidence link. Revise the section before sign-off.</p>}
      {draft?.claims?.map((c:any)=><details key={c.id}><summary>Check claim · {c.locator}</summary><p>{c.text}</p><blockquote>{c.quote}</blockquote><Cited state={s} id={c.passage_id}/></details>)}
@@ -144,6 +153,12 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      <label>Review response<textarea disabled={busy||s.running} required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
      <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>
+       {repair?.meaning&&<>
+        <label><input type="checkbox" name="reviewed_meaning"/> I checked the changes against the evidence and explained my choice in the review response.</label>
+        {repair.decision.choice==="propose"&&<button value="original" disabled={busy||s.running||answering}>Reopen original for review</button>}
+        {repair.can_reopen&&<button value="proposal" disabled={busy||s.running||answering}>Reopen held revision for review</button>}
+        <small>Continue with the {repair.decision.choice==="propose"?"proposed revision":"original draft"} or request a new revision. Neither action signs the section.</small>
+       </>}
        {teamStage&&s.mode==="live"&&<label><input type="checkbox" name="reviewed_team"/> I reviewed the evaluator status and explained my decision above.</label>}
        {delta?.lost.length>0&&<label><input type="checkbox" name="reviewed_losses"/> I checked what was removed or replaced and explained my decision above.</label>}
        {s.mode==="live"&&claims.length>0&&<fieldset className="stack"><legend>Revise selected claims</legend>

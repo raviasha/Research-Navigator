@@ -1,5 +1,5 @@
 {
-  "milestone": "M22 \u00b7 Guided correction",
+  "milestone": "M23 \u00b7 Scientific meaning across revisions",
   "scope": "Review branch \u00b7 no private projects or model files",
   "license_file": "LICENSE",
   "files": {
@@ -148,12 +148,12 @@
       "bytes": 20936
     },
     "apps/web/src/ResearchGuide.test.tsx": {
-      "sha256": "8dd7c4e81d3e6585a099d95183bd60e5f9ed5aab0cb3ab0e89c453bf4fff4319",
-      "bytes": 1060
+      "sha256": "e97d90bb9b3f4928acbfb324e68a2dbe84aa53862ec95034a92e1e2a2a240dda",
+      "bytes": 1661
     },
     "apps/web/src/ResearchGuide.tsx": {
-      "sha256": "acf055b7f42f7b7d2cd90c6df913e30645cc6f8f1a3a50555ec1e38068c48382",
-      "bytes": 5906
+      "sha256": "9c467568693392715a6dd97933ed74a02ad34b75db978d7fb143d83182635159",
+      "bytes": 7008
     },
     "apps/web/src/Results.test.tsx": {
       "sha256": "d7c16a90dbf96a2779eaafd52932823e68a6cab7f6373b2d231cd865e4e3d631",
@@ -164,8 +164,8 @@
       "bytes": 11789
     },
     "apps/web/src/ReviewRounds.tsx": {
-      "sha256": "bdeb4c7f68c53613518d671554c0aa305d2be108a7f2b9ed647a2979deb88b29",
-      "bytes": 15880
+      "sha256": "d430d1addde37a724de9e88427a1f1702492b983fbeeef3a359a46499c3722ae",
+      "bytes": 17402
     },
     "apps/web/src/SectionReview.tsx": {
       "sha256": "2ffe2298b7d70cf7a3071aa4a6c058b8ce3e343b514e0322855b06e912e95efd",
@@ -296,12 +296,12 @@
       "bytes": 7391
     },
     "docs/requirements.md": {
-      "sha256": "e8a2160e11938afcdf003ed052c149f6d345b0f04f7b400de952b2c74e9b1aaa",
-      "bytes": 29702
+      "sha256": "df1f246a9ae6cde48bf823581564325d156f1d3f4f42d39a3daa4f04eb5d56bb",
+      "bytes": 30288
     },
     "docs/seismic-matrix.md": {
-      "sha256": "3f5f293e962a60c1b5875c521da46b26bd3e81da9aa9e3c72b233f2fd551e264",
-      "bytes": 24318
+      "sha256": "7886d066246bb615975a9d0ba9629ba8a4e6345af7f1759ca52d1e57ec165299",
+      "bytes": 25215
     },
     "docs/seismic-review.md": {
       "sha256": "b20da6b88a8f76e6c9d1f92955b2947734f0b7a52b137cce6966c79a271f536f",
@@ -312,8 +312,8 @@
       "bytes": 12810
     },
     "docs/superpowers/plans/2026-12-17-phase-1.md": {
-      "sha256": "8ec797835ddf4fdf699719d20fe9cbac55696ea2b4dd1e75ab636438431dba57",
-      "bytes": 32444
+      "sha256": "a0ba4fe88f2daaae373724207686e48bccbfdc023862634b79ef3bcb39740b0d",
+      "bytes": 33036
     },
     "docs/vader.md": {
       "sha256": "48749cc276d9f63a2bdae009313a6bea8e45415b7019efd0063cb7bfa230e841",
@@ -394,6 +394,10 @@
     "docs/verification/m22.md": {
       "sha256": "f1e84d6e46da4cb9589c7ee4dc9d2f4197534e2aaa0bd069125523853a655bc5",
       "bytes": 5551
+    },
+    "docs/verification/m23.md": {
+      "sha256": "cc4387176b9d8aaeac87476463a257048742e04ad6e2784e3d98f324d388922f",
+      "bytes": 4561
     },
     "docs/verification/phase1-results.json": {
       "sha256": "331bdd1f103c58f8c119ee654eeac2ee2ca7993e26b5cf802848e7f7a6a048c6",
@@ -772,8 +776,8 @@
       "bytes": 4526
     },
     "services/api/research_navigator/models/format.py": {
-      "sha256": "4106aca64b4f2d0de2485b3f77f63db96a2bb61f93034638451356384fbd4f51",
-      "bytes": 10545
+      "sha256": "9b6f74677925bfef3957bedc4afc4fc5a1329222462abe8a74922ac9bf73ea09",
+      "bytes": 11269
     },
     "services/api/research_navigator/models/gateway.py": {
       "sha256": "ac6ad687c5273c043711dc527163f198e1de3aa428ea473ae675b833ab2110cb",
@@ -824,12 +828,16 @@
       "bytes": 5713
     },
     "services/api/research_navigator/workflow/correction.py": {
-      "sha256": "9cb37618fc45293d9c3ad74b23170adf8e466780f7dfcecb29cddd8497d86d5f",
-      "bytes": 7922
+      "sha256": "02ad8d63604a52ebbaafb5f7a078b367c3553287bbdac03e0a64c6d3dbdc334b",
+      "bytes": 8749
     },
     "services/api/research_navigator/workflow/graph.py": {
       "sha256": "bde9a107be2bb9722d532d8d2cab9cbba99c78f03f36202fff1fd6932863b4c6",
       "bytes": 5389
+    },
+    "services/api/research_navigator/workflow/meaning.py": {
+      "sha256": "19f129acd871df0dffb4f272d584ca446b28d1a6c8d366f0f35c3e75700e5693",
+      "bytes": 4923
     },
     "services/api/research_navigator/workflow/project.py": {
       "sha256": "8ec961991e05d0d16d79220b35fd962e035383a9f489386b84ce1c0fbb20aa85",
@@ -840,12 +848,12 @@
       "bytes": 6773
     },
     "services/api/research_navigator/workflow/rounds.py": {
-      "sha256": "614070b12a96e30b556cd43c6376eef95d776d8798662996ec9762a866acd59f",
-      "bytes": 15026
+      "sha256": "f4e090bfcc57477fb5e060417637d8589154faae93a4d17d3cd41278199f8b5c",
+      "bytes": 17865
     },
     "services/api/research_navigator/workflow/scheduler.py": {
-      "sha256": "ce2af4bf7a382e1dca41c34e2c33a95f9c2bf736a777228a5acb8e0bde4ba560",
-      "bytes": 13808
+      "sha256": "0cf227da7d7751139b3a12fed088e6dad67ffd2acd66a815ff5e86f3a9eddeb8",
+      "bytes": 13821
     },
     "services/api/research_navigator/workflow/store.py": {
       "sha256": "6d2198f48fb214d9dc2bf7a2e57a5d968b4c68c27d496de827a361e955e87197",
@@ -912,8 +920,8 @@
       "bytes": 4514
     },
     "tests/e2e/m20.spec.ts": {
-      "sha256": "65e10e6556655a52018faae18595b32c21c2facfb603c4b11e35c8c3d0b33cf4",
-      "bytes": 1246
+      "sha256": "87e9f2ad938c95a0673827c66b93e2f840e27dd525a7911f47c5544d9278e6ab",
+      "bytes": 1337
     },
     "tests/e2e/release.spec.ts": {
       "sha256": "85691cbd4696acb3dcbb452e8017ffb64acea41694ec52e3ae7c1295c66fd329",
@@ -1074,6 +1082,10 @@
     "tests/seismic/test_m22.py": {
       "sha256": "881465d09e7d63d521023252f503e8d6638ba84b6dc23f16e6da964143b35662",
       "bytes": 6891
+    },
+    "tests/seismic/test_m23.py": {
+      "sha256": "0db699dc01027435abfac61dcb99282b62bbe65591268516213952827270a43d",
+      "bytes": 7464
     },
     "tests/seismic/test_traceability.py": {
       "sha256": "3e34ffd5b5f6f551c0f413cf3095bd5041ae86273676f5ea1e309def1e667fa4",

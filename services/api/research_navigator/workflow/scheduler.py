@@ -114,7 +114,7 @@ def execute(s, k, gateway, receipts, before_call=None):
         start = len(receipts)
         try:
             route = n["route"]
-            if task == "team_plan":
+            if task in ("team_plan", "meaning"):
                 route = team.guide(s, route)
             elif task.startswith("team_"):
                 route = team.route(task, route, s["team_route"], s["private"])

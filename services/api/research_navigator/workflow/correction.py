@@ -72,7 +72,7 @@ def build(raw, ps, prior=None):
     return _draft(dict(raw, claims=claims, retrieval=ps), {p["id"]: p for p in ps})
 
 
-def decide(old, new, a, b, e, f):
+def decide(old, new, a, b, e, f, review=None):
     check(e["version"] == digest(old) and f["version"] == digest(new), "Stale evaluation")
     reason = None
     if all(
@@ -88,7 +88,13 @@ def decide(old, new, a, b, e, f):
         reason = "Evaluator regression"
     elif quality.risks(new) - quality.risks(old):
         reason = "New unsupported number, attribution or style risk"
-    elif quality.compare("synthesis", old, new)["lost"]:
+    elif review is not None and (
+        review["before"] != digest(old) or review["after"] != digest(new) or not review["preserved"]
+    ):
+        reason = "Scientific meaning changed, was lost or remains uncertain"
+    elif set(quality.compare("synthesis", old, new)["lost"]) - (
+        {"limitations", "hypotheses", "tests", "gaps", "linked gaps"} if review else set()
+    ):
         reason = "Lost evidence or scope"
     elif len(new.get("gaps", [])) != len(new.get("gap_evidence", [])):
         reason = "Unlinked gap"
@@ -169,13 +175,22 @@ def run(s, key, draft, docs, ask, local):
         record["proposal"] = revised
         second, b = assess(revised)
         record.update(reassessment=second, proposal_audit=b)
-        decision = decide(draft, revised, a, b, first, second)
+        if s.get("meaning_review"):
+            from .meaning import assess as compare_meaning
+
+            record["meaning"] = compare_meaning(question, draft, revised, ask)
+        decision = decide(draft, revised, a, b, first, second, record.get("meaning"))
 
         def eligible(rows):
             return {(x["label"], x["passage_id"], x["point"]) for x in rows if x["included"]}
 
         if eligible(items) - eligible(inventory(revised)):
             decision = {"choice": "retain", "reason": "Lost previously covered finding"}
+        elif record.get("meaning") and decision["choice"] == "retain":
+            # A semantic objection alone can be challenged. Never waive other guards.
+            record["can_reopen"] = (
+                decide(draft, revised, a, b, first, second)["choice"] == "propose"
+            )
         record["decision"] = decision
         return revised if decision["choice"] == "propose" else draft
     except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:

@@ -143,6 +143,9 @@ def apply(s, actor, op, p, store=None):
         check(guide in (None, "frontier", "specialist", "local"), "Invalid guide model")
         s["guide_route"] = "local" if s["private"] else guide
         s["guided"] = p.get("guided") is True
+        if p.get("meaning_review") is True:
+            check(p.get("auto_correct") is True, "Meaning review requires automatic correction")
+            s["meaning_review"] = True
         if p.get("auto_correct") is True:
             check(team_route is not None, "Automatic correction requires team review")
             s["auto_correct"] = True
@@ -164,10 +167,11 @@ def apply(s, actor, op, p, store=None):
     )
     choice = p["choice"]
     check(
-        choice in ("question", "answer", "revise", "accept", "retain", "claims"),
+        choice
+        in ("question", "answer", "revise", "accept", "retain", "claims", "original", "proposal"),
         "Unknown review choice",
     )
-    if choice in ("accept", "revise", "retain", "claims"):
+    if choice in ("accept", "revise", "retain", "claims", "original", "proposal"):
         reviewer(actor)
     assessment = p.get("assessment") or None
     comparison = s.get("current_comparison", {}).get(k)
@@ -200,6 +204,54 @@ def apply(s, actor, op, p, store=None):
         check(p.get("reviewed_team") is True, "Review the evaluator status before continuing")
         evaluation = (s["suggestions"].get(k) or {}).get("evaluation")
         check(not evaluation or evaluation["version"] == version, "Stale evaluator response")
+    attempt_id = (s["suggestions"].get(k) or {}).get("correction_attempt")
+    comparison_id = None
+    if choice in ("original", "proposal") or (
+        choice == "accept" and attempt_id and s.get("meaning_review")
+    ):
+        task = next((a for a in s["attempts"] if a["id"] == attempt_id), None)
+        check(
+            team_review
+            and task
+            and task["node"] == k
+            and task["status"] == "complete"
+            and task["basis"] == digest(s["results"]["gateB"]),
+            "No current correction",
+        )
+        repair = task["correction"]
+        proposed = repair["decision"]["choice"] == "propose"
+        check(digest(repair["proposal" if proposed else "original"]) == version, "Stale correction")
+        study = repair.get("meaning")
+        if study:
+            check(
+                study["before"] == digest(repair["original"])
+                and study["after"] == digest(repair["proposal"]),
+                "Stale meaning review",
+            )
+            comparison_id = digest(study)
+            if choice == "accept":
+                check(
+                    p.get("reviewed_meaning") is True,
+                    "Check the scientific meaning and explain the choice",
+                )
+        if choice == "proposal":
+            check(
+                last != "question"
+                and not proposed
+                and study
+                and repair.get("can_reopen") is True
+                and p.get("reviewed_meaning") is True
+                and repair["reassessment"]["version"] == digest(repair["proposal"]),
+                "Only an eligible revision can be reopened after checking the meaning",
+            )
+        if choice == "original":
+            check(
+                last != "question"
+                and proposed
+                and study
+                and repair["initial"]["version"] == digest(repair["original"]),
+                "No original available or question open",
+            )
     if choice == "answer":
         check(last == "question", "Ask a question first")
     if choice == "accept":
@@ -259,6 +311,7 @@ def apply(s, actor, op, p, store=None):
             "choice": choice,
             "coverage": coverage,
             "refinement": outcome,
+            "meaning_review_hash": comparison_id,
             "claim_ids": p["claim_ids"] if choice == "claims" else [],
             "assessment": assessment,
             "reviewed_team": bool(team_review and choice == "accept"),
@@ -273,6 +326,20 @@ def apply(s, actor, op, p, store=None):
         s["reviewed"][k] = version
         nodes(s)[k]["status"] = "complete"
         return True
+    if choice in ("original", "proposal"):
+        invalidate(s, [k])
+        s["results"][k] = repair[choice]
+        assessment = repair["initial" if choice == "original" else "reassessment"]
+        quality.record(s, k, s["results"][k])
+        s["suggestions"][k] = {
+            "evaluation": assessment,
+            "team": task.get("team"),
+            "question": QUESTIONS[k],
+            "answer": assessment.get("reason", "Review the selected draft again."),
+        }
+        nodes(s)[k]["status"] = "review"
+        issue_run(s)
+        return False
     if choice == "retain":
         invalidate(s, [k])
         s["results"][k] = prior["results"][k]

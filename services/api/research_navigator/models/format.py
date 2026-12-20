@@ -31,6 +31,27 @@ def output(task, data, *, hosted=False):
 
         ids = list(options(data["draft"]))
         return obj(selections=array(enum(ids) if ids else string, maxItems=len(ids)))
+    if task == "meaning":
+        target = list(data["revision"])
+        evidence = enum([x["id"] for x in data["spans"]])
+        item = obj(
+            status=enum(["preserved", "merged", "lost", "changed", "uncertain"]),
+            target=enum([*target, "none"]),
+            span=evidence,
+            reason=string,
+        )
+        return obj(
+            mapping=obj(**dict.fromkeys(data["original"], item)),
+            gains=array(
+                obj(
+                    target=enum(target),
+                    span=evidence,
+                    reason=string,
+                    status=enum(["addition", "uncertain", "unsupported"]),
+                )
+            ),
+            question=string,
+        )
     if task == "correction":
         schema = output("synthesis", data, hosted=hosted)
         schema["properties"]["claims"] = obj(

@@ -14,3 +14,10 @@ test("Review can withhold a hypothesis",()=>{
  expect(renderToStaticMarkup(<Hypothesis d={{hypotheses:["Prediction"]}}/>)).toContain("Prediction")
  expect(renderToStaticMarkup(<Outcome s={{results:{gateC:{refinements:{x:{status:"withheld"}}}}}} id="x"/>)).toContain("Hypothesis withheld")
 })
+test("Guide comparison adds one call and shows the evidence and challenge",async()=>{
+ const {Correction}=await import("./ResearchGuide")
+ expect(estimate(s,"frontier","specialist",true,false,true).counts.frontier).toBe(3)
+ const meaning={preserved:false,rows:[{status:"lost",kind:"limitations",before:"Adults only",quote:"Excluding children.",reason:"Scope changed"}],gains:[],question:"What age group?"}
+ const html=renderToStaticMarkup(<Correction record={{decision:{choice:"retain"},meaning}}/>)
+ for(const t of ["Adults only","Excluding children.","What age group?"])expect(html).toContain(t)
+})

@@ -1,7 +1,7 @@
 import {useState} from "react"
 import {Cited} from "./Inspector"
 
-export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean){
+export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning=false){
  const counts:Record<string,number>={}
  const papers=Math.max(1,(s.sources||[]).filter((x:any)=>!x.excluded).length)
  const add=(r:string,n:number)=>{counts[r]=(counts[r]||0)+n}
@@ -17,7 +17,7 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
      add(coach,1)
      add(route,papers+1)
      add(judge,2)
-     if(correct){add(route,7);add(judge,1)}
+     if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1)}
    }else if(coverage)add(route,1)
  }
  let dollars=0
@@ -29,8 +29,8 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
  return {counts,dollars}
 }
 
-export function Budget({s,guide,review,correct,coverage}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean}){
- const {counts,dollars}=estimate(s,guide,review,correct,coverage)
+export function Budget({s,guide,review,correct,coverage,meaning=false}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning?:boolean}){
+ const {counts,dollars}=estimate(s,guide,review,correct,coverage,meaning)
  return <div className="rn-evidence stack">
   <strong>Estimated live run · {Number.isFinite(dollars)?"$"+dollars.toFixed(3):"Pricing unavailable"}</strong>
   {Object.entries(counts).map(([k,n])=><small key={k}>{s.models?.[k]||k} · {n} calls</small>)}
@@ -87,10 +87,29 @@ export function Outcome({s,id}:{s:any,id:string}){
  <p>{r.rationale}</p><small>Limited to reviewed sources. Global novelty remains unverified.</small></article>
 }
 
-export function Correction({record:r}:{record:any}){
+function MeaningReview({review:m,state}:{review:any,state?:any}){
+ const rows=[...m.rows,...m.gains]
+ const flags=rows.filter(r=>!["preserved","merged","addition"].includes(r.status))
+ return <article className="stack">
+  <b>Scientific meaning · {m.preserved?"appears preserved":"review changes"}</b>
+  <small>{m.rows.length} original items · {m.gains.length} additions · {flags.length} flagged. Verify each interpretation against the cited source.</small>
+  <strong>{m.question}</strong>
+  {[...flags,...rows.filter(r=>!flags.includes(r))].map((r,i)=>
+   <details key={i}><summary>{r.status} · {r.kind} · {r.reason}</summary>
+    {r.before&&<p><b>Original</b> {r.before}</p>}
+    <p><b>Revision</b> {r.after||"Omitted"}</p>
+    <blockquote>{r.quote}</blockquote>
+    {state&&<Cited state={state} id={r.passage_id}/>}
+   </details>)}
+  <small>A source can motivate a proposed test without validating the prediction.</small>
+ </article>
+}
+
+export function Correction({record:r,state}:{record:any,state?:any}){
  if(!r)return null
  return <section className="rn-evidence stack"><strong>Automatic correction · {r.decision.choice==="propose"?"proposal under review":"original retained"}</strong>
  <p>{r.decision.reason}</p>
+ {r.meaning&&<MeaningReview review={r.meaning} state={state}/>}
  {["original","proposal"].map((key,i)=>{
  const d=r[key],e=i?r.reassessment:r.initial,a=i?r.proposal_audit:r.initial_audit
  return d&&<details key={key}><summary>{i?"Proposed correction":"Original draft"} · {e?.verdict||"pending"} · {a?.blockers.length??"?"} blockers</summary>
