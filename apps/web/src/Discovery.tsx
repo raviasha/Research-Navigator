@@ -1,3 +1,4 @@
+import {Prompt} from "./ResearchGuide"
 import { useState, useEffect, type FormEvent } from "react"
 import { ArrowRight, ArrowLeft, BookOpen, Check, Clipboard, Download, FlaskConical, LockKeyhole, FileSearch, Library, PanelRightOpen, Upload, ListFilter, PenLine } from "lucide-react"
 import type { Act, State } from "./api"
@@ -342,6 +343,7 @@ export function Discovery({state:s,act,busy,projects,workflow}:Props){
     <div className="dc-steps">{steps.map((name,i)=><button key={name} aria-current={i===n?"step":undefined} onClick={()=>go(i)}
       disabled={i>max || (pending&&i<2) || (d?.example&&i===1)}>
       <span>{(i<2&&max>i)&&i!==n?<Check/>:i+1}</span>{name}</button>)}</div>
+    <Prompt key={n} text={["What do I want to change, for whom, compared with what? What outcome would matter?", "Find the closest prior study and the strongest contrary result. List queries, exclusions and overlooked terminology.", "Which original passages substantiate or weaken this gap? Is the necessary data accessible?", "What remains unresolved within these sources? Propose a directional prediction, a matched test and a result that would refute it."][n]}/>
     {d?.example&&<div className="notice">Fictional library example · No external search or real study. Return to Your idea to create a new brief.</div>}
     {s.discovery_origin && !s.discovery_analysis?.adopted&&<p className="notice">The workflow retains an earlier question. Reviewing a new report does not automatically replace it.</p>}
     {n===0&&<Idea s={s} send={send} go={go} busy={busy}/>}

@@ -57,7 +57,7 @@ def inventory(s, key):
         statement = c.get("text", "")
         missing = sorted(markers(quote or point) - markers(statement))
         match = bool(
-            statement and c.get("quote") and (not quote or quote == c["quote"]) and not missing
+            statement and c.get("quote") and (not quote or quote in c["quote"]) and not missing
         )
         row = {
             "passage_id": pid,

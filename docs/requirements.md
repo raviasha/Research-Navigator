@@ -204,3 +204,7 @@ S01–S04 preserve the canvas, reviewed sources and human decisions while exposi
 ## M21 · T33 · Evidence completeness
 
 S02–S04 require a version-bound reviewer decision for each finding before accepting a live section. S06 keeps completeness separate from the judges. S07 repeats the frozen M20 comparison without retrospective repairs. See tests/seismic/test_m21.py, tests/integration/test_signed_recommendation.py and [verification](verification/m21.md).
+
+## M22 · T34 · Guided hypothesis review
+
+S01–S04 preserve the five-operation canvas, evidence inspection and human gates. Guided review requires questions and answers tied to the current version, followed by a scoped hypothesis or an explicit withholding decision. S05 separates guide and execution routes with local constraints and a cost estimate. S06 keeps a single correction proposal, fresh reassessment and three independent audits separate from approval. S07 retains the frozen comparison and reports diagnostics separately. See tests/seismic/test_m22.py, apps/web/src/ResearchGuide.test.tsx, tests/e2e/m16.spec.ts, tests/e2e/m20.spec.ts and [M22 validation](verification/m22.md).

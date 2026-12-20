@@ -98,6 +98,34 @@ def context(s, k):
     )
 
 
+def refinement(draft, p):
+    from .project import text
+
+    check(isinstance(p, dict), "Review the hypothesis and evidence")
+    basis = text(p.get("basis"), "Research gap rationale", 1200)
+    if p.get("withhold") is True:
+        return {"status": "withheld", "rationale": basis, "version": digest(draft)}
+    for field in ("gap", "test", "hypothesis"):
+        i = p.get(field)
+        key = "hypotheses" if field == "hypothesis" else field + "s"
+        check(type(i) is int and 0 <= i < len(draft.get(key, [])), "Choose the reviewed " + field)
+    check(p["gap"] < len(draft["gap_evidence"]), "Gap requires evidence")
+    link = draft["gap_evidence"][p["gap"]]
+    check(
+        link["support"] and link["scope"].strip() and link["missing"].strip(), "Missing gap scope"
+    )
+    return {
+        "status": "reviewed",
+        "version": digest(draft),
+        "hypothesis": draft["hypotheses"][p["hypothesis"]],
+        "gap": draft["gaps"][p["gap"]],
+        "evidence": link,
+        "test": draft["tests"][p["test"]],
+        "falsifier": text(p.get("falsifier"), "Refuting observation", 1200),
+        "rationale": basis,
+    }
+
+
 def apply(s, actor, op, p, store=None):
     from .graph import invalidate
     from .project import issue_run, reviewer, text, working_sources
@@ -111,6 +139,13 @@ def apply(s, actor, op, p, store=None):
             "Start iterative review before execution",
         )
         team_route = p.get("team_route")
+        guide = p.get("guide_route")
+        check(guide in (None, "frontier", "specialist", "local"), "Invalid guide model")
+        s["guide_route"] = "local" if s["private"] else guide
+        s["guided"] = p.get("guided") is True
+        if p.get("auto_correct") is True:
+            check(team_route is not None, "Automatic correction requires team review")
+            s["auto_correct"] = True
         if team_route is not None:
             check(team_route in ("frontier", "specialist", "local"), "Unknown review route")
             s["team_route"] = "local" if s["private"] else team_route
@@ -198,6 +233,11 @@ def apply(s, actor, op, p, store=None):
             and context(prior, k) == context(s, k),
             "Research context changed. Regenerate this step.",
         )
+    outcome = None
+    if s.get("guided") and choice == "accept":
+        check(last == "answer", "Record a question and answer for this version first")
+        if kind == "synthesis" and s["mode"] == "live":
+            outcome = refinement(s["results"][k], p.get("refinement"))
     coverage = None
     if (
         choice == "accept"
@@ -218,6 +258,7 @@ def apply(s, actor, op, p, store=None):
             "at": now(),
             "choice": choice,
             "coverage": coverage,
+            "refinement": outcome,
             "claim_ids": p["claim_ids"] if choice == "claims" else [],
             "assessment": assessment,
             "reviewed_team": bool(team_review and choice == "accept"),

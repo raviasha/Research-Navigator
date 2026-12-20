@@ -1,3 +1,4 @@
+import {Budget,Correction,Hypothesis,hypothesisFields} from "./ResearchGuide"
 import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
 import {useState} from "react"
 import {Cited,type Props} from "./Inspector"
@@ -12,21 +13,39 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const [coverage,setCoverage]=useState(true)
  const [team,setTeam]=useState(false)
  const [route,setRoute]=useState("specialist")
+ const [guide,setGuide]=useState("frontier"),[guided,setGuided]=useState(false),[correct,setCorrect]=useState(false)
  const local=s.private||s.offline
  const passage=sources.some((p:any)=>p.id===picked)?picked:tip?.passage_id||sources[0]?.id
  if(!s.iterative)return id===s.nodes?.find((n:any)=>n.kind==="ingest")?.id&&!Object.keys(s.results).length?
    <section className="group"><b>Review every stage</b>
     <p>Pause after each operation to question evidence, request another version or continue. Sam decides when to proceed. The three approval gates still apply.</p>
     <small>Live runs add a model review per operation. Reruns use the selected route and budget. Preview uses guided questions.</small>
+    <label>Research guide model<select value={local?"local":guide} disabled={local} onChange={e=>setGuide(e.target.value)}>
+     <option value="">Follow each operation</option>
+     {["frontier","specialist","local"].map(k=><option key={k} value={k}>{k} · {s.models?.[k]}</option>)}
+    </select></label>
+    <small>The guide asks questions and plans team synthesis. Choose execution models on individual canvas nodes. Local operations keep their guide local.</small>
+    <label><input type="checkbox" checked={guided} onChange={e=>setGuided(e.target.checked)}/> Guided hypothesis review</label>
+    <small>Record a question and answer at each step. Choose a testable hypothesis linked to a reviewed gap or explain why to withhold it.</small>
     <label><input type="checkbox" checked={team} onChange={e=>setTeam(e.target.checked)}/> Research team review</label>
     {team?<div className="rn-evidence">
       <p>The planner sets questions. Researchers read each source separately. An analyst proposes another explanation and a critic challenges it. The chair drafts a section for an independent evaluator.</p>
       <label>Critic and evaluator route<select value={local?"local":route} disabled={local} onChange={e=>setRoute(e.target.value)}>
         <option value="specialist">Specialist</option><option value="frontier">Frontier</option><option value="local">Local</option>
       </select></label>
-      <small>Full live sections add one call per retrieved paper plus four calls. Other roles use the section route. Local sections keep every role local. Preview makes no calls.</small>
+      <small>Full live sections add one call per retrieved paper plus four calls. The planner uses the guide. Readers, analyst and writer use the section route. Local sections keep every role local. Preview makes no calls.</small>
+      <label><input type="checkbox" checked={correct} onChange={e=>setCorrect(e.target.checked)}/> Automatic correction and reassessment</label>
+      <small>Up to eight extra calls per live section. You review the result before continuing.</small>
     </div>:<label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> Check passage coverage before drafting · one extra call per live synthesis</label>}
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
+    <details><summary>Choose models by operation</summary>
+     {s.nodes.filter((n:any)=>["ingest","graph","matrix","synthesis","audit"].includes(n.kind)).map((n:any)=><label key={n.id}>{n.id}
+       <select value={local?"local":n.route} disabled={busy||local} onChange={e=>act("route",{id:n.id,route:e.target.value})}>
+         {Object.keys(s.models||{}).map(k=><option key={k} value={k}>{k} · {s.models[k]}</option>)}
+       </select></label>)}
+     <small>Each change saves to the canvas. The external literature survey runs in your chosen research service.</small>
+    </details>
+    <Budget s={s} guide={local?"local":guide} review={team?(local?"local":route):""} correct={correct&&team} coverage={coverage}/>
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
@@ -39,9 +58,15 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const delta=s.comparisons?.[s.current_comparison?.[id]]
  const latest=history[history.length-1]
  const answering=latest?.version===entry?.version&&latest?.epoch===(s.epochs?.[id]||0)&&latest?.choice==="question"
+ const needsQuestion=s.guided&&!(latest?.version===entry?.version&&latest?.epoch===(s.epochs?.[id]||0)&&latest?.choice==="answer")
+ const refine=s.guided&&s.mode==="live"&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
  const waiting=s.nodes.find((n:any)=>s.review_queue[n.id]||n.status==="review")
  return <section className="group rn-round">
    <b>Iterative review</b>
+   <details><summary>Guide and estimated cost</summary>
+    <p>Guide · {local?"Local":s.models?.[s.guide_route]||"Follow each operation"}</p>
+    <Budget s={s} guide={s.guide_route||""} review={s.team_route||""} correct={s.auto_correct} coverage={s.coverage_plan}/>
+   </details>
    {!entry&&waiting&&waiting.id!==id&&<button onClick={()=>open(waiting.id)}>Review {names[waiting.kind as Kind]}</button>}
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
    {history.length>0&&<details><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
@@ -84,14 +109,21 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
       {evaluation.evidence.map((pid:string)=><Cited state={s} id={pid} key={pid}/>)}</article>:s.mode==="live"&&draft&&<p>No evaluator assessment for this version. Review manually or request a fresh revision.</p>}
     {draft&&!draft.gaps?.length&&<small>No structured gap. Check whether the limitations identify an unresolved comparison.</small>}
    </section>}
+   {tip?.correction_attempt&&<Correction record={s.attempts?.find((a:any)=>a.id===tip.correction_attempt)?.correction}/>}
    {entry&&<form className="stack" key={s.revision} onSubmit={e=>{
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
+     {!answering&&<button type="button" disabled={busy||s.running} onClick={e=>{
+       const box=e.currentTarget.form?.elements.namedItem("reason") as HTMLTextAreaElement
+       if(!box.value)box.value=tip?.question||entry.question
+       box.focus()
+     }}>Use suggested question</button>}
+     {needsQuestion&&<small>Ask and answer a question about this version before continuing.</small>}
      {draft?.gaps?.length>0&&draft.gap_evidence?.length!==draft.gaps.length&&<p className="error">A research gap lacks an evidence link. Revise the section before sign-off.</p>}
      {draft?.claims?.map((c:any)=><details key={c.id}><summary>Check claim · {c.locator}</summary><p>{c.text}</p><blockquote>{c.quote}</blockquote><Cited state={s} id={c.passage_id}/></details>)}
      {audit&&draft?.blockers?.length>0&&<p className="error">{draft.blockers.length} audit blockers. Continuing cannot authorise sign-off.</p>}
@@ -121,7 +153,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        </fieldset>}
        {!audit&&delta?.selection&&delta.before!==delta.after&&<button value="retain" disabled={busy||s.running||answering}>Restore previous for review</button>}
        <button value="revise" disabled={busy||s.running}>{audit?"Revise the section and recheck":"Request revision and rerun"}</button>
-       <button className="primary" value="accept" disabled={busy||s.running||answering}>Continue with this version</button>
+       {refine&&!needsQuestion&&<Hypothesis d={draft}/>}
+       <button className="primary" value="accept" disabled={busy||s.running||answering||needsQuestion}>Continue with this version</button>
        <small>Live revisions send your response to the generation route. Audit revisions return to synthesis. Changes invalidate downstream reviews.</small></>:<small>Sam can request a revision or continue.</small>}
    </form>}
  </section>

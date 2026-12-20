@@ -302,6 +302,29 @@ def gate(s, k, actor, p):
             value.update(
                 opportunities=s["decisions"]["bundle"], resolution=s["decisions"].get("resolution")
             )
+    if s.get("guided"):
+        value["review_question"] = text(p.get("review_question"), "Review question", 1600)
+        if k == "gateC":
+            value["refinements"] = {}
+            for i in ids(s, "synthesis"):
+                latest = next(
+                    (
+                        r
+                        for r in reversed(s["rounds"])
+                        if r["node"] == i and r["choice"] == "accept"
+                    ),
+                    {},
+                )
+                outcome = latest.get("refinement")
+                check(
+                    outcome and outcome["version"] == digest(s["results"][i]),
+                    "Review the current hypothesis",
+                )
+                check(
+                    scope != "recommendation" or outcome["status"] == "reviewed",
+                    "Withheld hypotheses permit only section sign-off",
+                )
+                value["refinements"][i] = outcome
     record = {
         **({"scope": scope} if k == "gateC" else {}),
         "actor": actor,
@@ -416,6 +439,12 @@ def apply(s, actor, op, p, store, offline):
     elif op in ("review_start", "review_round"):
         from . import rounds
 
+        if offline and op == "review_start":
+            p = {
+                **p,
+                "guide_route": "local",
+                "team_route": "local" if p.get("team_route") else None,
+            }
         schedule = rounds.apply(s, actor, op, p, store)
     elif op == "comment":
         check(k in by or k in {e["id"] for e in s["edges"]}, "Unknown comment target")

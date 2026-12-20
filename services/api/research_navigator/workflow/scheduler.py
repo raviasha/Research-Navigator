@@ -89,11 +89,11 @@ def execute(s, k, gateway, receipts, before_call=None):
     def ask(task, system, payload):
         if before_call:
             before_call()
-        if (
-            (followup := s.get("followups", {}).get(k))
-            and kind != "audit"
-            and not task.startswith("team_")
-            and task not in ("stage_review", "anchored", "claim_review", "evidence_plan")
+        if (followup := s.get("followups", {}).get(k)) and task in (
+            "synthesis",
+            "matrix",
+            "graph",
+            "ingest",
         ):
             payload = {**payload, "review_question": followup}
             system += rounds.REVISION
@@ -114,7 +114,9 @@ def execute(s, k, gateway, receipts, before_call=None):
         start = len(receipts)
         try:
             route = n["route"]
-            if task.startswith("team_"):
+            if task == "team_plan":
+                route = team.guide(s, route)
+            elif task.startswith("team_"):
                 route = team.route(task, route, s["team_route"], s["private"])
             return gateway.ask(route, task, system, payload, s["private"], receipts)
         finally:
@@ -178,13 +180,19 @@ def execute(s, k, gateway, receipts, before_call=None):
     params = {}
     if kind == "synthesis":
         params = {key: s["results"]["gateB"][key][0] for key in ("matrix", "graph")}
-    return evidence.generate(
+    result = evidence.generate(
         kind,
         docs,
         s["question"],
         params,
         (lambda system, payload: ask(kind, system, payload)) if live else None,
     )
+
+    if kind == "synthesis" and live and s.get("auto_correct") and s.get("team_route"):
+        from .correction import run as correct
+
+        return correct(s, k, result, docs, ask, n["route"] == "local")
+    return result
 
 
 def stage_review(s, k, data, engine, receipts, before_call):
@@ -205,7 +213,7 @@ def stage_review(s, k, data, engine, receipts, before_call):
                 route = (
                     team.route(task_name, n["route"], s.get("team_route"), s["private"])
                     if task_name == "team_evaluate"
-                    else n["route"]
+                    else team.guide(s, n["route"])
                 )
                 return engine.gateway.ask(route, task_name, system, payload, s["private"], receipts)
             finally:
@@ -226,7 +234,14 @@ def stage_review(s, k, data, engine, receipts, before_call):
             s.get("followups", {}).get(k),
         )
         if n["kind"] == "synthesis" and s.get("team_route"):
-            suggestion["evaluation"] = team.evaluate(s["question"], passages, data, ask_review)
+            repair = s["active"].get("correction")
+            if repair:
+                chosen = "reassessment" if repair["decision"]["choice"] == "propose" else "initial"
+                check(repair[chosen]["version"] == digest(data), "Wrong correction version")
+                suggestion["evaluation"] = repair[chosen]
+                suggestion["correction_attempt"] = s["active"]["id"]
+            else:
+                suggestion["evaluation"] = team.evaluate(s["question"], passages, data, ask_review)
             suggestion["team"] = s["active"].get("team")
             if suggestion["team"]:
                 suggestion["omissions"] = team.omissions(suggestion["team"], data)

@@ -1,5 +1,5 @@
 import {test,expect} from "@playwright/test"
-test("M16 review all five stages and preserve gates",async({page})=>{
+for(const guided of [false,true])test(guided?"M22 guided questions across five stages":"M16 review all five stages and preserve gates",async({page})=>{
   test.setTimeout(60000)
   await page.goto('/')
   const button=(name:string)=>page.getByRole('button',{name,exact:true})
@@ -26,11 +26,23 @@ test("M16 review all five stages and preserve gates",async({page})=>{
     await card.getByText("Record local decision").click()
     await expect(card.getByText("Identity decision",{exact:true})).toBeVisible()
   }
+  if(guided)await page.getByLabel("Guided hypothesis review").check()
   await button("Enable iterative review").click()
   await button("Run workflow").click()
   async function proceed(id:string){
     await expect(node(id)).toContainText("In review")
     await node(id).click()
+    if(guided&&id!=="ingest"){
+      await expect(button("Continue with this version")).toBeDisabled()
+      await button("Use suggested question").click()
+      await expect(page.getByLabel("Review response")).not.toHaveValue("")
+      await button("Ask a question").click()
+      await expect(button("Record answer")).toBeEnabled()
+      await page.getByLabel("Review response").fill("The workshop evidence covers only the two uploaded examples.")
+      await button("Record answer").click()
+      await expect(button("Continue with this version")).toBeEnabled()
+      if(id==="synthesis")await page.getByLabel("Revision assessment").selectOption("unchanged")
+    }
     await page.getByLabel("Review response").fill("Supported by the selected workshop passage")
     await button("Continue with this version").click()
   }

@@ -19,7 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import assurance, decisions, evidence, manuscript, pilot_lab, vader
 from .evaluation import release
 from .models import access
-from .models.gateway import MODELS, Gateway, digest
+from .models.gateway import MODELS, RATES, Gateway, digest
 from .workflow import project, scheduler
 from .workflow.graph import check, nodes
 from .workflow.store import Conflict, Store, now
@@ -104,7 +104,7 @@ class Service:
             from .models.gateway import digest
             from .workflow import rounds
 
-            s.pop("review_bases",None)
+            s.pop("review_bases", None)
             s["review_queue"] = {
                 k: {
                     "version": digest(s["results"][k]),
@@ -113,7 +113,10 @@ class Service:
                 for k in rounds.pending(s)
             }
         from .workflow.completeness import inventory
-        s["coverage"]={k:inventory(s,k) for k in project.ids(s,"synthesis") if k in s["results"]}
+
+        s["coverage"] = {
+            k: inventory(s, k) for k in project.ids(s, "synthesis") if k in s["results"]
+        }
         s["checks"] = release.current_checks(s)
         s["lab"] = pilot_lab.view(s)
         if s.get("manuscript"):
@@ -146,6 +149,7 @@ class Service:
             "rehearsals": self.rehearsals if s["id"] == "demo" and not s["private"] else [],
             "offline": self.offline,
             "models": MODELS,
+            "model_rates": RATES,
             "budget": budget["settled"] + budget["reserved"],
             "budget_summary": budget,
             "example": assurance.example_rules(),

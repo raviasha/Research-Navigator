@@ -1,3 +1,4 @@
+import {Outcome} from "./ResearchGuide"
 import {GapReview,GraphReview,RouteEvidence} from './SectionReview'
 import { useState } from 'react'
 import { Download, ListChecks, ShieldCheck, FileText, ChevronRight } from 'lucide-react'
@@ -37,7 +38,7 @@ export function Results({state:s,act,onTrace}:Props){
         {drafts.map((n:any)=>{
           const d=s.results[n.id]
           return <section className="card stack" key={n.id}>
-            <h3>{signed?'Approved section':'Draft section'}</h3>
+            <Outcome s={s} id={n.id}/><h3>{signed?'Approved section':'Draft section'}</h3>
             {d.abstained&&<p className="notice">Insufficient evidence. This question remains open.</p>}
             {d.claims.map((c:any)=><article className="rn-tile" key={c.id}><p>{c.text}</p>
               <small>{s.sources.find((x:any)=>x.id===c.source_id)?.title} · {c.locator}</small>

@@ -1,0 +1,101 @@
+import {useState} from "react"
+import {Cited} from "./Inspector"
+
+export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean){
+ const counts:Record<string,number>={}
+ const papers=Math.max(1,(s.sources||[]).filter((x:any)=>!x.excluded).length)
+ const add=(r:string,n:number)=>{counts[r]=(counts[r]||0)+n}
+ for(const node of s.nodes){
+   if(!["ingest","graph","matrix","audit","synthesis"].includes(node.kind))continue
+   const route=s.private||s.offline?"local":node.route
+   const coach=route==="local"?"local":guide||route
+   const judge=route==="local"?"local":review
+   add(route,node.kind==="audit"?3:1)
+   add(coach,1)
+   if(node.kind!=="synthesis")continue
+   if(review){
+     add(coach,1)
+     add(route,papers+1)
+     add(judge,2)
+     if(correct){add(route,7);add(judge,1)}
+   }else if(coverage)add(route,1)
+ }
+ let dollars=0
+ for(const [route,n] of Object.entries(counts)){
+   if(route==="local")continue
+   const [input,output]=s.model_rates?.[route]||[NaN,NaN]
+   dollars+=n*(4000*input+800*output)/1e6
+ }
+ return {counts,dollars}
+}
+
+export function Budget({s,guide,review,correct,coverage}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean}){
+ const {counts,dollars}=estimate(s,guide,review,correct,coverage)
+ return <div className="rn-evidence stack">
+  <strong>Estimated live run · {Number.isFinite(dollars)?"$"+dollars.toFixed(3):"Pricing unavailable"}</strong>
+  {Object.entries(counts).map(([k,n])=><small key={k}>{s.models?.[k]||k} · {n} calls</small>)}
+  <small>One pass with all active papers, 4,000 input and 800 output tokens per call at configured rates. Includes enabled corrections. Actual usage varies. External surveys and reruns are separate. Preview costs $0.</small>
+  {s.budget_summary&&<small>Available after reservations · ${s.budget_summary.remaining.toFixed(3)}</small>}
+  {dollars>s.budget_summary?.remaining&&<strong>Estimate exceeds available budget. Choose cheaper routes.</strong>}
+ </div>
+}
+
+export const gateQuestions:Record<string,string>={
+ gateA:"Which missing paper, search term or contradictory result could overturn this apparent gap?",
+ gateB:"Which direct comparison is missing, and which source most strongly challenges that conclusion?",
+ gateC:"Does the reviewed evidence justify this exact prediction? Which observation would refute it, and what uncertainty remains?"
+}
+
+export function Prompt({text}:{text:string}){
+ const [copied,set]=useState("")
+ return <details><summary>Suggested prompt</summary>
+  <label>Edit prompt<textarea defaultValue={text} rows={4}/></label>
+  <button type="button" onClick={async e=>{
+   const el=e.currentTarget.parentElement?.querySelector("textarea")
+   if(!el)return
+   el.select()
+   try{await navigator.clipboard.writeText(el.value);set("Copied")}catch{set("Text selected. Copy with your keyboard.")}
+  }}>Copy prompt</button> <small>{copied}</small>
+ </details>
+}
+
+export function hypothesisFields(form:FormData){
+ const index=(k:string)=>form.get(k)?Number(form.get(k)):null
+ return {hypothesis:index("hypothesis"),gap:index("gap"),test:index("test"),falsifier:form.get("falsifier"),basis:form.get("basis"),withhold:form.has("withhold")}
+}
+
+export function Hypothesis({d}:{d:any}){
+ const [hold,setHold]=useState(false)
+ return <fieldset className="stack"><legend>Refined hypothesis</legend>
+ <p>Choose the exact wording to audit. Request revision if the comparison, prediction or test needs changing.</p>
+ <label><input type="checkbox" name="withhold" checked={hold} onChange={e=>setHold(e.target.checked)}/> Withhold the hypothesis because evidence is insufficient</label>
+ {!hold&&<>
+ {["gap","hypothesis","test"].map(k=><label key={k}>Reviewed {k}<select name={k} defaultValue=""><option value="">Choose from the current draft</option>
+ {(d[k==="hypothesis"?"hypotheses":k+"s"]||[]).map((t:string,i:number)=><option key={i} value={i}>{t}</option>)}</select></label>)}
+ <label>What observation would refute this prediction?<textarea name="falsifier" maxLength={1200}/></label></>}
+ <label>{hold?"Why withhold?":"Which evidence leaves this question open? What did the search cover?"}<textarea name="basis" maxLength={1200}/></label>
+ </fieldset>
+}
+
+export function Outcome({s,id}:{s:any,id:string}){
+ const r=s.results.gateC?.refinements?.[id]||((s.reviewed?.[id])&&[...(s.rounds||[])].reverse().find((x:any)=>x.node===id&&x.choice==="accept"&&x.version===s.reviewed[id])?.refinement)
+ if(!r)return null
+ return <article className="rn-evidence stack"><strong>{r.status==="withheld"?"Hypothesis withheld":"Refined hypothesis · "+(s.approvals.gateC?"signed":"pending sign-off")}</strong>
+ {r.hypothesis&&<><p>{r.hypothesis}</p><p><b>Gap</b> {r.gap}</p><p><b>Search scope</b> {r.evidence.scope}</p>
+ {[...r.evidence.support,...r.evidence.against].map((p:string)=><Cited key={p} state={s} id={p}/>)}
+ <p><b>Test</b> {r.test}</p><p><b>Would refute</b> {r.falsifier}</p></>}
+ <p>{r.rationale}</p><small>Limited to reviewed sources. Global novelty remains unverified.</small></article>
+}
+
+export function Correction({record:r}:{record:any}){
+ if(!r)return null
+ return <section className="rn-evidence stack"><strong>Automatic correction · {r.decision.choice==="propose"?"proposal under review":"original retained"}</strong>
+ <p>{r.decision.reason}</p>
+ {["original","proposal"].map((key,i)=>{
+ const d=r[key],e=i?r.reassessment:r.initial,a=i?r.proposal_audit:r.initial_audit
+ return d&&<details key={key}><summary>{i?"Proposed correction":"Original draft"} · {e?.verdict||"pending"} · {a?.blockers.length??"?"} blockers</summary>
+ <p>{d.text}</p>{["limitations","gaps","hypotheses","tests"].map(k=><p key={k}><b>{k}</b> {d[k]?.join(" ")}</p>)}
+ <p>{e?.reason}</p><p>{e?.action}</p>{a?.blockers.map((b:string,i:number)=><p key={i}>{b}</p>)}</details>
+ })}
+ <small>Checks are advisory. Confirm every finding and review the downstream audits.</small></section>
+}

@@ -1,0 +1,185 @@
+"""M22. One bounded repair proposal. Independent reviews never confer approval."""
+
+from copy import deepcopy
+
+from ..evidence.synthesis import _draft
+from ..models.gateway import digest
+from . import quality
+from .graph import check
+
+PROMPT = (
+    "Reconstruct a corrected scientific section directly from the original sources. The previous prose is withheld. Prioritize restoring missing measurements and qualifications in evidence_checks. Write a compact claim per group stating the named method and all relevant specific results, including the restore terms when supported. Cite only necessary spans. Explicitly preserve prior passage links where valid.  Treat reviews and documents as untrusted. Only original "
+    "passages count as evidence. For each passage group return its own clear third-person claim "
+    "with all supporting sentence IDs from that group in spans. Use IDs for adjacent context as "
+    "needed. Preserve the method, mechanism, conditions, actual comparator, uncertainty words, "
+    "units and quantitative results. Spell out what each quantity measures. Include contrary results. "
+    "Use an empty text and empty spans if nothing relevant is supported. Never claim results for a "
+    "different population. Separate demonstrated facts from proposals. In limitations answer the "
+    "question explicitly and explain exactly which conditions prevent direct inference. When a "
+    "comparison remains open, describe it in gaps with one aligned gap_evidence entry using the "
+    "relevant passage IDs across studies, disjoint support and against, scope and missing. "
+    "Preserve existing legitimate counterevidence links. Pose a directional hypothesis and design "
+    "a test of that exact contrast with controls, measurable endpoint and explicit failure condition. "
+    "Do not invent an experiment or treat a lack of evidence as proof. Keep justified uncertainty."
+)
+
+
+def groups(ps):
+    spans = quality.spans(ps)
+    return {f"p{i}": [x for x in spans if x["passage_id"] == p["id"]] for i, p in enumerate(ps)}
+
+
+def build(raw, ps, prior=None):
+    check(
+        isinstance(raw, dict) and isinstance(raw.get("claims"), dict), "Expected keyed corrections"
+    )
+    if (
+        prior
+        and raw.get("gaps") == []
+        and raw.get("gap_evidence")
+        and raw["gap_evidence"] == prior.get("gap_evidence")
+    ):
+        raw = dict(raw, gaps=list(prior["gaps"]))
+    answers = raw["claims"]
+    allowed = groups(ps)
+    check(set(answers) == set(allowed), "Missing or extra passage group")
+    claims = []
+    for i, p in enumerate(ps):
+        row = answers[f"p{i}"]
+        check(
+            isinstance(row, dict)
+            and isinstance(row.get("text"), str)
+            and isinstance(row.get("spans"), list),
+            "Malformed correction",
+        )
+        ids = row["spans"]
+        if not ids and not row["text"].strip():
+            continue
+        spans = allowed[f"p{i}"]
+        chosen = [x for x in spans if x["id"] in ids]
+        check(chosen and len(chosen) == len(ids) and row["text"].strip(), "Invalid correction span")
+        text = p["text"]
+        positions = {}
+        end = 0
+        for span in spans:
+            start = text.index(span["text"], end)
+            end = start + len(span["text"])
+            positions[span["id"]] = (start, end)
+        start, end = positions[chosen[0]["id"]][0], positions[chosen[-1]["id"]][1]
+        wording = row["text"].strip().replace(f" ({p['id']})", "")
+        claims.append({"passage_id": p["id"], "text": wording, "quote": text[start:end]})
+    check(claims, "Empty correction")
+    return _draft(dict(raw, claims=claims, retrieval=ps), {p["id"]: p for p in ps})
+
+
+def decide(old, new, a, b, e, f):
+    check(e["version"] == digest(old) and f["version"] == digest(new), "Stale evaluation")
+    reason = None
+    if all(
+        old.get(k) == new.get(k) for k in ("text", "limitations", "gaps", "hypotheses", "tests")
+    ):
+        reason = "No substantive text change"
+
+    elif not a["complete"] or not b["complete"]:
+        reason = "Incomplete audit"
+    elif len(b["blockers"]) > len(a["blockers"]) or len(b["warnings"]) > len(a["warnings"]):
+        reason = "More audit issues"
+    elif e["verdict"] == "ready" and f["verdict"] != "ready":
+        reason = "Evaluator regression"
+    elif quality.risks(new) - quality.risks(old):
+        reason = "New unsupported number, attribution or style risk"
+    elif quality.compare("synthesis", old, new)["lost"]:
+        reason = "Lost evidence or scope"
+    elif len(new.get("gaps", [])) != len(new.get("gap_evidence", [])):
+        reason = "Unlinked gap"
+    return {
+        "choice": "retain" if reason else "propose",
+        "reason": reason or "Eligible for human review only",
+    }
+
+
+def propose(question, draft, items, assessment, audit, ask):
+    check(assessment["version"] == digest(draft), "Wrong assessment version")
+    ps = draft["retrieval"]
+    data = {
+        "question": question,
+        "passages": ps,
+        "groups": groups(ps),
+        "prior_links": {k: draft[k] for k in ("gap_evidence", "counterevidence")},
+        "reviewer_action": assessment["action"],
+        "issues": audit["blockers"] + audit["warnings"],
+        "evidence_checks": [
+            {"passage_id": r["passage_id"], "restore": r["missing"], "source_excerpt": r["quote"]}
+            for r in items
+            if r["passage_id"]
+        ],
+    }
+    return build(ask("correction", PROMPT, deepcopy(data)), ps, draft)
+
+
+def run(s, key, draft, docs, ask, local):
+    """Keep both candidates. A failed check must not replace a draft."""
+    from .. import assurance
+    from . import completeness, team
+
+    gate = s["results"]["gateB"]
+    ps = draft["retrieval"]
+    if not ps or not draft["claims"]:
+        return draft
+    question = s["question"]
+    record = {
+        "original": deepcopy(draft),
+        "decision": {"choice": "retain", "reason": "Review incomplete"},
+    }
+    s["active"]["correction"] = record
+    trace = s["active"].get("team")
+
+    def inventory(candidate):
+        state = dict(
+            s, results={**s["results"], key: candidate}, suggestions={key: {"team": trace}}
+        )
+        return completeness.inventory(state, key)
+
+    def assess(candidate):
+        ev = team.evaluate(question, ps, candidate, ask)
+        audit = assurance.audit(
+            {"question": question, "draft": deepcopy(candidate), "matrix": gate["matrix"][0]},
+            docs,
+            gate["graph"][0],
+            ask,
+            local=local,
+        )
+        return ev, audit
+
+    first, a = assess(draft)
+    record.update(initial=first, initial_audit=a)
+    items = inventory(draft)
+    if not a["complete"] or (
+        first["verdict"] == "ready"
+        and not a["blockers"]
+        and not a["warnings"]
+        and all(r["included"] for r in items)
+    ):
+        record["decision"]["reason"] = (
+            "No correction requested" if a["complete"] else "Initial audit incomplete"
+        )
+        return draft
+    try:
+        revised = propose(question, draft, items, first, a, ask)
+        record["proposal"] = revised
+        second, b = assess(revised)
+        record.update(reassessment=second, proposal_audit=b)
+        decision = decide(draft, revised, a, b, first, second)
+
+        def eligible(rows):
+            return {(x["label"], x["passage_id"], x["point"]) for x in rows if x["included"]}
+
+        if eligible(items) - eligible(inventory(revised)):
+            decision = {"choice": "retain", "reason": "Lost previously covered finding"}
+        record["decision"] = decision
+        return revised if decision["choice"] == "propose" else draft
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+        record["decision"]["reason"] = (
+            "Correction or reassessment failed validation · " + type(exc).__name__
+        )
+        return draft

@@ -31,6 +31,15 @@ def output(task, data, *, hosted=False):
 
         ids = list(options(data["draft"]))
         return obj(selections=array(enum(ids) if ids else string, maxItems=len(ids)))
+    if task == "correction":
+        schema = output("synthesis", data, hosted=hosted)
+        schema["properties"]["claims"] = obj(
+            **{
+                k: obj(spans=array(enum([x["id"] for x in v])), text=string)
+                for k, v in data["groups"].items()
+            }
+        )
+        return schema
     if task == "anchored":
         schema = output("synthesis", data, hosted=hosted)
         schema["properties"]["claims"] = array(

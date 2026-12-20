@@ -1,3 +1,4 @@
+import {Prompt,gateQuestions} from "./ResearchGuide"
 import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
 import ReviewRounds from "./ReviewRounds"
 import {GraphReview,RouteEvidence} from './SectionReview'
@@ -215,6 +216,7 @@ function Gate({id,...p}:Props&{id:string}){
             {choices.map((n:any)=><option key={n.id}>{n.id}</option>)}
           </select></label>
       })}
+      {s.guided?<label key={id}>Review question<textarea name="review_question" maxLength={1600} required defaultValue={gateQuestions[id]}/></label>:<Prompt key={id} text={gateQuestions[id]}/>}
       <label>Decision reason<textarea disabled={!ready} name="reason" required rows={2} placeholder="What did you verify?"/></label>
       {id!=='gateA'&&<label className="row"><input type="checkbox" name="ack"/> Acknowledge warnings</label>}
       {s.role!=='reviewer'&&<p className="muted">Switch to Sam to record a review.</p>}

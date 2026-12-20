@@ -136,3 +136,9 @@ def addresses(trace, passages):
         check(key in index, "Finding does not match a section passage")
         rows.append({"span": index[key], "passage_id": key[0], "finding": key[1]})
     return rows
+
+
+def guide(s, author):
+    if s["private"] or author == "local":
+        return "local"
+    return s.get("guide_route") or author
