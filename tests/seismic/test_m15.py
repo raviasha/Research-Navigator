@@ -26,7 +26,7 @@ def sample():
 
 
 def test_gap_anchors():
-    d, s, g = sample()
+    d, s, _g = sample()
     assert evidence.validate("synthesis", d, s)["gap_evidence"]
     assert (
         "gap_evidence" in output("synthesis", {"passages": d["retrieval"]}, hosted=True)["required"]
@@ -44,7 +44,7 @@ def test_gap_anchors():
 
 
 def test_same_id_different_wording_and_isolated_construct():
-    d, s, g = sample()
+    d, _s, g = sample()
     assert not review_map(d, g)["differences"]
     g["nodes"].append({"type": "construct", "label": "Practice", "id": "aux"})
     d["claims"][0]["text"] = "Training increased time."
@@ -57,7 +57,7 @@ def test_same_id_different_wording_and_isolated_construct():
 def test_gap_specific_judgment():
     from research_navigator.assurance.auditors import _checked
 
-    d, s, _ = sample()
+    d, _s, _ = sample()
     p = d["retrieval"][0]
     result = _checked(
         "coherence",
