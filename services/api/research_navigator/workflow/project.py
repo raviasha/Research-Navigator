@@ -337,7 +337,8 @@ def edit(s, p, actor):
     s["results"][k] = value
     if s.get("iterative"):
         from .quality import record
-        record(s,k,value)
+
+        record(s, k, value)
     nodes(s)[k]["status"] = "review" if s.get("iterative") else "complete"
     comment(s, k, actor, note)
     issue_run(s)
@@ -410,7 +411,7 @@ def apply(s, actor, op, p, store, offline):
     elif op in ("review_start", "review_round"):
         from . import rounds
 
-        schedule = rounds.apply(s, actor, op, p)
+        schedule = rounds.apply(s, actor, op, p, store)
     elif op == "comment":
         check(k in by or k in {e["id"] for e in s["edges"]}, "Unknown comment target")
         comment(s, k, actor, text(p["text"], "Comment"))

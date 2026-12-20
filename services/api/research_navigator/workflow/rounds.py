@@ -81,7 +81,24 @@ def pending(s):
     ]
 
 
-def apply(s, actor, op, p):
+def context(s, k):
+    node = nodes(s)[k]
+    return digest(
+        {
+            "settings": {
+                f: s.get(f)
+                for f in ("sources", "private", "mode", "question", "limits", "schemas", "edges")
+            },
+            "operation": {f: node.get(f) for f in ("kind", "route", "model", "config")},
+            "inputs": {
+                i: [s["results"].get(i), s["approvals"].get(i), s.get("epochs", {}).get(i, 0)]
+                for i in graph(s).predecessors(k)
+            },
+        }
+    )
+
+
+def apply(s, actor, op, p, store=None):
     from .graph import invalidate
     from .project import issue_run, reviewer, text, working_sources
 
@@ -106,8 +123,8 @@ def apply(s, actor, op, p):
         "Choose a current evidence passage",
     )
     choice = p["choice"]
-    check(choice in ("question", "answer", "revise", "accept"), "Unknown review choice")
-    if choice in ("accept", "revise"):
+    check(choice in ("question", "answer", "revise", "accept", "retain"), "Unknown review choice")
+    if choice in ("accept", "revise", "retain"):
         reviewer(actor)
     assessment = p.get("assessment") or None
     comparison = s.get("current_comparison", {}).get(k)
@@ -141,6 +158,24 @@ def apply(s, actor, op, p):
         check(last != "question", "Answer the open question first")
     if choice == "question":
         check(last != "question", "Answer the open question first")
+    if choice == "retain":
+        check(last != "question", "Answer the open question first")
+        check(
+            store and comparison is not None and kind in ("ingest", "matrix", "graph", "synthesis"),
+            "No earlier research output",
+        )
+        delta = s["comparisons"][comparison]
+        check(
+            delta["node"] == k and delta["after"] == version and delta["before"] != version,
+            "No distinct prior version",
+        )
+        prior = store.load(s["id"], actor, delta["base_revision"])
+        check(
+            k in prior["results"]
+            and digest(prior["results"][k]) == delta["before"]
+            and context(prior, k) == context(s, k),
+            "Research context changed. Regenerate this step.",
+        )
     s["rounds"].append(
         {
             "node": k,
@@ -162,6 +197,13 @@ def apply(s, actor, op, p):
         s["reviewed"][k] = version
         nodes(s)[k]["status"] = "complete"
         return True
+    if choice == "retain":
+        invalidate(s, [k])
+        s["results"][k] = prior["results"][k]
+        quality.record(s, k, s["results"][k])
+        nodes(s)[k]["status"] = "review"
+        issue_run(s)
+        return False
     if choice == "revise":
         target = next(iter(graph(s).predecessors(k))) if kind == "audit" else k
         previous = s["results"][target]
@@ -184,7 +226,7 @@ def apply(s, actor, op, p):
 def anchored(system, data, call):
     spans = quality.spans(data["passages"])
     check(spans, "No source spans")
-    system += " Write short third-person claims. Every clause must be supported by the chosen span. Never add a comparator, sector or outcome from another passage. Explicitly answer the research question in limitations. Preserve adverse evidence and dataset limits. Give one scoped gap with exactly one gap_evidence record, one directional hypothesis and a matched test with control, outcome and failure condition."
+    system += " Keep the entire answer below 350 words. Write third-person claims of at most 30 words. Never infer a head-to-head result from separate benchmarks. Name the original comparator of each quantity. Every clause must be supported by the chosen span. Never add a comparator, sector or outcome from another passage. Explicitly answer the research question in limitations. Preserve adverse evidence and dataset limits. Give one scoped gap with exactly one gap_evidence record, one directional hypothesis and a matched test with control, outcome and failure condition."
     result = call(
         "anchored",
         system

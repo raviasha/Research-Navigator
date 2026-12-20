@@ -195,7 +195,11 @@ def audit(candidate: dict, sources: list, graph: dict, call, *, local=False) -> 
                 + "\n"
                 + (PROMPTS / "response.md").read_text()
             )
-        if draft.get("gaps"):
+        if role == "style" and not local:
+            from . import style_review
+
+            system = style_review.instruction(draft)
+        elif draft.get("gaps") and role != "style":
             system += "\nCheck each gap against its linked evidence, contrary passages and search boundary. For a gap finding use claim_id gap-1, gap-2 etc in order, with null repair."
         record = {
             "auditor": role,
@@ -212,6 +216,8 @@ def audit(candidate: dict, sources: list, graph: dict, call, *, local=False) -> 
         if not preview:
             try:
                 answer = call(role, system, deepcopy(payload))
+                if role == "style" and not local and "selections" in answer:
+                    answer = style_review.convert(answer, draft, selected)
                 if "observations" in answer:
                     echoed = observations(role, payload)
                     if not echoed or answer["observations"] != echoed:

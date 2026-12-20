@@ -31,6 +31,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    {delta&&<section className="rn-delta stack">
     <small>Compared with revision {delta.base_revision}</small>
     <strong>Evidence coverage · {delta.verdict}</strong>
+    {delta.selection&&<p><b>{{retain:"Prefer previous",propose:"Review proposed improvement",recheck:"Recheck current audit"}[delta.selection.choice as "retain"|"propose"|"recheck"]}</b> · {delta.selection.reason}</p>}
     {delta.lost.length>0&&<p className="error">Recheck {delta.lost.join(", ")}. Some items were removed or replaced.</p>}
     <details><summary>Compare versions</summary>
       {Object.entries(delta.counts).map(([label,counts]:[string,any])=><p key={label}>{label} · {counts[0]} → {counts[1]}</p>)}
@@ -63,10 +64,11 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        <select name="assessment" defaultValue=""><option value="">Compare before continuing</option>
        {["improved","unchanged","weaker","mixed","uncertain"].map(x=><option value={x} key={x}>{x}</option>)}</select>
      </label>}
-     <label>Review response<textarea required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
+     <label>Review response<textarea disabled={busy||s.running} required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
      <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>
        {delta?.lost.length>0&&<label><input type="checkbox" name="reviewed_losses"/> I checked what was removed or replaced and explained my decision above.</label>}
+       {!audit&&delta?.selection&&delta.before!==delta.after&&<button value="retain" disabled={busy||s.running||answering}>Restore previous for review</button>}
        <button value="revise" disabled={busy||s.running}>{audit?"Revise the section and recheck":"Request revision and rerun"}</button>
        <button className="primary" value="accept" disabled={busy||s.running||answering}>Continue with this version</button>
        <small>Live revisions send your response to the generation route. Audit revisions return to synthesis. Changes invalidate downstream reviews.</small></>:<small>Sam can request a revision or continue.</small>}

@@ -130,7 +130,58 @@ def record(s, key, result):
     if not base or base["kind"] != next(n["kind"] for n in s["nodes"] if n["id"] == key):
         return
     item = compare(base["kind"], base["artifact"], result)
+    item["selection"] = select(base["kind"], base["artifact"], result)
     item.update(node=key, base_revision=base["revision"], revision=s["revision"] + 1)
     log = s.setdefault("comparisons", [])
     s.setdefault("current_comparison", {})[key] = len(log)
     log.append(item)
+
+
+def select(kind, before, after):
+    """Recommend a version before adjudication. Never grant an approval."""
+    changes = compare(kind, before, after)
+    if kind == "audit":
+        return {"choice": "recheck", "reason": "Only the current audit can inform sign-off."}
+    if changes["lost"]:
+        reason = "Evidence or qualifications were removed or replaced."
+    elif before == after:
+        reason = "No change to the previous result."
+    elif kind == "synthesis" and (
+        len(after.get("gaps", [])) != len(after.get("gap_evidence", []))
+        or not after.get("claims")
+        and before.get("claims")
+    ):
+        reason = "The proposal has incomplete evidence links."
+    elif kind == "synthesis" and risks(after) - risks(before):
+        reason = "A new quantity, attribution or style concern needs source review."
+    elif kind == "synthesis" and risks(before) - risks(after):
+        return {
+            "choice": "propose",
+            "reason": "Fewer unsupported quantities or literal style signals. Verify the meaning before accepting.",
+        }
+    elif set(changes["gained"]) - {"limitations", "hypotheses", "tests", "gaps"}:
+        return {
+            "choice": "propose",
+            "reason": "Additional coverage needs review against the source.",
+        }
+    else:
+        reason = "No measurable evidence gain. Review any claimed factual correction separately."
+    return {"choice": "retain", "reason": reason}
+
+
+def risks(draft):
+    from ..assurance.style_review import options
+
+    signals = {(x["claim_id"], x["phrase"]) for x in options(draft).values()}
+
+    def amounts(text):
+        return set(re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?:%|×)?", text))
+
+    for claim in draft.get("claims", []):
+        text = claim.get("text", "")
+        pid = claim["passage_id"]
+        for number in amounts(text) - amounts(claim.get("quote", "")):
+            signals.add((pid, number))
+        if re.search(r"\b(?:we|our)\b", text, re.IGNORECASE):
+            signals.add((pid, "first person"))
+    return signals

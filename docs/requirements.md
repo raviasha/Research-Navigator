@@ -188,3 +188,7 @@ Extend S01–S07 with an opt-in question, response, evidence and revision cycle 
 ## M17 · T29 · Revision quality
 
 S02–S07 require traceable review and evaluation. The owner requested stronger questions, evidence-backed corrections and a measure of each revision. Preserve exact before and after references, require review of evidence losses and report quality separately from coverage. [Measured results](verification/m17.md).
+
+## M18 · T30 · Selective revision and style review
+
+S02–S04 preserve the version, evidence, reviewer decision and downstream invalidation. S05 keeps the configured model gateway. S06 separates style from evidence sufficiency. S07 compares retained drafts with the matched baseline. Check tests/seismic/test_m18.py and tests/e2e/m16.spec.ts. [Results and limitations](verification/m18.md).

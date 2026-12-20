@@ -26,6 +26,11 @@ string = {"type": "string"}
 def output(task, data, *, hosted=False):
     passages = [v["id"] for v in data.get("passages", []) if "id" in v]
     pid = enum(passages) if passages else string
+    if hosted and task == "style" and "comparison" in data and "candidate_hash" in data:
+        from ..assurance.style_review import options
+
+        ids = list(options(data["draft"]))
+        return obj(selections=array(enum(ids) if ids else string, maxItems=len(ids)))
     if task == "anchored":
         schema = output("synthesis", data, hosted=hosted)
         schema["properties"]["claims"] = array(
