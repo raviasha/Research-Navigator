@@ -1,6 +1,6 @@
 import {renderToStaticMarkup} from "react-dom/server"
 import {expect,test,vi} from "vitest"
-import {Budget,estimate,Hypothesis,Outcome} from "./ResearchGuide"
+import {Budget,estimate,Hypothesis,Outcome,Correction} from "./ResearchGuide"
 vi.mock("./api",()=>({download:vi.fn()}))
 const s={nodes:[{kind:"synthesis",route:"specialist"}],sources:[{},{}],model_rates:{frontier:[2.5,15],specialist:[2,8]}}
 test("Guide and operations have separate costs and local stays local",()=>{
@@ -54,4 +54,12 @@ test("The direction check includes changed tests even for a held draft",async()=
 test("Guided research asks for the missing comparison and opposite outcome",()=>{
  const html=renderToStaticMarkup(<Hypothesis d={{hypotheses:["A beats B"]}}/>)
  for(const field of ["Refuting relation","What does this literature establish?","Missing evidence only","Shared controls","Measured endpoint"])expect(html).toContain(field)
+})
+test("T41 shows proposed and held edits while the original remains current",()=>{
+ const record={decision:{choice:"retain",reason:"Needs independent review"},original:{claims:[{id:"a",text:"First draft"},{id:"b",text:"Second draft"}]},patches:[
+  {claim:"a",reason:"Proposed",applied:true,edit:{replacement:"Supported change"},quote:"Source wording"},
+  {claim:"b",reason:"Wrong sentence",applied:false,edit:{replacement:"Held change"}}
+ ]}
+ const html=renderToStaticMarkup(<Correction record={record}/>)
+ for(const phrase of ["original draft","First draft","Supported change","Source wording","Wrong sentence","Needs independent review"])expect(html).toContain(phrase)
 })

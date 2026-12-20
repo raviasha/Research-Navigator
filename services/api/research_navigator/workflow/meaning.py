@@ -89,7 +89,7 @@ def inspect_changes(rows, counts, old, new):
     return corrected
 
 
-def assess(question, old, new, ask):
+def assess(question, old, new, ask, *, locked=False):
     before, after = units(old), units(new)
     check(before and after and old["retrieval"] == new["retrieval"], "Different source set")
     spans = {x["id"]: x for x in quality.spans(old["retrieval"])}
@@ -100,7 +100,11 @@ def assess(question, old, new, ask):
         "revision": after,
         "spans": list(spans.values()),
     }
-    result = ask("meaning", PROMPT, deepcopy(data))
+    prompt = PROMPT
+    if locked:
+        data["locked_keys"] = True
+        prompt += " Each item maps to its own key. Unchanged items are preserved. For any supported new detail on a retained claim record an addition in gains for that claim. Cite only its own passage. Flag any other shift."
+    result = ask("meaning", prompt, deepcopy(data))
     check(isinstance(result, dict), "Missing review")
     mapping = result.get("mapping")
     gains = result.get("gains")
@@ -163,6 +167,7 @@ def assess(question, old, new, ask):
         }
 
     rows = [row(k, mapping[k]) for k in before]
+    check(not locked or all(r["key"] == r["target"] for r in rows), "Changed patch identity")
     counts = Counter(x["target"] for x in rows)
     extras = [row(None, x) for x in gains]
     check(set(after) <= (set(counts) | {x["target"] for x in extras}), "Unreviewed new content")

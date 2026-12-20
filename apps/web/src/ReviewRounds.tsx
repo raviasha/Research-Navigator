@@ -15,6 +15,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const [route,setRoute]=useState("specialist")
  const [guide,setGuide]=useState("frontier"),[guided,setGuided]=useState(false),[correct,setCorrect]=useState(false)
  const [meaning,setMeaning]=useState(true)
+ const [patch,setPatch]=useState(false)
  const [recover,setRecover]=useState(false)
  const [merge,setMerge]=useState(false)
  const local=s.private||s.offline
@@ -41,7 +42,9 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
       <small>Automatic corrections keep the original hypotheses fixed. Review the test and its failure condition before continuing. Up to eight extra calls per live section.</small>
       {correct&&<><label><input type="checkbox" checked={meaning} onChange={e=>setMeaning(e.target.checked)}/> Compare scientific meaning with the guide</label>
       <small>One additional call per corrected section. Check the claims, qualifications and proposed test against the original sources.</small></>}
-      {correct&&meaning&&<><label><input type="checkbox" checked={merge} onChange={e=>setMerge(e.target.checked)}/> Attempt one targeted merge</label>
+      {correct&&meaning&&<><label><input type="checkbox" checked={patch} onChange={e=>{setPatch(e.target.checked);setMerge(false);setRecover(false)}}/> Correct individual claims only</label>
+      <small>Each change stays with its source passage. The gap, limitations, contrary evidence, hypothesis and test stay fixed. Review the proposed wording and independent checks before accepting.</small></>}
+      {correct&&meaning&&!patch&&<><label><input type="checkbox" checked={merge} onChange={e=>setMerge(e.target.checked)}/> Attempt one targeted merge</label>
       <small>If a held revision contains supported additions, edit only the relevant original items and independently recheck the result. Up to six more calls.</small>{merge&&<label><input type="checkbox" checked={recover} onChange={e=>setRecover(e.target.checked)}/> Recover individual claims and independently recheck · up to five more calls</label>}</>}
     </div>:<label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> Check passage coverage before drafting · one extra call per live synthesis</label>}
     <details><summary>Choose models by operation</summary>
@@ -52,7 +55,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      <small>Each change saves to the canvas. The external literature survey runs in your chosen research service.</small>
     </details>
     <Budget s={s} guide={local?"local":guide} review={team?(local?"local":route):""} recover={recover} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,claim_repair:team&&correct&&meaning&&patch,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
@@ -71,6 +74,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const waiting=s.nodes.find((n:any)=>s.review_queue[n.id]||n.status==="review")
  return <section className="group rn-round">
    <b>Iterative review</b>
+    {s.claim_repair&&<small>Claim-only correction is active.</small>}
    <details><summary>Guide and estimated cost</summary>
     <p>Guide · {local?"Local":s.models?.[s.guide_route]||"Follow each operation"}</p>
     <Budget s={s} guide={s.guide_route||""} review={s.team_route||""} recover={s.selective_recovery} merge={s.targeted_merge} meaning={s.meaning_review} correct={s.auto_correct} coverage={s.coverage_plan}/>

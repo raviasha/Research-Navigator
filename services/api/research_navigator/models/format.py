@@ -62,8 +62,26 @@ def output(task, data, *, hosted=False):
             span=evidence,
             reason=string,
         )
+        mapping = dict.fromkeys(data["original"], item)
+        if data.get("locked_keys"):
+            mapping = {
+                k: obj(
+                    **{
+                        **item["properties"],
+                        "target": enum([k]),
+                        "span": enum(
+                            [
+                                s["id"]
+                                for s in data["spans"]
+                                if s["passage_id"] == v.get("passage_id", s["passage_id"])
+                            ]
+                        ),
+                    }
+                )
+                for k, v in data["original"].items()
+            }
         return obj(
-            mapping=obj(**dict.fromkeys(data["original"], item)),
+            mapping=obj(**mapping),
             gains=array(
                 obj(
                     target=enum(target),
@@ -73,6 +91,13 @@ def output(task, data, *, hosted=False):
                 )
             ),
             question=string,
+        )
+    if task == "correction" and "patch_targets" in data:
+        return obj(
+            **{
+                k: obj(replacement=string, spans=array(enum(v["spans"])))
+                for k, v in data["patch_targets"].items()
+            }
         )
     if task == "correction":
         schema = output("synthesis", data, hosted=hosted)

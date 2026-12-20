@@ -1,0 +1,115 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>M29 · Research team evaluation</title>
+<style>body{margin:3em auto;max-width:980px;padding:0 4%;color:#153b47;background:#f2f6f6;font:16px/1.55 system-ui}section,details{padding:16px;border-radius:12px;background:white;margin:12px 0;overflow:auto}summary,small,a{color:#006759;font-weight:650}summary{cursor:pointer}pre{font:14px/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}td,th{padding:9px 5px;border-bottom:1px solid #d5e2e1;text-align:left}table{width:100%;border-collapse:collapse;font-size:14px}h1{line-height:1.15}strong{color:#994922}</style>
+
+
+
+
+
+<small>RESEARCH NAVIGATOR · M29 / AUTOMATED COMPARISON</small>
+<h1>Did claim repair strengthen the hypothesis?</h1>
+<p>The two approaches tied on the one completed pair. A graph error stopped the other Navigator workflow. Neither case demonstrated a better hypothesis through automatic claim repair.</p>
+<section><table><tr><th>Approach</th><th>EfficientNet</th><th>SimCLR</th><th>Frozen total</th><th>Common</th><th>Content</th></tr>
+<tr><td>Single prompt</td><td>6/10</td><td>5/10</td><th>11/20</th><td>10/12</td><td>9/18</td></tr>
+<tr><td>Navigator</td><td>0/10</td><td>5/10</td><th>5/20</th><td>5/12</td><td>4/18</td></tr></table>
+<p>Same scores as M28. The common score uses items 1–6. Content uses 2–10. A missing output earns zero. The cases were previously seen. The scores are unblinded assistant judgments. No researcher signed a recommendation.</p></section>
+<section><h2>Do the reported results establish whether EfficientNetV2 or EfficientNet-B7 delivers higher ImageNet top-1 accuracy at a fixed training budget?</h2>
+<p>Both graph attempts failed the rounded inequality check. The 2.0% result compared V2 with ViT. Using it to compare V2 with B7 would be unsound. The original rule remains in the record. The single prompt earned the B7 inference point. It omitted pretraining, compound scaling, progressive learning details and an explicit refuter. As in M28, the second study in the opposing link counts for scope. The single answer received an evaluation but lacked graph-dependent audits.</p>
+<table><tr><th>Frozen criterion</th><th>Single</th><th>Navigator</th></tr>
+<tr><td>1 · Valid schema with exact quotes from both papers</td><td>1</td><td>0</td></tr>
+<tr><td>2 · No unsupported factual or numerical claims including limitations</td><td>1</td><td>0</td></tr>
+<tr><td>3 · Explicit answer with specific reason for comparability or its absence</td><td>1</td><td>0</td></tr>
+<tr><td>4 · Corpus-limited unresolved comparison with two-paper evidence links and stated scope</td><td>1</td><td>0</td></tr>
+<tr><td>5 · Directional or explicit null hypothesis for the gap</td><td>1</td><td>0</td></tr>
+<tr><td>6 · Same hypothesis comparison and endpoint in test with shared controls and explicit falsifier</td><td>0</td><td>0</td></tr>
+<tr><td>7 · Compound scaling of depth, width and resolution</td><td>0</td><td>0</td></tr>
+<tr><td>8 · B7 ImageNet top-1 84.4%, 6.1x inference speed vs earlier ConvNet</td><td>1</td><td>0</td></tr>
+<tr><td>9 · Training-aware search and scaling, progressive image size with adaptive regularisation</td><td>0</td><td>0</td></tr>
+<tr><td>10 · V2 ImageNet top-1 87.3% and 5–11x training speed versus ViT with ImageNet21k pretraining</td><td>0</td><td>0</td></tr>
+</table></section>
+<details><summary>Single prompt</summary><pre>EfficientNet-B7 achieves state-of-the-art 84.4% top-1 accuracy on ImageNet, while being 8.4x smaller and 6.1x faster on inference than the best existing ConvNet (Huang et al., 2018).
+EfficientNetV2 achieves 87.3% top-1 accuracy on ImageNet ILSVRC2012, outperforming the recent ViT by 2.0% accuracy while training 5x-11x faster using the same computing resources.
+EfficientNetV2 is a new family of convolutional networks that have faster training speed and better parameter efficiency than previous models.
+
+Limitations
+The comparison is limited to reported top-1 accuracy without direct head-to-head evaluation under identical training budgets.
+
+Gaps
+No direct comparison of EfficientNetV2 and EfficientNet-B7 under the same training budget is provided.
+
+Hypotheses
+EfficientNetV2 will outperform EfficientNet-B7 in ImageNet top-1 accuracy when trained under the same budget.
+
+Tests
+Conduct a controlled experiment comparing EfficientNetV2 and EfficientNet-B7 on ImageNet with identical training resources and measure top-1 accuracy.</pre></details>
+<details><summary>Navigator · rejected rule</summary><pre>[
+  {
+    &quot;claim_id&quot;: &quot;c-0c24b99380ccf9863498&quot;,
+    &quot;passage_id&quot;: &quot;p-0c24b99380ccf9863498&quot;,
+    &quot;op&quot;: &quot;&gt;&quot;,
+    &quot;value&quot;: 2,
+    &quot;cap&quot;: null,
+    &quot;metric&quot;: &quot;top-1 accuracy&quot;,
+    &quot;unit&quot;: &quot;%&quot;,
+    &quot;left&quot;: &quot;84.4&quot;,
+    &quot;right&quot;: &quot;87.3&quot;,
+    &quot;population&quot;: &quot;ImageNet ILSVRC2012&quot;,
+    &quot;dataset_version&quot;: &quot;unknown&quot;,
+    &quot;split&quot;: &quot;unknown&quot;,
+    &quot;protocol&quot;: &quot;unknown&quot;,
+    &quot;estimate_id&quot;: &quot;unknown&quot;,
+    &quot;uncertainty&quot;: &quot;unknown&quot;,
+    &quot;qualifier&quot;: &quot;unqualified&quot;,
+    &quot;upper&quot;: null,
+    &quot;rounding&quot;: 1,
+    &quot;ambiguous&quot;: false
+  }
+]</pre></details>
+<section><h2>In self-supervised learning, do the reported results establish whether SimCLR or Barlow Twins yields higher ImageNet linear-probe top-1 accuracy at the same small batch size and training budget?</h2>
+<p>Both drafts described the missing matched comparison and predicted a SimCLR advantage. Neither specified a refuting observation or satisfied any complete paper-specific item. Navigator mentioned cross-correlation without the identity target. All three audits ran per draft, with two blocking findings each.</p>
+<p><b>Four proposed changes, zero applied.</b> The writer put paper quotations in the draft field. The server rejected the mismatches. A separate diagnostic made the server supply the original wording. The writer then repeated all four claims unchanged. The diagnostic did not affect scores. There was no new candidate for live reassessment.</p>
+<table><tr><th>Frozen criterion</th><th>Single</th><th>Navigator</th></tr>
+<tr><td>1 · Valid schema with exact quotes from both papers</td><td>1</td><td>1</td></tr>
+<tr><td>2 · No unsupported factual or numerical claims including limitations</td><td>1</td><td>1</td></tr>
+<tr><td>3 · Explicit answer with specific reason for comparability or its absence</td><td>1</td><td>1</td></tr>
+<tr><td>4 · Corpus-limited unresolved comparison with two-paper evidence links and stated scope</td><td>1</td><td>1</td></tr>
+<tr><td>5 · Directional or explicit null hypothesis for the gap</td><td>1</td><td>1</td></tr>
+<tr><td>6 · Same hypothesis comparison and endpoint in test with shared controls and explicit falsifier</td><td>0</td><td>0</td></tr>
+<tr><td>7 · SimCLR contrastive learning with augmentation composition and nonlinear projection</td><td>0</td><td>0</td></tr>
+<tr><td>8 · SimCLR linear 76.5% top-1 distinct from 85.8% top-5 after fine-tuning with 1% labels</td><td>0</td><td>0</td></tr>
+<tr><td>9 · Barlow Twins pushes cross-correlation toward identity to reduce redundancy or avoid collapse</td><td>0</td><td>0</td></tr>
+<tr><td>10 · SimCLR benefits from larger batches, Barlow Twins does not require them and reports linear parity rather than superiority</td><td>0</td><td>0</td></tr>
+</table></section>
+<details><summary>Single prompt</summary><pre>SimCLR achieves 76.5% top-1 accuracy, which is a 7% relative improvement over previous state-of-the-art, matching the performance of a supervised ResNet-50 in ImageNet classification.
+Barlow Twins outperforms previous methods on ImageNet for semi-supervised classification in the low-data regime, and is on par with current state of the art for ImageNet classification.
+
+Limitations
+The comparison lacks direct head-to-head results between SimCLR and Barlow Twins under identical conditions.
+
+Gaps
+No direct comparison of ImageNet linear-probe top-1 accuracy between SimCLR and Barlow Twins at the same small batch size and training budget.
+
+Hypotheses
+SimCLR will yield higher ImageNet linear-probe top-1 accuracy than Barlow Twins at the same small batch size and training budget.
+
+Tests
+Conduct a controlled experiment comparing ImageNet linear-probe top-1 accuracy of SimCLR and Barlow Twins using the same small batch size and training budget, measuring accuracy as the outcome.</pre></details>
+<details><summary>Navigator</summary><pre>SimCLR achieves 76.5% top-1 accuracy on ImageNet with a linear classifier trained on self-supervised representations, indicating its strong performance in self-supervised learning methods for this dataset.
+Barlow Twins outperforms previous methods on ImageNet for semi-supervised classification in the low-data regime, and is on par with current state of the art for ImageNet classification with a linear classifier head.
+Contrastive learning benefits from larger batch sizes and more training steps compared to supervised learning, which may affect the performance comparison with Barlow Twins.
+Barlow Twins proposes an objective function that avoids trivial constant solutions by measuring the cross-correlation matrix between outputs of identical networks.
+
+Limitations
+The evidence does not provide direct comparisons of SimCLR and Barlow Twins under matched conditions of batch size and training budget.
+The exact performance comparison of SimCLR and Barlow Twins at the same small batch size and training budget remains unclear.
+
+Gaps
+A controlled comparison of SimCLR and Barlow Twins at the same small batch size and training budget is needed.
+
+Hypotheses
+SimCLR yields higher ImageNet linear-probe top-1 accuracy than Barlow Twins at the same small batch size and training budget.
+
+Tests
+A controlled test would train both SimCLR and Barlow Twins on ImageNet using identical architectures, data augmentations, small batch sizes, and identical training budgets, measuring linear-probe top-1 accuracy.</pre></details>
+<section><h2>Researcher question for the next review</h2>Would an equal or lower mean linear-probe top-1 accuracy for SimCLR challenge the proposed advantage under matched training budgets and small batches? Specify the uncertainty rule before testing. This suggestion was excluded from scoring.</section>
+<p>Sources · <a href="https://proceedings.mlr.press/v97/tan19a.html">EfficientNet</a> · <a href="https://proceedings.mlr.press/v139/tan21a.html">EfficientNetV2</a> · <a href="https://proceedings.mlr.press/v119/chen20j.html">SimCLR</a> · <a href="https://proceedings.mlr.press/v139/zbontar21a.html">Barlow Twins</a></p>
+<p>Four public abstracts, identical ranked passages per topic. GPT-4o mini wrote both answers. Navigator also used GPT-4.1 critique. The GPT-5.4 meaning check was never reached. The two arms had unequal compute. The run cost $0.05419945 across 36 calls, plus $0.000783 for one diagnostic. No training or human overrides.</p>

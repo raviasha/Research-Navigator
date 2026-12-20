@@ -155,6 +155,12 @@ export function Correction({record:r,state}:{record:any,state?:any}){
  const active=r.decision.choice==="propose"?(r.recovery?.decision.choice==="propose"?"recovered draft":combined?"combined draft":"first correction"):"original draft"
  return <section className="rn-evidence stack">
  <strong>Under review · {active}</strong>
+ {r.patches&&<article className="stack"><b>Claim changes · {r.patches.filter((e:any)=>e.applied).length} of {r.patches.length} included in proposal</b>
+ <small>The decision below applies to the entire proposal. Check each change against its passage.</small>
+ {r.patches.map((e:any)=><details key={e.claim} open={e.applied}><summary>{e.claim} · {e.reason}</summary>
+ <p>{r.original.claims.find((c:any)=>c.id===e.claim)?.text}</p>
+ {typeof e.edit?.replacement==="string"&&e.edit.replacement&&<p><b>Suggested wording</b> {e.edit.replacement}</p>}
+ {e.quote&&<blockquote>{e.quote}</blockquote>}{state&&<Cited state={state} id={e.passage_id}/>}</details>)}</article>}
  {r.original?.hypotheses?.length>0&&<details open><summary>Which result would refute the prediction?</summary>
  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 15rem),1fr))",gap:"1rem"}}>
  <div><b>Original predictions</b>{r.original.hypotheses.map((h:string,i:number)=><p key={i}>{h}</p>)}</div>

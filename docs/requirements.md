@@ -241,3 +241,9 @@ S02, S03 and S06 require a visible distinction between lost scientific qualifica
 - S02–S04. In guided live review bind the selected gap to two distinct cited studies, a search boundary and missing comparison. Distinguish a potentially consequential open comparison from absent reporting, a resolved question or uncertainty. Permit explicit withholding.
 - S02, S04, S06. Require an endpoint common to prediction and test, controls and a refuting condition copied from the test. Check opposite relations in a consistent comparator order and require reviewer confirmation. A design hold can override a model ready verdict.
 - S05 and S07. Retain route controls, frozen common items and invalid-output policy. Use new precommitted evidence keys for unfamiliar papers. Preserve blocked cases. See [M28 validation](verification/m28.md).
+
+## M29 · T41 · Individual claim corrections
+
+- S02–S04. In claim-only mode bind replacements to original IDs and passages. Preserve evidence, gap scope, limitations, predictions and tests. Show attempted changes and reasons before human review.
+- S05–S06. Preserve route and privacy policy. Reassess the changed draft with independent evaluation, three audits and fixed-identity meaning review. Require support for every edit. Retain the original on failure.
+- S07. Repeat M28 on the same frozen rubric. Keep blocked results and diagnostic runs separate. See [evidence](verification/m29.md).

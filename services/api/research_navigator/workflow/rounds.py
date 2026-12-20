@@ -152,6 +152,12 @@ def apply(s, actor, op, p, store=None):
         check(guide in (None, "frontier", "specialist", "local"), "Invalid guide model")
         s["guide_route"] = "local" if s["private"] else guide
         s["guided"] = p.get("guided") is True
+        if p.get("claim_repair") is True:
+            check(
+                p.get("meaning_review") is True and not p.get("targeted_merge"),
+                "Claim repair requires isolated meaning review",
+            )
+            s["claim_repair"] = True
         if p.get("selective_recovery") is True:
             check(p.get("targeted_merge") is True, "Claim recovery requires targeted merge")
             s["selective_recovery"] = True

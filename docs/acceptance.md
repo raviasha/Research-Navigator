@@ -270,3 +270,7 @@ Confirm a grounded correction works without a second gain and missing source anc
 ### T40 · M28
 
 Run tests/seismic/test_m28.py with the guided and team regressions. Confirm one-source, uncited, missing-only and answered cases cannot qualify. Check reversed refutations, changed metrics and missing controls. Preserve incomplete and adverse outputs. Inspect the new-paper benchmark exercise in tests/e2e/m28.spec.ts.
+
+### T41 · M29
+
+Run tests/seismic/test_m29.py and tests/e2e/m29.spec.ts. Require one eligible edit alongside an invalid one, stable source identity, no evidence regression and fresh checks before proposal. Hold missing or changed meaning and incomplete reviews. Keep automatic scores unchanged by human exceptions. Inspect [results](verification/m29.md).

@@ -168,3 +168,7 @@ S02, S03 and S06 connect [guide validation](../services/api/research_navigator/w
 ## M28 · T40 · From a literature question to a testable prediction
 
 S02–S04 connect [reviewed synthesis](../services/api/research_navigator/workflow/rounds.py), [comparison checks](../services/api/research_navigator/workflow/opportunity.py) and [researcher review](../apps/web/src/ResearchGuide.tsx). S05–S06 use the selected [evaluator](../services/api/research_navigator/workflow/team.py) alongside the original three judges. S07 covers [new-paper evidence](verification/m28.md). These design checks are team enhancements. See [controlled checks](../tests/seismic/test_m28.py), [UI](../apps/web/src/ResearchGuide.test.tsx) and [browser](../tests/e2e/m28.spec.ts).
+
+## M29 · T41 · Optional claim repair
+
+S02–S04 map to [claim patches](../services/api/research_navigator/workflow/correction.py) and [human inspection](../apps/web/src/ResearchGuide.tsx). S05–S06 retain model routing and [meaning checks](../services/api/research_navigator/workflow/meaning.py). S07 maps to the [paired repeat](verification/m29.md). Verify with [server cases](../tests/seismic/test_m29.py) and [browser flow](../tests/e2e/m29.spec.ts). This option supports the sponsor's review workflow and adds no new gate.
