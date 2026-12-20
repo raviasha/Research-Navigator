@@ -194,6 +194,9 @@ def source_change(s, op, p, actor, home, offline):
 
 def gate(s, k, actor, p):
     reviewer(actor)
+    from .rounds import pending
+
+    check(not pending(s), "Finish the stage review first")
     dag = validate(s)
     check(k in GATES and k not in s["approvals"] and not s["running"], "Gate unavailable")
     check(
@@ -401,6 +404,10 @@ def apply(s, actor, op, p, store, offline):
         if by[k]["route"] != route:
             by[k]["route"] = route
             invalidate(s, [k])
+    elif op in ("review_start", "review_round"):
+        from . import rounds
+
+        schedule = rounds.apply(s, actor, op, p)
     elif op == "comment":
         check(k in by or k in {e["id"] for e in s["edges"]}, "Unknown comment target")
         comment(s, k, actor, text(p["text"], "Comment"))
@@ -439,6 +446,10 @@ def apply(s, actor, op, p, store, offline):
             "reason": reason(p),
             "revision": s["revision"],
         }
+        if s.get("iterative"):
+            s["reviewed"].pop(k, None)
+            s.setdefault("epochs", {})[k] = s.get("epochs", {}).get(k, 0) + 1
+            by[k]["status"] = "review"
         by[k]["schema"] = by[k]["kind"] + ".r" + str(s["revision"] + 1)
         invalidate(s, list(graph(s).successors(k)))
         issue_run(s)
@@ -527,6 +538,8 @@ def apply(s, actor, op, p, store, offline):
         for field in ("nodes", "edges", "sources", "question", "limits", "mode", "schemas"):
             s[field] = previous[field]
         s.pop("discovery_origin", None)
+        if s.get("iterative"):
+            invalidate(s, list(nodes(s)))
         s["restored_from"] = previous["revision"]
         s["decisions"] = decisions.invalidate(s["decisions"])
         # Privacy, decisions, measurements and attempts may never be rolled back.

@@ -121,6 +121,11 @@ def invalidate(s, roots):
     if affected:
         affected.add("gateC")
     for k in affected:
+        if s.get("iterative"):
+            for field in ("reviewed", "suggestions", "followups"):
+                s[field].pop(k, None)
+            epochs = s.setdefault("epochs", {})
+            epochs[k] = epochs.get(k, 0) + 1
         for collection in ("approvals", "results", "errors"):
             s[collection].pop(k, None)
         n = nodes(s).get(k)

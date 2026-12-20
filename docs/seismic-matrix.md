@@ -107,3 +107,12 @@ The owner approved seven changes on 20 December. The [Seismic statement](referen
 7. **S08.** Test a clean checkout. Check hashes, offline demo, API import, UI build and release contents before publishing to the review branch.
 
 Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommendation.py, apps/web/src/Results.test.tsx and tests/e2e/{m15,canvas,evidence}.spec.ts. Controlled tests and recordings cannot certify live gates or network isolation.
+
+## M16 · T28 · Iterative evidence review
+
+| Sponsor trace | Implementation | Acceptance evidence |
+| --- | --- | --- |
+| S01, S03, S04 · Collaborative canvas | ReviewRounds.tsx, workflow/rounds.py and scheduler.py pause the five operations, version the questions and preserve mandatory decisions. | tests/e2e/m16.spec.ts exercises an exchange, revision and the three gates in preview. |
+| S02, S06 · Grounding and critique | models/format.py constrains span IDs. The server resolves literal quotes. A disputed audit can request another synthesis. | tests/seismic/test_m16.py checks mismatched IDs, stale versions, permissions and downstream invalidation. |
+| S05 · Routes | Each live critique inherits its node route and records a receipt. | The local dispatch test checks privacy and cancellation. Network isolation remains separate. |
+| S07, S08 · Evaluation | [Matched results and limitations](verification/m16.md) distinguish evidence from approval. | Live comparison on two topics. No superiority claim, independent rating or new public release. |

@@ -180,3 +180,7 @@ The owner approved seven changes on 20 December. The [Seismic statement](referen
 7. **S08.** Test a clean checkout. Check hashes, offline demo, API import, UI build and release contents before publishing to the review branch.
 
 Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommendation.py, apps/web/src/Results.test.tsx and tests/e2e/{m15,canvas,evidence}.spec.ts. Controlled tests and recordings cannot certify live gates or network isolation.
+
+## M16 · T28 · Owner-requested review at all operations
+
+Extend S01–S07 with an opt-in question, response, evidence and revision cycle on every operation. Preserve all three gates and the DAG. A model cannot accept its own work. Record previous attempts and test the same model on fixed evidence with one prompt and iterative feedback. [Implementation and tests](seismic-matrix.md#m16--t28--iterative-evidence-review) · [Evaluation](verification/m16.md).

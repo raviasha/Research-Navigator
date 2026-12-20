@@ -100,6 +100,17 @@ class Service:
 
     def view(self, s, actor):
         s = {**s, **self.store.context(s["id"], actor)}
+        if s.get("iterative"):
+            from .models.gateway import digest
+            from .workflow import rounds
+
+            s["review_queue"] = {
+                k: {
+                    "version": digest(s["results"][k]),
+                    "question": rounds.QUESTIONS[project.nodes(s)[k]["kind"]],
+                }
+                for k in rounds.pending(s)
+            }
         s["checks"] = release.current_checks(s)
         s["lab"] = pilot_lab.view(s)
         if s.get("manuscript"):

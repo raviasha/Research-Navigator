@@ -196,7 +196,7 @@ function App() {
      </> : section === "Discovery"
       ? <Discovery state={state} act={act} busy={busy} projects={()=>show("projects")}
           workflow={sources} />
-      : <Inspector onTrace={target=>{choose("Evidence");traceTo(target)}} state={state} act={act} busy={busy} section={section} selected={selected} />}
+      : <Inspector openNode={select} onTrace={target=>{choose("Evidence");traceTo(target)}} state={state} act={act} busy={busy} section={section} selected={selected} />}
   </div>;
 
   function run() {

@@ -1,3 +1,4 @@
+import ReviewRounds from "./ReviewRounds"
 import {GraphReview,RouteEvidence} from './SectionReview'
 import {useState,type FormEvent} from 'react'
 import {ArrowUpRight, Check, ChevronRight, FileText, LibraryBig, MessageSquare, Search, SlidersHorizontal, UploadCloud} from 'lucide-react'
@@ -9,7 +10,7 @@ import Benchmark from './Benchmark'
 import './inspector.css'
 
 export type Props={state:State,act:Act,busy:boolean,onTrace?:(target:import('./Evidence').Trace)=>void}
-type Inspect=Props & {selected:string,section:string}
+type Inspect=Props & {selected:string,section:string,openNode?:(id:string)=>void}
 const json=(v:any)=>JSON.stringify(v,null,2)
 const label=(k:Kind)=>names[k]
 export function Raw({value,title='View JSON'}:{value:any,title?:string}){
@@ -309,6 +310,7 @@ export function Inspector({section,selected,...p}:Inspect){
       <h2>{label(kind)}{edge?' → '+label(s.nodes.find((n:any)=>n.id===edge.target).kind):''}</h2>
       {edge&&<small>Output of {id} · {node.schema} · r{s.revision}</small>}
     </div>
+    <ReviewRounds key={id} {...p} id={id} open={p.openNode||(()=>{})}/>
     {s.errors[id]&&<p className="error">{s.errors[id]}</p>}
     {p.onTrace&&((['matrix','graph'].includes(kind)&&s.results[id])||(id==='gateB'&&s.reconciliation))&&
       <button onClick={()=>p.onTrace?.({view:kind==='graph'?'graph':'matrix',branch:id==='gateB'?undefined:id})}>

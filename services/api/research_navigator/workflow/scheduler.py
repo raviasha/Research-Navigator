@@ -6,6 +6,7 @@ import networkx as nx
 
 from .. import assurance, decisions, evidence
 from ..models.gateway import digest
+from . import rounds
 from .graph import GATES, check, nodes, validate
 from .project import admitted, inputs, working_sources
 from .store import now
@@ -15,6 +16,11 @@ def next_node(s):
     dag = validate(s)
     by = nodes(s)
     if s["paused"]:
+        return None
+    waiting = rounds.pending(s)
+    if waiting:
+        for key in waiting:
+            by[key]["status"] = "review"
         return None
     for k in nx.topological_sort(dag):
         if k in s["results"]:
@@ -83,6 +89,15 @@ def execute(s, k, gateway, receipts, before_call=None):
     def ask(task, system, payload):
         if before_call:
             before_call()
+        if (
+            (followup := s.get("followups", {}).get(k))
+            and kind != "audit"
+            and task not in ("stage_review", "anchored")
+        ):
+            payload = {**payload, "review_question": followup}
+            system += " Revisit the supplied review question against the source. Preserve supported claims."
+        if task == "synthesis" and s.get("iterative"):
+            return rounds.anchored(system, payload, ask)
         start = len(receipts)
         try:
             return gateway.ask(n["route"], task, system, payload, s["private"], receipts)
@@ -135,6 +150,44 @@ def execute(s, k, gateway, receipts, before_call=None):
         params,
         (lambda system, payload: ask(kind, system, payload)) if live else None,
     )
+
+
+def stage_review(s, k, data, engine, receipts, before_call):
+    n = nodes(s)[k]
+    suggestion = None
+    if s.get("iterative") and s["mode"] == "live":
+        docs = working_sources(s)
+        passages = (
+            data.get("retrieval")
+            or evidence.search(docs, s["question"])
+            or [d["passages"][0] for d in docs if d["passages"]]
+        )
+
+        def ask_review(task_name, system, payload):
+            before_call()
+            start = len(receipts)
+            try:
+                return engine.gateway.ask(
+                    n["route"], task_name, system, payload, s["private"], receipts
+                )
+            finally:
+                if len(receipts) > start:
+                    receipts[-1].update(
+                        node=k,
+                        run_id=s["run_id"],
+                        version="review.v1",
+                        candidate_hash=digest(data),
+                    )
+
+        suggestion = rounds.critique(
+            n["kind"],
+            s["question"],
+            data,
+            passages,
+            ask_review,
+            s.get("followups", {}).get(k),
+        )
+    return suggestion
 
 
 def run(engine, pid, actor):
@@ -190,6 +243,7 @@ def run(engine, pid, actor):
                 set(s["schemas"].get(k, {}).get("required", [])) <= data.keys(),
                 "Missing required artifact fields",
             )
+            suggestion = stage_review(s, k, data, engine, receipts, before_call)
             error = None
         except DispatchStopped:
             error = "Dispatch stopped before the next call. Resume to reassess this node."
@@ -216,6 +270,10 @@ def run(engine, pid, actor):
                 n["status"] = status
                 s["errors"].pop(k, None)
                 s["results"][k] = data
+                if s.get("iterative"):
+                    s["followups"].pop(k, None)
+                    if suggestion:
+                        s["suggestions"][k] = suggestion
                 task["output_hash"] = digest(data)
             task.update(
                 status=status, error=error, finished=now(), calls=[x["id"] for x in receipts]

@@ -47,3 +47,7 @@
 .inspector-body .rn-source>summary{display:flex}
 .rn-inspect .rn-source>summary svg:first-child{width:17px;height:17px}
 .rn-inspect .rn-node-head h2{margin-top:7px}
+.rn-round{border-left:3px solid #16877c;overflow-wrap:anywhere}
+.rn-round article{padding-block:8px;border-bottom:1px solid #879ca64a}
+.rn-round textarea{min-height:76px}
+.rn-round select{max-width:100%}

@@ -26,6 +26,14 @@ string = {"type": "string"}
 def output(task, data, *, hosted=False):
     passages = [v["id"] for v in data.get("passages", []) if "id" in v]
     pid = enum(passages) if passages else string
+    if task == "anchored":
+        schema = output("synthesis", data, hosted=hosted)
+        schema["properties"]["claims"] = array(
+            obj(span=enum([x["id"] for x in data["spans"]]), text=string), maxItems=len(passages)
+        )
+        return schema
+    if task == "stage_review":
+        return obj(question=string, answer=string, passage_id=pid)
     if task in ("coherence", "style", "topology"):
         from ..assurance.auditors import observations
 
