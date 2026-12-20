@@ -1,6 +1,7 @@
 """M16 • Version-bound questions, replies and independent reviewer decisions."""
 
 from ..models.gateway import digest
+from . import quality
 from .graph import ROUTES, check, graph, nodes
 from .store import now
 
@@ -17,7 +18,7 @@ def prompt(kind):
     return (
         "You are a skeptical research collaborator. "
         + QUESTIONS[kind]
-        + " Ask one precise question about this output and supply a short provisional answer grounded in one listed passage. Check the prior challenge if present. State uncertainty. Do not manufacture defects or approve anything. Return question, answer and passage_id as JSON."
+        + " Choose the single most consequential target ID and the exact source sentence ID that best tests it. Ask a falsifiable question naming the actual method, outcome or comparator. Check direction, denominator, scope and missing alternatives. Explain the specific mismatch or why the evidence is insufficient. Propose the smallest supported correction or write Keep if no edit is justified. Preserve limitations. Prior advice is fallible. No approval. Return target, span, question, answer, correction as JSON."
     )
 
 
@@ -36,7 +37,22 @@ def critique(kind, question, result, passages, ask, prior=None):
         "passages": passages,
         "prior": prior,
     }
+    items = quality.targets(kind, output)
+    if not items:
+        items = [{"id": "t0", "text": question}]
+    data.update(targets=items, spans=quality.spans(passages))
     a = ask("stage_review", prompt(kind), data)
+    check(isinstance(a, dict) and data["spans"], "Invalid review")
+    span = next((x for x in data["spans"] if x["id"] == a.get("span")), None)
+    target = next((x for x in items if x["id"] == a.get("target")), None)
+    check(
+        span
+        and target
+        and isinstance(a.get("correction"), str)
+        and 0 < len(a["correction"].strip()) <= 2000,
+        "Invalid correction or source address",
+    )
+    a = dict(a, passage_id=span["passage_id"], quote=span["text"], original=target["text"])
     check(
         isinstance(a, dict)
         and a.get("passage_id") in {x["id"] for x in passages}
@@ -46,7 +62,11 @@ def critique(kind, question, result, passages, ask, prior=None):
         ),
         "Invalid stage review or evidence link",
     )
-    return {k: a[k] for k in ("question", "answer", "passage_id")}
+    return {
+        k: a[k]
+        for k in ("question", "answer", "passage_id", "original", "quote", "correction")
+        if k in a
+    }
 
 
 def pending(s):
@@ -89,6 +109,23 @@ def apply(s, actor, op, p):
     check(choice in ("question", "answer", "revise", "accept"), "Unknown review choice")
     if choice in ("accept", "revise"):
         reviewer(actor)
+    assessment = p.get("assessment") or None
+    comparison = s.get("current_comparison", {}).get(k)
+    if assessment is not None:
+        check(
+            comparison is not None
+            and choice in ("revise", "accept")
+            and assessment in ("improved", "unchanged", "weaker", "mixed", "uncertain"),
+            "Invalid revision assessment",
+        )
+    if comparison is not None and choice == "accept" and s["mode"] == "live":
+        check(assessment, "Record a revision assessment before continuing")
+    loss = bool(comparison is not None and s["comparisons"][comparison]["lost"])
+    if loss and choice == "accept":
+        check(
+            p.get("reviewed_losses") is True,
+            "Review the removed or replaced evidence before continuing",
+        )
     note = text(p.get("reason"), "Review response", 1600)
     history = [
         r
@@ -113,6 +150,9 @@ def apply(s, actor, op, p):
             "actor": actor,
             "at": now(),
             "choice": choice,
+            "assessment": assessment,
+            "reviewed_losses": loss and choice == "accept",
+            "comparison": comparison,
             "passage_id": pid,
             "reason": note,
             "suggestion": s["suggestions"].get(k),
@@ -128,7 +168,9 @@ def apply(s, actor, op, p):
         feedback = {"question": note, "passage_id": pid, "prior_question": s["suggestions"].get(k)}
         if kind == "audit":
             feedback["findings"] = s["results"][k]["findings"]
-        if kind != "ingest":
+        if kind == "ingest":
+            feedback["previous"] = {"extraction": previous.get("extraction")}
+        else:
             feedback["previous"] = {
                 key: value for key, value in previous.items() if key != "retrieval"
             }
@@ -140,16 +182,9 @@ def apply(s, actor, op, p):
 
 
 def anchored(system, data, call):
-    import re
-
-    spans = []
-    for passage in data["passages"]:
-        for part in re.split(r"(?<=[.!?])\s+", passage["text"]):
-            if part.strip():
-                spans.append(
-                    {"id": "s" + str(len(spans)), "passage_id": passage["id"], "text": part.strip()}
-                )
+    spans = quality.spans(data["passages"])
     check(spans, "No source spans")
+    system += " Write short third-person claims. Every clause must be supported by the chosen span. Never add a comparator, sector or outcome from another passage. Explicitly answer the research question in limitations. Preserve adverse evidence and dataset limits. Give one scoped gap with exactly one gap_evidence record, one directional hypothesis and a matched test with control, outcome and failure condition."
     result = call(
         "anchored",
         system
@@ -168,3 +203,11 @@ def anchored(system, data, call):
             {"text": claim["text"], "quote": span["text"], "passage_id": span["passage_id"]}
         )
     return dict(result, claims=claims)
+
+
+REVISION = (
+    " Revisit only the identified issue. The review is a proposal, never a source. "
+    "Check the proposed correction against the passage and preserve every unaffected row, "
+    "citation, qualifier and counterexample. If the evidence does not support changing "
+    "the original, keep it. Return the complete artifact."
+)

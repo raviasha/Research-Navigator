@@ -335,7 +335,10 @@ def edit(s, p, actor):
     )
     invalidate(s, [k])
     s["results"][k] = value
-    nodes(s)[k]["status"] = "complete"
+    if s.get("iterative"):
+        from .quality import record
+        record(s,k,value)
+    nodes(s)[k]["status"] = "review" if s.get("iterative") else "complete"
     comment(s, k, actor, note)
     issue_run(s)
 

@@ -104,6 +104,7 @@ class Service:
             from .models.gateway import digest
             from .workflow import rounds
 
+            s.pop("review_bases",None)
             s["review_queue"] = {
                 k: {
                     "version": digest(s["results"][k]),

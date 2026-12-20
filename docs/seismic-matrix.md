@@ -116,3 +116,11 @@ Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommen
 | S02, S06 · Grounding and critique | models/format.py constrains span IDs. The server resolves literal quotes. A disputed audit can request another synthesis. | tests/seismic/test_m16.py checks mismatched IDs, stale versions, permissions and downstream invalidation. |
 | S05 · Routes | Each live critique inherits its node route and records a receipt. | The local dispatch test checks privacy and cancellation. Network isolation remains separate. |
 | S07, S08 · Evaluation | [Matched results and limitations](verification/m16.md) distinguish evidence from approval. | Live comparison on two topics. No superiority claim, independent rating or new public release. |
+
+## M17 · T29 · Evidence-backed corrections and revision assessment
+
+| Sponsor trace | Implementation | Verification |
+| --- | --- | --- |
+| S02, S03, S04 | workflow/rounds.py selects an exact target and source. workflow/quality.py and ReviewRounds.tsx expose changes and preserve reviewer assessments. | tests/seismic/test_m17.py and tests/e2e/m16.spec.ts exercise passage validation, revision differences and explicit review of losses. |
+| S05, S06 | Existing routes and privacy apply. models/format.py constrains hosted style proposals to available labels. The server still validates the specific target. | Invalid patches remain incomplete. The same model served both evaluation arms. |
+| S07 | [Measured revision effects](verification/m17.md) separate extraction, graph changes and section quality. | Retain every version, recovery and diagnostic. No automatic sign-off. |

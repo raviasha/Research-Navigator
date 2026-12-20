@@ -61,6 +61,8 @@ test("M16 review all five stages and preserve gates",async({page})=>{
   await button("Request revision and rerun").click()
   await expect(page.getByText("Review history (1)")).toBeVisible()
   await expect(node("gateB")).toContainText("Approved")
+  await expect(page.getByText("Evidence coverage · unchanged coverage")).toBeVisible()
+  await page.getByLabel("Revision assessment").selectOption("unchanged")
   await proceed("synthesis")
   await proceed("audit")
   await expect(node("gateC")).toContainText("In review")

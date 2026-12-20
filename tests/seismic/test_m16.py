@@ -113,7 +113,9 @@ def test_local_critic_records_target_and_respects_cancellation():
         return {
             "question": "Which version?",
             "answer": "Check identity",
-            "passage_id": data["passages"][0]["id"],
+            "span": data["spans"][0]["id"],
+            "target": data["targets"][0]["id"],
+            "correction": "Keep",
         }
 
     engine = SimpleNamespace(gateway=SimpleNamespace(ask=ask))

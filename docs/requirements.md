@@ -184,3 +184,7 @@ Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommen
 ## M16 · T28 · Owner-requested review at all operations
 
 Extend S01–S07 with an opt-in question, response, evidence and revision cycle on every operation. Preserve all three gates and the DAG. A model cannot accept its own work. Record previous attempts and test the same model on fixed evidence with one prompt and iterative feedback. [Implementation and tests](seismic-matrix.md#m16--t28--iterative-evidence-review) · [Evaluation](verification/m16.md).
+
+## M17 · T29 · Revision quality
+
+S02–S07 require traceable review and evaluation. The owner requested stronger questions, evidence-backed corrections and a measure of each revision. Preserve exact before and after references, require review of evidence losses and report quality separately from coverage. [Measured results](verification/m17.md).

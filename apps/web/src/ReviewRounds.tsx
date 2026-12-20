@@ -17,6 +17,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const history=s.rounds.filter((r:any)=>r.node===id)
+ const delta=s.comparisons?.[s.current_comparison?.[id]]
  const latest=history[history.length-1]
  const answering=latest?.version===entry?.version&&latest?.epoch===(s.epochs?.[id]||0)&&latest?.choice==="question"
  const waiting=s.nodes.find((n:any)=>s.review_queue[n.id]||n.status==="review")
@@ -25,25 +26,47 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    {!entry&&waiting&&waiting.id!==id&&<button onClick={()=>open(waiting.id)}>Review {names[waiting.kind as Kind]}</button>}
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
    {history.length>0&&<details><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
-    <article key={i}><small>r{r.revision} · {r.actor} · {r.choice}</small>
-    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer}</p>}<p>{r.reason}</p><Cited state={s} id={r.passage_id}/></article>)}</details>}
+    <article key={i}><small>r{r.revision} · {r.actor} · {r.choice} {r.assessment&&" · "+r.assessment}</small>
+    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p><Cited state={s} id={r.passage_id}/></article>)}</details>}
+   {delta&&<section className="rn-delta stack">
+    <small>Compared with revision {delta.base_revision}</small>
+    <strong>Evidence coverage · {delta.verdict}</strong>
+    {delta.lost.length>0&&<p className="error">Recheck {delta.lost.join(", ")}. Some items were removed or replaced.</p>}
+    <details><summary>Compare versions</summary>
+      {Object.entries(delta.counts).map(([label,counts]:[string,any])=><p key={label}>{label} · {counts[0]} → {counts[1]}</p>)}
+      {delta.removed.map((v:string,i:number)=><p key={i}><b>Earlier</b> {v}</p>)}
+      {delta.added.map((v:string,i:number)=><p key={i}><b>Revised</b> {v}</p>)}
+    </details>
+    <small>Coverage cannot establish accuracy. Check each change against its source.</small>
+   </section>}
    {entry&&<form className="stack" key={s.revision} onSubmit={e=>{
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
-     if(choice)void act("review_round",{id,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     const assessment=new FormData(e.currentTarget).get("assessment")
+     if(choice)void act("review_round",{id,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
      {draft?.gaps?.length>0&&draft.gap_evidence?.length!==draft.gaps.length&&<p className="error">A research gap lacks an evidence link. Revise the section before sign-off.</p>}
      {draft?.claims?.map((c:any)=><details key={c.id}><summary>Check claim · {c.locator}</summary><p>{c.text}</p><blockquote>{c.quote}</blockquote><Cited state={s} id={c.passage_id}/></details>)}
      {audit&&draft?.blockers?.length>0&&<p className="error">{draft.blockers.length} audit blockers. Continuing cannot authorise sign-off.</p>}
-     {tip&&<p>AI proposal · {tip.answer}</p>}
+     {tip&&<div className="rn-evidence">
+       {tip.original&&<p><b>Under review</b> {tip.original}</p>}
+       {tip.quote&&<><b>Source excerpt</b><blockquote>{tip.quote}</blockquote><Cited state={s} id={tip.passage_id}/></>}
+       <p><b>Model assessment</b> {tip.answer}</p>
+       {tip.correction&&<p><b>Suggested action</b> {tip.correction}</p>}
+     </div>}
      {answering&&<blockquote>{latest.actor} asked · {latest.reason}</blockquote>}
      <label>Evidence for this round<select value={passage||""} onChange={e=>pick(e.target.value)}>{sources.map((p:any)=><option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
      {passage&&<Cited state={s} id={passage}/>}
+     {delta&&s.role==="reviewer"&&<label>Revision assessment
+       <select name="assessment" defaultValue=""><option value="">Compare before continuing</option>
+       {["improved","unchanged","weaker","mixed","uncertain"].map(x=><option value={x} key={x}>{x}</option>)}</select>
+     </label>}
      <label>Review response<textarea required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
      <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>
+       {delta?.lost.length>0&&<label><input type="checkbox" name="reviewed_losses"/> I checked what was removed or replaced and explained my decision above.</label>}
        <button value="revise" disabled={busy||s.running}>{audit?"Revise the section and recheck":"Request revision and rerun"}</button>
        <button className="primary" value="accept" disabled={busy||s.running||answering}>Continue with this version</button>
        <small>Live revisions send your response to the generation route. Audit revisions return to synthesis. Changes invalidate downstream reviews.</small></>:<small>Sam can request a revision or continue.</small>}

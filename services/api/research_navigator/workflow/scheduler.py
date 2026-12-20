@@ -95,7 +95,7 @@ def execute(s, k, gateway, receipts, before_call=None):
             and task not in ("stage_review", "anchored")
         ):
             payload = {**payload, "review_question": followup}
-            system += " Revisit the supplied review question against the source. Preserve supported claims."
+            system += rounds.REVISION
         if task == "synthesis" and s.get("iterative"):
             return rounds.anchored(system, payload, ask)
         start = len(receipts)
@@ -271,6 +271,7 @@ def run(engine, pid, actor):
                 s["errors"].pop(k, None)
                 s["results"][k] = data
                 if s.get("iterative"):
+                    rounds.quality.record(s, k, data)
                     s["followups"].pop(k, None)
                     if suggestion:
                         s["suggestions"][k] = suggestion

@@ -33,6 +33,14 @@ def output(task, data, *, hosted=False):
         )
         return schema
     if task == "stage_review":
+        if data.get("targets") and data.get("spans"):
+            return obj(
+                target=enum([t["id"] for t in data["targets"]]),
+                span=enum([x["id"] for x in data["spans"]]),
+                question=string,
+                answer=string,
+                correction=string,
+            )
         return obj(question=string, answer=string, passage_id=pid)
     if task in ("coherence", "style", "topology"):
         from ..assurance.auditors import observations
@@ -51,24 +59,17 @@ def output(task, data, *, hosted=False):
             rationale=string,
             repair={"anyOf": [{"type": "null"}, obj(before=string, after=string)]},
         )
-        if hosted:
-            return obj(
-                rationale=string,
-                evidence_ids=array(pid, minItems=1),
-                verdict=enum(verdicts),
-                findings=array(issue),
-            )
         if data.get("section_review") and task == "coherence":
             # A factual diagnosis can cite the source but cannot rewrite it.
             # Leave factual edits to the reviewer on the manuscript revision path.
             issue["properties"]["repair"] = {"type": "null"}
-        if data.get("section_review") and task == "style":
+        if (hosted or data.get("section_review")) and task == "style":
             # Only a human can rewrite free text in a submitted manuscript. Constrain
             # small-model deletion proposals to unquoted, unique UI commands.
             from ..assurance.findings import UI_LABEL, unquoted
 
             labels = set()
-            for claim in data["draft"]["claims"]:
+            for claim in data.get("draft", data).get("claims", []):
                 text = claim["text"]
                 for label in UI_LABEL.findall(unquoted(text)):
                     if text.count(label) == 1:
@@ -77,6 +78,13 @@ def output(task, data, *, hosted=False):
             if labels:
                 patch = {"anyOf": [patch, obj(before=enum(sorted(labels)), after={"const": ""})]}
             issue["properties"]["repair"] = patch
+        if hosted:
+            return obj(
+                rationale=string,
+                evidence_ids=array(pid, minItems=1),
+                verdict=enum(verdicts),
+                findings=array(issue),
+            )
         # Give the local decoder room to describe the evidence before choosing a verdict.
         focus = observations(task, data)
         base = {"observations": {"const": focus}} if focus else {}

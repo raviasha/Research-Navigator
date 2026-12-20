@@ -122,6 +122,9 @@ def invalidate(s, roots):
         affected.add("gateC")
     for k in affected:
         if s.get("iterative"):
+            from .quality import remember
+            kind=nodes(s).get(k,{}).get("kind")
+            remember(s,k,kind if kind in ROUTES else None)
             for field in ("reviewed", "suggestions", "followups"):
                 s[field].pop(k, None)
             epochs = s.setdefault("epochs", {})

@@ -51,3 +51,5 @@
 .rn-round article{padding-block:8px;border-bottom:1px solid #879ca64a}
 .rn-round textarea{min-height:76px}
 .rn-round select{max-width:100%}
+.rn-delta,.rn-evidence{padding:12px;background:color-mix(in srgb,#16877c 7%,transparent);border-radius:10px}
+.rn-evidence blockquote{margin:8px 0;padding-left:12px;border-left:2px solid #16877c;white-space:pre-wrap}
