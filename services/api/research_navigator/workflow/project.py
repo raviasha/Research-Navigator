@@ -293,6 +293,11 @@ def gate(s, k, actor, p):
             "evidence": s["approvals"]["gateB"],
             "dispositions": s["dispositions"],
         }
+        from .completeness import signed
+
+        coverage = p.get("coverage", {})
+        check(isinstance(coverage, dict), "Invalid evidence decisions")
+        value["coverage"] = {i: signed(s, i, coverage.get(i)) for i in ids(s, "synthesis")}
         if scope == "recommendation":
             value.update(
                 opportunities=s["decisions"]["bundle"], resolution=s["decisions"].get("resolution")

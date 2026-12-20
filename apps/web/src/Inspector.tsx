@@ -1,3 +1,4 @@
+import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
 import ReviewRounds from "./ReviewRounds"
 import {GraphReview,RouteEvidence} from './SectionReview'
 import {useState,type FormEvent} from 'react'
@@ -205,7 +206,8 @@ function Gate({id,...p}:Props&{id:string}){
       <Raw title="Review shortlist and roadmap" value={s.decisions.bundle}/></>}
       {blocks.map((v,i)=><p className="error" key={i}>{v}</p>)}
     </>}
-    {!a&&<form className="stack" onSubmit={e=>{const data=fields(e);void act('approve',{...data,id,...(id==='gateC'?{scope}:{}),ack:!!data.ack})}}>
+    {!a&&<form className="stack" onSubmit={e=>{const data=fields(e);const payload=Object.fromEntries(Object.entries(data).filter(([k])=>!k.startsWith('coverage-')&&!k.startsWith('why-')));const form=new FormData(e.currentTarget);void act('approve',{...payload,id,coverage:id==='gateC'&&!s.iterative?Object.fromEntries(Object.entries(s.coverage||{}).map(([key,rows])=>[key,decisions(form,rows as any[])])):undefined,...(id==='gateC'?{scope}:{}),ack:!!data.ack})}}>
+      {id==='gateC'&&!s.iterative&&s.role==='reviewer'&&Object.keys(s.coverage||{}).map(k=><EvidenceCoverage key={k} state={s} id={k}/>)}
       {id==='gateB'&&['matrix','graph'].map(kind=>{
         const choices=s.nodes.filter((n:any)=>n.kind===kind)
         return choices.length>1&&<label key={kind}>Primary {kind} for synthesis

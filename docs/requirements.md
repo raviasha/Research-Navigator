@@ -200,3 +200,7 @@ S02–S04 bind edits to a reviewed passage and exact section version, preserve u
 ## M20 · T32 · Research team review
 
 S01–S04 preserve the canvas, reviewed sources and human decisions while exposing role outputs. S05 routes the critic and evaluator separately with local privacy constraints. S06 preserves the independent audits. S07 compares matched public evidence under a frozen scoring rubric. See tests/seismic/test_m20.py, tests/e2e/m20.spec.ts and [benchmark results](verification/m20.md).
+
+## M21 · T33 · Evidence completeness
+
+S02–S04 require a version-bound reviewer decision for each finding before accepting a live section. S06 keeps completeness separate from the judges. S07 repeats the frozen M20 comparison without retrospective repairs. See tests/seismic/test_m21.py, tests/integration/test_signed_recommendation.py and [verification](verification/m21.md).

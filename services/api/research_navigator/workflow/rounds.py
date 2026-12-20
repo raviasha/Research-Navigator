@@ -198,6 +198,16 @@ def apply(s, actor, op, p, store=None):
             and context(prior, k) == context(s, k),
             "Research context changed. Regenerate this step.",
         )
+    coverage = None
+    if (
+        choice == "accept"
+        and kind == "synthesis"
+        and s["mode"] == "live"
+        and "gateB" in s["results"]
+    ):
+        from .completeness import review
+
+        coverage = review(s, k, p.get("coverage"))
     s["rounds"].append(
         {
             "node": k,
@@ -207,6 +217,7 @@ def apply(s, actor, op, p, store=None):
             "actor": actor,
             "at": now(),
             "choice": choice,
+            "coverage": coverage,
             "claim_ids": p["claim_ids"] if choice == "claims" else [],
             "assessment": assessment,
             "reviewed_team": bool(team_review and choice == "accept"),
@@ -253,6 +264,18 @@ def apply(s, actor, op, p, store=None):
 def anchored(system, data, call):
     spans = quality.spans(data["passages"])
     check(spans, "No source spans")
+    if data.get("team"):
+        from .team import addresses
+
+        data = dict(data, evidence_inventory=addresses(data["team"], data["passages"]))
+        system += (
+            " Work down evidence_inventory in order. For each supported entry use its listed span ID once "
+            "and write a faithful standalone claim naming the method. Preserve every measured value with "
+            "its unit, denominator, qualifier and original comparison. Do not reduce a specific result to "
+            "a generic summary. Keep uncertainty words. If the challenge exposes an unanswered comparison, "
+            "write it in gaps and link its sources in gap_evidence. State a specific result that would "
+            "refute the proposed prediction in tests. Check every array before returning."
+        )
     system += " Keep the entire answer below 350 words. Write third-person claims of at most 30 words. Never infer a head-to-head result from separate benchmarks. Name the original comparator of each quantity. Every clause must be supported by the chosen span. Never add a comparator, sector or outcome from another passage. Explicitly answer the research question in limitations. Preserve adverse evidence and dataset limits. Give one scoped gap with exactly one gap_evidence record, one directional hypothesis and a matched test with control, outcome and failure condition."
     result = call(
         "anchored",

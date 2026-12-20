@@ -112,6 +112,8 @@ class Service:
                 }
                 for k in rounds.pending(s)
             }
+        from .workflow.completeness import inventory
+        s["coverage"]={k:inventory(s,k) for k in project.ids(s,"synthesis") if k in s["results"]}
         s["checks"] = release.current_checks(s)
         s["lab"] = pilot_lab.view(s)
         if s.get("manuscript"):

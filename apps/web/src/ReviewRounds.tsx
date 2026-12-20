@@ -1,3 +1,4 @@
+import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
 import {useState} from "react"
 import {Cited,type Props} from "./Inspector"
 import {names,type Kind} from "./graph"
@@ -45,7 +46,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
    {history.length>0&&<details><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
     <article key={i}><small>r{r.revision} · {r.actor} · {r.choice} {r.assessment&&" · "+r.assessment}</small>
-    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p><Cited state={s} id={r.passage_id}/></article>)}</details>}
+    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
    {checklist&&<details><summary>Last generation checklist · {checklist.length} passages</summary>
     <p>Model suggestions from the last full generation. Recheck against current sources.</p>
     {checklist.map((v:any)=><article key={v.span}><p>{v.point}</p><p>{v.limit}</p><blockquote>{v.quote}</blockquote><Cited state={s} id={v.passage_id}/></article>)}</details>}
@@ -87,7 +88,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -107,6 +108,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        <select name="assessment" defaultValue=""><option value="">Compare before continuing</option>
        {["improved","unchanged","weaker","mixed","uncertain"].map(x=><option value={x} key={x}>{x}</option>)}</select>
      </label>}
+     {s.role==="reviewer"&&<EvidenceCoverage state={s} id={id}/>}
      <label>Review response<textarea disabled={busy||s.running} required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
      <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>

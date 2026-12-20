@@ -258,7 +258,24 @@ def _redact(value, restricted, field=None):
         for key, item in value.items():
             if key in {"raw", "prompt", "prompts", "messages", "passages"}:
                 continue
-            if key == "quote":
+            if key == "coverage" and field is None and "decision" in value:
+                output[key] = {
+                    section: {
+                        "version": record["version"],
+                        "items": [
+                            {
+                                "id": row["id"],
+                                "passage_id": row["passage_id"],
+                                "label": row["label"],
+                                "choice": record["decisions"][row["id"]]["choice"],
+                                "decision_hash": digest(record["decisions"][row["id"]]),
+                            }
+                            for row in record["items"]
+                        ],
+                    }
+                    for section, record in item.items()
+                }
+            elif key == "quote":
                 output["quote_hash"] = digest(item)
             elif key == "retrieval":
                 output[key] = [_select(p, PASSAGE_FIELDS) for p in item]

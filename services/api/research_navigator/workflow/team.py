@@ -125,3 +125,14 @@ def omissions(trace, draft):
         if diff:
             missing.append({"passage_id": pid, "quantities": sorted(diff)})
     return missing
+
+
+def addresses(trace, passages):
+    """Translate paper-local extracts to stable section span addresses."""
+    index = {(s["passage_id"], s["text"]): s["id"] for s in spans(passages)}
+    rows = []
+    for item in trace["reports"]:
+        key = (item["passage_id"], item["quote"])
+        check(key in index, "Finding does not match a section passage")
+        rows.append({"span": index[key], "passage_id": key[0], "finding": key[1]})
+    return rows

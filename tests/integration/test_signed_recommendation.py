@@ -88,6 +88,35 @@ def test_gate_c_signs_one_grounded_version_and_keeps_prior_signature(
                 state = client.get(path).json()
             assert not state["errors"]
 
+        def coverage(scope):
+            denied = client.post(
+                path,
+                json={
+                    "revision": state["revision"],
+                    "action": "approve",
+                    "payload": {
+                        "id": "gateC",
+                        "scope": scope,
+                        "reason": "Missing decisions",
+                        "ack": True,
+                    },
+                },
+            )
+            assert denied.status_code == 422 and "finding" in denied.text
+            items = state["coverage"]["synthesis"]
+            assert items and all(x["included"] or x["label"] == "No structured gap" for x in items)
+            return {
+                "synthesis": {
+                    x["id"]: {"choice": "included"}
+                    if x["included"]
+                    else {
+                        "choice": "excluded",
+                        "reason": "The controlled data supports no additional question.",
+                    }
+                    for x in items
+                }
+            }
+
         # Only this isolated test selects the live code path. All routes hit the test double.
         for node in state["nodes"]:
             if node["kind"] in ("ingest", "matrix", "graph", "synthesis", "audit"):
@@ -162,6 +191,7 @@ def test_gate_c_signs_one_grounded_version_and_keeps_prior_signature(
             act(
                 "approve",
                 id="gateC",
+                coverage=coverage("section"),
                 scope="section",
                 reason="Reviewed only this section.",
                 ack=True,
@@ -198,7 +228,13 @@ def test_gate_c_signs_one_grounded_version_and_keeps_prior_signature(
         assert {r["candidate_hash"] for r in audit["audits"]} == {audit["candidate_hash"]}
         assert not state["decisions"]["attempts"]
         assert all(not receipt["live"] for receipt in state["receipts"])
-        act("approve", id="gateC", reason="Sign this controlled recommendation only.", ack=True)
+        act(
+            "approve",
+            id="gateC",
+            coverage=coverage("recommendation"),
+            reason="Sign this controlled recommendation only.",
+            ack=True,
+        )
         signed_revision = state["revision"]
         signed = state["results"]["gateC"]
         assert signed["decision"] == state["approvals"]["gateC"]

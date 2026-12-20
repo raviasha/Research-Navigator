@@ -262,6 +262,8 @@ def run(engine, pid, actor):
                 "private": s["private"],
             }
             n["status"] = "running"
+            if n["kind"] == "synthesis":
+                task["basis"] = digest(s["results"]["gateB"])
             s["active"] = task
             store.save(s, actor, "Started " + k)
 
