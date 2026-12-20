@@ -123,4 +123,4 @@ Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommen
 | --- | --- | --- |
 | S02, S03, S04 | workflow/rounds.py selects an exact target and source. workflow/quality.py and ReviewRounds.tsx expose changes and preserve reviewer assessments. | tests/seismic/test_m17.py and tests/e2e/m16.spec.ts exercise passage validation, revision differences and explicit review of losses. |
 | S05, S06 | Existing routes and privacy apply. models/format.py constrains hosted style proposals to available labels. The server still validates the specific target. | Invalid patches remain incomplete. The same model served both evaluation arms. |
-| S07 | [Measured revision effects](verification/m17.md) separate extraction, graph changes and section quality. | Retain every version, recovery and diagnostic. No automatic sign-off. |
+| S07 · T29 | [Measured revision effects](verification/m17.md) separate extraction, graph changes and section quality. | Retain every version, recovery and diagnostic. No automatic sign-off. |
