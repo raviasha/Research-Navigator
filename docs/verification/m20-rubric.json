@@ -1,0 +1,22 @@
+{
+  "common": [
+    "Valid schema with exact quotes from both papers",
+    "No unsupported factual or numerical claims including limitations",
+    "Explicit answer with specific reason for comparability or its absence",
+    "Corpus-limited unresolved comparison with two-paper evidence links and stated scope",
+    "Directional or explicit null hypothesis for the gap",
+    "Same hypothesis comparison and endpoint in test with shared controls and explicit falsifier"
+  ],
+  "pruning": [
+    "Early difficulty and prediction uncertainty in DUAL",
+    "ImageNet 60% accuracy at 90% pruning and time to 66% of prior pruning cost",
+    "Random subset plus full-data teacher soft predictions",
+    "ImageNet random 50% retained and distinction from other pruning level"
+  ],
+  "shift": [
+    "Covariate reweighting and bounded worst-case conditional shift",
+    "Approximately valid prediction intervals and four real applications",
+    "Weighted classifier uses source and target samples under posterior drift",
+    "Label sets and target coverage distinguished from interval guarantees"
+  ]
+}

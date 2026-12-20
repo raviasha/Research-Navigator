@@ -6,7 +6,7 @@ import networkx as nx
 
 from .. import assurance, decisions, evidence
 from ..models.gateway import digest
-from . import rounds
+from . import rounds, team
 from .graph import GATES, check, nodes, validate
 from .project import admitted, inputs, working_sources
 from .store import now
@@ -92,12 +92,18 @@ def execute(s, k, gateway, receipts, before_call=None):
         if (
             (followup := s.get("followups", {}).get(k))
             and kind != "audit"
+            and not task.startswith("team_")
             and task not in ("stage_review", "anchored", "claim_review", "evidence_plan")
         ):
             payload = {**payload, "review_question": followup}
             system += rounds.REVISION
         if task == "synthesis" and s.get("iterative"):
-            if s.get("coverage_plan"):
+            if s.get("team_route"):
+                report = team.prepare(s["question"], payload["passages"], ask)
+                s["active"]["team"] = report
+                payload = dict(payload, team=report)
+                system += team.CHAIR
+            elif s.get("coverage_plan"):
                 from .claim_review import COVERAGE, plan
 
                 rows = plan(s["question"], payload["passages"], ask)
@@ -107,7 +113,10 @@ def execute(s, k, gateway, receipts, before_call=None):
             return rounds.anchored(system, payload, ask)
         start = len(receipts)
         try:
-            return gateway.ask(n["route"], task, system, payload, s["private"], receipts)
+            route = n["route"]
+            if task.startswith("team_"):
+                route = team.route(task, route, s["team_route"], s["private"])
+            return gateway.ask(route, task, system, payload, s["private"], receipts)
         finally:
             if len(receipts) > start:
                 receipts[-1].update(
@@ -193,9 +202,12 @@ def stage_review(s, k, data, engine, receipts, before_call):
             before_call()
             start = len(receipts)
             try:
-                return engine.gateway.ask(
-                    n["route"], task_name, system, payload, s["private"], receipts
+                route = (
+                    team.route(task_name, n["route"], s.get("team_route"), s["private"])
+                    if task_name == "team_evaluate"
+                    else n["route"]
                 )
+                return engine.gateway.ask(route, task_name, system, payload, s["private"], receipts)
             finally:
                 if len(receipts) > start:
                     receipts[-1].update(
@@ -213,6 +225,11 @@ def stage_review(s, k, data, engine, receipts, before_call):
             ask_review,
             s.get("followups", {}).get(k),
         )
+        if n["kind"] == "synthesis" and s.get("team_route"):
+            suggestion["evaluation"] = team.evaluate(s["question"], passages, data, ask_review)
+            suggestion["team"] = s["active"].get("team")
+            if suggestion["team"]:
+                suggestion["omissions"] = team.omissions(suggestion["team"], data)
     return suggestion
 
 

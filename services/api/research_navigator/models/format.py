@@ -37,7 +37,20 @@ def output(task, data, *, hosted=False):
             obj(span=enum([x["id"] for x in data["spans"]]), text=string), maxItems=len(passages)
         )
         return schema
-    if task == "evidence_plan":
+    if task == "team_plan":
+        return obj(questions=array(string, minItems=2, maxItems=5))
+    if task == "team_alternative":
+        return obj(interpretation=string, unknown=string, evidence=array(pid, minItems=1))
+    if task == "team_challenge":
+        return obj(objection=string, test=string, evidence=array(pid, minItems=1))
+    if task == "team_evaluate":
+        return obj(
+            verdict=enum(["ready", "revise"]),
+            reason=string,
+            action=string,
+            evidence=array(pid, minItems=1),
+        )
+    if task in ("evidence_plan", "team_extract"):
         return obj(
             **{
                 key: obj(span=enum([x["id"] for x in group]), point=string, limit=string)

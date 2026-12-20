@@ -110,6 +110,10 @@ def apply(s, actor, op, p, store=None):
             not s.get("iterative") and not s["results"] and not s["approvals"],
             "Start iterative review before execution",
         )
+        team_route = p.get("team_route")
+        if team_route is not None:
+            check(team_route in ("frontier", "specialist", "local"), "Unknown review route")
+            s["team_route"] = "local" if s["private"] else team_route
         s["coverage_plan"] = p.get("coverage_plan") is True
         s.update(iterative=True, rounds=[], reviewed={}, suggestions={}, followups={})
         return False
@@ -156,6 +160,11 @@ def apply(s, actor, op, p, store=None):
         and r["epoch"] == s.get("epochs", {}).get(k, 0)
     ]
     last = history[-1]["choice"] if history else None
+    team_review = kind == "synthesis" and s.get("team_route") and s["mode"] == "live"
+    if team_review and choice == "accept":
+        check(p.get("reviewed_team") is True, "Review the evaluator status before continuing")
+        evaluation = (s["suggestions"].get(k) or {}).get("evaluation")
+        check(not evaluation or evaluation["version"] == version, "Stale evaluator response")
     if choice == "answer":
         check(last == "question", "Ask a question first")
     if choice == "accept":
@@ -200,6 +209,7 @@ def apply(s, actor, op, p, store=None):
             "choice": choice,
             "claim_ids": p["claim_ids"] if choice == "claims" else [],
             "assessment": assessment,
+            "reviewed_team": bool(team_review and choice == "accept"),
             "reviewed_losses": loss and choice == "accept",
             "comparison": comparison,
             "passage_id": pid,

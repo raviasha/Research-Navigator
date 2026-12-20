@@ -1,0 +1,18 @@
+import {test,expect} from "@playwright/test"
+test("M20 team review explains roles and keeps offline reviewers local",async({page})=>{
+  await page.goto("/")
+  await page.getByRole("button",{name:"Projects",exact:true}).click()
+  const name="Team "+Date.now()
+  await page.getByLabel("Project name").fill(name)
+  await page.getByRole("button",{name:"Create project",exact:true}).click()
+  await expect(page.getByRole("button",{name:"Projects",exact:true})).toContainText(name)
+  await page.getByTestId("node-ingest").click()
+  await page.getByLabel("Research team review").check()
+  const route=page.getByLabel("Critic and evaluator route")
+  await expect(route).toHaveValue("local")
+  await expect(route).toBeDisabled()
+  await page.getByRole("button",{name:"Enable iterative review"}).click()
+  await expect(page.getByText("Iterative review",{exact:true})).toBeVisible()
+  await page.getByTestId("node-synthesis").click()
+  await expect(page.getByText(/Preview only. Live review runs the six roles/)).toBeVisible()
+})

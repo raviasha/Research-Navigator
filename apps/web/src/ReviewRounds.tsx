@@ -9,15 +9,28 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     .map((p:any)=>({id:p.id,label:d.title+" · "+p.locator})))
  const [picked,pick]=useState("")
  const [coverage,setCoverage]=useState(true)
+ const [team,setTeam]=useState(false)
+ const [route,setRoute]=useState("specialist")
+ const local=s.private||s.offline
  const passage=sources.some((p:any)=>p.id===picked)?picked:tip?.passage_id||sources[0]?.id
  if(!s.iterative)return id===s.nodes?.find((n:any)=>n.kind==="ingest")?.id&&!Object.keys(s.results).length?
    <section className="group"><b>Review every stage</b>
     <p>Pause after each operation to question evidence, request another version or continue. Sam decides when to proceed. The three approval gates still apply.</p>
     <small>Live runs add a model review per operation. Reruns use the selected route and budget. Preview uses guided questions.</small>
-    <label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> Check passage coverage before drafting · one extra call per live synthesis</label>
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{coverage_plan:coverage})}>Enable iterative review</button></section>:null
+    <label><input type="checkbox" checked={team} onChange={e=>setTeam(e.target.checked)}/> Research team review</label>
+    {team?<div className="rn-evidence">
+      <p>The planner sets questions. Researchers read each source separately. An analyst proposes another explanation and a critic challenges it. The chair drafts a section for an independent evaluator.</p>
+      <label>Critic and evaluator route<select value={local?"local":route} disabled={local} onChange={e=>setRoute(e.target.value)}>
+        <option value="specialist">Specialist</option><option value="frontier">Frontier</option><option value="local">Local</option>
+      </select></label>
+      <small>Full live sections add one call per retrieved paper plus four calls. Other roles use the section route. Local sections keep every role local. Preview makes no calls.</small>
+    </div>:<label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> Check passage coverage before drafting · one extra call per live synthesis</label>}
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
+ const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
+ const report=tip?.team
+ const evaluation=tip?.evaluation
  const section=audit?s.edges.find((e:any)=>e.target===id)?.source:id
  const claims=s.results[section]?.claims||[]
  const checklist=[...(s.attempts||[])].reverse().find((a:any)=>a.node===section&&a.status==="complete"&&a.evidence_checklist)?.evidence_checklist
@@ -54,11 +67,27 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     </details>
     <small>Coverage cannot establish accuracy. Check each change against its source.</small>
    </section>}
+   {teamStage&&<section className="rn-delta stack">
+    <strong>Research team</strong>
+    {s.mode!=="live"&&<p>Preview only. Live review runs the six roles on the section and review routes.</p>}
+    {report&&<>
+      <details><summary>Planner · {report.questions.length} questions</summary><ol>{report.questions.map((q:string,i:number)=><li key={i}>{q}</li>)}</ol></details>
+      <details><summary>Evidence researchers · {report.reports.length} passages</summary>{report.reports.map((v:any)=><article key={v.passage_id}><p>{v.point}</p><blockquote>{v.quote}</blockquote><p>{v.limit}</p><Cited state={s} id={v.passage_id}/></article>)}</details>
+      <details><summary>Alternative interpretation</summary><p>{report.alternative.interpretation}</p><p>{report.alternative.unknown}</p>{report.alternative.evidence.map((pid:string)=><Cited key={pid} state={s} id={pid}/>)}</details>
+      <details open><summary>Adversarial review</summary><p>{report.challenge.objection}</p><p><b>Proposed test</b> {report.challenge.test}</p>{report.challenge.evidence.map((pid:string)=><Cited key={pid} state={s} id={pid}/>)}</details>
+    </>}
+    {draft&&<details><summary>Chair’s section · current version</summary><p>{draft.text}</p>{["limitations","gaps","hypotheses","tests"].map(field=><p key={field}><b>{field}</b> · {draft[field]?.join(" ")||"Missing"}</p>)}</details>}
+    {tip?.omissions?.length>0&&<article><b>Numbers to recheck</b><p>These values appear in the selected excerpts and are absent from claims citing the same passage. Check whether each matters.</p>
+      {tip.omissions.map((v:any)=><div key={v.passage_id}><strong>{v.quantities.join(" · ")}</strong><Cited state={s} id={v.passage_id}/></div>)}</article>}
+    {evaluation?<article><strong>Evaluator · {evaluation.verdict}</strong><p>{evaluation.reason}</p><p>{evaluation.action}</p>
+      {evaluation.evidence.map((pid:string)=><Cited state={s} id={pid} key={pid}/>)}</article>:s.mode==="live"&&draft&&<p>No evaluator assessment for this version. Review manually or request a fresh revision.</p>}
+    {draft&&!draft.gaps?.length&&<small>No structured gap. Check whether the limitations identify an unresolved comparison.</small>}
+   </section>}
    {entry&&<form className="stack" key={s.revision} onSubmit={e=>{
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -81,6 +110,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      <label>Review response<textarea disabled={busy||s.running} required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
      <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>
+       {teamStage&&s.mode==="live"&&<label><input type="checkbox" name="reviewed_team"/> I reviewed the evaluator status and explained my decision above.</label>}
        {delta?.lost.length>0&&<label><input type="checkbox" name="reviewed_losses"/> I checked what was removed or replaced and explained my decision above.</label>}
        {s.mode==="live"&&claims.length>0&&<fieldset className="stack"><legend>Revise selected claims</legend>
         <small>Choose up to eight claims. Each uses two model calls on the section route, followed by a stage review. Other text stays fixed. Review the result before rerunning the audits.</small>
