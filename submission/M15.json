@@ -83,7 +83,7 @@
         }
       ],
       "observations": [
-        "The specialist returned source paths without method constructs. The review proposal adds two method nodes and four links. Qwen extraction is advisory. The matrix and graph use the original passages.",
+        "The specialist returned source paths without method constructs. The approved revision adds two method nodes and four links. Qwen extraction is advisory. The matrix and graph use the original passages.",
         "Single · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft."
       ],
       "outputs": {
@@ -100,6 +100,12 @@
           ]
         },
         "navigator": null
+      },
+      "gate_b": {
+        "approved": true,
+        "hash": "a75b432efc06db37c06186e33bb442e1d2a6ac4ee8722db11fe10109687a9467",
+        "rules": 0,
+        "warning_count": 0
       }
     },
     {
@@ -184,7 +190,7 @@
         }
       ],
       "observations": [
-        "The specialist returned source paths without method constructs. The review proposal adds two method nodes and four links. Qwen extraction is advisory. The matrix and graph use the original passages.",
+        "The specialist returned source paths without method constructs. The approved revision adds two method nodes and four links. Qwen extraction is advisory. The matrix and graph use the original passages.",
         "Single · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft."
       ],
       "outputs": {
@@ -201,11 +207,36 @@
           ]
         },
         "navigator": null
+      },
+      "gate_b": {
+        "approved": true,
+        "hash": "0d071d3452a5121c429336589f458e8891be4f97f83844a0697b6f1b67107b64",
+        "rules": 0,
+        "warning_count": 1
       }
     }
   ],
   "comparison_complete": false,
-  "conclusion": "Gate B review pending. Two single-prompt drafts are available. The mixed-model comparison remains incomplete and no winner can be declared.",
+  "conclusion": "Gate B approved for both topics. Two single-prompt drafts are available. The provider spending limit stopped Navigator synthesis before any audits. No winner can be declared.",
   "failed_local_attempts": 1,
+  "failed_hosted_attempts": [
+    {
+      "task": "synthesis",
+      "status": "failed",
+      "cost": null,
+      "reserved": 0.41127449999999993,
+      "error": "Model request failed: RateLimitError (429)",
+      "input_hash": "2593e1930766ad55d88327733c71087c2c48b8025c0c50d5b7f3862e52d19d25"
+    },
+    {
+      "task": "synthesis",
+      "status": "failed",
+      "cost": null,
+      "reserved": 0.41127449999999993,
+      "error": "Model request failed: RateLimitError (429)",
+      "input_hash": "2593e1930766ad55d88327733c71087c2c48b8025c0c50d5b7f3862e52d19d25"
+    }
+  ],
+  "unsettled_usd": 0.822549,
   "cost_usd": 0.326428
 }

@@ -10,6 +10,8 @@ assert len(data["cases"]) == 2
 cost = 0
 for case in data["cases"]:
     assert len(case["passages"]) == 4 and len(case["papers"]) == 2
+    assert case["gate_b"]["approved"] is True and len(case["gate_b"]["hash"]) == 64
+    assert case["gate_b"]["rules"] == 0
     calls = {r["task"]: r for r in case["calls"]}
     assert len(calls) == len(case["calls"])
     assert calls["ingest"]["route"] == "local"
@@ -31,4 +33,8 @@ for case in data["cases"]:
         assert draft["quoted"] == draft["claims"] and draft["linked"] == draft["gaps"]
         print(case["topic"], arm, draft["claims"], "quoted claims", draft["gaps"], "linked gaps")
 assert abs(cost - data["cost_usd"]) < 1e-6
+assert all(a["status"] == "failed" and a["cost"] is None for a in data["failed_hosted_attempts"])
+assert (
+    abs(sum(a["reserved"] for a in data["failed_hosted_attempts"]) - data["unsettled_usd"]) < 1e-6
+)
 print(data["conclusion"])

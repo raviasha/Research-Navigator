@@ -60,12 +60,12 @@
       "bytes": 44581
     },
     "apps/web/public/m15.json": {
-      "sha256": "2ffea5e198c688ac7d5012ab9a08202b08dbbf8ab9d8eff28a07a2d2e366d39b",
-      "bytes": 9454
+      "sha256": "b869285cc465602b7fac79a456bf7ebdd5afcdd741b1913a8b07acec2e3391c4",
+      "bytes": 10470
     },
     "apps/web/public/synthesis.js": {
-      "sha256": "6b7ec39fe45412734e50c4f1bda0afcfc2721d00fd6e99c6d93e60922b492f9d",
-      "bytes": 8574
+      "sha256": "5bec8e27c5ba89f896034560173b8c430d188b53a6a3b7395376aa29462652dd",
+      "bytes": 9398
     },
     "apps/web/public/verification-benchmark.html": {
       "sha256": "a97b52a22a91a45c117b5698a0c612da1e5af3acc1a180aca9d4c34d44e676bc",
@@ -340,8 +340,8 @@
       "bytes": 4596
     },
     "docs/verification/m15.md": {
-      "sha256": "b7aacd35cd7b9de50bd2bb510a1fb6d96518f830685aa085adecb356c06d3891",
-      "bytes": 3804
+      "sha256": "76b97b0800cf19b15174038c6d7e009ef2fca1fd9c7e87aa2148e9bee39ed9f5",
+      "bytes": 4498
     },
     "docs/verification/phase1-results.json": {
       "sha256": "331bdd1f103c58f8c119ee654eeac2ee2ca7993e26b5cf802848e7f7a6a048c6",
@@ -464,8 +464,8 @@
       "bytes": 5659
     },
     "ops/verify-m15.py": {
-      "sha256": "c96f2b9de99f666c92476b4034e2862a22b1d870ae539ffece78fbf56574f10c",
-      "bytes": 1537
+      "sha256": "d87bee100fd480e2ee6b6c32e105cdb2b3b9482a5371afe698ce9ddbae08fa54",
+      "bytes": 1869
     },
     "package-lock.json": {
       "sha256": "0e889da540792ff9da31c47692b5df795a880d5f158744ef0463b195f455207d",
@@ -776,12 +776,12 @@
       "bytes": 3687
     },
     "submission/Demo.html": {
-      "sha256": "d79396bc1e2cee79dd319c72ae075498ef9bf61c7ef733737bce37b7f0e9d44f",
-      "bytes": 14237
+      "sha256": "5b26a6be9bef7930e20f15aab322e98fcd1012b650b42d4595999c845fa35279",
+      "bytes": 15061
     },
     "submission/M15.json": {
-      "sha256": "2ffea5e198c688ac7d5012ab9a08202b08dbbf8ab9d8eff28a07a2d2e366d39b",
-      "bytes": 9454
+      "sha256": "b869285cc465602b7fac79a456bf7ebdd5afcdd741b1913a8b07acec2e3391c4",
+      "bytes": 10470
     },
     "submission/Recommendation.md": {
       "sha256": "445e24b928e840ce1f19ee9e5eaac9e0f8ad79aed2af9b188d10fd08d0fd7fd1",
