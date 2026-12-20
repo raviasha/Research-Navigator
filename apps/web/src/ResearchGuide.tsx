@@ -1,7 +1,7 @@
 import {useState} from "react"
 import {Cited} from "./Inspector"
 
-export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning=false){
+export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning=false,merge=false){
  const counts:Record<string,number>={}
  const papers=Math.max(1,(s.sources||[]).filter((x:any)=>!x.excluded).length)
  const add=(r:string,n:number)=>{counts[r]=(counts[r]||0)+n}
@@ -17,7 +17,7 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
      add(coach,1)
      add(route,papers+1)
      add(judge,2)
-     if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1)}
+     if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1);if(meaning&&merge){add(route,4);add(judge,1);add(coach,1)}}
    }else if(coverage)add(route,1)
  }
  let dollars=0
@@ -29,8 +29,8 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
  return {counts,dollars}
 }
 
-export function Budget({s,guide,review,correct,coverage,meaning=false}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning?:boolean}){
- const {counts,dollars}=estimate(s,guide,review,correct,coverage,meaning)
+export function Budget({s,guide,review,correct,coverage,meaning=false,merge=false}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning?:boolean,merge?:boolean}){
+ const {counts,dollars}=estimate(s,guide,review,correct,coverage,meaning,merge)
  return <div className="rn-evidence stack">
   <strong>Estimated live run · {Number.isFinite(dollars)?"$"+dollars.toFixed(3):"Pricing unavailable"}</strong>
   {Object.entries(counts).map(([k,n])=><small key={k}>{s.models?.[k]||k} · {n} calls</small>)}
@@ -105,16 +105,39 @@ function MeaningReview({review:m,state}:{review:any,state?:any}){
  </article>
 }
 
+function Candidate({title,draft:d,evaluation:e,audit:a}:{title:string,draft:any,evaluation:any,audit:any}){
+ if(!d)return null
+ return <details><summary>{title} · {e?.verdict||"pending"} · {a?.blockers.length??"?"} blockers</summary>
+ <p>{d.text}</p>{["limitations","gaps","hypotheses","tests"].map(k=><p key={k}><b>{k}</b> {d[k]?.join(" ")}</p>)}
+ <p>{e?.reason}</p><p>{e?.action}</p>{a?.blockers.map((b:string,i:number)=><p key={i}>{b}</p>)}
+ {a?.audits?.map((v:any)=><p key={v.auditor}><b>{v.auditor} · {v.verdict}</b> {v.rationale}</p>)}
+ </details>
+}
+
 export function Correction({record:r,state}:{record:any,state?:any}){
  if(!r)return null
- return <section className="rn-evidence stack"><strong>Automatic correction · {r.decision.choice==="propose"?"proposal under review":"original retained"}</strong>
- <p>{r.decision.reason}</p>
- {r.meaning&&<MeaningReview review={r.meaning} state={state}/>}
- {["original","proposal"].map((key,i)=>{
- const d=r[key],e=i?r.reassessment:r.initial,a=i?r.proposal_audit:r.initial_audit
- return d&&<details key={key}><summary>{i?"Proposed correction":"Original draft"} · {e?.verdict||"pending"} · {a?.blockers.length??"?"} blockers</summary>
- <p>{d.text}</p>{["limitations","gaps","hypotheses","tests"].map(k=><p key={k}><b>{k}</b> {d[k]?.join(" ")}</p>)}
- <p>{e?.reason}</p><p>{e?.action}</p>{a?.blockers.map((b:string,i:number)=><p key={i}>{b}</p>)}</details>
- })}
+ const first=r.first_pass||r, combined=r.merge
+ const active=r.decision.choice==="propose"?(combined?"combined draft":"first correction"):"original draft"
+ return <section className="rn-evidence stack">
+ <strong>Under review · {active}</strong>
+ {combined&&<article className="rn-evidence stack">
+   <b>Targeted merge · {combined.decision.choice==="propose"?"proposed":"held"}</b>
+   <p>{combined.decision.reason}</p>
+   {combined.risks?.map((risk:any,i:number)=><details key={i}>
+     <summary>{risk.issue==="first person"?"Attribution warning · check who did the work":"Check wording or number · "+risk.issue}</summary>
+     <p>{risk.text}</p>
+     {risk.issue==="first person"&&<small>First-person wording can attribute another paper’s work to the current authors.</small>}
+     {state&&<Cited state={state} id={risk.passage_id}/>}
+   </details>)}
+   {combined.proposal&&<small>Only selected claims, limitations or tests can change. The original hypothesis and gap stay fixed.</small>}
+   {combined.meaning&&<MeaningReview review={combined.meaning} state={state}/>}
+ </article>}
+ <Candidate title="Original draft" draft={r.original} evaluation={r.initial} audit={r.initial_audit}/>
+ <Candidate title="First correction" draft={first.proposal} evaluation={first.reassessment} audit={first.proposal_audit}/>
+ {combined&&<Candidate title="Combined draft" draft={combined.proposal} evaluation={combined.reassessment} audit={combined.proposal_audit}/>}
+ <details open={!combined}><summary>First comparison</summary>
+ <p>{first.decision?.reason}</p>
+ {first.meaning&&<MeaningReview review={first.meaning} state={state}/>}
+ </details>
  <small>Checks are advisory. Confirm every finding and review the downstream audits.</small></section>
 }

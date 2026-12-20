@@ -212,3 +212,7 @@ S01–S04 preserve the five-operation canvas, evidence inspection and human gate
 ## M23 · T35 · Scientific meaning across revisions
 
 S02–S04 link changed claims, qualifications, gaps, hypotheses and tests to source sentences. A reviewer can reopen eligible alternatives for fresh review. S05 uses the selected guide with local restrictions and one additional estimated call per corrected section. S06 keeps all three audits and downstream sign-off. S07 compares untouched, proposed and retained versions under the frozen rubric. See tests/seismic/test_m23.py, apps/web/src/ResearchGuide.test.tsx, tests/e2e/m20.spec.ts and [M23 validation](verification/m23.md).
+
+## M24 · T36 · Targeted merging and reassessment
+
+S02–S04 restrict one merge to evidence-linked original items while preserving researcher control and human gates. S05 budgets up to six additional routed calls with local restrictions. S06 requires fresh evaluation, three separate audits and a new scientific comparison for a distinct combined draft. S07 reports all candidates and the retained version against the fixed single prompt. See tests/seismic/test_m24.py, apps/web/src/ResearchGuide.test.tsx, tests/e2e/m20.spec.ts and [M24 validation](verification/m24.md).

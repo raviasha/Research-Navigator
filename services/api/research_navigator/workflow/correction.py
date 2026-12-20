@@ -192,9 +192,41 @@ def run(s, key, draft, docs, ask, local):
                 decide(draft, revised, a, b, first, second)["choice"] == "propose"
             )
         record["decision"] = decision
-        return revised if decision["choice"] == "propose" else draft
+        if decision["choice"] == "propose":
+            return revised
+        if not (s.get("targeted_merge") and record.get("meaning") and b["complete"]):
+            return draft
+        from . import merge
+
+        record["first_pass"] = {
+            k: record[k]
+            for k in ("proposal", "meaning", "reassessment", "proposal_audit", "decision")
+        }
+        attempt = {"decision": {"choice": "retain", "reason": "No supported targeted change"}}
+        record["merge"] = attempt
+        combined = merge.propose(question, draft, revised, record["meaning"], ask)
+        if not combined or combined == revised:
+            return draft
+        attempt["proposal"] = combined
+        attempt["risks"] = merge.risk_notes(draft, combined)
+        final, checks = assess(combined)
+        attempt.update(reassessment=final, proposal_audit=checks)
+        review = merge.review_merge(question, draft, combined, ask)
+        attempt["meaning"] = review
+        choice = decide(draft, combined, a, checks, first, final, review)
+        if not review["verified_gains"]:
+            choice = {"choice": "retain", "reason": "No independently identified improvement"}
+        if eligible(items) - eligible(inventory(combined)):
+            choice = {"choice": "retain", "reason": "Lost previously covered finding"}
+        attempt["decision"] = choice
+        if choice["choice"] == "propose":
+            record.update(attempt)
+            record["can_reopen"] = False
+            return combined
+        return draft
     except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
-        record["decision"]["reason"] = (
+        failed = record.get("merge", record)
+        failed["decision"]["reason"] = (
             "Correction or reassessment failed validation · " + type(exc).__name__
         )
         return draft

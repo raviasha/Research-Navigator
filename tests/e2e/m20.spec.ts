@@ -11,6 +11,7 @@ test("M20 team review explains roles and keeps offline reviewers local",async({p
   await expect(page.getByLabel("Research guide model")).toHaveValue("local")
   await page.getByLabel("Automatic correction and reassessment").check()
   await expect(page.getByLabel("Compare scientific meaning with the guide")).toBeChecked()
+  await page.getByLabel("Attempt one targeted merge").check()
   await expect(page.getByText(/Estimated live run/)).toContainText("$0.000")
   const route=page.getByLabel("Critic and evaluator route")
   await expect(route).toHaveValue("local")

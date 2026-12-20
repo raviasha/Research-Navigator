@@ -21,3 +21,10 @@ test("Guide comparison adds one call and shows the evidence and challenge",async
  const html=renderToStaticMarkup(<Correction record={{decision:{choice:"retain"},meaning}}/>)
  for(const t of ["Adults only","Excluding children.","What age group?"])expect(html).toContain(t)
 })
+test("Targeted merge budgets six more calls and displays three candidates",async()=>{
+ const {Correction}=await import("./ResearchGuide")
+ expect(estimate(s,"frontier","specialist",true,false,true,true).counts).toEqual({specialist:19,frontier:4})
+ const r={decision:{choice:"retain"},original:{text:"Original copy"},first_pass:{proposal:{text:"First attempt"}},merge:{risks:[{issue:"first person",text:"We found a change."}],proposal:{text:"Combined copy"},decision:{choice:"retain",reason:"Check failed"}}}
+ const view=renderToStaticMarkup(<Correction record={r}/>)
+ for(const text of ["Original copy","First attempt","Combined copy","Check failed","Attribution warning"])expect(view).toContain(text)
+})

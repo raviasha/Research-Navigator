@@ -31,6 +31,25 @@ def output(task, data, *, hosted=False):
 
         ids = list(options(data["draft"]))
         return obj(selections=array(enum(ids) if ids else string, maxItems=len(ids)))
+    if task == "merge":
+        return obj(
+            **{
+                key: obj(
+                    text=string,
+                    spans=array(
+                        enum(
+                            [
+                                s["id"]
+                                for s in data["spans"]
+                                if item["original"].get("passage_id", s["passage_id"])
+                                == s["passage_id"]
+                            ]
+                        )
+                    ),
+                )
+                for key, item in data["targets"].items()
+            }
+        )
     if task == "meaning":
         target = list(data["revision"])
         evidence = enum([x["id"] for x in data["spans"]])

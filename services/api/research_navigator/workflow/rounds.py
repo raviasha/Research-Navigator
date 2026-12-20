@@ -143,6 +143,9 @@ def apply(s, actor, op, p, store=None):
         check(guide in (None, "frontier", "specialist", "local"), "Invalid guide model")
         s["guide_route"] = "local" if s["private"] else guide
         s["guided"] = p.get("guided") is True
+        if p.get("targeted_merge") is True:
+            check(p.get("meaning_review") is True, "Targeted merge requires meaning review")
+            s["targeted_merge"] = True
         if p.get("meaning_review") is True:
             check(p.get("auto_correct") is True, "Meaning review requires automatic correction")
             s["meaning_review"] = True
