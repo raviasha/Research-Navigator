@@ -25,7 +25,7 @@ CHECK = (
     " This is an independent assessment of a targeted edit. Compare directly with the original. "
     "Preserved means every scientifically warranted original assertion and design control remains. "
     "Use corrected for a source-disproved overstatement. Added detail may preserve warranted "
-    "meaning. Explain the correction and list each improvement in gains. Flag any lost control, "
+    "meaning. Explain the correction and list distinct additions in gains. Flag any lost control, "
     "incompatible endpoint, altered prediction, unsupported generalization or weakened qualification. "
     "Only credit explicit improvements supported by the sources or a valid proposed design."
 )
@@ -49,6 +49,8 @@ def propose(question, old, revised, review, ask):
             for g in review["gains"]
             if g["target"] == target and g["status"] == "addition"
         ]
+        if target in review.get("corrected_targets", []) and row["status"] == "corrected":
+            gains.append(row["reason"])
         if not gains or item.get("passage_id") != candidate.get("passage_id"):
             continue
         targets[key] = {
@@ -122,6 +124,7 @@ def review_merge(question, old, new, ask):
     before, after = meaning.units(old), meaning.units(new)
     changed = {k for k in before if before[k] != after[k]}
     gains = {g["target"] for g in review["gains"] if g["status"] == "addition"}
+    gains.update(review.get("corrected_targets", []))
     review["verified_gains"] = sorted(changed & gains)
     return review
 

@@ -18,8 +18,7 @@ PROMPT = (
     "overstates or contradicts its source, when the revision repairs that error while preserving every "
     "supported qualification. Supply exact short substrings: unsupported from the original (include "
     "enough context to identify the error), replacement from the revision and evidence from its cited "
-    "source sentence. Explain why the original fails and the replacement follows. Also record an "
-    "addition in gains for that same target and span. Otherwise leave those three fields empty. "
+    "source sentence. Explain why the original fails and the replacement follows. Record separate additions only in gains. Otherwise leave those three fields empty. "
     "Use changed for other alterations, lost for omissions and uncertain for ambiguous support. "
     "Judge what changed. Unchanged predictions are preserved even if their merits need review. "
     "Check direction, magnitude, population, comparator, conditions, uncertainty, exceptions, "
@@ -52,7 +51,7 @@ def qualifiers(text):
     return {x.lower() for x in QUALIFIERS.findall(text)}
 
 
-def inspect_changes(rows, extras, counts, old, new):
+def inspect_changes(rows, counts, old, new):
     from ..assurance.metrics import compare
 
     corrected = []
@@ -70,10 +69,6 @@ def inspect_changes(rows, extras, counts, old, new):
             continue
         corrected.append(r)
         bad, fix, proof = (r[k] for k in ("unsupported", "replacement", "evidence"))
-        gain = any(
-            g["status"] == "addition" and g["target"] == r["target"] and g["span"] == r["span"]
-            for g in extras
-        )
         if not (
             counts[r["target"]] == 1
             and prior["passage_id"] == current["passage_id"]
@@ -86,10 +81,11 @@ def inspect_changes(rows, extras, counts, old, new):
             and proof
             and proof in r["quote"]
             and proof in current["quote"]
-            and gain
             and not compare(current["text"], current["quote"])
         ):
-            r.setdefault("hold", "Check original, replacement, source excerpt and matching gain")
+            r.setdefault(
+                "hold", "Check original, replacement, source excerpt and measurement context"
+            )
     return corrected
 
 
@@ -170,7 +166,7 @@ def assess(question, old, new, ask):
     counts = Counter(x["target"] for x in rows)
     extras = [row(None, x) for x in gains]
     check(set(after) <= (set(counts) | {x["target"] for x in extras}), "Unreviewed new content")
-    corrections = inspect_changes(rows, extras, counts, old, new)
+    corrections = inspect_changes(rows, counts, old, new)
     safe = (
         all(r["status"] == "addition" for r in extras)
         and not any(r.get("hold") for r in rows)
@@ -187,5 +183,6 @@ def assess(question, old, new, ask):
         "gains": extras,
         "question": note(result.get("question")),
         "preserved": safe and not corrections,
+        "corrected_targets": [r["target"] for r in corrections if not r.get("hold")],
         "corrections_verified": bool(corrections and safe),
     }

@@ -18,7 +18,7 @@ PROMPT = (
     "question explicitly and explain exactly which conditions prevent direct inference. When a "
     "comparison remains open, describe it in gaps with one aligned gap_evidence entry using the "
     "relevant passage IDs across studies, disjoint support and against, scope and missing. "
-    "Preserve existing legitimate counterevidence links. Pose a directional hypothesis and design "
+    "Preserve existing legitimate counterevidence links. Keep fixed_hypotheses verbatim. They are read-only data and supplied by the server. Never reverse or replace a prediction. If the list is empty, leave hypothesis selection to the researcher. Otherwise design "
     "a test of that exact contrast with controls, measurable endpoint and explicit failure condition. "
     "Do not invent an experiment or treat a lack of evidence as proof. Keep justified uncertainty."
 )
@@ -40,6 +40,13 @@ def build(raw, ps, prior=None):
         and raw["gap_evidence"] == prior.get("gap_evidence")
     ):
         raw = dict(raw, gaps=list(prior["gaps"]))
+    if prior is not None:
+        locked = prior["hypotheses"]
+        check(
+            raw.get("hypotheses", locked) == locked,
+            "Automatic correction cannot change a hypothesis",
+        )
+        raw = dict(raw, hypotheses=deepcopy(locked))
     answers = raw["claims"]
     allowed = groups(ps)
     check(set(answers) == set(allowed), "Missing or extra passage group")
@@ -75,7 +82,9 @@ def build(raw, ps, prior=None):
 def decide(old, new, a, b, e, f, review=None):
     check(e["version"] == digest(old) and f["version"] == digest(new), "Stale evaluation")
     reason = None
-    if all(
+    if old.get("hypotheses") != new.get("hypotheses"):
+        reason = "Automatic correction cannot change a hypothesis"
+    elif all(
         old.get(k) == new.get(k) for k in ("text", "limitations", "gaps", "hypotheses", "tests")
     ):
         reason = "No substantive text change"
@@ -117,6 +126,7 @@ def propose(question, draft, items, assessment, audit, ask):
     data = {
         "question": question,
         "passages": ps,
+        "fixed_hypotheses": deepcopy(draft["hypotheses"]),
         "groups": groups(ps),
         "prior_links": {k: draft[k] for k in ("gap_evidence", "counterevidence")},
         "reviewer_action": assessment["action"],

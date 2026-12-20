@@ -229,3 +229,9 @@ S02–S04 restrict one merge to evidence-linked original items while preserving 
 ## M26 · T38 · Correcting unsupported assertions
 
 S02, S03 and S06 require a visible distinction between lost scientific qualifications and corrections of unsupported claims. Require an exact original fragment, replacement, same-passage excerpt and a matching guide gain. Hold missing markers or uncertain mappings. A correction cannot excuse a switched hypothesis, missing control or new audit issue. S04 keeps all human gates. S05 uses the existing comparison route. S07 repeats the frozen evaluation. See [M26 results](verification/m26.md).
+
+## M27 · T39 · Corrections, fixed predictions and two scoring views
+
+- S02, S03, S06. An exact correction can stand on its own. Require a unique same-passage mapping, disputed wording, supported replacement and cited text. Keep source limitations, contradictory judgments and blockers visible.
+- S03–S05. The server owns the starting hypothesis list during correction. Show it to the routed writer for test design and keep it out of editable output. Preserve independent reviews and human control over substantive changes.
+- S07. Report validity and frozen scores separately from scientific content on the same evidence. Include malformed responses in both planned denominators. See [M27 validation](verification/m27.md).

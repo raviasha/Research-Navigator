@@ -99,7 +99,7 @@ function MeaningReview({review:m,state}:{review:any,state?:any}){
     {r.hold&&<p className="error">{r.hold}</p>}
     {r.status==="corrected"&&<div className="rn-evidence stack">
      <b>Confirm the correction against the source</b>
-     {!m.gains.some((g:any)=>g.status==="addition"&&g.target===r.target&&g.span===r.span)&&<p className="error">Missing matching improvement in the guide record. Check the source separately from the other proposed changes.</p>}
+     {m.corrections_verified&&<small>Correction checked separately from new findings. Human review is still required.</small>}
      <p><del>{r.unsupported||"Missing original wording"}</del> → <ins>{r.replacement||"Missing replacement"}</ins></p>
      <p>Source excerpt · {r.evidence||"Missing excerpt"}</p>
      <small>Check whether the original overstated the result and whether the new wording retains every supported limit.</small>
@@ -128,6 +128,14 @@ export function Correction({record:r,state}:{record:any,state?:any}){
  const active=r.decision.choice==="propose"?(r.recovery?.decision.choice==="propose"?"recovered draft":combined?"combined draft":"first correction"):"original draft"
  return <section className="rn-evidence stack">
  <strong>Under review · {active}</strong>
+ {r.original?.hypotheses?.length>0&&<details open><summary>Which result would refute the prediction?</summary>
+ <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 15rem),1fr))",gap:"1rem"}}>
+ <div><b>Original predictions</b>{r.original.hypotheses.map((h:string,i:number)=><p key={i}>{h}</p>)}</div>
+ <div><b>Original test</b><p>{r.original.tests?.join(" ")||"No test supplied"}</p>
+ {[["First correction",first.proposal],["Merge",combined?.proposal],["Recovery",r.recovery?.proposal]].map(([label,d])=>
+ d&&JSON.stringify(d.tests)!==JSON.stringify(r.original.tests)?<div key={label}><b>{label} test</b><p>{d.tests?.join(" ")||"Test omitted"}</p></div>:null)}
+ </div></div>
+ <small>Check the comparator, direction and endpoint. A result that supports the prediction cannot also be its failure condition.</small></details>}
  {r.recovery&&<article className="rn-evidence stack"><b>Claim recovery · {r.recovery.decision.choice}</b>
  <p>{r.recovery.decision.reason}</p>
  {r.recovery.edits?.map((e:any)=><div key={e.claim}><small>{e.from} · {e.passage_id}</small><p><del>{e.before}</del></p><p>{e.after}</p>{state&&<Cited state={state} id={e.passage_id}/>}</div>)}

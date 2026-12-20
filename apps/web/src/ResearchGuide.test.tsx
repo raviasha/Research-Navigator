@@ -37,8 +37,17 @@ test("A source correction shows the exact change and leaves approval pending",as
  const meaning={preserved:false,corrections_verified:true,rows:[row],gains:[],question:"Which guarantee applies?"}
  const render=()=>renderToStaticMarkup(<Correction record={{decision:{choice:"retain"},meaning}}/>)
  for(const t of ["Source correction proposed","fully valid","approximately valid intervals","Confirm the correction"])expect(render()).toContain(t)
- expect(render()).toContain("Missing matching improvement")
+ expect(render()).not.toContain("Missing matching improvement")
+ expect(render()).toContain("Correction checked separately")
  Object.assign(row,{status:"preserved",hold:"Check missing source qualification"})
  meaning.corrections_verified=false
  expect(render()).toContain("Check missing source qualification")
+})
+test("The direction check includes changed tests even for a held draft",async()=>{
+ const {Correction}=await import("./ResearchGuide")
+ const original={hypotheses:["A beats B"],tests:["Compare A and B."]}
+ const proposal={...original,tests:["Failure if B does not beat A."]}
+ const html=renderToStaticMarkup(<Correction record={{original,proposal,decision:{choice:"retain"}}}/>)
+ expect(html).toContain("Which result would refute the prediction?")
+ expect(html.split("First correction ·")[0]).toContain("Failure if B does not beat A.")
 })

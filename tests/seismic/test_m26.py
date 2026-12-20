@@ -64,7 +64,6 @@ def test_supported_narrowing():
 @pytest.mark.parametrize(
     "changes",
     [
-        {"gain": False},
         {"evidence": "fake"},
         {"unsupported": "missing"},
         {"replacement": "exact"},
@@ -109,3 +108,9 @@ def test_correction_cannot_change_hypothesis():
 
     with pytest.raises(ValueError, match="claim"):
         meaning.assess("Outcome?", d, dict(d, hypotheses=["B beats A"]), ask)
+
+
+def test_correction_needs_no_duplicate_gain():
+    r, choice = compare(gain=False)
+    assert choice == "propose" and r["corrections_verified"]
+    assert r["corrected_targets"] == ["claims0"] and not r["gains"]

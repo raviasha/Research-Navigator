@@ -76,6 +76,9 @@ def output(task, data, *, hosted=False):
         )
     if task == "correction":
         schema = output("synthesis", data, hosted=hosted)
+        if "fixed_hypotheses" in data:
+            del schema["properties"]["hypotheses"]
+            schema["required"].remove("hypotheses")
         schema["properties"]["claims"] = obj(
             **{
                 k: obj(spans=array(enum([x["id"] for x in v])), text=string)

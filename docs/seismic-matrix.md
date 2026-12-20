@@ -160,3 +160,7 @@ S01, S03 and S04 retain all five mandatory operations and versioned human gates.
 ## M26 · T38 · Correcting unsupported assertions
 
 S02–S04 and S06 link original wording, replacement and source evidence in [the review pane](../apps/web/src/ResearchGuide.tsx). The [guide validator](../services/api/research_navigator/workflow/meaning.py) and [selector](../services/api/research_navigator/workflow/correction.py) enforce the distinction before human review. S05 retains the selected guide model. S07 retains the frozen key. See [controlled checks](../tests/seismic/test_m26.py), [UI check](../apps/web/src/ResearchGuide.test.tsx) and [comparison](verification/m26.md).
+
+## M27 · T39 · Corrections, fixed predictions and two scoring views
+
+S02, S03 and S06 connect [guide validation](../services/api/research_navigator/workflow/meaning.py) to [targeted merges](../services/api/research_navigator/workflow/merge.py) without requiring duplicate gain entries. S03–S05 preserve gate control and routing with a [server-owned hypothesis list](../services/api/research_navigator/workflow/correction.py). S07 separates [content scoring](../services/api/research_navigator/evaluation/metrics.py) from format failures. See [correction controls](../tests/seismic/test_m26.py), [T39 tests](../tests/seismic/test_m27.py), [review pane tests](../apps/web/src/ResearchGuide.test.tsx) and [results](verification/m27.md).

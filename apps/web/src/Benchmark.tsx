@@ -187,6 +187,9 @@ export default function Benchmark({state,act,busy}: Props) {
       <span className="badge">{(b?.origin || state.mode)==="live" ? "Live" : "Controlled preview"}</span>
     </header>
     <aside className="rn-tile">
+      <h3>Scientific quality and format compliance</h3>
+      <p>See how a duplicate citation identifier affects the frozen score. Compare the original content on the nine scientific criteria, including responses that failed validation.</p>
+      <a href="/m27.html" target="_blank" rel="noreferrer">Inspect the two-topic GPT-4o mini comparison</a><hr/>
       <h3>From a question to a defensible synthesis</h3><p>Inspect the two-topic model comparison and test an inference against its sources.</p>
       <a href="/demo.html" target="_blank" rel="noreferrer">Explore the synthesis walkthrough</a> · <a href="/m15.json" download>Download model evidence</a><hr/>
       <b>Two papers · Corrections withheld</b>

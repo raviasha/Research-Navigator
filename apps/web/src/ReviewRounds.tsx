@@ -38,7 +38,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
       </select></label>
       <small>Full live sections add one call per retrieved paper plus four calls. The planner uses the guide. Readers, analyst and writer use the section route. Local sections keep every role local. Preview makes no calls.</small>
       <label><input type="checkbox" checked={correct} onChange={e=>setCorrect(e.target.checked)}/> Automatic correction and reassessment</label>
-      <small>Up to eight extra calls per live section. You review the result before continuing.</small>
+      <small>Automatic corrections keep the original hypotheses fixed. Review the test and its failure condition before continuing. Up to eight extra calls per live section.</small>
       {correct&&<><label><input type="checkbox" checked={meaning} onChange={e=>setMeaning(e.target.checked)}/> Compare scientific meaning with the guide</label>
       <small>One additional call per corrected section. Check the claims, qualifications and proposed test against the original sources.</small></>}
       {correct&&meaning&&<><label><input type="checkbox" checked={merge} onChange={e=>setMerge(e.target.checked)}/> Attempt one targeted merge</label>

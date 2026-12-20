@@ -262,3 +262,7 @@ Checks include tests/seismic/test_m15.py, tests/integration/test_signed_recommen
 ### T38 · M26
 
 Run tests/seismic/test_m26.py and apps/web/src/ResearchGuide.test.tsx. Verify a supported narrowing may be proposed while a missing hedge, false anchor or hypothesis relabelled as a correction cannot clear review. Confirm pending human decisions remain unsigned. Report invalid baseline outputs with the frozen denominator and valid pairs separately.
+
+### T39 · M27
+
+Confirm a grounded correction works without a second gain and missing source anchors still fail. Verify generated edits cannot reverse the original predictions. Inspect the scorecard for separate format and scientific results with every planned output represented, including malformed submissions. Run the T38/T39 tests, review UI checks and browser regressions.

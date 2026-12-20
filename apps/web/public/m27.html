@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>M27 · Research team evaluation</title>
+<style>body{margin:3em auto;max-width:980px;padding:0 4%;color:#153b47;background:#f2f6f6;font:16px/1.55 system-ui}section,details{padding:16px;border-radius:12px;background:white;margin:12px 0;overflow:auto}summary,small,a{color:#006759;font-weight:650}summary{cursor:pointer}pre{font:14px/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}td,th{padding:9px 5px;border-bottom:1px solid #d5e2e1;text-align:left}table{width:100%;border-collapse:collapse;font-size:14px}h1{line-height:1.15}strong{color:#994922}</style>
+
+
+
+<small>RESEARCH NAVIGATOR · M27 / MATCHED BENCHMARK</small>
+<h1>How much of the difference comes from format?</h1>
+<p>Two research questions · Four published abstracts · Eight passages · GPT-4o mini writers</p>
+<section><table><tr><th>Approach</th><th>Valid drafts</th><th>Frozen score</th><th>Science only</th></tr>
+<tr><td>Single prompt</td><td>1/2</td><td>4/20</td><td>7/18</td></tr>
+<tr><td>Navigator retained</td><td>2/2</td><td>13/20</td><td>11/18</td></tr>
+</table><p>The frozen rule assigns zero to a structurally invalid response. The diagnostic applies the remaining nine criteria to the untouched content, retaining duplicate references. Neither score changes a draft or approves a claim.</p></section>
+<h2>One invalid response</h2><p>On distribution shift the single prompt used two different sentences, s4 and s6, from the same passage. Both mapped to one claim identifier. The raw answer still described source and target samples and posterior drift. No retry or repair was performed.</p>
+<p>78 live calls · USD 0.385116. Navigator also used GPT-4.1 for critique and GPT-5.4 for comparison. Valid drafts received fresh GPT-4.1 evaluation and three GPT-4o mini audits. Unblinded assistant scores, unequal compute and two familiar cases limit generalisation. No human sign-off.</p>
+<h2>Shift</h2><p>Can the two conformal approaches be ranked on target coverage and efficiency under distribution shifts? Explain their assumptions, mechanisms, outputs, level of guarantee, evidence limits and a decisive matched test.</p>
+<a href="https://proceedings.mlr.press/v235/ai24a.html">Not all distributional shifts are equal: Fine-grained robust conformal inference</a><br>
+<a href="https://proceedings.mlr.press/v258/wang25l.html">Conformal Prediction Under Generalized Covariate Shift with Posterior Drift</a><br>
+<section><table><tr><th>Frozen criteria</th><th>Single</th><th>Original</th><th>Correction</th><th>Merge</th><th>Recovery</th><th>Retained</th></tr>
+<tr><td>Valid schema with exact quotes from both papers</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>No unsupported factual or numerical claims including limitations</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Explicit answer with specific reason for comparability or its absence</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Corpus-limited unresolved comparison with two-paper evidence links and stated scope</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Directional or explicit null hypothesis for the gap</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Same hypothesis comparison and endpoint in test with shared controls and explicit falsifier</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Covariate reweighting and bounded worst-case conditional shift</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Approximately valid prediction intervals and four real applications</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Weighted classifier uses source and target samples under posterior drift</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Label sets and target coverage distinguished from interval guarantees</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Frozen / 10</td><td>0</td><td>5</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+<tr><td>Science / 9</td><td>4</td><td>4</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+</table></section><p>Single gets credit for both source and target samples, posterior drift, a linked gap, a prediction and a plausible empirical limitation. We read its simulations caveat as referring to empirical evidence. Reading it as excluding theoretical work would subtract one point. Its answer lacked a specific comparison barrier, label sets and a falsifier. Navigator recovered the bounded conditional shift and all four applications with approximate validity. Its original and recovered drafts still overgeneralised label-set prediction and assigned applications to the classifier. The first correction instead assumed missing measurements beyond what the abstracts establish. The merged correction used ellipses in its evidence anchor and was held. No version established a decisive matched test. Recovery rose from 5 to 7 and went forward for human review with an unresolved audit blocker.</p>
+<h2>Pruning</h2><p>Do the reported results establish whether lightweight dataset pruning or random pruning with distillation delivers better accuracy for a fixed total training budget? Explain mechanisms, quantitative evidence, limits and a decisive matched test.</p>
+<a href="https://proceedings.mlr.press/v267/cho25e.html">Lightweight Dataset Pruning without Full Training via Example Difficulty and Prediction Uncertainty</a><br>
+<a href="https://proceedings.mlr.press/v267/ben-baruch25a.html">Distilling the Knowledge in Data Pruning</a><br>
+<section><table><tr><th>Frozen criteria</th><th>Single</th><th>Original</th><th>Correction</th><th>Merge</th><th>Recovery</th><th>Retained</th></tr>
+<tr><td>Valid schema with exact quotes from both papers</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>No unsupported factual or numerical claims including limitations</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Explicit answer with specific reason for comparability or its absence</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Corpus-limited unresolved comparison with two-paper evidence links and stated scope</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Directional or explicit null hypothesis for the gap</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Same hypothesis comparison and endpoint in test with shared controls and explicit falsifier</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Early difficulty and prediction uncertainty in DUAL</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>ImageNet 60% accuracy at 90% pruning and time to 66% of prior pruning cost</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Random subset plus full-data teacher soft predictions</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>ImageNet random 50% retained and distinction from other pruning level</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>Frozen / 10</td><td>4</td><td>6</td><td>8</td><td>6</td><td>6</td><td>6</td></tr>
+<tr><td>Science / 9</td><td>3</td><td>5</td><td>7</td><td>5</td><td>5</td><td>5</td></tr>
+</table></section><p>Single cited performance variation without specifying the missing matched-budget comparison and used first-person attribution. It supplied a linked gap. Navigator identified the budget barrier and the DUAL mechanism but left its gap empty and overstated what was known about experimental controls. Relative pruning time was credited as in M26. Requiring an explicit prior-method denominator would lower the original by one. The first correction added teacher details and narrowed the limitation. Its failure condition was reversed, which the guide flagged. The merge misattributed early scoring to adaptive sampling. No valid falsifier in any draft. The recovery added CIFAR results with no further rubric credit.</p>
+<p>Proposals are diagnostics. Only the retained draft contributes to Navigator’s total. A dash means no distinct proposal. All predictions are compared verbatim to the starting section. M27 checks a correction separately from additional findings.</p>

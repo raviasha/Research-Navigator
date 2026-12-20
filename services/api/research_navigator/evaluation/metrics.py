@@ -186,3 +186,21 @@ def challenge(expected: dict, detections: dict, *, incomplete=()) -> dict:
         "planned": len(expected),
         "rows": rows,
     }
+
+
+def split_scores(status, science):
+    """T39. Frozen C1 and invalid-output rule, alongside original-content C2–C10."""
+    if (
+        status not in ("valid", "invalid", "missing")
+        or len(science) != 9
+        or any(type(i) is not int or i not in (0, 1) for i in science)
+    ):
+        raise ValueError("Require a validation status and nine binary judgments")
+    points = sum(science)
+    if status == "missing" and points:
+        raise ValueError("Missing output cannot earn credit")
+    return {
+        "valid": status == "valid",
+        "frozen": 1 + points if status == "valid" else 0,
+        "science": points,
+    }
