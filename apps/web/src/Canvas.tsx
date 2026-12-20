@@ -7,17 +7,17 @@ import {
   ArrowRight, BookOpen, Box, CheckCircle2, ChevronLeft, Circle, CircleAlert, CircleDashed,
   CircleDot, CirclePause, CirclePlay, Clock3, Cpu, FilePenLine, Files, GitBranch, GitPullRequest,
   GripVertical, Maximize2, Minus, Network, PanelLeft, PanelRight, Plus, RefreshCcw,
-  ScanLine, ShieldCheck, SlidersHorizontal, Table2, Trash2, Workflow,
+  FlaskConical, ScanLine, ShieldCheck, SlidersHorizontal, Table2, Trash2, Workflow,
 } from "lucide-react";
 import type { Act, State } from "./api";
 import { Dialog } from "./History";
 import { connectionIssue, names, type Kind, type Step, type Wire } from "./graph";
 
-const operations: Kind[] = ["ingest", "matrix", "graph", "synthesis", "audit"];
+const operations: Kind[] = ["ingest", "matrix", "graph", "synthesis", "audit", "experiment"];
 const gates = { gateA: "Corpus acceptance", gateB: "Evidence acceptance", gateC: "Final sign-off" };
 const icons = {
   ingest: Files, matrix: Table2, graph: Network, synthesis: FilePenLine,
-  audit: ShieldCheck, gateA: BookOpen, gateB: ScanLine, gateC: ShieldCheck,
+  experiment: FlaskConical, audit: ShieldCheck, gateA: BookOpen, gateB: ScanLine, gateC: ShieldCheck,
 };
 const statuses: Record<string, [typeof Circle, string]> = {
   ready: [CirclePlay, "Ready"],
@@ -46,6 +46,7 @@ const ports: Record<Kind, { input?: Port; output?: Port }> = {
   graph: { input: [Top, "62%"], output: [Bottom] },
   gateB: { input: [Top, "62%"], output: [Right] },
   synthesis: { input: [Left], output: [Bottom] },
+  experiment: { input:[Top], output:[Left] },
   audit: { input: [Top], output: [Left] },
   gateC: { input: [Right] },
 };
@@ -147,11 +148,13 @@ function Editor({ state, act, selected, select, busy, history, template, report,
     const id = `${kind}-${crypto.randomUUID().slice(0, 8)}`;
     const same = nodes.find(n => n.kind === kind);
     let x = point ? Math.round(point.x - 137) : same?.x ?? 0;
-    const y = point ? Math.round(point.y - 54) : same?.y ?? 0;
+    const y = point ? Math.round(point.y - 54) : same?.y ?? (kind==="experiment"?688:0);
     if (!point) {
       while (nodes.some(n => Math.abs(n.x - x) < 294 && Math.abs(n.y - y) < 128)) x += 350;
     }
-    if (await save([...nodes, { id, kind, x, y, status: "waiting", route: "" }], wires)) inspect(id);
+    const sections=nodes.filter(n=>n.kind==="synthesis")
+    const links=kind==="experiment"?[...wires,...(sections.length===1?[{id:"in-"+id,source:sections[0].id,target:id}]:[]),{id:"out-"+id,source:id,target:"gateC"}]:wires
+    if (await save([...nodes, { id, kind, x, y, status: "waiting", route: "" }], links)) inspect(id);
   }
 
   async function connect(source: string, target: string) {

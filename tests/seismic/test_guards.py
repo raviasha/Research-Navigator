@@ -182,8 +182,13 @@ def test_embedded_ui_tokens_cannot_join_distinct_words():
 
 def test_hook_containing_measurements_requires_manual_review():
     _, report = inspect("Imagine a world with only 10% less paperwork! " + BODY)
-    (issue,) = report["findings"]
-    assert issue["severity"] == "warning" and issue["repair"] is None
+    assert sorted(item["category"] for item in report["findings"]) == [
+        "measurement mismatch",
+        "style",
+    ]
+    assert all(
+        item["severity"] == "warning" and item["repair"] is None for item in report["findings"]
+    )
 
 
 @pytest.mark.parametrize(

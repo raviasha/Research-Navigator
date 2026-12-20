@@ -82,6 +82,40 @@ def _checked(auditor, answer, draft, passages):
     }
 
 
+def checked_items(role, answer, draft, passages):
+    """Quarantine broken items. Only a fully valid response can clear a judge."""
+    try:
+        return _checked(role, answer, draft, passages)
+    except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+        items = answer.get("findings") if isinstance(answer, dict) else None
+        if (
+            not isinstance(items, list)
+            or not 1 <= len(items) <= 100
+            or answer.get("verdict") in ("pass", "supported")
+        ):
+            raise
+        kept = []
+        rejected = []
+        for idx, item in enumerate(items):
+            try:
+                valid = _checked(role, {**answer, "findings": [item]}, draft, passages)
+            except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+                rejected.append(idx)
+            else:
+                kept.extend(valid["findings"])
+        if not kept:
+            raise
+        return {
+            "complete": False,
+            "verdict": "incomplete",
+            "rationale": f"Recovered {len(kept)} findings. Quarantined {len(rejected)} invalid items. Reassessment required.",
+            "findings": kept,
+            "quarantined": rejected,
+            "evidence": valid["evidence"],
+            "evidence_ids": valid["evidence_ids"],
+        }
+
+
 def _comparison(draft, passages, graph):
     """Put short source spans beside the draft. No semantic classification here."""
     pairs = []
@@ -225,7 +259,7 @@ def audit(candidate: dict, sources: list, graph: dict, call, *, local=False) -> 
                     # Do not duplicate the source quote in a potentially exportable record.
                     record["observations_hash"] = digest(echoed)
                     answer = {k: v for k, v in answer.items() if k != "observations"}
-                record.update(_checked(role, answer, draft, selected))
+                record.update(checked_items(role, answer, draft, selected))
                 issues.extend(record["findings"])
             except (
                 ValueError,

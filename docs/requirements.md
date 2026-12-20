@@ -216,3 +216,12 @@ S02–S04 link changed claims, qualifications, gaps, hypotheses and tests to sou
 ## M24 · T36 · Targeted merging and reassessment
 
 S02–S04 restrict one merge to evidence-linked original items while preserving researcher control and human gates. S05 budgets up to six additional routed calls with local restrictions. S06 requires fresh evaluation, three separate audits and a new scientific comparison for a distinct combined draft. S07 reports all candidates and the retained version against the fixed single prompt. See tests/seismic/test_m24.py, apps/web/src/ResearchGuide.test.tsx, tests/e2e/m20.spec.ts and [M24 validation](verification/m24.md).
+
+## M25 · T37 · Selective recovery and experimental validation
+
+| Sponsor link | Acceptance condition | Proof |
+| --- | --- | --- |
+| S02, S06 | A malformed item leaves valid findings visible. Incomplete judges block signing. Explicit measurement mismatches require review. | assurance/auditors.py, assurance/metrics.py, tests/seismic/test_m25.py and test_guards.py |
+| S02–S06 | A distinct same-passage recovery must improve evidence coverage without losing prior coverage. Assess independently, retain all versions and reserve up to five more routed calls. | workflow/recovery.py, workflow/correction.py, ResearchGuide.test.tsx and tests/e2e/m20.spec.ts |
+| S01, S03, S04 | Optional local F1 validation requires an exact plan, separate execution and evidence decisions, stale-result protection and Gate C acknowledgement. Preserve direct audit paths. | workflow/experiment.py, Experiment.tsx, tests/seismic/test_m25.py and tests/e2e/m16.spec.ts |
+| S07 | Retain the frozen scoring key, invalid outputs and denominators. Separate proposed changes from retained drafts and local experiments. | [M25 evaluation](verification/m25.md) |

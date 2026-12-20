@@ -1,7 +1,7 @@
 import {useState} from "react"
 import {Cited} from "./Inspector"
 
-export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning=false,merge=false){
+export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning=false,merge=false,recover=false){
  const counts:Record<string,number>={}
  const papers=Math.max(1,(s.sources||[]).filter((x:any)=>!x.excluded).length)
  const add=(r:string,n:number)=>{counts[r]=(counts[r]||0)+n}
@@ -17,7 +17,7 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
      add(coach,1)
      add(route,papers+1)
      add(judge,2)
-     if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1);if(meaning&&merge){add(route,4);add(judge,1);add(coach,1)}}
+     if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1);if(meaning&&merge){add(route,4);add(judge,1);add(coach,1);if(recover){add(route,3);add(judge,1);add(coach,1)}}}
    }else if(coverage)add(route,1)
  }
  let dollars=0
@@ -29,8 +29,8 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
  return {counts,dollars}
 }
 
-export function Budget({s,guide,review,correct,coverage,meaning=false,merge=false}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning?:boolean,merge?:boolean}){
- const {counts,dollars}=estimate(s,guide,review,correct,coverage,meaning,merge)
+export function Budget({s,guide,review,correct,coverage,meaning=false,merge=false,recover=false}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning?:boolean,merge?:boolean,recover?:boolean}){
+ const {counts,dollars}=estimate(s,guide,review,correct,coverage,meaning,merge,recover)
  return <div className="rn-evidence stack">
   <strong>Estimated live run · {Number.isFinite(dollars)?"$"+dollars.toFixed(3):"Pricing unavailable"}</strong>
   {Object.entries(counts).map(([k,n])=><small key={k}>{s.models?.[k]||k} · {n} calls</small>)}
@@ -117,9 +117,15 @@ function Candidate({title,draft:d,evaluation:e,audit:a}:{title:string,draft:any,
 export function Correction({record:r,state}:{record:any,state?:any}){
  if(!r)return null
  const first=r.first_pass||r, combined=r.merge
- const active=r.decision.choice==="propose"?(combined?"combined draft":"first correction"):"original draft"
+ const active=r.decision.choice==="propose"?(r.recovery?.decision.choice==="propose"?"recovered draft":combined?"combined draft":"first correction"):"original draft"
  return <section className="rn-evidence stack">
  <strong>Under review · {active}</strong>
+ {r.recovery&&<article className="rn-evidence stack"><b>Claim recovery · {r.recovery.decision.choice}</b>
+ <p>{r.recovery.decision.reason}</p>
+ {r.recovery.edits?.map((e:any)=><div key={e.claim}><small>{e.from} · {e.passage_id}</small><p><del>{e.before}</del></p><p>{e.after}</p>{state&&<Cited state={state} id={e.passage_id}/>}</div>)}
+ {r.recovery.meaning&&<MeaningReview review={r.recovery.meaning} state={state}/>}
+ <Candidate title="Recovered draft" draft={r.recovery.proposal} evaluation={r.recovery.reassessment} audit={r.recovery.proposal_audit}/>
+ </article>}
  {combined&&<article className="rn-evidence stack">
    <b>Targeted merge · {combined.decision.choice==="propose"?"proposed":"held"}</b>
    <p>{combined.decision.reason}</p>

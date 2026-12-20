@@ -202,11 +202,21 @@ def run(s, key, draft, docs, ask, local):
             k: record[k]
             for k in ("proposal", "meaning", "reassessment", "proposal_audit", "decision")
         }
+
+        def recover():
+            if not s.get("selective_recovery"):
+                return draft
+            from .recovery import attempt as try_claims
+
+            return try_claims(
+                record, question, lambda d: eligible(inventory(d)), assess, decide, ask
+            )
+
         attempt = {"decision": {"choice": "retain", "reason": "No supported targeted change"}}
         record["merge"] = attempt
         combined = merge.propose(question, draft, revised, record["meaning"], ask)
         if not combined or combined == revised:
-            return draft
+            return recover()
         attempt["proposal"] = combined
         attempt["risks"] = merge.risk_notes(draft, combined)
         final, checks = assess(combined)
@@ -223,7 +233,7 @@ def run(s, key, draft, docs, ask, local):
             record.update(attempt)
             record["can_reopen"] = False
             return combined
-        return draft
+        return recover()
     except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
         failed = record.get("merge", record)
         failed["decision"]["reason"] = (

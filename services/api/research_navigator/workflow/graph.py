@@ -9,9 +9,10 @@ TYPES = {
     "matrix": ["gateB"],
     "graph": ["gateB"],
     "gateB": ["synthesis"],
-    "synthesis": ["audit"],
+    "synthesis": ["audit", "experiment"],
     "audit": ["gateC"],
     "gateC": [],
+    "experiment": ["gateC"],
 }
 ROUTES = {
     "ingest": "local",
@@ -79,9 +80,17 @@ def validate(s, full=True):
         check(by[b]["kind"] in TYPES[by[a]["kind"]], "Incompatible ports or review bypass")
     if full:
         for k, n in by.items():
-            if n["kind"] == "audit":
+            if n["kind"] == "synthesis":
+                check(
+                    any(by[t]["kind"] == "audit" for t in dag.successors(k)),
+                    "Every synthesis requires an audit",
+                )
+            if n["kind"] in ("audit", "experiment"):
                 check(dag.in_degree(k) == 1, "Each auditor node must receive exactly one candidate")
-        check(set(kinds) == set(TYPES), "All five operations and three gates are required")
+        check(
+            set(kinds) >= set(TYPES) - {"experiment"},
+            "All five operations and three gates are required",
+        )
         for k, n in by.items():
             check(n["kind"] == "ingest" or dag.in_degree(k), "An input is disconnected")
             check(n["kind"] == "gateC" or dag.out_degree(k), "An output is disconnected")
@@ -108,6 +117,7 @@ def default(private):
             {"id": f"e-{k}-{t}", "source": k, "target": t}
             for k, targets in TYPES.items()
             for t in targets
+            if "experiment" not in (k, t)
         ],
     }
 
@@ -120,11 +130,15 @@ def invalidate(s, roots):
             affected.update(nx.descendants(dag, root))
     if affected:
         affected.add("gateC")
+    for entry in s.get("experiments", []):
+        if entry["node"] in affected:
+            entry["obsolete"] = True
     for k in affected:
         if s.get("iterative"):
             from .quality import remember
-            kind=nodes(s).get(k,{}).get("kind")
-            remember(s,k,kind if kind in ROUTES else None)
+
+            kind = nodes(s).get(k, {}).get("kind")
+            remember(s, k, kind if kind in ROUTES else None)
             for field in ("reviewed", "suggestions", "followups"):
                 s[field].pop(k, None)
             epochs = s.setdefault("epochs", {})

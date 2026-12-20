@@ -152,3 +152,7 @@ S02–S04 link changed claims, qualifications, gaps, hypotheses and tests to sou
 ## M24 · T36 · Targeted merging and reassessment
 
 S02–S04 restrict one merge to evidence-linked original items while preserving researcher control and human gates. S05 budgets up to six additional routed calls with local restrictions. S06 requires fresh evaluation, three separate audits and a new scientific comparison for a distinct combined draft. S07 reports all candidates and the retained version against the fixed single prompt. See tests/seismic/test_m24.py, apps/web/src/ResearchGuide.test.tsx, tests/e2e/m20.spec.ts and [M24 validation](verification/m24.md).
+
+## M25 · T37 · Selective recovery and experimental validation
+
+S01, S03 and S04 retain all five mandatory operations and versioned human gates. Experimental Validation is an optional team extension in parallel with the auditors. S02 and S06 add measurement warnings, partial diagnosis without clearance and a separately judged claim recovery. S05 preserves route and privacy policy and estimates five possible reassessment calls. S07 preserves the fixed comparison and separates diagnostic variants from retained outputs. See [acceptance and test mapping](requirements.md#m25--t37--selective-recovery-and-experimental-validation) and [results](verification/m25.md).

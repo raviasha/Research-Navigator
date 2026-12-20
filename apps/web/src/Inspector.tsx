@@ -1,3 +1,4 @@
+import Experiment from "./Experiment"
 import {Prompt,gateQuestions} from "./ResearchGuide"
 import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
 import ReviewRounds from "./ReviewRounds"
@@ -192,6 +193,7 @@ function Gate({id,...p}:Props&{id:string}){
       {canReviewRules&&<Logic {...p}/>}
     </>}
     {id==='gateC'&&<>
+      {s.nodes.filter((n:any)=>n.kind==="experiment").map((n:any)=><div key={n.id}><b>Experimental validation · {s.results[n.id]?.decision||"review pending"}</b><p>{s.results[n.id]?.reason}</p>{s.results[n.id]&&<Raw title="View result and limits" value={s.results[n.id]}/>}</div>)}
       {!a&&<label>Sign-off scope<select value={scope} onChange={e=>choose(e.target.value)}>
         <option value="recommendation">Recommendation and roadmap</option>
         <option value="section">Section only</option></select></label>}
@@ -275,6 +277,7 @@ export function Audit({state:s,act,id}:{state:State,act:Act,id:string}){
   const output=s.results[id]
   if(!output)return null
   return <div className="stack">
+    {output.audits?.map((a:any)=>a.quarantined?.length?<p key={a.auditor}>{a.auditor} · {a.quarantined.length} malformed findings excluded. Review valid findings and rerun before signing.</p>:null)}
     {output.blockers.map((v:string,i:number)=><p className="error" key={i}>{v}</p>)}
     {output.findings.map((f:any)=><div key={f.id} className="rn-tile stack">
       <b>{f.category} · {f.severity}</b><p>{f.rationale}</p>
@@ -324,7 +327,7 @@ export function Inspector({section,selected,...p}:Inspect){
       {s.results[edge.target].retrieval.map((item:any)=><Cited key={item.id} state={s} id={item.id}/>)}
       <Raw title="Matrix passages outside the selection" value={s.results[id].matrix[0].rows.filter((r:any)=>!s.results[edge.target].retrieval.some((p:any)=>p.id===r.passage_id)).map((r:any)=>r.passage_id)}/>
     </details>}
-    {edge?<Artifact s={s} id={id} act={act}/>:isGate?<Gate id={id} {...p}/>:<>
+    {edge?<Artifact s={s} id={id} act={act}/>:isGate?<Gate id={id} {...p}/>:kind==="experiment"?<Experiment key={id} s={s} id={id} act={act} busy={p.busy}/>:<>
       {kind==='ingest'&&<Corpus {...p}/>}
       {kind==='ingest'&&s.id==='demo'&&s.results[id]&&s.mode==='preview'&&<button onClick={()=>act('mode',{mode:'preview'})}>Reset preview</button>}
       <div className="group">

@@ -27,6 +27,9 @@ def next_node(s):
             continue
         if not all(t in s["results"] for t in dag.predecessors(k)):
             continue
+        if by[k]["kind"] == "experiment":
+            by[k]["status"] = "review"
+            continue
         if k in GATES:
             by[k]["status"] = "review"
             return None

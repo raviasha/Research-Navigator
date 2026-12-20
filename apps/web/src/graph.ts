@@ -6,7 +6,7 @@ export const names = {
   gateB: "Gate B",
   synthesis: "Section Synthesis",
   audit: "Adversarial Stress-Testing",
-  gateC: "Gate C",
+  gateC: "Gate C", experiment: "Experimental Validation",
 };
 
 export type Kind = keyof typeof names;
@@ -17,7 +17,7 @@ export type Wire = Link & { id: string };
 
 const successors: Record<Kind, Kind[]> = {
   ingest: ["gateA"], gateA: ["matrix", "graph"], matrix: ["gateB"], graph: ["gateB"],
-  gateB: ["synthesis"], synthesis: ["audit"], audit: ["gateC"], gateC: [],
+  gateB: ["synthesis"], synthesis: ["audit","experiment"], experiment:["gateC"], audit: ["gateC"], gateC: [],
 };
 
 // Editor feedback only. The server independently checks writes and run eligibility.
@@ -43,6 +43,7 @@ export function connectionIssue(
 
 export function executionIssue(nodes: Operation[], edges: Link[]): string | null {
   for (const kind of Object.keys(names) as Kind[]) {
+    if (kind==="experiment") continue;
     if (!nodes.some(n => n.kind === kind)) return `Add ${names[kind]} before running.`;
   }
   for (const [index, e] of edges.entries()) {
@@ -50,6 +51,8 @@ export function executionIssue(nodes: Operation[], edges: Link[]): string | null
     if (issue) return issue;
   }
   for (const n of nodes) {
+    if (n.kind==="synthesis"&&!edges.some(e=>e.source===n.id&&nodes.some(t=>t.id===e.target&&t.kind==="audit")))return "Connect every section to an auditor.";
+    if (["experiment","audit"].includes(n.kind)&&edges.filter(e=>e.target===n.id).length>1)return "Select one section per check.";
     if (n.kind !== "ingest" && !edges.some(e => e.target === n.id)) {
       return `Connect the input of ${names[n.kind]} before running.`;
     }

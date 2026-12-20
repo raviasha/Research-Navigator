@@ -28,3 +28,6 @@ test("Targeted merge budgets six more calls and displays three candidates",async
  const view=renderToStaticMarkup(<Correction record={r}/>)
  for(const text of ["Original copy","First attempt","Combined copy","Check failed","Attribution warning"])expect(view).toContain(text)
 })
+test("Recovery reserves an evaluator, three auditors and the guide",()=>{
+ expect(estimate(s,"frontier","specialist",true,false,true,true,true).counts).toEqual({specialist:23,frontier:5})
+})

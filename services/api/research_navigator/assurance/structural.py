@@ -243,6 +243,10 @@ def structural(draft, sources, passages, graph):
         elif support.in_degree(cid) == 1:
             singles.append({"claim_id": cid, "passage_id": pid, "locator": p["locator"]})
         issues.extend(_scope(c, p))
+        from .metrics import compare
+
+        for message in compare(c["text"], c["quote"]):
+            issues.append(finding("coherence", c, "measurement mismatch", message, "warning"))
     for pid in draft.get("counterevidence", []):
         if pid not in passages or not resolved(source_by_id[passages[pid]["source_id"]]):
             flag({}, "identity", "Contrary evidence is missing or unresolved.")

@@ -15,6 +15,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const [route,setRoute]=useState("specialist")
  const [guide,setGuide]=useState("frontier"),[guided,setGuided]=useState(false),[correct,setCorrect]=useState(false)
  const [meaning,setMeaning]=useState(true)
+ const [recover,setRecover]=useState(false)
  const [merge,setMerge]=useState(false)
  const local=s.private||s.offline
  const passage=sources.some((p:any)=>p.id===picked)?picked:tip?.passage_id||sources[0]?.id
@@ -41,7 +42,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
       {correct&&<><label><input type="checkbox" checked={meaning} onChange={e=>setMeaning(e.target.checked)}/> Compare scientific meaning with the guide</label>
       <small>One additional call per corrected section. Check the claims, qualifications and proposed test against the original sources.</small></>}
       {correct&&meaning&&<><label><input type="checkbox" checked={merge} onChange={e=>setMerge(e.target.checked)}/> Attempt one targeted merge</label>
-      <small>If a held revision contains supported additions, edit only the relevant original items and independently recheck the result. Up to six more calls.</small></>}
+      <small>If a held revision contains supported additions, edit only the relevant original items and independently recheck the result. Up to six more calls.</small>{merge&&<label><input type="checkbox" checked={recover} onChange={e=>setRecover(e.target.checked)}/> Recover individual claims and independently recheck · up to five more calls</label>}</>}
     </div>:<label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> Check passage coverage before drafting · one extra call per live synthesis</label>}
     <details><summary>Choose models by operation</summary>
      {s.nodes.filter((n:any)=>["ingest","graph","matrix","synthesis","audit"].includes(n.kind)).map((n:any)=><label key={n.id}>{n.id}
@@ -50,8 +51,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        </select></label>)}
      <small>Each change saves to the canvas. The external literature survey runs in your chosen research service.</small>
     </details>
-    <Budget s={s} guide={local?"local":guide} review={team?(local?"local":route):""} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
+    <Budget s={s} guide={local?"local":guide} review={team?(local?"local":route):""} recover={recover} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
@@ -72,7 +73,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    <b>Iterative review</b>
    <details><summary>Guide and estimated cost</summary>
     <p>Guide · {local?"Local":s.models?.[s.guide_route]||"Follow each operation"}</p>
-    <Budget s={s} guide={s.guide_route||""} review={s.team_route||""} merge={s.targeted_merge} meaning={s.meaning_review} correct={s.auto_correct} coverage={s.coverage_plan}/>
+    <Budget s={s} guide={s.guide_route||""} review={s.team_route||""} recover={s.selective_recovery} merge={s.targeted_merge} meaning={s.meaning_review} correct={s.auto_correct} coverage={s.coverage_plan}/>
    </details>
    {!entry&&waiting&&waiting.id!==id&&<button onClick={()=>open(waiting.id)}>Review {names[waiting.kind as Kind]}</button>}
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
@@ -132,7 +133,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      }}>Use suggested question</button>}
      {repair?.meaning&&!answering&&<button type="button" disabled={busy||s.running} onClick={e=>{
        const box=e.currentTarget.form?.elements.namedItem("reason") as HTMLTextAreaElement
-       if(!box.value)box.value=repair.merge?.meaning?.question||repair.meaning.question
+       if(!box.value)box.value=repair.recovery?.meaning?.question||repair.merge?.meaning?.question||repair.meaning.question
        box.focus()
      }}>Use guide’s comparison question</button>}
      {needsQuestion&&<small>Ask and answer a question about this version before continuing.</small>}

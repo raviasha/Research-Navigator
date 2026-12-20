@@ -278,7 +278,7 @@ def gate(s, k, actor, p):
             all(d["claims"] and not d["abstained"] for d in by_kind(s, "synthesis")),
             "Insufficient evidence cannot be signed",
         )
-        for result in inputs(s, k):
+        for result in by_kind(s, "audit"):
             check(
                 result["complete"] and not result["blockers"] and not result.get("fixture"),
                 "Incomplete audit or critical finding",
@@ -293,6 +293,11 @@ def gate(s, k, actor, p):
             "evidence": s["approvals"]["gateB"],
             "dispositions": s["dispositions"],
         }
+        if ids(s, "experiment"):
+            from .experiment import reviewed
+
+            value["experiments"] = [reviewed(s, i) for i in ids(s, "experiment")]
+            check(p.get("ack") is True, "Acknowledge experimental limitations")
         from .completeness import signed
 
         coverage = p.get("coverage", {})
@@ -378,6 +383,12 @@ def apply(s, actor, op, p, store, offline):
     schedule = False
     if op in {"upload", "sample", "metadata", "resolve", "exclude", "reject", "verify"}:
         source_change(s, op, p, actor, store.home, offline)
+    elif op == "experiment":
+        from .experiment import apply as experiment
+
+        schedule = experiment(s, k, p, actor)
+        if schedule:
+            issue_run(s)
     elif op == "discovery":
         from .. import discovery
 
@@ -573,6 +584,8 @@ def apply(s, actor, op, p, store, offline):
         )
         previous = store.load(s["id"], actor, int(p["revision"]))
         reason(p)
+        for entry in s.get("experiments", []):
+            entry["obsolete"] = True
         for field in ("nodes", "edges", "sources", "question", "limits", "mode", "schemas"):
             s[field] = previous[field]
         s.pop("discovery_origin", None)
