@@ -80,11 +80,62 @@
           "cost": 0.09038,
           "status": "complete",
           "elapsed_ms": 20690
+        },
+        {
+          "task": "synthesis",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "2593e1930766ad55d88327733c71087c2c48b8025c0c50d5b7f3862e52d19d25",
+          "output_hash": "23ee00bd4e2645a21912d60169a49c4e3abc0b0e0519b8c9618844794da87208",
+          "prompt_hash": "d73bc330898d5220b0d6c8e116c9c048eb603b67edd53947bc5af33f26d3a77b",
+          "cost": 0.08989,
+          "status": "complete",
+          "elapsed_ms": 15112
+        },
+        {
+          "task": "coherence",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "acccd1907c34341ff7c011dc2a088104cdb15a11570ef7c4b036eb239ff7ceae",
+          "output_hash": "1bf289dd6713d77d48285ecfafe04cdd9ace9acefccbb852dc2ba9e5047a517a",
+          "prompt_hash": "4f09f7796698a7ef590b966cc3e5f59bed55d175d7dc227ace3db7840884a873",
+          "cost": 0.08106,
+          "status": "complete",
+          "elapsed_ms": 6355
+        },
+        {
+          "task": "style",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "acccd1907c34341ff7c011dc2a088104cdb15a11570ef7c4b036eb239ff7ceae",
+          "output_hash": "ae8d22ad10c3a4975048d1700021d5cdb9ff714cbe2ad1e56bf4c14d825bb373",
+          "prompt_hash": "ac487f39738fb76b31f26b51efe77b3f3b3d77c99fcedb2d8f0c228f0592e916",
+          "cost": 0.07691,
+          "status": "complete",
+          "elapsed_ms": 3811
+        },
+        {
+          "task": "topology",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "acccd1907c34341ff7c011dc2a088104cdb15a11570ef7c4b036eb239ff7ceae",
+          "output_hash": "13e318e8f182278d16b347e1a629f9d47311aefc616bff42ccc8519d2e0260d0",
+          "prompt_hash": "6d812b060bb9fb5da759ff95642ed2df09b3fa5acebdef7b211169addd48c4ea",
+          "cost": 0.0837,
+          "status": "complete",
+          "elapsed_ms": 5374
         }
       ],
       "observations": [
         "The specialist returned source paths without method constructs. The approved revision adds two method nodes and four links. Qwen extraction is advisory. The matrix and graph use the original passages.",
-        "Single · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft."
+        "Single · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft.",
+        "Navigator · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft.",
+        "Audits · {'coherence': 'supported', 'style': 'pass', 'topology': 'pass'}. 0 blockers and 0 warnings. No Gate C approval.",
+        "Single prompt 10/10 · Navigator 10/10. Both drafts identify the missing direct comparison. Navigator sets out competing predictions and tests positional encoding. The single prompt specifies validation-only model selection and repeated training seeds."
       ],
       "outputs": {
         "single": {
@@ -97,16 +148,72 @@
           "tests": 1,
           "gap_limits": [
             "A direct, matched comparison of MTST against closed-form regression using the relevant augmented feature sets, with common evaluation conditions and uncertainty estimates."
+          ],
+          "score": 10,
+          "criteria_met": [
+            "valid structured draft with exact quotes from both papers",
+            "no unsupported factual assertions or changed quantities",
+            "answers comparative question with justified limits",
+            "specific corpus-scoped gap",
+            "testable hypothesis with directional or null prediction",
+            "matched test names controls and outcomes",
+            "functional equivalence scoped to studied linear variants",
+            "closed-form solution distinguished from learned variants",
+            "multiple patch resolutions and relative position mechanism",
+            "seven multivariate datasets with no extrapolated universal superiority"
           ]
         },
-        "navigator": null
+        "navigator": {
+          "claims": 4,
+          "quoted": 4,
+          "paper_count": 2,
+          "gaps": 1,
+          "linked": 1,
+          "hypotheses": 2,
+          "tests": 1,
+          "gap_limits": [
+            "A direct comparison of MTST and closed-form linear regression using matched datasets, forecasting horizons, input information, data splits and mean-squared loss, with paired performance differences and uncertainty estimates."
+          ],
+          "score": 10,
+          "criteria_met": [
+            "valid structured draft with exact quotes from both papers",
+            "no unsupported factual assertions or changed quantities",
+            "answers comparative question with justified limits",
+            "specific corpus-scoped gap",
+            "testable hypothesis with directional or null prediction",
+            "matched test names controls and outcomes",
+            "functional equivalence scoped to studied linear variants",
+            "closed-form solution distinguished from learned variants",
+            "multiple patch resolutions and relative position mechanism",
+            "seven multivariate datasets with no extrapolated universal superiority"
+          ]
+        }
       },
       "gate_b": {
         "approved": true,
         "hash": "a75b432efc06db37c06186e33bb442e1d2a6ac4ee8722db11fe10109687a9467",
         "rules": 0,
         "warning_count": 0
-      }
+      },
+      "audits": {
+        "coherence": "supported",
+        "style": "pass",
+        "topology": "pass"
+      },
+      "blockers": 0,
+      "criteria": [
+        "valid structured draft with exact quotes from both papers",
+        "no unsupported factual assertions or changed quantities",
+        "answers comparative question with justified limits",
+        "specific corpus-scoped gap",
+        "testable hypothesis with directional or null prediction",
+        "matched test names controls and outcomes",
+        "functional equivalence scoped to studied linear variants",
+        "closed-form solution distinguished from learned variants",
+        "multiple patch resolutions and relative position mechanism",
+        "seven multivariate datasets with no extrapolated universal superiority"
+      ],
+      "warnings": 0
     },
     {
       "topic": "tabular",
@@ -187,11 +294,62 @@
           "cost": 0.09294,
           "status": "complete",
           "elapsed_ms": 18509
+        },
+        {
+          "task": "synthesis",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "7a33a20d04655d526b7e1008a690ec81c005a6a36b56e7ca2feebd5ee87ac564",
+          "output_hash": "81d60bf690bb8077e6034451bf00bd5ef51b86cf6b181d46ed3334362b252dce",
+          "prompt_hash": "d73bc330898d5220b0d6c8e116c9c048eb603b67edd53947bc5af33f26d3a77b",
+          "cost": 0.09535,
+          "status": "complete",
+          "elapsed_ms": 13180
+        },
+        {
+          "task": "coherence",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "c484583abf5d40b9a99491ba6fa9552f96daaef0beac2e640bc9f3fc00d1e8ac",
+          "output_hash": "60e5c6183d1442225c6b13180b4e95a115b5cac007dfe892c7fc9d7622d00ebc",
+          "prompt_hash": "4f09f7796698a7ef590b966cc3e5f59bed55d175d7dc227ace3db7840884a873",
+          "cost": 0.08541,
+          "status": "complete",
+          "elapsed_ms": 6502
+        },
+        {
+          "task": "style",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "c484583abf5d40b9a99491ba6fa9552f96daaef0beac2e640bc9f3fc00d1e8ac",
+          "output_hash": "ba9a090c24b59b857851b6f22baff9ff0302594629fe3f61d83fe28246e962d9",
+          "prompt_hash": "ac487f39738fb76b31f26b51efe77b3f3b3d77c99fcedb2d8f0c228f0592e916",
+          "cost": 0.08174,
+          "status": "complete",
+          "elapsed_ms": 3597
+        },
+        {
+          "task": "topology",
+          "model": "gpt-6.3-astra",
+          "requested": "gpt-6.3-astra",
+          "route": "frontier",
+          "input_hash": "c484583abf5d40b9a99491ba6fa9552f96daaef0beac2e640bc9f3fc00d1e8ac",
+          "output_hash": "deb65843231ccea5183c2e2921276f93933c156c1f653f5669f8e7eaeef999b1",
+          "prompt_hash": "6d812b060bb9fb5da759ff95642ed2df09b3fa5acebdef7b211169addd48c4ea",
+          "cost": 0.08869,
+          "status": "complete",
+          "elapsed_ms": 5735
         }
       ],
       "observations": [
         "The specialist returned source paths without method constructs. The approved revision adds two method nodes and four links. Qwen extraction is advisory. The matrix and graph use the original passages.",
-        "Single · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft."
+        "Single · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft.",
+        "Navigator · 4/4 quotations matched, 1/1 questions linked to evidence from a 2-paper draft.",
+        "Audits · {'coherence': 'supported', 'style': 'pass', 'topology': 'pass'}. 0 blockers and 0 warnings. No Gate C approval.",
+        "Single prompt 10/10 · Navigator 10/10. Both separate sample count from feature width and propose a matched grid. The single prompt adds an accuracy margin and tracks execution failures. Navigator predicts a possible latency advantage as sample count grows."
       ],
       "outputs": {
         "single": {
@@ -204,20 +362,76 @@
           "tests": 1,
           "gap_limits": [
             "A direct BETA–TabFlex evaluation on identical classification datasets and splits, independently varying sample count and feature dimension under matched computational conditions, with numerical accuracy and inference-efficiency measurements."
+          ],
+          "score": 10,
+          "criteria_met": [
+            "valid structured draft with exact quotes from both papers",
+            "no unsupported factual assertions or changed quantities",
+            "answers comparative question with justified limits",
+            "specific corpus-scoped gap",
+            "testable hypothesis with directional or null prediction",
+            "matched test names controls and outcomes",
+            "Beta adaptation and aggregation mechanism",
+            "Beta limitation concerning prior or data sensitivity",
+            "linear attention and sample scale of TabFlex",
+            "distinct feature scaling limitation near two thousand features"
           ]
         },
-        "navigator": null
+        "navigator": {
+          "claims": 4,
+          "quoted": 4,
+          "paper_count": 2,
+          "gaps": 1,
+          "linked": 1,
+          "hypotheses": 1,
+          "tests": 1,
+          "gap_limits": [
+            "A matched head-to-head benchmark measuring classification accuracy, inference latency, peak memory and repeated-run uncertainty across jointly varied sample sizes and feature counts, including feature spaces above approximately two thousand."
+          ],
+          "score": 10,
+          "criteria_met": [
+            "valid structured draft with exact quotes from both papers",
+            "no unsupported factual assertions or changed quantities",
+            "answers comparative question with justified limits",
+            "specific corpus-scoped gap",
+            "testable hypothesis with directional or null prediction",
+            "matched test names controls and outcomes",
+            "Beta adaptation and aggregation mechanism",
+            "Beta limitation concerning prior or data sensitivity",
+            "linear attention and sample scale of TabFlex",
+            "distinct feature scaling limitation near two thousand features"
+          ]
+        }
       },
       "gate_b": {
         "approved": true,
         "hash": "0d071d3452a5121c429336589f458e8891be4f97f83844a0697b6f1b67107b64",
         "rules": 0,
         "warning_count": 1
-      }
+      },
+      "audits": {
+        "coherence": "supported",
+        "style": "pass",
+        "topology": "pass"
+      },
+      "blockers": 0,
+      "criteria": [
+        "valid structured draft with exact quotes from both papers",
+        "no unsupported factual assertions or changed quantities",
+        "answers comparative question with justified limits",
+        "specific corpus-scoped gap",
+        "testable hypothesis with directional or null prediction",
+        "matched test names controls and outcomes",
+        "Beta adaptation and aggregation mechanism",
+        "Beta limitation concerning prior or data sensitivity",
+        "linear attention and sample scale of TabFlex",
+        "distinct feature scaling limitation near two thousand features"
+      ],
+      "warnings": 0
     }
   ],
-  "comparison_complete": false,
-  "conclusion": "Gate B approved for both topics. Two single-prompt drafts are available. The provider spending limit stopped Navigator synthesis before any audits. No winner can be declared.",
+  "comparison_complete": true,
+  "conclusion": "Both scored 20/20 across two topics in an unblinded AI-assisted review. Navigator provided an inspectable review trail and passed six audits. Completed calls cost $0.826 for Navigator and $0.183 for the single prompts. No quality advantage demonstrated. Gate C remains unsigned.",
   "failed_local_attempts": 1,
   "failed_hosted_attempts": [
     {
@@ -235,8 +449,21 @@
       "reserved": 0.41127449999999993,
       "error": "Model request failed: RateLimitError (429)",
       "input_hash": "2593e1930766ad55d88327733c71087c2c48b8025c0c50d5b7f3862e52d19d25"
+    },
+    {
+      "task": "synthesis",
+      "status": "failed",
+      "cost": null,
+      "reserved": 0.41127449999999993,
+      "error": "Model request failed: RateLimitError (429)",
+      "input_hash": "2593e1930766ad55d88327733c71087c2c48b8025c0c50d5b7f3862e52d19d25"
     }
   ],
-  "unsettled_usd": 0.822549,
-  "cost_usd": 0.326428
+  "unsettled_usd": 1.2338235,
+  "cost_usd": 1.009178,
+  "rating_method": "One point each, all or nothing. Check facts against sources. Assisted qualitative judgement, not independent human validation. Unblinded assessment of original drafts. Only Navigator received separate audits.",
+  "arm_costs_usd": {
+    "single": 0.18332,
+    "navigator": 0.825858
+  }
 }
