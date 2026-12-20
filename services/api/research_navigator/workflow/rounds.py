@@ -110,6 +110,7 @@ def apply(s, actor, op, p, store=None):
             not s.get("iterative") and not s["results"] and not s["approvals"],
             "Start iterative review before execution",
         )
+        s["coverage_plan"] = p.get("coverage_plan") is True
         s.update(iterative=True, rounds=[], reviewed={}, suggestions={}, followups={})
         return False
     k = p["id"]
@@ -123,8 +124,11 @@ def apply(s, actor, op, p, store=None):
         "Choose a current evidence passage",
     )
     choice = p["choice"]
-    check(choice in ("question", "answer", "revise", "accept", "retain"), "Unknown review choice")
-    if choice in ("accept", "revise", "retain"):
+    check(
+        choice in ("question", "answer", "revise", "accept", "retain", "claims"),
+        "Unknown review choice",
+    )
+    if choice in ("accept", "revise", "retain", "claims"):
         reviewer(actor)
     assessment = p.get("assessment") or None
     comparison = s.get("current_comparison", {}).get(k)
@@ -158,6 +162,15 @@ def apply(s, actor, op, p, store=None):
         check(last != "question", "Answer the open question first")
     if choice == "question":
         check(last != "question", "Answer the open question first")
+    if choice == "claims":
+        from .claim_review import targets
+
+        check(
+            last != "question" and kind in ("synthesis", "audit") and s["mode"] == "live",
+            "Answer open questions and select a live section or audit",
+        )
+        target = next(iter(graph(s).predecessors(k))) if kind == "audit" else k
+        targets(s["results"][target], p.get("claim_ids"))
     if choice == "retain":
         check(last != "question", "Answer the open question first")
         check(
@@ -185,6 +198,7 @@ def apply(s, actor, op, p, store=None):
             "actor": actor,
             "at": now(),
             "choice": choice,
+            "claim_ids": p["claim_ids"] if choice == "claims" else [],
             "assessment": assessment,
             "reviewed_losses": loss and choice == "accept",
             "comparison": comparison,
@@ -204,7 +218,7 @@ def apply(s, actor, op, p, store=None):
         nodes(s)[k]["status"] = "review"
         issue_run(s)
         return False
-    if choice == "revise":
+    if choice in ("revise", "claims"):
         target = next(iter(graph(s).predecessors(k))) if kind == "audit" else k
         previous = s["results"][target]
         feedback = {"question": note, "passage_id": pid, "prior_question": s["suggestions"].get(k)}
@@ -216,6 +230,9 @@ def apply(s, actor, op, p, store=None):
             feedback["previous"] = {
                 key: value for key, value in previous.items() if key != "retrieval"
             }
+        if choice == "claims":
+            feedback["claim_ids"] = p["claim_ids"]
+            feedback["version"] = digest(previous)
         invalidate(s, [target])
         s["followups"][target] = feedback
         issue_run(s)

@@ -8,14 +8,19 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     .filter((p:any)=>!p.rejected&&!d.rejected?.includes(p.id))
     .map((p:any)=>({id:p.id,label:d.title+" · "+p.locator})))
  const [picked,pick]=useState("")
+ const [coverage,setCoverage]=useState(true)
  const passage=sources.some((p:any)=>p.id===picked)?picked:tip?.passage_id||sources[0]?.id
  if(!s.iterative)return id===s.nodes?.find((n:any)=>n.kind==="ingest")?.id&&!Object.keys(s.results).length?
    <section className="group"><b>Review every stage</b>
     <p>Pause after each operation to question evidence, request another version or continue. Sam decides when to proceed. The three approval gates still apply.</p>
     <small>Live runs add a model review per operation. Reruns use the selected route and budget. Preview uses guided questions.</small>
-    <button disabled={busy||s.running} onClick={()=>act("review_start")}>Enable iterative review</button></section>:null
+    <label><input type="checkbox" checked={coverage} onChange={e=>setCoverage(e.target.checked)}/> Check passage coverage before drafting · one extra call per live synthesis</label>
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{coverage_plan:coverage})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
+ const section=audit?s.edges.find((e:any)=>e.target===id)?.source:id
+ const claims=s.results[section]?.claims||[]
+ const checklist=[...(s.attempts||[])].reverse().find((a:any)=>a.node===section&&a.status==="complete"&&a.evidence_checklist)?.evidence_checklist
  const history=s.rounds.filter((r:any)=>r.node===id)
  const delta=s.comparisons?.[s.current_comparison?.[id]]
  const latest=history[history.length-1]
@@ -28,11 +33,20 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    {history.length>0&&<details><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
     <article key={i}><small>r{r.revision} · {r.actor} · {r.choice} {r.assessment&&" · "+r.assessment}</small>
     {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p><Cited state={s} id={r.passage_id}/></article>)}</details>}
+   {checklist&&<details><summary>Last generation checklist · {checklist.length} passages</summary>
+    <p>Model suggestions from the last full generation. Recheck against current sources.</p>
+    {checklist.map((v:any)=><article key={v.span}><p>{v.point}</p><p>{v.limit}</p><blockquote>{v.quote}</blockquote><Cited state={s} id={v.passage_id}/></article>)}</details>}
    {delta&&<section className="rn-delta stack">
     <small>Compared with revision {delta.base_revision}</small>
     <strong>Evidence coverage · {delta.verdict}</strong>
     {delta.selection&&<p><b>{{retain:"Prefer previous",propose:"Review proposed improvement",recheck:"Recheck current audit"}[delta.selection.choice as "retain"|"propose"|"recheck"]}</b> · {delta.selection.reason}</p>}
     {delta.lost.length>0&&<p className="error">Recheck {delta.lost.join(", ")}. Some items were removed or replaced.</p>}
+    {delta.claim_reviews?.map((v:any)=><details key={v.original.id}>
+      <summary>{v.choice==="replace"?"Proposed change":"Kept original"} · {v.original.locator}</summary>
+      <p><b>Earlier</b> {v.original.text}</p><p><b>Proposed</b> {v.proposal.text}</p>
+      <blockquote>{v.proposal.quote}</blockquote><Cited state={s} id={v.original.passage_id}/>
+      <p>{v.reason}</p><p><b>Second check</b> {v.verification.reason}</p>{v.guard&&<p>{v.guard}</p>}
+    </details>)}
     <details><summary>Compare versions</summary>
       {Object.entries(delta.counts).map(([label,counts]:[string,any])=><p key={label}>{label} · {counts[0]} → {counts[1]}</p>)}
       {delta.removed.map((v:string,i:number)=><p key={i}><b>Earlier</b> {v}</p>)}
@@ -44,7 +58,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -68,6 +82,11 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>
        {delta?.lost.length>0&&<label><input type="checkbox" name="reviewed_losses"/> I checked what was removed or replaced and explained my decision above.</label>}
+       {s.mode==="live"&&claims.length>0&&<fieldset className="stack"><legend>Revise selected claims</legend>
+        <small>Choose up to eight claims. Each uses two model calls on the section route, followed by a stage review. Other text stays fixed. Review the result before rerunning the audits.</small>
+        {claims.map((c:any)=><label key={c.id}><input type="checkbox" name="claim" value={c.id}/> {c.text}</label>)}
+        <button value="claims" disabled={busy||s.running||answering}>Check selected claims</button>
+       </fieldset>}
        {!audit&&delta?.selection&&delta.before!==delta.after&&<button value="retain" disabled={busy||s.running||answering}>Restore previous for review</button>}
        <button value="revise" disabled={busy||s.running}>{audit?"Revise the section and recheck":"Request revision and rerun"}</button>
        <button className="primary" value="accept" disabled={busy||s.running||answering}>Continue with this version</button>

@@ -92,11 +92,18 @@ def execute(s, k, gateway, receipts, before_call=None):
         if (
             (followup := s.get("followups", {}).get(k))
             and kind != "audit"
-            and task not in ("stage_review", "anchored")
+            and task not in ("stage_review", "anchored", "claim_review", "evidence_plan")
         ):
             payload = {**payload, "review_question": followup}
             system += rounds.REVISION
         if task == "synthesis" and s.get("iterative"):
+            if s.get("coverage_plan"):
+                from .claim_review import COVERAGE, plan
+
+                rows = plan(s["question"], payload["passages"], ask)
+                s["active"]["evidence_checklist"] = rows
+                payload = dict(payload, evidence_checklist=rows)
+                system += COVERAGE
             return rounds.anchored(system, payload, ask)
         start = len(receipts)
         try:
@@ -140,6 +147,25 @@ def execute(s, k, gateway, receipts, before_call=None):
             ask if live else None,
             local=n["route"] == "local",
         )
+    if kind == "synthesis" and (f := s.get("followups", {}).get(k)) and f.get("claim_ids"):
+        from ..evidence.retrieval import available
+        from .claim_review import merge
+
+        base = s["review_bases"][k]["artifact"]
+        check(
+            live and digest(base) == f["version"] and "gateB" in s["approvals"],
+            "Recheck the approved section context",
+        )
+        sources = available(docs)
+        edited, log = merge(
+            base,
+            list(sources.values()),
+            f["claim_ids"],
+            {"question": s["question"], "review": f["question"], "findings": f.get("findings", [])},
+            ask,
+        )
+        s["active"]["claim_reviews"] = log
+        return evidence.validate(kind, edited, docs)
     params = {}
     if kind == "synthesis":
         params = {key: s["results"]["gateB"][key][0] for key in ("matrix", "graph")}
@@ -272,6 +298,14 @@ def run(engine, pid, actor):
                 s["results"][k] = data
                 if s.get("iterative"):
                     rounds.quality.record(s, k, data)
+                    if task.get("claim_reviews"):
+                        change = s["comparisons"][s["current_comparison"][k]]
+                        change["claim_reviews"] = task["claim_reviews"]
+                        if any(x["choice"] == "replace" for x in task["claim_reviews"]):
+                            change["selection"] = {
+                                "choice": "propose",
+                                "reason": "Check each proposed correction and its source before continuing to fresh audits.",
+                            }
                     s["followups"].pop(k, None)
                     if suggestion:
                         s["suggestions"][k] = suggestion

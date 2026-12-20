@@ -37,6 +37,17 @@ def output(task, data, *, hosted=False):
             obj(span=enum([x["id"] for x in data["spans"]]), text=string), maxItems=len(passages)
         )
         return schema
+    if task == "evidence_plan":
+        return obj(
+            **{
+                key: obj(span=enum([x["id"] for x in group]), point=string, limit=string)
+                for key, group in data["groups"].items()
+            }
+        )
+    if task == "claim_review":
+        if data["phase"] == "verify":
+            return obj(decision=enum(["keep", "replace"]), reason=string)
+        return obj(span=enum([v["id"] for v in data["spans"]]), wording=string, reason=string)
     if task == "stage_review":
         if data.get("targets") and data.get("spans"):
             return obj(
