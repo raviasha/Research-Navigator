@@ -318,3 +318,12 @@ These project safeguards support the five sponsor operations. All six P1 checks 
 | S05–S08 · RA-038–039 | Freeze the evidence for all four arms. Require a separate model for benchmark grading and reassessment. Keep local projects local and never simulate a signature. | tests/seismic/test_m39.py and tests/e2e/m39.spec.ts |
 
 The five visual operations, Gates A/B/C, three auditors and six P1 checks retain their previous scope.
+
+## M40 · T52 · [Two-way review](verification/m40.md)
+
+| Trace | Testable outcome | Verification |
+| --- | --- | --- |
+| S02–S05 · RA-040–042 | Both arms share the same mini draft. Check all extracts, challenge five stages and document remaining objections after at most one follow-up. | tests/seismic/test_m40.py |
+| S07–S08 · RA-043 | Use fresh blinded Astra ratings and two orders for the funding comparison. Preserve abstentions, conflicts, roles and costs. | tests/seismic/test_m40.py, apps/web/src/M40.test.tsx and tests/e2e/m40.spec.ts |
+
+The five sponsor operations, human approvals, S06 judges and all six P1 checks stay separate from this simulation.

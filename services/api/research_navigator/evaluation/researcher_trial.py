@@ -3,13 +3,16 @@
 import argparse
 import json
 import os
+import secrets
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 
 from ..models import gateway as g
 from ..workflow.graph import check
 from . import adaptive_trial as ad
+from . import funding
 from . import hypotheses as h
 from . import hypothesis_trial as t
 from . import researcher as r
@@ -36,7 +39,9 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def trial(source, folder, home, workers=4, replay=False, *, actions=False, pool=None):
+def trial(
+    source, folder, home, workers=4, replay=False, *, actions=False, pool=None, two_way=False
+):
     topics = t.corpus(source, True)
     check((home / "cost.sqlite3").is_file(), "Existing ledger required")
     plan = design()
@@ -62,6 +67,22 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False, pool=
             rules=[*plan["rules"], "RA-037", "RA-038", "RA-039"],
         )
     meta = folder / "design.json"
+    ceiling = 43
+    if two_way:
+        check(packet, "M40 requires the approved public evidence")
+        plan = funding.design(g.digest(packet))
+        plan["public"] = t.FRESH
+        if meta.exists():
+            order = load(meta)["plan"]["reversed_topics"]
+        else:
+            order = sorted(secrets.SystemRandom().sample(range(10), 5))
+        check(
+            len(set(order)) == len(order) == 5 and set(order) <= set(range(10)),
+            "Invalid randomization",
+        )
+        plan["reversed_topics"] = order
+        allocation = 6
+        ceiling = 49
     if not replay:
         check(
             os.getenv("RN_OFFLINE") == "0"
@@ -71,10 +92,10 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False, pool=
         )
         gw = g.Gateway(home)
         check(
-            meta.exists() or gw.summary()["remaining"] >= (3 if actions else 6),
+            meta.exists() or gw.summary()["remaining"] >= (3 if actions and not two_way else 6),
             "Insufficient approved budget",
         )
-        if packet:
+        if packet and not two_way:
             check(
                 g.SNAPSHOTS["specialist"] == ad.EVALUATOR and g.MODELS["specialist"] == "gpt-4.1",
                 "Wrong evaluator",
@@ -89,30 +110,37 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False, pool=
                 {
                     "plan": plan,
                     "before": gw.summary(),
-                    "cap": min(gw.limit, gw.total() + allocation, 43),
+                    "cap": min(gw.limit, gw.total() + allocation, ceiling),
                 },
             )
         gw.limit = min(
             gw.limit,
             load(meta)["cap"],
             sum(load(meta)["before"][k] for k in ("settled", "reserved")) + allocation,
-            43,
+            ceiling,
         )
     check(load(meta)["plan"] == plan, "Design changed")
+
+    stopped = Event()
 
     def process(i):
         receipts = []
 
         def ask(route, task, prompt, data):
-            if packet:
+            if two_way:
+                funding.validate_role(route, task)
+            elif packet:
                 ad.validate_role(route, task)
             path = folder / f"{i}-{len(receipts):02}.json"
             request = {"route": route, "task": task, "prompt": prompt, "data": data}
             if not path.exists() and not replay:
+                check(not stopped.is_set(), "A previous call stopped the batch")
                 rec = []
                 try:
                     answer = gw.ask(route, task, prompt, data, False, rec)
                 except ValueError:
+                    if two_way:
+                        stopped.set()
                     t.record(
                         folder / f"failure-{rec[0]['id']}.json",
                         {"request": request, "receipt": rec[0]},
@@ -144,7 +172,11 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False, pool=
             return item["answer"]
 
         case = ad.augmented(topics[i], packet[i]) if packet else t.question(topics[i])
-        row = r.run(case, ask, actions=actions, independent=bool(packet))
+        row = (
+            funding.run(case, ask, i in order)
+            if two_way
+            else r.run(case, ask, actions=actions, independent=bool(packet))
+        )
         path = folder / f"topic-{i}.json"
         if not replay and not path.exists():
             t.record(path, row)
@@ -162,7 +194,7 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False, pool=
         and all(a["id"] in paid and paid[a["id"]] == a["cost"] for a in calls),
         "Invalid charges",
     )
-    report = r.summary([row for row, _ in outcomes])
+    report = (funding.summary if two_way else r.summary)([row for row, _ in outcomes])
     report.update(calls=len(calls), usd=sum(a["cost"] for a in calls), releasable=False)
     out = folder / "summary.json"
     if not replay and not out.exists():
@@ -179,6 +211,7 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 7))
     parser.add_argument("--m38", action="store_true")
     parser.add_argument("--pool", type=Path)
+    parser.add_argument("--m40", action="store_true")
     args = parser.parse_args()
     print(
         trial(
@@ -189,5 +222,6 @@ if __name__ == "__main__":
             not args.live,
             actions=args.m38,
             pool=args.pool,
+            two_way=args.m40,
         )
     )

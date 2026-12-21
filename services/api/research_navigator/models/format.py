@@ -24,6 +24,17 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "m40_evidence":
+        entry = obj(
+            choice=enum(["supports", "challenges", "limits", "irrelevant"]),
+            quote=string,
+            reason=string,
+        )
+        return obj(**{k: entry for k in data["sources"] if k.startswith("E")})
+    if task == "m40_follow":
+        return obj(question=string, reason=string)
+    if task == "m40_fund":
+        return obj(choice=enum(["X", "Y", "tie", "neither"]), reason=string, concern=string)
     if task == "objection_plan":
         item = obj(
             action=enum(["revise", "defend", "literature", "human"]),

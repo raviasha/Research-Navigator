@@ -640,10 +640,79 @@ RULES = (
             "evaluation": "Independent model evaluation is distinct from human assessment.",
         }
     ),
+    spec(
+        40,
+        "Mini author and checker",
+        "funding",
+        D,
+        "experimental",
+        "Inspect the isolated comparison",
+        "Fixed sources, role receipts and assessment history",
+        "evaluation/funding.py:validate_role",
+        "seismic/test_m40",
+        "Only mini writes, revises and checks the drafts. Astra questions and evaluates.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M40",
+            "evaluation": "Model simulation only. Human evaluation remains separate.",
+        }
+    ),
+    spec(
+        41,
+        "Inspect every supplemental extract",
+        "funding",
+        H,
+        "experimental",
+        "Inspect the isolated comparison",
+        "Fixed sources, role receipts and assessment history",
+        "evaluation/funding.py:read",
+        "seismic/test_m40",
+        "Require a response for each extract. Exclude unlocated quotes from review notes.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M40",
+            "evaluation": "Model simulation only. Human evaluation remains separate.",
+        }
+    ),
+    spec(
+        42,
+        "Bounded researcher follow-up",
+        "funding",
+        H,
+        "experimental",
+        "Inspect the isolated comparison",
+        "Fixed sources, role receipts and assessment history",
+        "evaluation/funding.py:run",
+        "seismic/test_m40",
+        "Revisit remaining issues once. Recheck the combined draft and preserve unresolved concerns.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M40",
+            "evaluation": "Model simulation only. Human evaluation remains separate.",
+        }
+    ),
+    spec(
+        43,
+        "Blind funding comparison",
+        "funding",
+        H,
+        "experimental",
+        "Inspect the isolated comparison",
+        "Fixed sources, role receipts and assessment history",
+        "evaluation/funding.py:judge",
+        "seismic/test_m40",
+        "Score frozen proposals separately, then compare both presentation orders. Preserve split votes and ties.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M40",
+            "evaluation": "Model simulation only. Human evaluation remains separate.",
+        }
+    ),
 )
 
 
 CONTRACTS = {
+    "funding": "Matched mini proposals and counterbalanced Astra judgments",
     "adaptive": "Unresolved questions, evidence snapshot and role assignments",
     "objections": "Current objection, evidence, disposition and unresolved request",
     "researcher_trial": "Isolated public research simulation",
