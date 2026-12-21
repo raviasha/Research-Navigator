@@ -29,7 +29,7 @@ def anchored(case, a):
     return h.valid(a["quote"]) and a["quote"] in case["sources"].get(a["source"], "")
 
 
-def dialogue(case, draft, route, ask, *, actions=False, independent=False):
+def dialogue(case, draft, route, ask, *, actions=False, independent=False, resolver=None):
     turns = []
     base = {**case, "draft": draft, "alerts": h.feedback(case, draft)}
     for stage in STAGES:
@@ -52,7 +52,7 @@ def dialogue(case, draft, route, ask, *, actions=False, independent=False):
         from ..workflow.objections import resolve
 
         notes = {f"Q{i}": v["challenge"]["question"] for i, v in enumerate(turns, 1)}
-        final, trace = resolve(
+        final, trace = (resolver or resolve)(
             notes,
             case["sources"],
             draft,

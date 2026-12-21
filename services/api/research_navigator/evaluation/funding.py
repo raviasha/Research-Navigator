@@ -5,6 +5,7 @@ from statistics import mean
 
 from ..models.gateway import digest
 from ..workflow import objections as o
+from ..workflow import repair
 from ..workflow.graph import check
 from . import hypotheses as h
 from . import researcher as r
@@ -32,11 +33,23 @@ TASKS = {
 }
 
 
-def validate_role(route, task):
+def validate_role(route, task, repairing=False):
+    if repairing and route == "mini" and task in ("m41_loss", "m41_check"):
+        return
     check(task in TASKS.get(route, set()), "Invalid M40 role")
 
 
-def design(pin):
+def design(pin, repairing=False):
+    if repairing:
+        plan = design(pin)
+        plan.update(
+            milestone="M41",
+            rules=plan["rules"] + ["RA-044", "RA-045", "RA-046"],
+            prompts=plan["prompts"][:5]
+            + [repair.WRITE + PATCH, repair.LOSS, repair.CHECK]
+            + plan["prompts"][7:],
+        )
+        return plan
     check(pin == EVIDENCE, "Changed M39 evidence")
     return {
         "milestone": "M40",
@@ -124,7 +137,8 @@ def read(case, draft, ask):
     }
 
 
-def run(case, ask, reverse):
+def run(case, ask, reverse, repairing=False):
+    resolver = repair.resolve if repairing else o.resolve
     draft = ask("mini", "m34_write", h.WRITE + r.SUPPLEMENT, case)
     observations = read(case, draft, ask)
     evidence = {k: v for k, v in observations.items() if v["anchored"]}
@@ -138,7 +152,7 @@ def run(case, ask, reverse):
                 prompt += PATCH
         return ask(route, task, prompt, data)
 
-    initial = r.dialogue(case, deepcopy(draft), "frontier", routed, actions=True)
+    initial = r.dialogue(case, deepcopy(draft), "frontier", routed, actions=True, resolver=resolver)
     final = initial["proposal"]
     trace = initial["resolution"]
     pending = list(trace["pending"])
@@ -157,7 +171,7 @@ def run(case, ask, reverse):
         check(h.valid(a["answer"]), "Missing follow-up answer")
         notes = {f"Q{i}": t["challenge"]["question"] for i, t in enumerate(initial["turns"], 1)}
         notes["Q6"] = q["question"]
-        candidate, second = o.resolve(
+        candidate, second = resolver(
             notes,
             case["sources"],
             final,
@@ -174,12 +188,18 @@ def run(case, ask, reverse):
         # Recheck the combined result against the shared original, including preserved edits.
         from ..workflow import response_review as rr
 
-        verify = rr.verify(
-            notes,
-            case["sources"],
-            draft,
-            candidate,
-            lambda task, _, data: ask("mini", task, o.VERIFY, data),
+        verify = (
+            repair.verify(
+                notes, case["sources"], draft, candidate, lambda *args: ask("mini", *args)
+            )
+            if repairing
+            else rr.verify(
+                notes,
+                case["sources"],
+                draft,
+                candidate,
+                lambda task, _, data: ask("mini", task, o.VERIFY, data),
+            )
         )
         reopened = set(verify["pending"]) - set(pending) - {"Q6"}
         keep = not (

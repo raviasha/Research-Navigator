@@ -1,5 +1,6 @@
 """M40 receipt replay, redacted aggregate, local inspection and shuffled packets."""
 
+import re
 import sys
 from collections import Counter
 from html import escape
@@ -12,6 +13,15 @@ from . import researcher_trial as rt
 from .hypothesis_report import blind
 
 
+def preserved_words(excerpt, text):
+    """A review aid only. A new negation or qualification can still reverse meaning."""
+    tokens = re.findall(r"\w+", excerpt.casefold())
+    candidate = re.findall(r"\w+", text.casefold())
+    return bool(tokens) and any(
+        candidate[i : i + len(tokens)] == tokens for i in range(len(candidate))
+    )
+
+
 def cost_role(task):
     if task == "m34_write":
         return "shared"
@@ -19,12 +29,15 @@ def cost_role(task):
         return "evaluation"
     if task in f.TASKS["frontier"]:
         return "researcher"
-    check(task in f.TASKS["mini"], "Unrecognized role")
+    check(task in {"m41_loss", "m41_check"} or task in f.TASKS["mini"], "Unrecognized role")
     return "workflow"
 
 
 def export(source, pool, folder, home, dest):
-    result = rt.trial(source, folder, home, replay=True, two_way=True, pool=pool)
+    milestone = rt.load(folder / "design.json")["plan"]["milestone"]
+    result = rt.trial(
+        source, folder, home, replay=True, two_way=True, pool=pool, repairing=milestone == "M41"
+    )
     packet = rt.ad.frozen(pool, home)
     topics = rt.t.corpus(source, True)
     cases = [rt.ad.augmented(t, packet[i]) for i, t in enumerate(topics)]
@@ -76,6 +89,7 @@ def export(source, pool, folder, home, dest):
 <title>M40 | Research Navigator</title><style>body{margin:4% auto;max-width:920px;padding:0 4%;background:#f5f8f8;color:#162f43;font:17px/1.55 system-ui}details{background:white;border:1px solid #d0dfdf;border-radius:10px;padding:1em;margin:10px 0}summary{cursor:pointer;color:#026761;font-weight:650}blockquote{padding:0 12px;border-left:3px solid #03645f}h2{margin-top:2em}small{color:#426374}</style>
 <h1>Does researcher review improve a mini proposal?</h1><p>A · Single prompt. N · Navigator. Both start from the same GPT-4o mini draft. Astra questions N and grades each distinct proposal twice in separate calls. The evaluator has the same model identity as the simulated researcher. Human review remains open.</p>"""
     ]
+    pages[0] = pages[0].replace("M40 |", milestone + " |")
     p = result["paired"]
     pages.append(
         f"<h2>Single {result['means']['A']} · Navigator {result['means']['N']}</h2><p>N minus A · {p['difference']:+g} points. Topic bootstrap interval [{p['low']}, {p['high']}]. {p['wins']} wins, {p['ties']} ties, {p['losses']} losses.</p>"
@@ -127,6 +141,55 @@ def export(source, pool, folder, home, dest):
                     + "</small></blockquote>"
                 )
             pages.append("</details>")
+        if milestone == "M41":
+            stages = [s["resolution"] for s in (row["initial"], row["follow"]) if s]
+            result["topics"][-1]["attempts"] = sum(len(s["attempts"]) for s in stages)
+            result["topics"][-1]["flagged"] = sum(
+                len(a["verification"]["flags"]) for s in stages for a in s["attempts"]
+            )
+            result["topics"][-1]["rounds"] = [
+                {
+                    "versions": len(s["attempts"]),
+                    "open": len(s["pending"]),
+                    "changed": s["selection"] == "revision",
+                }
+                for s in stages
+            ]
+            for i, stage in enumerate(stages, 1):
+                pages.append(
+                    f"<details><summary>Round {i} · {stage['selection']} · {len(stage['pending'])} pending before combined review</summary>"
+                )
+                for key, decision in stage["decisions"].items():
+                    pages.append(
+                        f"<p><b>{escape(key)} · {escape(decision['action'])}</b> · {escape(decision['verification']['criticism'])}</p><p>{escape(decision['request'])}</p>"
+                    )
+                pages.append("</details>")
+                for j, attempt in enumerate(stage["attempts"], 1):
+                    v = attempt["verification"]
+                    pages.append(
+                        f"<details><summary>Round {i} · version {j} · {len(v['pending'])} unresolved</summary>"
+                    )
+                    for key, value in attempt["proposal"].items():
+                        if value != stage["baseline"][key]:
+                            pages.append(
+                                f"<p>{escape(key)} before · {escape(stage['baseline'][key])}</p>"
+                            )
+                            pages.append(f"<p><b>{escape(key)}</b> · {escape(value)}</p>")
+                    for flag in v["flags"]:
+                        located = flag["excerpt"] in stage["baseline"].get(
+                            flag["field"], ""
+                        ) and bool(flag["excerpt"].strip())
+                        retained = located and preserved_words(
+                            flag["excerpt"], attempt["proposal"][flag["field"]]
+                        )
+                        pages.append(
+                            f"<p>Possible loss · same word sequence retained {retained} · {escape(flag['field'])} · located {located} · {escape(flag['excerpt'])} · {escape(flag['reason'])}</p>"
+                        )
+                    for key, item in v["rows"].items():
+                        pages.append(
+                            f"<p>{escape(key)} · {escape(item['choice'])} · {escape(item['excerpt'])} · {escape(item['reason'])}</p>"
+                        )
+                    pages.append("</details>")
         for turn in row["initial"]["turns"]:
             pages.append(
                 f"<details><summary>{escape(turn['stage'])}</summary><b>{escape(turn['challenge']['question'])}</b><p>{escape(turn['response']['answer'])}</p><blockquote>{escape(turn['response']['source'])} · {escape(turn['response']['quote'])} · Exact anchor {turn['anchored']}</blockquote></details>"
@@ -135,6 +198,19 @@ def export(source, pool, folder, home, dest):
             pages.append(
                 f"<details><summary>Follow-up · retained {follow['retained']}</summary><b>{escape(follow['question']['question'])}</b><p>{escape(follow['answer']['answer'])}</p></details>"
             )
+        if milestone == "M41":
+            pages.append(
+                f"<p>Open questions after review · {escape(', '.join(row['pending']) or 'none')}</p>"
+            )
+            if follow:
+                pages.append("<details><summary>Combined review against original</summary>")
+                for key, item in follow["combined"]["rows"].items():
+                    pages.append(
+                        f"<p>{escape(key)} · {escape(item['choice'])} · {escape(item['reason'])}</p>"
+                    )
+                pages.append(
+                    f"<p>Fields with possible losses · {escape(', '.join(follow['combined']['losses']) or 'none')}</p></details>"
+                )
         pages.append(f"<p>Closing review · {escape(row['closing']['reason'])}</p>")
         for b in row["ballots"]:
             pages.append(

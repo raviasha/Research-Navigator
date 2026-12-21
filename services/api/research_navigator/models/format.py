@@ -57,6 +57,16 @@ def output(task, data, *, hosted=False):
         return obj(status=enum(["resolved", "partial", "open"]), reason=string)
     if task == "response_patch":
         return obj(**{k: string for k in data["fields"]})
+    if task == "m41_loss":
+        return obj(losses=array(obj(field=enum(data["changed"]), excerpt=string, reason=string)))
+    if task == "m41_check":
+        return obj(
+            choice=enum(["incorporated", "rejected", "unresolved"]),
+            field=enum([*data["candidate"], ""]),
+            source=enum([*data["sources"], ""]),
+            excerpt=string,
+            reason=string,
+        )
     if task == "response_verify":
         decision = obj(
             choice=enum(["incorporated", "rejected", "unresolved"]),

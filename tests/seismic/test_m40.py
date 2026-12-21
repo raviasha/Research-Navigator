@@ -117,7 +117,8 @@ def test_cost_roles():
     assert cost_role("m34_grade") == "evaluation"
 
 
-def test_two_way_offline(tmp_path, monkeypatch):
+@pytest.mark.parametrize("repairing", [False, True])
+def test_two_way_offline(tmp_path, monkeypatch, repairing):
     import json
     from types import SimpleNamespace as ns
 
@@ -190,7 +191,7 @@ def test_two_way_offline(tmp_path, monkeypatch):
 
     monkeypatch.setattr(g.Gateway, "_complete", stub)
     out = tmp_path / "trial"
-    report = rt.trial(None, out, tmp_path, workers=1, pool=path, two_way=True)
+    report = rt.trial(None, out, tmp_path, workers=1, pool=path, two_way=True, repairing=repairing)
     assert report["calls"] == len(calls) and report["usd"] == pytest.approx(gw.total())
     assert report["means"] == dict.fromkeys("AN", 50)
     monkeypatch.setenv("RN_OFFLINE", "1")

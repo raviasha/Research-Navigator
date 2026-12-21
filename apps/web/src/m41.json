@@ -1,0 +1,344 @@
+{
+  "result": {
+    "means": {
+      "A": 57.875,
+      "N": 58.25
+    },
+    "paired": {
+      "difference": 0.375,
+      "low": 0.0,
+      "high": 1.125,
+      "wins": 1,
+      "ties": 9,
+      "losses": 0
+    },
+    "votes": {
+      "A": 0,
+      "N": 1,
+      "split": 0,
+      "tie": 0,
+      "neither": 0,
+      "identical": 9,
+      "invalid": 0
+    },
+    "releasable": false,
+    "calls": 665,
+    "usd": 2.6516137,
+    "costs": {
+      "shared": 0.0041205,
+      "workflow": 0.21568320000000035,
+      "researcher": 1.93993,
+      "evaluation": 0.4918799999999999
+    },
+    "counts": {
+      "m34_write": 10,
+      "m40_evidence": 10,
+      "m37_question": 50,
+      "m37_answer": 60,
+      "objection_plan": 20,
+      "response_patch": 40,
+      "m41_loss": 42,
+      "m41_check": 379,
+      "m37_close": 20,
+      "m40_follow": 10,
+      "m34_grade": 22,
+      "m40_fund": 2
+    },
+    "topics": [
+      {
+        "question": "How should probabilistic forecasts represent multiple plausible futures?",
+        "scores": {
+          "A": 65.0,
+          "N": 65.0
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 3,
+        "attempts": 6,
+        "flagged": 22,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "How can synthetic tables preserve rare categories on a small training budget?",
+        "scores": {
+          "A": 57.5,
+          "N": 57.5
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 2,
+        "attempts": 6,
+        "flagged": 16,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "Which token representation improves recommendations for rarely seen items?",
+        "scores": {
+          "N": 45.0,
+          "A": 45.0
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 0,
+        "attempts": 6,
+        "flagged": 20,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "How should an image classifier adapt during a changing stream of noisy inputs?",
+        "scores": {
+          "A": 68.75,
+          "N": 68.75
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 1,
+        "attempts": 5,
+        "flagged": 15,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 2,
+            "open": 6,
+            "changed": true
+          }
+        ]
+      },
+      {
+        "question": "Which scaling choice improves training efficiency for neural operators?",
+        "scores": {
+          "N": 47.5,
+          "A": 47.5
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 2,
+        "attempts": 6,
+        "flagged": 22,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "Can condensed graph data preserve old classes during continual learning?",
+        "scores": {
+          "N": 57.5,
+          "A": 57.5
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 2,
+        "attempts": 6,
+        "flagged": 22,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "How can a tiny image training set preserve diversity within each class?",
+        "scores": {
+          "N": 66.25,
+          "A": 62.5
+        },
+        "preference": "N",
+        "changed": [
+          "gap",
+          "hypothesis",
+          "significance",
+          "test",
+          "falsifier"
+        ],
+        "pending": 6,
+        "status": "partial",
+        "follow": true,
+        "anchors": 2,
+        "attempts": 5,
+        "flagged": 10,
+        "rounds": [
+          {
+            "versions": 2,
+            "open": 5,
+            "changed": true
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "How should an archived policy dataset support decisions under limited action coverage?",
+        "scores": {
+          "N": 60.0,
+          "A": 60.0
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 3,
+        "attempts": 6,
+        "flagged": 16,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "How can speech transcription handle multilingual speakers in noisy video?",
+        "scores": {
+          "A": 52.5,
+          "N": 52.5
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 1,
+        "attempts": 6,
+        "flagged": 22,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      },
+      {
+        "question": "How can cache compression preserve long context answers at fixed memory?",
+        "scores": {
+          "A": 62.5,
+          "N": 62.5
+        },
+        "preference": "identical",
+        "changed": [],
+        "pending": 6,
+        "status": "open",
+        "follow": true,
+        "anchors": 0,
+        "attempts": 6,
+        "flagged": 16,
+        "rounds": [
+          {
+            "versions": 3,
+            "open": 5,
+            "changed": false
+          },
+          {
+            "versions": 3,
+            "open": 6,
+            "changed": false
+          }
+        ]
+      }
+    ],
+    "dimensions": {
+      "A": {
+        "bounded_novelty": 21.25,
+        "significance": 7.5,
+        "testability": 8.0,
+        "support": 10.125,
+        "feasibility": 7.5,
+        "uncertainty": 3.5
+      },
+      "N": {
+        "bounded_novelty": 21.25,
+        "significance": 7.5,
+        "testability": 8.0,
+        "support": 10.5,
+        "feasibility": 7.5,
+        "uncertainty": 3.5
+      }
+    }
+  }
+}

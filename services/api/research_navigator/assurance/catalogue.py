@@ -708,10 +708,62 @@ RULES = (
             "evaluation": "Model simulation only. Human evaluation remains separate.",
         }
     ),
+    spec(
+        44,
+        "Check one objection at a time",
+        "repair",
+        H,
+        "experimental",
+        "Inspect revision history",
+        "Original proposal, challenges, per-field changes and review receipts",
+        "workflow/repair.py:verify",
+        "seismic/test_m41",
+        "Validate an exact candidate excerpt or a direct source rebuttal. Keep unsupported responses open.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M41",
+            "evaluation": "Isolated comparison only. Human review required.",
+        }
+    ),
+    spec(
+        45,
+        "Identify lost evidence",
+        "repair",
+        H,
+        "experimental",
+        "Inspect revision history",
+        "Original proposal, challenges, per-field changes and review receipts",
+        "workflow/repair.py:verify",
+        "seismic/test_m41",
+        "Request the missing excerpt and reason for changed fields. Even an unverified loss flag triggers caution.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M41",
+            "evaluation": "Isolated comparison only. Human review required.",
+        }
+    ),
+    spec(
+        46,
+        "Repair before rollback",
+        "repair",
+        H,
+        "experimental",
+        "Inspect revision history",
+        "Original proposal, challenges, per-field changes and review receipts",
+        "workflow/repair.py:resolve",
+        "seismic/test_m41",
+        "Retry only disputed fields once. Reassess the combined proposal and restore unsafe changes. No sign-off.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M41",
+            "evaluation": "Isolated comparison only. Human review required.",
+        }
+    ),
 )
 
 
 CONTRACTS = {
+    "repair": "Isolated per-question assessment and targeted repair",
     "funding": "Matched mini proposals and counterbalanced Astra judgments",
     "adaptive": "Unresolved questions, evidence snapshot and role assignments",
     "objections": "Current objection, evidence, disposition and unresolved request",
