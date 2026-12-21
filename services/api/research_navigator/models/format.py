@@ -117,10 +117,10 @@ def output(task, data, *, hosted=False):
         from ..workflow.uncertainty import FIELDS as review_fields
 
         return obj(**{k: string for k in review_fields})
-    if task.startswith("m34_"):
+    if task.startswith("m34_") or task == "m45_assess":
         from ..evaluation.hypotheses import FIELDS, W
 
-        if task == "m34_grade":
+        if task in ("m34_grade", "m45_assess"):
             return obj(**{k: {"type": "integer", "enum": [0, 1, 2]} for k in W}, reason=string)
         if task == "m34_patch":
             return obj(**{k: string for k in data["repair"]})

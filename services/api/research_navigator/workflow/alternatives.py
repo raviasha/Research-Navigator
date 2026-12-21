@@ -53,7 +53,16 @@ def inspect(v, sources, diagnose, ask):
 
 
 def resolve(
-    notes, sources, original, ask, fields, context=None, diagnose=lambda _: {}, *, inspector=inspect
+    notes,
+    sources,
+    original,
+    ask,
+    fields,
+    context=None,
+    diagnose=lambda _: {},
+    *,
+    inspector=inspect,
+    selector=None,
 ):
     fields = [
         *fields,
@@ -93,7 +102,7 @@ def resolve(
         items.append(inspector(v, sources, diagnose, ask) | {"strategy": strategy})
     eligible = [i for i, x in enumerate(items) if not x["blocks"]]
     orders = []
-    if len(eligible) > 1:
+    if selector is None and len(eligible) > 1:
         for order in [eligible, eligible[::-1]]:
             options = {f"P{j}": items[i]["proposal"] for j, i in enumerate(order)}
             result = ask(
@@ -115,13 +124,17 @@ def resolve(
                     key=lambda i: -items[i]["reviews"][-1]["merit"] if i in eligible else 1,
                 )
             )
-    selected = select(items, orders)
+    if selector is not None:
+        selected, reason = selector(items, ask)
+    else:
+        selected = select(items, orders)
     # A withheld outcome keeps the baseline for inspection and cannot sign anything.
     candidate = items[selected if selected is not None else 0]["proposal"]
     review = repair.verify(notes, sources, original, candidate, ask)
     decisions = {k: o.decide(plan, k, original, candidate, review["rows"][k]) for k in notes}
     pending = [k for k, d in decisions.items() if d["action"] in ("human", "literature")]
     return candidate, {
+        **({"selection_reason": reason} if selector is not None else {}),
         "baseline": original,
         "options": items,
         "skipped": skipped,

@@ -1,7 +1,10 @@
 import {useState} from "react"
 
 type Finding={field:string,claim:string,disposition:string,reason:string,cited:boolean,source:string,quote:string,confirmation:{reason:string}|null}
+type Screen={total:number,dimensions:Record<string,number>,ratings:{score:number,reason:string}[]}
+const numeric=(x:unknown)=>!!x&&typeof x==="object"&&Object.values(x).every(Number.isFinite)
 type Option={
+ decision?:string,screen?:Screen|null,delta?:Record<string,number>|null,
  requests?:string[],
  id:string,round:number,strategy:string,proposal:Record<string,string>,blocks:string[],
  audit:{findings?:Finding[],strength:string,limitation:string,quote:string,source:string},
@@ -14,6 +17,8 @@ const record=(x:unknown)=>!!x&&typeof x==="object"&&!Array.isArray(x)&&Object.va
 function valid(t:Topic){
  return text(t.question)&&texts(t.pending)&&record(t.sources)&&Array.isArray(t.options)&&t.options.length>0&&t.options.every((v:Option)=>
   text(v.id)&&text(v.strategy)&&Number.isInteger(v.round)&&record(v.proposal)&&text(v.proposal.hypothesis)&&text(v.proposal.test)&&texts(v.blocks)&&
+  (v.decision===undefined||text(v.decision))&&
+  (v.screen==null||(Number.isFinite(v.screen.total)&&numeric(v.screen.dimensions)&&numeric(v.delta)&&Array.isArray(v.screen.ratings)&&v.screen.ratings.every((r:Screen["ratings"][number])=>Number.isFinite(r.score)&&text(r.reason))))&&
   (v.requests===undefined||texts(v.requests))&&
   (v.audit.findings===undefined||(Array.isArray(v.audit.findings)&&v.audit.findings.every((f:Finding)=>[f.field,f.claim,f.disposition,f.reason,f.source,f.quote].every(text)&&typeof f.cited==="boolean"&&(f.confirmation===null||text(f.confirmation.reason)))))&&
   [v.audit.strength,v.audit.limitation,v.audit.quote,v.audit.source].every(text)&&Array.isArray(v.reviews)&&v.reviews.every((r:Option["reviews"][number])=>text(r.reason)&&Number.isInteger(r.merit))&&
@@ -40,7 +45,7 @@ export default function ProposalReview(){
  function save(){
   const selected=t.options[choice]
   if(!note.trim()||selected?.blocks.length)return
-  const blob=new Blob([JSON.stringify({question:t.question,reconsider:t.options[revisit]?.id??null,preference:selected?.id??null,hypothesis:selected?.proposal.hypothesis,round:selected?.round,reason:note,pending:t.pending,clarifications:selected?.requests??[],approved:false},null,2)],{type:"application/json"})
+  const blob=new Blob([JSON.stringify({question:t.question,reconsider:t.options[revisit]?.id??null,preference:selected?.id??null,hypothesis:selected?.proposal.hypothesis,proposal:selected?.proposal,decision:selected?.decision,delta:selected?.delta,round:selected?.round,reason:note,pending:t.pending,clarifications:selected?.requests??[],approved:false},null,2)],{type:"application/json"})
   const a=document.createElement("a")
   a.href=URL.createObjectURL(blob);a.download="review-note.json";a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
@@ -52,11 +57,24 @@ export default function ProposalReview(){
   {error&&<strong role="alert">Invalid comparison packet.</strong>}
   {t&&<>
    <label>Topic <select style={{maxWidth:"100%"}} value={index} onChange={e=>{reset();setIndex(Number(e.target.value))}}>{topics.map((x,i)=><option key={i} value={i}>{i+1} · {x.question}</option>)}</select></label>
+   {t.options.some(v=>v.decision==="tradeoff"||v.decision==="tie")&&<article>
+    <strong>Researcher choice needed</strong>
+    <p>Compare gains and losses against each round’s starting draft. Choose a proposal or request more evidence. The saved note includes your choice and rationale. No research approval is granted.</p>
+   </article>}
+   {t.options[0].decision&&<article><strong>Literature conclusion held fixed</strong><p>{t.options[0].proposal.conclusion}</p><small>Check the quoted sources. A preserved conclusion can still be wrong.</small></article>}
    <p>Open questions · {t.pending.join(", ")||"None recorded"}. Check the local report before relying on this unverified packet.</p>
    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(290px,100%),1fr))",gap:12}}>
     {t.options.map((v,i)=><article className="stack" key={i}>
      <strong>Round {v.round} · {v.strategy}{v.id===t.final?" · Retained":""}</strong>
      <p>{v.proposal.hypothesis}</p><p>Test · {v.proposal.test}</p>
+     {v.decision&&<small>Round outcome · {v.decision}</small>}
+     {v.screen&&<div><strong>Mini assessment · {v.screen.total}/100</strong>
+       <table><thead><tr><th>Dimension</th><th>Out of 2</th><th>Change</th></tr></thead><tbody>
+        {Object.entries(v.screen.dimensions).map(([k,n])=>{const change=v.delta?.[k]??0
+          return <tr key={k}><td>{k.replace("_"," ")}</td><td>{n}</td><td>{change>0?"+":""}{change}</td></tr>})}
+       </tbody></table>
+       <details><summary>Both individual ratings</summary>{v.screen.ratings.map((r,j)=><p key={j}>{r.score}/100 · {r.reason}</p>)}</details>
+     </div>}
      <p>Strength · {v.audit.strength}</p><p>Limitation · {v.audit.limitation}</p>
      {v.requests?.map((q,j)=><p key={j}><b>Clarify</b> · {q}</p>)}
      {v.audit.findings&&<details><summary>Inspect claim decisions</summary>

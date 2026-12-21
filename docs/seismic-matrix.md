@@ -284,3 +284,12 @@ The simulation leaves S06 and independent human acceptance unchanged.
 | S03, S04, S07, S08 · RA-055–056 | Request clarification for unsupported facts, retain prospective tests and expose both dispositions. Preserve anonymous scoring, role separation and human approval. | apps/web/src/ProposalReview.tsx, tests/e2e/m44.spec.ts and tests/seismic/test_m40.py |
 
 This review never replaces the S06 synthesis judges.
+
+## M45 · T57 · [Individual scoring](verification/m45.md)
+
+| Sponsor mapping | Experimental outcome | Checks |
+| --- | --- | --- |
+| S02, S03, S05 · RA-057–059 | Freeze established evidence, isolate Mini ratings and require strict dimension improvement before automatic replacement. | services/api/research_navigator/evaluation/screening.py and tests/seismic/test_m45.py |
+| S03, S04, S07, S08 · RA-060 | Show tradeoffs, permit an explicit human choice and preserve immutable comparison scores. | apps/web/src/ProposalReview.tsx, tests/e2e/m45.spec.ts and tests/seismic/test_m40.py |
+
+The comparison preserves the M44 rubric, all human gates and S06 auditors. Model ratings do not fulfill independent human validation.

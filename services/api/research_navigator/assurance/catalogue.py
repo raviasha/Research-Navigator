@@ -908,10 +908,67 @@ RULES = (
             "evaluation": "No model judgment substitutes for sign-off.",
         }
     ),
+    spec(
+        57,
+        "Protect the literature summary",
+        "screening",
+        D,
+        "experimental",
+        "Inspect proposal selection",
+        "Protected fields, isolated ratings and dimension changes",
+        "evaluation/screening.py:editable",
+        "seismic/test_m45",
+        "Keep the original conclusion, question and located quotations fixed through both rounds.",
+    ).model_copy(
+        update={"history": "1.0.0 · M45", "evaluation": "Research preferences do not sign gates."}
+    ),
+    spec(
+        58,
+        "Grade one draft at a time",
+        "screening",
+        H,
+        "experimental",
+        "Inspect proposal selection",
+        "Protected fields, isolated ratings and dimension changes",
+        "evaluation/screening.py:screen",
+        "seismic/test_m45",
+        "Use two independent mini ratings per distinct proposal per topic and isolate Astra grading.",
+    ).model_copy(
+        update={"history": "1.0.0 · M45", "evaluation": "Research preferences do not sign gates."}
+    ),
+    spec(
+        59,
+        "Require a measurable gain",
+        "screening",
+        D,
+        "experimental",
+        "Inspect proposal selection",
+        "Protected fields, isolated ratings and dimension changes",
+        "evaluation/screening.py:choose",
+        "seismic/test_m45",
+        "Only replace a draft if at least one dimension improves without any dimension falling against each alternative.",
+    ).model_copy(
+        update={"history": "1.0.0 · M45", "evaluation": "Research preferences do not sign gates."}
+    ),
+    spec(
+        60,
+        "Reserve tradeoffs for researchers",
+        "screening",
+        H,
+        "experimental",
+        "Inspect proposal selection",
+        "Protected fields, isolated ratings and dimension changes",
+        "evaluation/screening.py:choose",
+        "seismic/test_m45",
+        "Display score differences, preserve competing drafts and leave the final preference to a researcher.",
+    ).model_copy(
+        update={"history": "1.0.0 · M45", "evaluation": "Research preferences do not sign gates."}
+    ),
 )
 
 
 CONTRACTS = {
+    "screening": "Review isolated grades and tradeoffs",
     "claim_review": "Field-level claims, predictions and exact passages",
     "alternatives": "Candidate integrity and two-order comparison",
     "retrospective": "Distinct proposals and paired grades",

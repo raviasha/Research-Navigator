@@ -31,7 +31,15 @@ def cost_role(task):
         return "researcher"
     check(
         task
-        in {"m41_loss", "m41_check", "m43_integrity", "m43_compare", "m44_classify", "m44_confirm"}
+        in {
+            "m41_loss",
+            "m41_check",
+            "m43_integrity",
+            "m43_compare",
+            "m44_classify",
+            "m44_confirm",
+            "m45_assess",
+        }
         or task in f.TASKS["mini"],
         "Unrecognized role",
     )
@@ -50,6 +58,7 @@ def export(source, pool, folder, home, dest):
         repairing=milestone == "M41",
         competing=milestone == "M43",
         classified=milestone == "M44",
+        individual=milestone == "M45",
     )
     packet = rt.ad.frozen(pool, home)
     topics = rt.t.corpus(source, True)
@@ -104,7 +113,7 @@ def export(source, pool, folder, home, dest):
 <h1>Does researcher review improve a mini proposal?</h1><p>A · Single prompt. N · Navigator. Both start from the same GPT-4o mini draft. Astra questions N and grades each distinct proposal twice in separate calls. The evaluator has the same model identity as the simulated researcher. Human review remains open.</p>"""
     ]
     pages[0] = pages[0].replace("M40 |", milestone + " |")
-    if milestone in ("M43", "M44") and all(row["withheld"] for row in rows):
+    if milestone in ("M43", "M44", "M45") and all(row["withheld"] for row in rows):
         pages.append(
             "<blockquote><b>All recommendations withheld.</b> Both arms contain the starting drafts. Identical scores cannot establish whether revision improved a hypothesis. No funding votes were cast.</blockquote>"
         )
@@ -159,7 +168,7 @@ def export(source, pool, folder, home, dest):
                     + "</small></blockquote>"
                 )
             pages.append("</details>")
-        if milestone in ("M43", "M44"):
+        if milestone in ("M43", "M44", "M45"):
             stages = [s["resolution"] for s in (row["initial"], row["follow"]) if s]
             options = []
             for round_no, stage in enumerate(stages, 1):
@@ -174,6 +183,15 @@ def export(source, pool, folder, home, dest):
                             "proposal": proposal,
                             "blocks": item["blocks"],
                             "audit": audit,
+                            **(
+                                {
+                                    "screen": item.get("screen"),
+                                    "delta": item.get("delta"),
+                                    "decision": stage["selection_reason"],
+                                }
+                                if milestone == "M45"
+                                else {}
+                            ),
                             "requests": item.get("requests", []),
                             "reviews": item.get("reviews", []),
                             "selected": stage["selected"] == j,
@@ -218,6 +236,20 @@ def export(source, pool, folder, home, dest):
                             )
                     for request in item.get("requests", []):
                         pages.append(f"<p>Clarify · {escape(request)}</p>")
+                    if milestone == "M45":
+                        pages.append(f"<p>Round outcome · {escape(stage['selection_reason'])}</p>")
+                        if screen := item.get("screen"):
+                            pages.append(
+                                f"<p>Mini screening · {screen['total']}/100 · separate from Astra grading</p>"
+                            )
+                            for d, v in screen["dimensions"].items():
+                                pages.append(
+                                    f"<p>{escape(d)} · {v}/2 · change {item['delta'][d]:+g}</p>"
+                                )
+                            for rating in screen["ratings"]:
+                                pages.append(
+                                    f"<blockquote>{rating['score']}/100 · {escape(rating['reason'])}</blockquote>"
+                                )
                     for review in item.get("reviews", []):
                         pages.append(f"<p>{review['merit']}/10 · {escape(review['reason'])}</p>")
                     pages.append("<p>" + escape(", ".join(item["blocks"])) + "</p></details>")
@@ -236,8 +268,10 @@ def export(source, pool, folder, home, dest):
                 skipped=sum(len(stage["skipped"]) for stage in stages),
                 withheld=row["withheld"],
             )
-            if milestone == "M44":
+            if milestone in ("M44", "M45"):
                 result["topics"][-1]["clarifications"] = sum(len(x["requests"]) for x in options)
+            if milestone == "M45":
+                result["topics"][-1]["decisions"] = [s["selection_reason"] for s in stages]
             if row["withheld"]:
                 pages.append(
                     "<p>Withheld. The unchanged draft remains in the scoring denominator only.</p>"

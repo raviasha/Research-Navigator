@@ -10,6 +10,7 @@ from ..workflow import objections as o
 from ..workflow.graph import check
 from . import hypotheses as h
 from . import researcher as r
+from . import screening
 from .paired import interval
 
 EVIDENCE = "a3c173a74e0e6121b23cc96f60a3fe21e4e483b023a8a79775a6f4cd3c193607"
@@ -34,7 +35,13 @@ TASKS = {
 }
 
 
-def validate_role(route, task, repairing=False, competing=False, classified=False):
+def validate_role(
+    route, task, repairing=False, competing=False, classified=False, individual=False
+):
+    if individual:
+        check(task != "m43_compare", "No joint draft scoring")
+        if task == "m45_assess" and route == "mini":
+            return
     if classified and route == "mini" and task in claims_review.TASKS:
         return
     if classified:
@@ -46,7 +53,25 @@ def validate_role(route, task, repairing=False, competing=False, classified=Fals
     check(task in TASKS.get(route, set()), "Invalid M40 role")
 
 
-def design(pin, repairing=False, competing=False, classified=False):
+def design(pin, repairing=False, competing=False, classified=False, individual=False):
+    if individual:
+        plan = design(pin, True, True, True)
+        plan.update(
+            milestone="M45",
+            rules=[k for k in plan["rules"] if k != "RA-051"]
+            + ["RA-057", "RA-058", "RA-059", "RA-060"],
+            selection="Grade each option twice with mini. Require strict improvement without any dimension loss. Human resolves tradeoffs.",
+            locked=sorted(screening.LOCKED),
+        )
+        plan["prompts"] = [
+            GRADE
+            if p == alternatives.COMPARE
+            else p + screening.FREEZE
+            if p in (alternatives.FOCUS + PATCH, alternatives.RIVAL + PATCH)
+            else p
+            for p in plan["prompts"]
+        ]
+        return plan
     if classified:
         plan = design(pin, True, True)
         i = plan["prompts"].index(alternatives.AUDIT)
@@ -165,10 +190,25 @@ def read(case, draft, ask):
     }
 
 
-def run(case, ask, reverse, repairing=False, competing=False, classified=False):
+def run(case, ask, reverse, repairing=False, competing=False, classified=False, individual=False):
     resolver = alternatives.resolve if competing else repair.resolve if repairing else o.resolve
     if classified:
         resolver = partial(alternatives.resolve, inspector=claims_review.inspect)
+    if individual:
+        selector = screening.screen(case, GRADE)
+
+        def resolver(notes, sources, original, ask, fields, *args):
+            return alternatives.resolve(
+                notes,
+                sources,
+                original,
+                ask,
+                screening.editable(fields),
+                *args,
+                inspector=claims_review.inspect,
+                selector=selector,
+            )
+
     draft = ask("mini", "m34_write", h.WRITE + r.SUPPLEMENT, case)
     observations = read(case, draft, ask)
     evidence = {k: v for k, v in observations.items() if v["anchored"]}
@@ -179,7 +219,7 @@ def run(case, ask, reverse, repairing=False, competing=False, classified=False):
         if task in ("objection_plan", "response_patch"):
             data = {**data, "evidence_review": evidence}
             if task == "response_patch":
-                prompt += PATCH
+                prompt += PATCH + (screening.FREEZE if individual else "")
         return ask(route, task, prompt, data)
 
     initial = r.dialogue(case, deepcopy(draft), "frontier", routed, actions=True, resolver=resolver)
