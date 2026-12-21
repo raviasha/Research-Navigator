@@ -1,3 +1,4 @@
+import CriticismBenchmark from "./CriticismBenchmark"
 import UncertaintyBenchmark from "./UncertaintyBenchmark"
 import HypothesisQuality from "./HypothesisQuality"
 import {useState} from "react"
@@ -54,10 +55,11 @@ export default function Assurance({s}:{s:any}){
    finally{setWaiting(false)}
  }
  return <section className="card stack ra">
- <div className="spread"><div><div className="eyebrow">M31–M35 · Research assurance</div><h3>From a claim to its checks</h3></div>
+ <div className="spread"><div><div className="eyebrow">M31–M36 · Research assurance</div><h3>From a claim to its checks</h3></div>
  <small>{catalogue.rules.length} rules · {traces.length} events</small></div>
- <div className="row">{["Rule library","Execution trace","Uncertainty benchmark","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
+ <div className="row">{["Rule library","Execution trace","Criticism benchmark","Uncertainty benchmark","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
  {tab&&<div className="stack">
+ {tab==="Criticism benchmark"&&<CriticismBenchmark/>}
  {tab==="Uncertainty benchmark"&&<UncertaintyBenchmark/>}
  {tab==="Hypothesis quality"&&<HypothesisQuality/>}
  {["Rule library","Execution trace"].includes(tab)&&<>

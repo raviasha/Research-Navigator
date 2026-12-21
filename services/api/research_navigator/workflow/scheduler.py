@@ -123,7 +123,7 @@ def execute(s, k, gateway, receipts, before_call=None):
             route = n["route"]
             if task in ("team_plan", "team_clarify", "meaning"):
                 route = team.guide(s, route)
-            elif task.startswith("team_"):
+            elif task.startswith("team_") or task == "response_verify":
                 route = team.route(task, route, s["team_route"], s["private"])
             return gateway.ask(route, task, system, payload, s["private"], receipts)
         finally:
@@ -195,6 +195,13 @@ def execute(s, k, gateway, receipts, before_call=None):
         (lambda system, payload: ask(kind, system, payload)) if live else None,
     )
 
+    if kind == "synthesis" and live and s.get("track_criticisms") and s["active"].get("team"):
+        from .response_review import revise_section
+
+        result, patch = revise_section(result, s["active"]["team"], ask)
+        if patch:
+            s["active"]["response_patch"] = patch
+            result = evidence.validate(kind, result, docs)
     if kind == "synthesis" and live and s.get("auto_correct") and s.get("team_route"):
         from .correction import run as correct
 
@@ -219,7 +226,7 @@ def stage_review(s, k, data, engine, receipts, before_call):
             try:
                 route = (
                     team.route(task_name, n["route"], s.get("team_route"), s["private"])
-                    if task_name == "team_evaluate"
+                    if task_name in ("team_evaluate", "response_verify")
                     else team.guide(s, n["route"])
                 )
                 return engine.gateway.ask(route, task_name, system, payload, s["private"], receipts)
@@ -252,6 +259,17 @@ def stage_review(s, k, data, engine, receipts, before_call):
             suggestion["team"] = s["active"].get("team")
             if suggestion["team"]:
                 suggestion["omissions"] = team.omissions(suggestion["team"], data)
+            if s.get("track_criticisms"):
+                from .response_review import assess_section
+
+                suggestion["responses"] = assess_section(
+                    data,
+                    passages,
+                    suggestion,
+                    s["active"],
+                    s.get("followups", {}).get(k),
+                    ask_review,
+                )
     return suggestion
 
 
@@ -362,6 +380,8 @@ def run(engine, pid, actor):
                     context["_opportunity"] = suggestion["evaluation"].get("opportunity")
                 if task.get("correction"):
                     context["_correction"] = task["correction"]["decision"]
+                if not error and suggestion:
+                    context["_response_review"] = suggestion.get("responses")
                 context["_uncertainty"] = (task.get("team") or {}).get("uncertainty")
                 context["_team_questions"] = task.get("team", {}).get("questions")
                 context["_clarified"] = any(x.get("task") == "team_clarify" for x in receipts)

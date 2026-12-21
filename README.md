@@ -2,6 +2,8 @@
 
 Inspect how two theories compare, challenge an inference and follow an open question back to its evidence. Researchers control each decision on an editable visual workflow.
 
+**[M36 · Follow a criticism through revision](docs/verification/m36.md)** · Open Benchmark → Criticism benchmark for both recorded results.
+
 **[M35 · Review uncertainty](docs/verification/m35.md)** · Open Benchmark → Uncertainty benchmark to compare the same ten questions and inspect individual checks.
 
 **[M34 · Comparing refined hypotheses](docs/verification/m34.md)** · Inspect quality scores and remaining flags under Benchmark → Hypothesis quality.

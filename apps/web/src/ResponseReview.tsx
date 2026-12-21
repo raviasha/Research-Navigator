@@ -1,0 +1,36 @@
+export function responseChoices(report:any,form:FormData){
+ if(!report)return undefined
+ return Object.fromEntries(Object.keys(report.rows).map(id=>[id,form.get("response-"+id)]))
+}
+
+export function ResponseReview({report:r,editable=false,saved}:{report:any,editable?:boolean,saved?:any}){
+ return <section className="rn-evidence stack">
+  <strong>What changed after criticism?</strong>
+  <p>{r.pending.length} open out of {Object.keys(r.rows).length} model checks. Verify each excerpt in context. A matching phrase alone cannot prove a criticism was answered.</p>
+  {r.losses.length>0&&<p className="error">Recheck lost qualifications in {r.losses.join(", ")}.</p>}
+  {Object.entries(r.rows).map(([id,v]:[string,any])=><article key={id} className="stack">
+   <b>{id} · {v.choice}</b>
+   <p>{v.criticism}</p>
+   {v.excerpt&&<><small>{v.choice==="rejected"?"Source":"Proposal"} · {v.target}</small><blockquote>{v.excerpt}</blockquote></>}
+   <p>{v.reason}</p>
+   {editable&&<label>Your decision for {id}
+    <select name={"response-"+id} defaultValue="">
+     <option value="">Choose before continuing</option>
+     {v.choice==="incorporated"&&<option value="incorporated">Confirm the revision addresses this</option>}
+     {v.choice==="rejected"&&<option value="rejected">Reject the criticism on the cited evidence</option>}
+     <option value="unresolved">Leave unresolved</option>
+    </select>
+   </label>}
+   {saved&&<small>Reviewer decision · {saved.choices[id]}</small>}
+  </article>)}
+  {r.patch&&<details><summary>Compare correction attempts · selected {r.patch.selection}</summary>
+   {r.patch.attempts.map((a:any)=><article key={a.version}>
+    <b>{a.version}</b>
+    <p>Potential losses · {a.verification.losses.join(", ")||"None reported"}</p>
+    <p>Reopened issues · {a.regressions.join(", ")||"None"}</p>
+    {Object.entries(a.proposal).filter(([k,v])=>r.patch.baseline[k]!==v).map(([k,v])=><div key={k}><small>{k}</small><p>Earlier · {r.patch.baseline[k]}</p><p>Proposed · {String(v)}</p></div>)}
+   </article>)}
+  </details>}
+  {editable&&<small>Request a revision to address remaining issues. Leaving any open permits section review only. Withhold the guided hypothesis if applicable.</small>}
+ </section>
+}

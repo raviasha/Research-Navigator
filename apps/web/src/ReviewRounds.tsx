@@ -1,3 +1,4 @@
+import {ResponseReview,responseChoices} from "./ResponseReview"
 import {Uncertainty, UncertaintyDecision} from "./Uncertainty"
 import {Budget,Correction,Hypothesis,hypothesisFields} from "./ResearchGuide"
 import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
@@ -12,6 +13,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     .map((p:any)=>({id:p.id,label:d.title+" · "+p.locator})))
  const [picked,pick]=useState("")
  const [coverage,setCoverage]=useState(true)
+ const [track,setTrack]=useState(true)
  const [team,setTeam]=useState(false)
  const [route,setRoute]=useState("specialist")
  const [guide,setGuide]=useState("frontier"),[guided,setGuided]=useState(false),[correct,setCorrect]=useState(false)
@@ -35,6 +37,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     <label><input type="checkbox" checked={team} onChange={e=>setTeam(e.target.checked)}/> Research team review</label>
     {team?<div className="rn-evidence">
       <p>The planner sets questions. Researchers read each source separately. An analyst proposes another explanation and a critic challenges it. Check the rival explanation, confounder and smallest useful experiment before choosing a hypothesis. The chair drafts a section for an independent evaluator.</p>
+      <label><input type="checkbox" checked={track} onChange={e=>setTrack(e.target.checked)}/> Track each criticism through revision</label>
+      <small>Check how the section responds, preserve supported qualifications and review each open issue. Up to five extra calls per live synthesis.</small>
       <label>Critic and evaluator route<select value={local?"local":route} disabled={local} onChange={e=>setRoute(e.target.value)}>
         <option value="specialist">Specialist</option><option value="frontier">Frontier</option><option value="local">Local</option>
       </select></label>
@@ -55,8 +59,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        </select></label>)}
      <small>Each change saves to the canvas. The external literature survey runs in your chosen research service.</small>
     </details>
-    <Budget s={s} guide={local?"local":guide} review={team?(local?"local":route):""} recover={recover} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,claim_repair:team&&correct&&meaning&&patch,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
+    <Budget track={team&&track} s={s} guide={local?"local":guide} review={team?(local?"local":route):""} recover={recover} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,track_criticisms:team&&track,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,claim_repair:team&&correct&&meaning&&patch,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
@@ -78,13 +82,13 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     {s.claim_repair&&<small>Claim-only correction is active.</small>}
    <details><summary>Guide and estimated cost</summary>
     <p>Guide · {local?"Local":s.models?.[s.guide_route]||"Follow each operation"}</p>
-    <Budget s={s} guide={s.guide_route||""} review={s.team_route||""} recover={s.selective_recovery} merge={s.targeted_merge} meaning={s.meaning_review} correct={s.auto_correct} coverage={s.coverage_plan}/>
+    <Budget track={s.track_criticisms} s={s} guide={s.guide_route||""} review={s.team_route||""} recover={s.selective_recovery} merge={s.targeted_merge} meaning={s.meaning_review} correct={s.auto_correct} coverage={s.coverage_plan}/>
    </details>
    {!entry&&waiting&&waiting.id!==id&&<button onClick={()=>open(waiting.id)}>Review {names[waiting.kind as Kind]}</button>}
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
    {history.length>0&&<details><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
     <article key={i}><small>r{r.revision} · {r.actor} · {r.choice} {r.assessment&&" · "+r.assessment}</small>
-    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.uncertainty&&<details><summary>Uncertainty review · {r.uncertainty.choice}</summary><Uncertainty notes={r.uncertainty.notes} issues={r.uncertainty.issues}/></details>}{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
+    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.responses&&r.suggestion?.responses&&<details><summary>Criticism decisions</summary><ResponseReview report={r.suggestion.responses} saved={r.responses}/></details>}{r.uncertainty&&<details><summary>Uncertainty review · {r.uncertainty.choice}</summary><Uncertainty notes={r.uncertainty.notes} issues={r.uncertainty.issues}/></details>}{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
    {checklist&&<details><summary>Last generation checklist · {checklist.length} passages</summary>
     <p>Model suggestions from the last full generation. Recheck against current sources.</p>
     {checklist.map((v:any)=><article key={v.span}><p>{v.point}</p><p>{v.limit}</p><blockquote>{v.quote}</blockquote><Cited state={s} id={v.passage_id}/></article>)}</details>}
@@ -131,7 +135,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),uncertainty_choice:new FormData(e.currentTarget).get("uncertainty_choice"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,responses:choice==="accept"?responseChoices(tip?.responses,new FormData(e.currentTarget)):undefined,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),uncertainty_choice:new FormData(e.currentTarget).get("uncertainty_choice"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -163,6 +167,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        {["improved","unchanged","weaker","mixed","uncertain"].map(x=><option value={x} key={x}>{x}</option>)}</select>
      </label>}
      {s.role==="reviewer"&&<EvidenceCoverage state={s} id={id}/>}
+     {tip?.responses&&<ResponseReview report={tip.responses} editable={s.role==="reviewer"}/>}
      <label>Review response<textarea disabled={busy||s.running} required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
      <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>

@@ -1,0 +1,441 @@
+{
+  "n": 10,
+  "scores": {
+    "A": 93.5,
+    "B": 89.625,
+    "C": 89.0
+  },
+  "failed": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+  },
+  "paired": {
+    "CA": {
+      "difference": -4.5,
+      "low": -9.25,
+      "high": -1.25,
+      "wins": 0,
+      "losses": 3,
+      "ties": 7
+    },
+    "BA": {
+      "difference": -3.875,
+      "low": -7.75,
+      "high": -1.25,
+      "wins": 0,
+      "losses": 3,
+      "ties": 7
+    },
+    "CB": {
+      "difference": -0.625,
+      "low": -1.875,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 1,
+      "ties": 9
+    }
+  },
+  "dimensions": {
+    "A": {
+      "bounded_novelty": 100,
+      "significance": 100,
+      "testability": 100,
+      "support": 90,
+      "feasibility": 100,
+      "uncertainty": 50
+    },
+    "B": {
+      "bounded_novelty": 87.5,
+      "significance": 100,
+      "testability": 100,
+      "support": 85,
+      "feasibility": 100,
+      "uncertainty": 50
+    },
+    "C": {
+      "bounded_novelty": 85,
+      "significance": 100,
+      "testability": 100,
+      "support": 85,
+      "feasibility": 100,
+      "uncertainty": 50
+    }
+  },
+  "effects": {},
+  "cost": 0.04159455,
+  "calls": 138,
+  "grades": 48,
+  "model": "gpt-4o-mini-2024-07-18",
+  "pin": "6e164b7247e8494438cc38a8936d809a619cffcd4382e38dcd15b8904a69ded0",
+  "weights": {
+    "bounded_novelty": 25,
+    "significance": 15,
+    "testability": 20,
+    "support": 15,
+    "feasibility": 15,
+    "uncertainty": 10
+  },
+  "topics": [
+    {
+      "question": "How should probabilistic forecasts represent multiple plausible futures?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/benechehab25a.html",
+        "https://proceedings.mlr.press/v267/cortes25b.html"
+      ],
+      "flags": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      },
+      "selection": "merge",
+      "pending": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": [
+        "feasibility"
+      ]
+    },
+    {
+      "question": "How can synthetic tables preserve rare categories on a small training budget?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/chaibub-neto25a.html",
+        "https://proceedings.mlr.press/v267/guzman-cordero25a.html"
+      ],
+      "flags": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 81.25,
+        "C": 75.0
+      },
+      "selection": "merge",
+      "pending": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": [
+        "falsifier"
+      ]
+    },
+    {
+      "question": "Which token representation improves recommendations for rarely seen items?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/hou25f.html",
+        "https://proceedings.mlr.press/v267/huang25ar.html"
+      ],
+      "flags": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      },
+      "selection": "original",
+      "pending": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": []
+    },
+    {
+      "question": "How should an image classifier adapt during a changing stream of noisy inputs?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/han25e.html",
+        "https://proceedings.mlr.press/v267/hu25i.html"
+      ],
+      "flags": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [],
+      "scores": {
+        "A": 87.5,
+        "B": 87.5,
+        "C": 87.5
+      },
+      "selection": "original",
+      "pending": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": []
+    },
+    {
+      "question": "Which scaling choice improves training efficiency for neural operators?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/cisneros-velarde25a.html",
+        "https://proceedings.mlr.press/v267/li25do.html"
+      ],
+      "flags": [
+        "RA-022",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [
+        "RA-022"
+      ],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      },
+      "selection": "original",
+      "pending": [
+        "RA-022",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-022",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": []
+    },
+    {
+      "question": "Can condensed graph data preserve old classes during continual learning?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/li25aa.html",
+        "https://proceedings.mlr.press/v267/qiu25f.html"
+      ],
+      "flags": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [],
+      "scores": {
+        "A": 87.5,
+        "B": 75.0,
+        "C": 75.0
+      },
+      "selection": "merge",
+      "pending": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": [
+        "test"
+      ]
+    },
+    {
+      "question": "How can a tiny image training set preserve diversity within each class?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/santiago25a.html",
+        "https://proceedings.mlr.press/v267/zhao25x.html"
+      ],
+      "flags": [
+        "RA-014",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [
+        "RA-014"
+      ],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      },
+      "selection": "original",
+      "pending": [
+        "RA-014",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-014",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": []
+    },
+    {
+      "question": "How should an archived policy dataset support decisions under limited action coverage?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/gao25q.html",
+        "https://proceedings.mlr.press/v267/tang25f.html"
+      ],
+      "flags": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      },
+      "selection": "original",
+      "pending": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": []
+    },
+    {
+      "question": "How can speech transcription handle multilingual speakers in noisy video?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/chen25bj.html",
+        "https://proceedings.mlr.press/v267/kim25i.html"
+      ],
+      "flags": [
+        "RA-014",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [
+        "RA-014"
+      ],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      },
+      "selection": "merge",
+      "pending": [
+        "RA-014",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-014",
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": [
+        "feasibility"
+      ]
+    },
+    {
+      "question": "How can cache compression preserve long context answers at fixed memory?",
+      "urls": [
+        "https://proceedings.mlr.press/v267/kim25ae.html",
+        "https://proceedings.mlr.press/v267/li25du.html"
+      ],
+      "flags": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 82.5,
+        "C": 82.5
+      },
+      "selection": "original",
+      "pending": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "issues": [
+        "RA-023",
+        "RA-024",
+        "RA-025"
+      ],
+      "changed": []
+    }
+  ],
+  "first": {
+    "pin": "739bc380038d4a2261667acc84c0e0259e2676b94f2232a77b41ebfedfdcb935",
+    "scores": {
+      "A": 93.5,
+      "B": 89.625,
+      "C": 89.625
+    },
+    "calls": 130,
+    "grades": 40,
+    "cost": 0.03989235,
+    "paired": {
+      "CA": {
+        "difference": -3.875,
+        "low": -7.75,
+        "high": -1.25,
+        "wins": 0,
+        "losses": 3,
+        "ties": 7
+      },
+      "BA": {
+        "difference": -3.875,
+        "low": -7.75,
+        "high": -1.25,
+        "wins": 0,
+        "losses": 3,
+        "ties": 7
+      },
+      "CB": {
+        "difference": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 10
+      }
+    }
+  }
+}

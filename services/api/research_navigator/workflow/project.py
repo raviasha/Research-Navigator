@@ -320,6 +320,21 @@ def gate(s, k, actor, p):
                 ),
                 {},
             )
+            if s.get("track_criticisms"):
+                from .response_review import confirm
+
+                decision = accepted.get("responses")
+                saved = (accepted.get("suggestion") or {}).get("responses")
+                check(
+                    decision
+                    and decision == confirm(saved, s["results"][section], decision["choices"]),
+                    "Review the current criticisms",
+                )
+                check(
+                    scope != "recommendation" or not (decision["pending"] or decision["losses"]),
+                    "Open criticisms permit section sign-off only",
+                )
+                value.setdefault("responses", {})[section] = decision
             review = accepted.get("uncertainty")
             if review:
                 check(

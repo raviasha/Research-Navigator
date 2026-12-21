@@ -6,6 +6,7 @@ from statistics import mean
 
 from ..assurance import metrics, structural
 from ..models.gateway import digest
+from ..workflow import response_review as rr
 from ..workflow import uncertainty as u
 from ..workflow.graph import check
 from .comparison import RUBRIC
@@ -87,8 +88,9 @@ def score(marks):
     return sum(marks[k] * w for k, w in W.items()) / 2
 
 
-def experiment(case, ask, index, *, m35=False):
+def experiment(case, ask, index, *, m35=False, m36=False, legacy=False):
     """Reuse identical inputs including empty feedback. Record all attempts outside the model."""
+    m35 = m35 or m36
     arms = {}
 
     def write(task, prompt, payload):
@@ -121,6 +123,8 @@ def experiment(case, ask, index, *, m35=False):
     variants = {"B": ({k: v for k, v in flags.items() if k in RULES} if m35 else {}), "C": flags}
     for rule in u.RULES if m35 else RULES:
         variants[rule] = {k: v for k, v in flags.items() if k != rule}
+    if m36:
+        variants = {"B": flags}
     cache = {}
     for arm in list(variants)[:: 1 if index % 2 == 0 else -1]:
         notes = variants[arm]
@@ -133,9 +137,18 @@ def experiment(case, ask, index, *, m35=False):
                 "m34_write", REVISE, {**case, "plan": plan, "draft": draft, "feedback": notes}
             )
         arms[arm] = cache[key]
+    if m36:
+        arms["C"] = None
+        trace = None
+        if arms["B"]:
+            notes = {**flags, **feedback(case, arms["B"])}
+            arms["C"], trace = rr.refine(
+                notes, case["sources"], arms["B"], ask, lambda a: feedback(case, a), legacy=legacy
+            )
     if index % 2:
         baseline()
     return {
+        **({"criticism_review": trace} if m36 else {}),
         **({"uncertainty_review": notes35} if m35 else {}),
         "arms": arms,
         "draft": draft,
@@ -155,7 +168,7 @@ def assess(case, a, ask):
     return grades
 
 
-def summary(rows, *, m35=False):
+def summary(rows, *, m35=False, m36=False):
     check(len(rows) > 1, "Missing cases")
 
     def value(r, k):
@@ -197,6 +210,6 @@ def summary(rows, *, m35=False):
                 compare("C", k),
                 triggered=sum(r["repaired"] if k == "RA-018" else k in r["flags"] for r in rows),
             )
-            for k in (u.RULES if m35 else RULES)
+            for k in (() if m36 else (u.RULES if m35 else RULES))
         },
     }

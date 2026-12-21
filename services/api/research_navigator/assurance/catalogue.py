@@ -402,6 +402,74 @@ RULES = (
             "evaluation": "M35 matched feedback omission. Blinded model grades only.",
         }
     ),
+    spec(
+        26,
+        "Criticism decisions",
+        "synthesis hypothesis_trial",
+        H,
+        "review",
+        "Inspect the criticism and the evidence",
+        "Every note and located response or source rebuttal",
+        "workflow/response_review.py:validate",
+        "seismic/test_m36",
+        "Missing evidence stays unresolved.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M36",
+            "evaluation": "Fresh topic comparison. Model assessment only.",
+        }
+    ),
+    spec(
+        27,
+        "Fresh response verification",
+        "synthesis hypothesis_trial",
+        H,
+        "review",
+        "Inspect the criticism and the evidence",
+        "Frozen proposal, source text and independent critique assessment",
+        "workflow/response_review.py:verify",
+        "seismic/test_m36",
+        "Check the substance outside the writing context.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M36",
+            "evaluation": "Fresh topic comparison. Model assessment only.",
+        }
+    ),
+    spec(
+        28,
+        "Preserve qualifications",
+        "synthesis hypothesis_trial",
+        H,
+        "review",
+        "Inspect the criticism and the evidence",
+        "Prior and edited fields, losses and fresh assessment",
+        "workflow/response_review.py:merge",
+        "seismic/test_m36",
+        "Restore lost conditions without discarding unrelated gains.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M36",
+            "evaluation": "Fresh topic comparison. Model assessment only.",
+        }
+    ),
+    spec(
+        29,
+        "Matched fresh-topic evaluation",
+        "hypothesis_trial",
+        H,
+        "experimental",
+        "Inspect the criticism and the evidence",
+        "Fresh corpus digest, frozen rubric and blind ratings",
+        "evaluation/hypothesis_trial.py:protocol",
+        "seismic/test_m36",
+        "Compare all planned cases and disclose incomplete work.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M36",
+            "evaluation": "Fresh topic comparison. Model assessment only.",
+        }
+    ),
 )
 
 
@@ -487,6 +555,19 @@ def _outcome(r, s, stage, data):
         return ("pass" if ok else "fail", note)
 
     n = int(r.id[-3:])
+    if n in (26, 27, 28):
+        review = data.get("_response_review")
+        if not review:
+            return "unknown", "No current criticism assessment"
+        if n == 26:
+            return test(not review["pending"], "Open criticisms: " + str(len(review["pending"])))
+        if n == 27:
+            return test(
+                bool(review["basis"]), "Independent response recorded. Human review pending."
+            )
+        if not review.get("compared"):
+            return "not applicable", "No earlier version compared"
+        return test(not review["losses"], "Review potential losses: " + str(len(review["losses"])))
     if n in (23, 24, 25):
         from ..workflow.uncertainty import issues
 

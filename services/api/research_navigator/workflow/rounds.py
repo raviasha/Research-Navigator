@@ -170,6 +170,9 @@ def apply(s, actor, op, p, store=None):
         if p.get("auto_correct") is True:
             check(team_route is not None, "Automatic correction requires team review")
             s["auto_correct"] = True
+        if p.get("track_criticisms") is True:
+            check(team_route is not None, "Criticism tracking requires team review")
+            s["track_criticisms"] = True
         if team_route is not None:
             check(team_route in ("frontier", "specialist", "local"), "Unknown review route")
             s["team_route"] = "local" if s["private"] else team_route
@@ -221,11 +224,20 @@ def apply(s, actor, op, p, store=None):
     ]
     last = history[-1]["choice"] if history else None
     team_review = kind == "synthesis" and s.get("team_route") and s["mode"] == "live"
+    response_decision = None
     uncertainty_decision = None
     if team_review and choice == "accept":
         check(p.get("reviewed_team") is True, "Review the evaluator status before continuing")
         evaluation = (s["suggestions"].get(k) or {}).get("evaluation")
         check(not evaluation or evaluation["version"] == version, "Stale evaluator response")
+        if s.get("track_criticisms"):
+            from .response_review import confirm
+
+            response_decision = confirm(
+                (s["suggestions"].get(k) or {}).get("responses"),
+                s["results"][k],
+                p.get("responses"),
+            )
         team = (s["suggestions"].get(k) or {}).get("team") or {}
         notes = team.get("uncertainty")
         if notes is not None and s["results"][k].get("hypotheses"):
@@ -335,6 +347,12 @@ def apply(s, actor, op, p, store=None):
             outcome = refinement(
                 s["results"][k], p.get("refinement"), list(available(working_sources(s)).values())
             )
+    if outcome and outcome["status"] == "reviewed" and response_decision:
+        check(
+            not response_decision["pending"] and not response_decision["losses"],
+            "Withhold the hypothesis or address remaining criticisms",
+        )
+        outcome["responses"] = response_decision
     if outcome and outcome["status"] == "reviewed" and uncertainty_decision:
         check(
             uncertainty_decision["choice"] == "propose",
@@ -363,6 +381,7 @@ def apply(s, actor, op, p, store=None):
             "coverage": coverage,
             "refinement": outcome,
             "uncertainty": uncertainty_decision,
+            "responses": response_decision,
             "meaning_review_hash": comparison_id,
             "claim_ids": p["claim_ids"] if choice == "claims" else [],
             "assessment": assessment,

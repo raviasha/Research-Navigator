@@ -9,23 +9,24 @@ from ..models.gateway import digest
 from ..workflow.graph import check
 from . import hypotheses as h
 from . import packets
-from .hypothesis_trial import CORPUS, MODEL, corpus, protocol, question, record
+from .hypothesis_trial import CORPUS, FRESH, MODEL, corpus, protocol, question, record
 
 
 def verify(source, folder, ledger):
     def read(name):
         return json.loads((folder / name).read_text())
 
-    topics = corpus(source)
     pin = read("design.json")
     d = pin["design"]
     m35 = d.get("milestone") == "M35"
-    prompts, rules = protocol(m35)
+    m36 = d.get("milestone") == "M36"
+    topics = corpus(source, m36)
+    prompts, rules = protocol(m35, m36)
     check(
         pin["hash"] == digest(d)
         and d["model"] == MODEL
         and d["weights"] == h.W
-        and d["corpus"] == CORPUS
+        and d["corpus"] == (FRESH if m36 else CORPUS)
         and d["prompts"] == prompts
         and d["rules"] == rules
         and d["planned"] == len(topics)
@@ -69,7 +70,9 @@ def verify(source, folder, ledger):
                 costs.append(r["cost"])
                 return raw["answer"]
 
-            row = h.experiment(case, ask, i, m35=m35)
+            row = h.experiment(
+                case, ask, i, m35=m35, m36=m36, legacy=m36 and "loss_policy" not in d
+            )
             unique = {digest(a): a for a in row["arms"].values() if a}
             row["ratings"] = {k: h.assess(case, unique[k], ask) for k in sorted(unique)}
             row.update(index=i, calls=len(costs), cost=sum(costs))
@@ -86,7 +89,7 @@ def verify(source, folder, ledger):
         "Ledger mismatch",
     )
     return rows, dict(
-        h.summary(rows, m35=m35),
+        h.summary(rows, m35=m35, m36=m36),
         cost=cost,
         calls=len(calls),
         grades=sum(c["task"] == "m34_grade" for c in calls.values()),
@@ -161,5 +164,5 @@ if __name__ == "__main__":
 
     source, folder, ledger, dest = map(Path, sys.argv[1:])
     rows, summary = verify(source, folder, ledger)
-    blind(corpus(source), rows, dest, summary["pin"])
+    blind(corpus(source, "criticism_review" in rows[0]), rows, dest, summary["pin"])
     record(dest / "summary.json", summary)

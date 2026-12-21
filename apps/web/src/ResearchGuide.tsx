@@ -2,7 +2,7 @@ import {Uncertainty} from "./Uncertainty"
 import {useState} from "react"
 import {Cited} from "./Inspector"
 
-export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning=false,merge=false,recover=false){
+export function estimate(s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning=false,merge=false,recover=false,track=false){
  const counts:Record<string,number>={}
  const papers=Math.max(1,(s.sources||[]).filter((x:any)=>!x.excluded).length)
  const add=(r:string,n:number)=>{counts[r]=(counts[r]||0)+n}
@@ -18,6 +18,7 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
      add(coach,1)
      add(route,papers+1)
      add(judge,2)
+     if(track){add(route,1);add(judge,4)}
      if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1);if(meaning&&merge){add(route,4);add(judge,1);add(coach,1);if(recover){add(route,3);add(judge,1);add(coach,1)}}}
    }else if(coverage)add(route,1)
  }
@@ -30,8 +31,8 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
  return {counts,dollars}
 }
 
-export function Budget({s,guide,review,correct,coverage,meaning=false,merge=false,recover=false}:{s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning?:boolean,merge?:boolean,recover?:boolean}){
- const {counts,dollars}=estimate(s,guide,review,correct,coverage,meaning,merge,recover)
+export function Budget({s,guide,review,correct,coverage,meaning=false,merge=false,recover=false,track=false}:{track?:boolean,s:any,guide:string,review:string,correct:boolean,coverage:boolean,meaning?:boolean,merge?:boolean,recover?:boolean}){
+ const {counts,dollars}=estimate(s,guide,review,correct,coverage,meaning,merge,recover,track)
  return <div className="rn-evidence stack">
   <strong>Estimated live run · {Number.isFinite(dollars)?"$"+dollars.toFixed(3):"Pricing unavailable"}</strong>
   {Object.entries(counts).map(([k,n])=><small key={k}>{s.models?.[k]||k} · {n} calls</small>)}

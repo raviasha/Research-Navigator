@@ -281,3 +281,12 @@ The evaluation uses published abstract pairs, isolated from signed runs. P1-03, 
 | S07–08 | GPT-4o mini matched comparison and omission of one feedback note at a time. M34 grades remain historical. | tests/e2e/m35.spec.ts and tests/seismic/test_m35.py |
 
 The pilot is a proposed design only. No automatic experiment, new approval gate or waiver of the six P1 checks.
+
+## M36 · T48 · [Criticism review and fresh evaluation](verification/m36.md)
+
+| Trace | Delivery | Verification |
+| --- | --- | --- |
+| S02–06, W14–15 | RA-026 record incorporated, evidence-rejected or unresolved issues. RA-027 reassess the exact candidate separately. RA-028 restore qualifications, preserve independent edits and recheck the merge. | tests/seismic/test_m36.py and apps/web/src/M36.test.tsx |
+| S07–08 | RA-029 binds the fresh corpus, fixed M34 scoring protocol, denominator and blinded assessments. Keep the original and corrected results separate. | tests/e2e/m36.spec.ts and tests/seismic/test_m36.py |
+
+These controls supplement team review. All five operations, human gates, route restrictions, three judges and six P1 commitments remain in force.

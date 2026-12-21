@@ -24,6 +24,20 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "response_patch":
+        return obj(**{k: string for k in data["fields"]})
+    if task == "response_verify":
+        decision = obj(
+            choice=enum(["incorporated", "rejected", "unresolved"]),
+            field=string,
+            source=string,
+            excerpt=string,
+            reason=string,
+        )
+        return obj(
+            decisions=obj(**{k: decision for k in data["criticisms"]}),
+            losses=array(enum(data["original"])),
+        )
     if task == "m35_review":
         from ..workflow.uncertainty import FIELDS as review_fields
 

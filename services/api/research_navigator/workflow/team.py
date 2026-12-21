@@ -22,7 +22,7 @@ CHAIR = (
 def route(task, author, reviewer, private):
     if private or author == "local":
         return "local"
-    return reviewer if task in ("team_challenge", "team_evaluate") else author
+    return reviewer if task in ("team_challenge", "team_evaluate", "response_verify") else author
 
 
 def line(v):

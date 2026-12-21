@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ..assurance.catalogue import snapshot
 from ..models import gateway as g
+from ..workflow import response_review as rr
 from ..workflow import uncertainty as u
 from ..workflow.graph import check
 from . import hypotheses as h
@@ -17,9 +18,12 @@ CORPUS = "f1d0529e74fc171f957b971a5cc6f986da79b349fcdd164b60afa48960e948fc"
 MODEL = "gpt-4o-mini-2024-07-18"
 
 
-def corpus(path):
+FRESH = "b7f96b8f15d120636d4443e8178d1d1368486bf038cf11fd52a314802daaff36"
+
+
+def corpus(path, m36=False):
     raw = path.read_bytes()
-    check(hashlib.sha256(raw).hexdigest() == CORPUS, "Unexpected public corpus")
+    check(hashlib.sha256(raw).hexdigest() == (FRESH if m36 else CORPUS), "Unexpected public corpus")
     return json.loads(raw)
 
 
@@ -35,7 +39,10 @@ def record(path, value):
         json.dump(value, f, ensure_ascii=False, allow_nan=False, indent=2)
 
 
-def protocol(m35):
+def protocol(m35, m36=False):
+    if m36:
+        frozen, _ = protocol(True)
+        return [*frozen, rr.VERIFY, rr.PATCH], list(rr.RULES)
     base = [h.PLAN, h.CLARIFY, h.WRITE, h.REVISE, h.JUDGE]
     if m35:
         check(
@@ -47,9 +54,9 @@ def protocol(m35):
     return base, list(h.RULES)
 
 
-def trial(source, folder, home, *, m35=False):
-    prompts, rules = protocol(m35)
-    topics = corpus(source)
+def trial(source, folder, home, *, m35=False, m36=False):
+    prompts, rules = protocol(m35, m36)
+    topics = corpus(source, m36)
     check((home / "cost.sqlite3").is_file(), "Missing existing cost ledger")
     gw = g.Gateway(home)
     check(g.access.key() and os.getenv("RN_OFFLINE") != "1", "Hosted calls disabled")
@@ -63,7 +70,7 @@ def trial(source, folder, home, *, m35=False):
     design = {
         "before": before,
         "cap": gw.limit,
-        "corpus": CORPUS,
+        "corpus": FRESH if m36 else CORPUS,
         "model": MODEL,
         "weights": h.W,
         "policy": snapshot(),
@@ -78,6 +85,12 @@ def trial(source, folder, home, *, m35=False):
         design.update(
             milestone="M35",
             ablation="A single prompt. B retains M34 feedback. C adds three challenge notes. Omit one note at a time after the shared critique. Reuse identical requests. Compare by topic.",
+        )
+    if m36:
+        design.update(
+            milestone="M36",
+            loss_policy="changed-fields-only",
+            ablation="A single prompt. B M35 feedback. C independently checks B, patches selected fields, restores lost qualifications and rechecks. Grade selected outputs without hiding unresolved warnings. Retain B on regression.",
         )
     record(folder / "design.json", {"design": design, "hash": g.digest(design)})
 
@@ -100,7 +113,7 @@ def trial(source, folder, home, *, m35=False):
                 if not receipts or receipts[-1]["status"] != "complete":
                     raise RuntimeError("Hosted call failed or budget unavailable")
 
-        row = h.experiment(case, ask, i, m35=m35)
+        row = h.experiment(case, ask, i, m35=m35, m36=m36)
         row["ratings"] = {}
         unique = {g.digest(a): a for a in row["arms"].values() if a}
         for key in sorted(unique):
@@ -120,6 +133,8 @@ if __name__ == "__main__":
     for name in ("source", "folder", "home"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--approved-public-trial", action="store_true", required=True)
-    parser.add_argument("--m35", action="store_true")
+    versions = parser.add_mutually_exclusive_group()
+    versions.add_argument("--m35", action="store_true")
+    versions.add_argument("--m36", action="store_true")
     args = parser.parse_args()
-    trial(args.source, args.folder, args.home, m35=args.m35)
+    trial(args.source, args.folder, args.home, m35=args.m35, m36=args.m36)
