@@ -293,3 +293,12 @@ This review never replaces the S06 synthesis judges.
 | S03, S04, S07, S08 · RA-060 | Show tradeoffs, permit an explicit human choice and preserve immutable comparison scores. | apps/web/src/ProposalReview.tsx, tests/e2e/m45.spec.ts and tests/seismic/test_m40.py |
 
 The comparison preserves the M44 rubric, all human gates and S06 auditors. Model ratings do not fulfill independent human validation.
+
+## M46 · T58 · [Guided review](verification/m46.md)
+
+| Sponsor mapping | Experiment | Verification |
+| --- | --- | --- |
+| S02, S03, S05 · RA-061–063 | Require traceable internal top marks, structured prediction checks and exact source selections. | services/api/research_navigator/evaluation/guided.py and tests/seismic/test_m46.py |
+| S03, S04, S07, S08 · RA-064 | Compare competing proposals with guided answers and preserve the matched benchmark independently. | apps/web/src/ProposalReview.tsx, tests/e2e/m46.spec.ts and tests/seismic/test_m40.py |
+
+Preserve the five operations, mandatory gates, S06 judges and frozen external rubric. A local note never signs a gate. Controlled tests and live results are reported separately.

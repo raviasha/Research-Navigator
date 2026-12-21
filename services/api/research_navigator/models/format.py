@@ -24,6 +24,30 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "m46_predict":
+        return obj(
+            comparator=string,
+            direction=enum(["higher", "lower", "unknown"]),
+            signal=string,
+            outcome=string,
+            refutation=string,
+            refutes={"type": "boolean"},
+        )
+    if task == "m46_assess":
+        from ..evaluation.hypotheses import W
+
+        return obj(
+            **{k: {"type": "integer", "enum": [0, 1, 2]} for k in W},
+            reason=string,
+            anchors=obj(**{k: string for k in W}),
+        )
+    if task == "response_patch" and data.get("passages"):
+        return obj(
+            **{
+                k: enum(data["passages"][k]) if k in data["passages"] else string
+                for k in data["fields"]
+            }
+        )
     if task == "m44_classify":
         source = enum([*data["sources"], ""])
         finding = obj(

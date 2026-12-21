@@ -37,7 +37,7 @@ def choose(scores, eligible):
     ) else "tradeoff"
 
 
-def screen(case, prompt):
+def screen(case, prompt, calibrate=None):
     cache = {}
 
     def compare(items, ask):
@@ -55,7 +55,9 @@ def screen(case, prompt):
                 }
                 ratings = []
                 for _ in range(2):
-                    result = ask("m45_assess", prompt, payload)
+                    result = ask("m46_assess" if calibrate else "m45_assess", prompt, payload)
+                    if calibrate:
+                        result = calibrate(result, v)
                     check(h.valid(result["reason"]), "Missing independent reason")
                     points = h.score({k: result[k] for k in h.W})
                     ratings.append({**result, "score": points})

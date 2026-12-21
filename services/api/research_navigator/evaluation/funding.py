@@ -8,6 +8,7 @@ from ..models.gateway import digest
 from ..workflow import alternatives, claims_review, repair
 from ..workflow import objections as o
 from ..workflow.graph import check
+from . import guided as guide
 from . import hypotheses as h
 from . import researcher as r
 from . import screening
@@ -36,8 +37,13 @@ TASKS = {
 
 
 def validate_role(
-    route, task, repairing=False, competing=False, classified=False, individual=False
+    route, task, repairing=False, competing=False, classified=False, individual=False, guided=False
 ):
+    if guided and task in ("m46_predict", "m46_assess"):
+        check(route == "mini", "Mini only")
+        return
+    if guided:
+        check(task != "m45_assess", "Evidence anchors required")
     if individual:
         check(task != "m43_compare", "No joint draft scoring")
         if task == "m45_assess" and route == "mini":
@@ -53,7 +59,22 @@ def validate_role(
     check(task in TASKS.get(route, set()), "Invalid M40 role")
 
 
-def design(pin, repairing=False, competing=False, classified=False, individual=False):
+def design(pin, repairing=False, competing=False, classified=False, individual=False, guided=False):
+    if guided:
+        plan = design(pin, True, True, True, True)
+        plan.update(
+            milestone="M46",
+            rules=[k for k in plan["rules"] if k != "RA-022"]
+            + ["RA-061", "RA-062", "RA-063", "RA-064"],
+        )
+        prompts = plan["prompts"]
+        prompts[prompts.index(GRADE)] = GRADE + guide.CALIBRATE
+        plan["prompts"] = (
+            [p + guide.PATCH if p.endswith(screening.FREEZE) else p for p in prompts[:-2]]
+            + [guide.PREDICT]
+            + prompts[-2:]
+        )
+        return plan
     if individual:
         plan = design(pin, True, True, True)
         plan.update(
@@ -190,12 +211,36 @@ def read(case, draft, ask):
     }
 
 
-def run(case, ask, reverse, repairing=False, competing=False, classified=False, individual=False):
+def run(
+    case,
+    ask,
+    reverse,
+    repairing=False,
+    competing=False,
+    classified=False,
+    individual=False,
+    guided=False,
+):
+    feedback = h.feedback
+    if guided:
+        individual = classified = competing = repairing = True
+        predict, feedback = guide.reviewer(case, ask)
     resolver = alternatives.resolve if competing else repair.resolve if repairing else o.resolve
     if classified:
         resolver = partial(alternatives.resolve, inspector=claims_review.inspect)
     if individual:
-        selector = screening.screen(case, GRADE)
+        selector = (
+            screening.screen(case, GRADE + guide.CALIBRATE, guide.calibrate)
+            if guided
+            else screening.screen(case, GRADE)
+        )
+
+        def inspect(v, sources, diagnose, ask):
+            item = claims_review.inspect(v, sources, diagnose, ask)
+            if guided:
+                p = predict(v)
+                item.update(prediction=p, questions=guide.questions(v, p))
+            return item
 
         def resolver(notes, sources, original, ask, fields, *args):
             return alternatives.resolve(
@@ -205,7 +250,7 @@ def run(case, ask, reverse, repairing=False, competing=False, classified=False, 
                 ask,
                 screening.editable(fields),
                 *args,
-                inspector=claims_review.inspect,
+                inspector=inspect,
                 selector=selector,
             )
 
@@ -220,9 +265,21 @@ def run(case, ask, reverse, repairing=False, competing=False, classified=False, 
             data = {**data, "evidence_review": evidence}
             if task == "response_patch":
                 prompt += PATCH + (screening.FREEZE if individual else "")
+                if guided:
+                    menu = guide.passages(data["sources"], data["fields"])
+                    patch = ask(route, task, prompt + guide.PATCH, data | {"passages": menu})
+                    return guide.expand(patch, menu)
         return ask(route, task, prompt, data)
 
-    initial = r.dialogue(case, deepcopy(draft), "frontier", routed, actions=True, resolver=resolver)
+    initial = r.dialogue(
+        case,
+        deepcopy(draft),
+        "frontier",
+        routed,
+        actions=True,
+        resolver=resolver,
+        feedback=feedback,
+    )
     final = initial["proposal"]
     trace = initial["resolution"]
     pending = list(trace["pending"])
@@ -253,7 +310,7 @@ def run(case, ask, reverse, repairing=False, competing=False, classified=False, 
                 "anchored": r.anchored(case, a),
                 "prior": closing,
             },
-            lambda v: h.feedback(case, v),
+            lambda v: feedback(case, v),
         )
         # Recheck the combined result against the shared original, including preserved edits.
         from ..workflow import response_review as rr
@@ -274,7 +331,7 @@ def run(case, ask, reverse, repairing=False, competing=False, classified=False, 
         reopened = set(verify["pending"]) - set(pending) - {"Q6"}
         keep = not (
             (second["selected"] is None if competing else reopened or verify["losses"])
-            or set(h.feedback(case, candidate)) - set(h.feedback(case, draft))
+            or set(feedback(case, candidate)) - set(feedback(case, draft))
         )
         if keep:
             final = candidate

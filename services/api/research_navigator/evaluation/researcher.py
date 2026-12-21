@@ -29,9 +29,11 @@ def anchored(case, a):
     return h.valid(a["quote"]) and a["quote"] in case["sources"].get(a["source"], "")
 
 
-def dialogue(case, draft, route, ask, *, actions=False, independent=False, resolver=None):
+def dialogue(
+    case, draft, route, ask, *, actions=False, independent=False, resolver=None, feedback=h.feedback
+):
     turns = []
-    base = {**case, "draft": draft, "alerts": h.feedback(case, draft)}
+    base = {**case, "draft": draft, "alerts": feedback(case, draft)}
     for stage in STAGES:
         state = {**base, "stage": stage, "history": deepcopy(turns)}
         q = ask(route, "m37_question", ASK, state)
@@ -61,7 +63,7 @@ def dialogue(case, draft, route, ask, *, actions=False, independent=False, resol
             ),
             [k for k in h.FIELDS if k not in ("quote1", "quote2", "statement")],
             {"statement": case["statement"], "history": turns, "alerts": base["alerts"]},
-            lambda proposal: h.feedback(case, proposal),
+            lambda proposal: feedback(case, proposal),
         )
         extra["resolution"] = trace
     else:

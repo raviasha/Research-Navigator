@@ -118,16 +118,19 @@ def test_cost_roles():
 
 
 @pytest.mark.parametrize(
-    "repairing,competing,classified,individual",
+    "repairing,competing,classified,individual,guided",
     [
-        (False, False, False, False),
-        (True, False, False, False),
-        (True, True, False, False),
-        (True, True, True, False),
-        (True, True, True, True),
+        (False, False, False, False, False),
+        (True, False, False, False, False),
+        (True, True, False, False, False),
+        (True, True, True, False, False),
+        (True, True, True, True, False),
+        (True, True, True, True, True),
     ],
 )
-def test_two_way_offline(tmp_path, monkeypatch, repairing, competing, classified, individual):
+def test_two_way_offline(
+    tmp_path, monkeypatch, repairing, competing, classified, individual, guided
+):
     import json
     from types import SimpleNamespace as ns
 
@@ -209,11 +212,23 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing, competing, classified
             if "options" in data:
                 for k, opt in data["options"].items():
                     result[k]["merit"] = 8 if opt["hypothesis"].startswith("lower") else 3
+        if guided and "refutes" in props:
+            proposal = data["proposal"]
+            result.update(
+                direction="lower" if "lower" in proposal["hypothesis"] else "higher",
+                comparator=proposal["test"],
+                outcome=proposal["hypothesis"].split()[1],
+                signal=proposal["hypothesis"].split()[0],
+                refutation=proposal["falsifier"],
+                refutes=True,
+            )
         if "bounded_novelty" in props:
             assert set(data) == {"sources", "proposal", "statement"}
             if individual and model == "gpt-4o-mini":
                 if data["proposal"]["hypothesis"].startswith("lower"):
                     result["testability"] = 2
+                    if guided:
+                        result["anchors"]["testability"] = data["proposal"]["test"]
             else:
                 assert model == "gpt-6.3-astra"
         return ns(
@@ -235,6 +250,7 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing, competing, classified
         competing=competing,
         classified=classified,
         individual=individual,
+        guided=guided,
     )
     assert report["calls"] == len(calls) and report["usd"] == pytest.approx(gw.total())
     assert report["means"] == dict.fromkeys("AN", 50)
@@ -247,6 +263,12 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing, competing, classified
     if competing:
         packet = rt.load(tmp_path / "export/Alternatives.json")
         assert len(packet) == 10 and all(t["final"] for t in packet)
+        if guided:
+            assert all(
+                o["questions"] and not o["prediction"]["missing"]
+                for t in packet
+                for o in t["options"]
+            )
         if individual:
             assert all(t["options"][1]["decision"] == "improved" for t in packet)
             assert all(

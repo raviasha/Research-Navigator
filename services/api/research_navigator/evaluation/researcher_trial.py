@@ -53,7 +53,10 @@ def trial(
     competing=False,
     classified=False,
     individual=False,
+    guided=False,
 ):
+    if guided:
+        individual = True
     if individual:
         classified = True
     if classified:
@@ -89,7 +92,9 @@ def trial(
     ceiling = 43
     if two_way:
         check(packet, "M40 requires the approved public evidence")
-        plan = funding.design(g.digest(packet), repairing, competing, classified, individual)
+        plan = funding.design(
+            g.digest(packet), repairing, competing, classified, individual, guided
+        )
         plan["public"] = t.FRESH
         if meta.exists():
             order = load(meta)["plan"]["reversed_topics"]
@@ -101,7 +106,9 @@ def trial(
         )
         plan["reversed_topics"] = order
         allocation = 5 if classified else 4.50 if competing else 4.80 if repairing else 6
-        ceiling = 60 if individual else 57 if classified else 53 if competing else 49
+        ceiling = (
+            62 if guided else 60 if individual else 57 if classified else 53 if competing else 49
+        )
     if not replay:
         check(
             os.getenv("RN_OFFLINE") == "0"
@@ -159,7 +166,9 @@ def trial(
 
         def ask(route, task, prompt, data):
             if two_way:
-                funding.validate_role(route, task, repairing, competing, classified, individual)
+                funding.validate_role(
+                    route, task, repairing, competing, classified, individual, guided
+                )
             elif packet:
                 ad.validate_role(route, task)
             path = folder / f"{i}-{len(receipts):02}.json"
@@ -204,7 +213,7 @@ def trial(
 
         case = ad.augmented(topics[i], packet[i]) if packet else t.question(topics[i])
         row = (
-            funding.run(case, ask, i in order, repairing, competing, classified, individual)
+            funding.run(case, ask, i in order, repairing, competing, classified, individual, guided)
             if two_way
             else r.run(case, ask, actions=actions, independent=bool(packet))
         )
@@ -247,6 +256,7 @@ if __name__ == "__main__":
     parser.add_argument("--m43", action="store_true")
     parser.add_argument("--m44", action="store_true")
     parser.add_argument("--m45", action="store_true")
+    parser.add_argument("--m46", action="store_true")
     args = parser.parse_args()
     print(
         trial(
@@ -257,7 +267,8 @@ if __name__ == "__main__":
             not args.live,
             actions=args.m38,
             pool=args.pool,
-            two_way=args.m40 or args.m41 or args.m43 or args.m44 or args.m45,
+            two_way=args.m40 or args.m41 or args.m43 or args.m44 or args.m45 or args.m46,
+            guided=args.m46,
             individual=args.m45,
             classified=args.m44,
             competing=args.m43,
