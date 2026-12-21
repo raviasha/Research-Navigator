@@ -506,6 +506,7 @@ def apply(s, actor, op, p, store, offline):
             p = {
                 **p,
                 "guide_route": "local",
+                "evaluation_route": None,
                 "team_route": "local" if p.get("team_route") else None,
             }
         schedule = rounds.apply(s, actor, op, p, store)

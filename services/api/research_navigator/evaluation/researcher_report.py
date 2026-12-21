@@ -38,9 +38,10 @@ def attempts_html(trace):
     return "".join(pages)
 
 
-def export(source, folder, home, dest):
+def export(source, folder, home, dest, pool=None):
+    packet = rt.ad.frozen(pool, home) if pool else None
     actions = rt.load(folder / "design.json")["plan"].get("milestone") == "M38"
-    report = rt.trial(source, folder, home, replay=True, actions=actions)
+    report = rt.trial(source, folder, home, replay=True, actions=actions, pool=pool)
     topics = rt.t.corpus(source, True)
     rows = [rt.load(folder / f"topic-{i}.json") for i in range(10)]
     # Only read the calls already verified by protocol replay. Two baselines,
@@ -75,6 +76,9 @@ def export(source, folder, home, dest):
         dest / "blind",
         rt.g.digest([rt.design(), rows]),
         arms="ABCD",
+        cases=[{**rt.ad.augmented(t, packet[i]), "task": "discovery"} for i, t in enumerate(topics)]
+        if packet
+        else None,
     )
     pages = [
         """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
@@ -95,6 +99,18 @@ def export(source, folder, home, dest):
         pages.append(
             "<p>Each objection gets a targeted revision, a defense, a request for new literature or a human escalation. Requests remain open. No additional evidence was fetched.</p>"
         )
+    if packet:
+        report["evidence"] = rt.g.digest(packet)
+        pages[0] = (
+            pages[0]
+            .replace("M37 |", "M39 |")
+            .replace("20 ICML abstracts", "20 ICML abstracts plus matched supplementary extracts")
+            .replace("GPT-4o mini ratings", "GPT-4.1 ratings")
+        )
+        pages = [p.replace("reviewed abstracts", "reviewed sources") for p in pages]
+        pages.append(
+            "<p>Search was driven by earlier open questions before generation. Each arm saw the same passages. Textual similarity is not confirmation.</p>"
+        )
     report["topics"] = []
     for i, (topic, row) in enumerate(zip(topics, rows, strict=True), 1):
         item = {
@@ -108,6 +124,17 @@ def export(source, folder, home, dest):
             pages.append(
                 f"<details><summary>S{j} · {escape(paper.get('title', 'Source'))}</summary><p>{escape(paper['abstract'])}</p>{escape(paper.get('url', ''))}</details>"
             )
+        if packet:
+            search = packet[i - 1]
+            item["retrieved"] = [
+                {key: p[key] for key in ("key", "title", "url", "locator", "matched_queries")}
+                for p in search["selected"]
+            ]
+            item["unmatched"] = search["unmatched"]
+            for p in search["selected"]:
+                pages.append(
+                    f"<details><summary>{escape(p['key'])} · {escape(p['title'])} · {escape(p['locator'])}</summary><p>{escape(p['text'])}</p><p>Search trigger · {escape(search['queries'][p['trigger']])}</p>{escape(p['url'])}</details>"
+                )
         for k, label in LABELS.items():
             a = row[k]
             pages.append(f"<details><summary>{k} · {label} · {a['score']}/100</summary>")

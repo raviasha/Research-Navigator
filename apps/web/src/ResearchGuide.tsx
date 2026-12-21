@@ -10,14 +10,14 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
    if(!["ingest","graph","matrix","audit","synthesis"].includes(node.kind))continue
    const route=s.private||s.offline?"local":node.route
    const coach=route==="local"?"local":guide||route
-   const judge=route==="local"?"local":review
+   const judge=route==="local"?"local":s.evaluation_route||review
    add(route,node.kind==="audit"?3:1)
    add(coach,1)
    if(node.kind!=="synthesis")continue
    if(review){
      add(coach,1)
      add(route,papers+1)
-     add(judge,2)
+     add(route==="local"?"local":review,1);add(judge,1)
      if(track){add(route,2);add(judge,4)}
      if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1);if(meaning&&merge){add(route,4);add(judge,1);add(coach,1);if(recover){add(route,3);add(judge,1);add(coach,1)}}}
    }else if(coverage)add(route,1)

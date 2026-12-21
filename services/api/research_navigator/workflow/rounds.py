@@ -173,10 +173,22 @@ def apply(s, actor, op, p, store=None):
         if p.get("track_criticisms") is True:
             check(team_route is not None, "Criticism tracking requires team review")
             s["track_criticisms"] = True
+            s["adaptive_search"] = p.get("adaptive_search") is True
             s["objection_actions"] = p.get("objection_actions") is True
         if team_route is not None:
             check(team_route in ("frontier", "specialist", "local"), "Unknown review route")
             s["team_route"] = "local" if s["private"] else team_route
+            if p.get("evaluation_route") is not None:
+                from .team import dispatch
+
+                s["evaluation_route"] = "local" if s["private"] else p["evaluation_route"]
+                check(
+                    s["evaluation_route"] in ("local", "specialist", "frontier"),
+                    "Invalid evaluator",
+                )
+                for node in s["nodes"]:
+                    if node["kind"] == "synthesis":
+                        dispatch(s, "team_evaluate", node["route"])
         s["coverage_plan"] = p.get("coverage_plan") is True
         s.update(iterative=True, rounds=[], reviewed={}, suggestions={}, followups={})
         return False

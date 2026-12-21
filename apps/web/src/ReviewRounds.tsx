@@ -13,8 +13,10 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     .map((p:any)=>({id:p.id,label:d.title+" · "+p.locator})))
  const [picked,pick]=useState("")
  const [coverage,setCoverage]=useState(true)
+ const [adaptive,setAdaptive]=useState(true)
  const [track,setTrack]=useState(true)
  const [team,setTeam]=useState(false)
+ const [evaluator,setEvaluator]=useState("")
  const [route,setRoute]=useState("specialist")
  const [guide,setGuide]=useState("frontier"),[guided,setGuided]=useState(false),[correct,setCorrect]=useState(false)
  const [meaning,setMeaning]=useState(true)
@@ -38,11 +40,18 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     {team?<div className="rn-evidence">
       <p>The planner sets questions. Researchers read each source separately. An analyst proposes another explanation and a critic challenges it. Check the rival explanation, confounder and smallest useful experiment before choosing a hypothesis. The chair drafts a section for an independent evaluator.</p>
       <label><input type="checkbox" checked={track} onChange={e=>setTrack(e.target.checked)}/> Track each criticism through revision</label>
-      {track&&<small>Review targeted edits and source-backed defenses. Missing evidence creates a literature request. Decisions needing your judgment stay open. No searches run automatically.</small>}
-      <small>Check how the section responds, preserve supported qualifications and review each open issue. Up to five extra calls per live synthesis.</small>
-      <label>Critic and evaluator route<select value={local?"local":route} disabled={local} onChange={e=>setRoute(e.target.value)}>
+      {track&&<small>Review targeted edits and source-backed defenses. Missing evidence creates a literature request. Decisions needing your judgment stay open. External searches stay off.</small>}
+      {track&&<label><input type="checkbox" checked={adaptive} onChange={e=>setAdaptive(e.target.checked)}/> Search reviewed passages on revision</label>}
+      {track&&adaptive&&<small>Use open questions to find up to three additional passages from the approved matrix on a full synthesis revision. Inspect matches before deciding.</small>}
+      <small>Check how the section responds, preserve supported qualifications and review each open issue. Up to six extra calls per live synthesis.</small>
+      <label>Critic and evaluator route<select value={local?"local":route} disabled={local} onChange={e=>{setRoute(e.target.value);setEvaluator("")}}>
         <option value="specialist">Specialist</option><option value="frontier">Frontier</option><option value="local">Local</option>
       </select></label>
+      <label>Separate evaluator<select value={local?"":evaluator} disabled={local} onChange={e=>setEvaluator(e.target.value)}>
+       <option value="">Use critic in a fresh context</option>
+       {["specialist","frontier","local"].filter(v=>v!==route).map(v=><option key={v} value={v}>{v} · {s.models?.[v]}</option>)}
+      </select></label>
+      <small>Choose a different route from both the critic and the synthesis writer. Private and local sections always use fresh local calls.</small>
       <small>Full live sections add one call per retrieved paper plus four calls. The planner uses the guide. Readers, analyst and writer use the section route. Local sections keep every role local. Preview makes no calls.</small>
       <label><input type="checkbox" checked={correct} onChange={e=>setCorrect(e.target.checked)}/> Automatic correction and reassessment</label>
       <small>Automatic corrections keep the original hypotheses fixed. Review the test and its failure condition before continuing. Up to eight extra calls per live section.</small>
@@ -60,8 +69,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
        </select></label>)}
      <small>Each change saves to the canvas. The external literature survey runs in your chosen research service.</small>
     </details>
-    <Budget track={team&&track} s={s} guide={local?"local":guide} review={team?(local?"local":route):""} recover={recover} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,track_criticisms:team&&track,objection_actions:team&&track,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,claim_repair:team&&correct&&meaning&&patch,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
+    <Budget track={team&&track} s={{...s,evaluation_route:local?"":evaluator}} guide={local?"local":guide} review={team?(local?"local":route):""} recover={recover} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,track_criticisms:team&&track,objection_actions:team&&track,adaptive_search:team&&track&&adaptive,evaluation_route:team&&!local&&evaluator||null,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,claim_repair:team&&correct&&meaning&&patch,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"

@@ -186,3 +186,22 @@ def guide(s, author):
     if s["private"] or author == "local":
         return "local"
     return s.get("guide_route") or author
+
+
+def dispatch(state, task, author):
+    """Preserve private dispatch and explicitly separate evaluator identity."""
+    default = route(task, author, state.get("team_route"), state["private"])
+    evaluator = state.get("evaluation_route")
+    if (
+        task not in ("team_evaluate", "response_verify")
+        or not evaluator
+        or state["private"]
+        or author == "local"
+    ):
+        return default
+    check(
+        evaluator in ("local", "specialist", "frontier")
+        and evaluator not in (author, state.get("team_route")),
+        "Choose an evaluator distinct from writer and critic",
+    )
+    return evaluator

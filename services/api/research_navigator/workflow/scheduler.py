@@ -88,6 +88,8 @@ def execute(s, k, gateway, receipts, before_call=None):
     n = nodes(s)[k]
     kind = n["kind"]
     live = s["mode"] == "live"
+    if live and kind == "synthesis" and s.get("evaluation_route"):
+        team.dispatch(s, "team_evaluate", n["route"])
 
     def ask(task, system, payload):
         if before_call:
@@ -124,7 +126,7 @@ def execute(s, k, gateway, receipts, before_call=None):
             if task in ("team_plan", "team_clarify", "meaning"):
                 route = team.guide(s, route)
             elif task.startswith("team_") or task == "response_verify":
-                route = team.route(task, route, s["team_route"], s["private"])
+                route = team.dispatch(s, task, route)
             return gateway.ask(route, task, system, payload, s["private"], receipts)
         finally:
             if len(receipts) > start:
@@ -187,6 +189,10 @@ def execute(s, k, gateway, receipts, before_call=None):
     params = {}
     if kind == "synthesis":
         params = {key: s["results"]["gateB"][key][0] for key in ("matrix", "graph")}
+        if live and s.get("adaptive_search"):
+            from ..evidence.adaptive import followup_queries
+
+            params["followup_queries"] = followup_queries(s.get("followups", {}).get(k))
     result = evidence.generate(
         kind,
         docs,
@@ -227,7 +233,7 @@ def stage_review(s, k, data, engine, receipts, before_call):
             start = len(receipts)
             try:
                 route = (
-                    team.route(task_name, n["route"], s.get("team_route"), s["private"])
+                    team.dispatch(s, task_name, n["route"])
                     if task_name in ("team_evaluate", "response_verify")
                     else team.guide(s, n["route"])
                 )

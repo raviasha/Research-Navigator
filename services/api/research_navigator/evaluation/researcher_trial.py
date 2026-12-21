@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ..models import gateway as g
 from ..workflow.graph import check
+from . import adaptive_trial as ad
 from . import hypotheses as h
 from . import hypothesis_trial as t
 from . import researcher as r
@@ -35,11 +36,14 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def trial(source, folder, home, workers=4, replay=False, *, actions=False):
+def trial(source, folder, home, workers=4, replay=False, *, actions=False, pool=None):
     topics = t.corpus(source, True)
     check((home / "cost.sqlite3").is_file(), "Existing ledger required")
     plan = design()
-    allocation = 5.34 if actions else 6
+    packet = ad.frozen(pool, home) if pool else None
+    if packet:
+        actions = True
+    allocation = 3.90 if packet else 5.34 if actions else 6
     if actions:
         from ..workflow import objections as o
 
@@ -47,6 +51,15 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False):
             milestone="M38",
             review_prompts=[o.PLAN, o.PATCH, o.VERIFY],
             rules=["RA-033", "RA-034", "RA-035", "RA-036"],
+        )
+    if packet:
+        plan.update(
+            milestone="M39",
+            evidence=g.digest(packet),
+            evaluator=ad.EVALUATOR,
+            supplement=r.SUPPLEMENT,
+            grading="Two separate blind GPT-4.1 calls per unique proposal per topic, M34 weights and dimensions. Invalid fields zero. Missing calls block reporting.",
+            rules=[*plan["rules"], "RA-037", "RA-038", "RA-039"],
         )
     meta = folder / "design.json"
     if not replay:
@@ -61,6 +74,11 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False):
             meta.exists() or gw.summary()["remaining"] >= (3 if actions else 6),
             "Insufficient approved budget",
         )
+        if packet:
+            check(
+                g.SNAPSHOTS["specialist"] == ad.EVALUATOR and g.MODELS["specialist"] == "gpt-4.1",
+                "Wrong evaluator",
+            )
         g.MODELS.update(mini="gpt-4o-mini", frontier=ASTRA)
         g.SNAPSHOTS.update(mini=t.MODEL, frontier=ASTRA)
         g.RATES.update(mini=(0.15, 0.60), frontier=(10, 40))
@@ -86,6 +104,8 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False):
         receipts = []
 
         def ask(route, task, prompt, data):
+            if packet:
+                ad.validate_role(route, task)
             path = folder / f"{i}-{len(receipts):02}.json"
             request = {"route": route, "task": task, "prompt": prompt, "data": data}
             if not path.exists() and not replay:
@@ -108,7 +128,13 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False):
                 and a["live"]
                 and a["status"] == "complete"
                 and a["model"].split("/")[-1]
-                in ([ASTRA] if route == "frontier" else [t.MODEL, "gpt-4o-mini"])
+                in (
+                    [ASTRA]
+                    if route == "frontier"
+                    else [ad.EVALUATOR, "gpt-4.1"]
+                    if route == "specialist"
+                    else [t.MODEL, "gpt-4o-mini"]
+                )
                 and a["input_hash"] == g.digest(data)
                 and a["prompt_hash"] == g.digest(prompt)
                 and a["output_hash"] == g.digest(item["answer"]),
@@ -117,7 +143,8 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False):
             receipts.append(a)
             return item["answer"]
 
-        row = r.run(t.question(topics[i]), ask, actions=actions)
+        case = ad.augmented(topics[i], packet[i]) if packet else t.question(topics[i])
+        row = r.run(case, ask, actions=actions, independent=bool(packet))
         path = folder / f"topic-{i}.json"
         if not replay and not path.exists():
             t.record(path, row)
@@ -125,8 +152,8 @@ def trial(source, folder, home, workers=4, replay=False, *, actions=False):
         print("Verified", i, len(receipts), flush=True)
         return row, receipts
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        outcomes = list(pool.map(process, range(10)))
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        outcomes = list(executor.map(process, range(10)))
     calls = [a for _, items in outcomes for a in items]
     with sqlite3.connect(home / "cost.sqlite3") as db:
         paid = dict(db.execute("SELECT id,amount FROM charges WHERE settled=1"))
@@ -151,5 +178,16 @@ if __name__ == "__main__":
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 7))
     parser.add_argument("--m38", action="store_true")
+    parser.add_argument("--pool", type=Path)
     args = parser.parse_args()
-    print(trial(args.source, args.folder, args.home, args.workers, not args.live, actions=args.m38))
+    print(
+        trial(
+            args.source,
+            args.folder,
+            args.home,
+            args.workers,
+            not args.live,
+            actions=args.m38,
+            pool=args.pool,
+        )
+    )

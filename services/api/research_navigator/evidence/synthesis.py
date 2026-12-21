@@ -188,6 +188,14 @@ def generate(kind: str, sources: list, question: str, inputs: dict, call) -> dic
             extra = {**reviewed_by_id[pid], "method": "reviewed-contradiction"}
             passages[pid] = extra
             retrieval.append(extra)
+        if queries := inputs.get("followup_queries"):
+            from .adaptive import retrieve
+
+            extra = retrieve(reviewed, queries, {k: p["text"] for k, p in passages.items()})
+            for hit in extra["selected"]:
+                passages[hit["id"]] = hit
+                retrieval.append(hit)
+            payload["unmatched_questions"] = extra["unmatched"]
         payload.update(matrix=inputs["matrix"], graph=inputs["graph"])
     else:
         passages = _selection(sources, question)

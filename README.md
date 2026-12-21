@@ -2,6 +2,8 @@
 
 Inspect how two theories compare, challenge an inference and follow an open question back to its evidence. Researchers control each decision on an editable visual workflow.
 
+**[M39 · Adaptive evidence](docs/verification/m39.md)** · Open Benchmark → Adaptive evidence.
+
 **[M38 · Resolve objections](docs/verification/m38.md)** · Open Benchmark → Objection outcomes.
 
 **[M37 · Compare simulated researchers](docs/verification/m37.md)** · Open Benchmark → Researcher benchmark.

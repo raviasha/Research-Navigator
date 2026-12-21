@@ -6,6 +6,10 @@ export function responseChoices(report:any,form:FormData){
 export function ResponseReview({report:r,editable=false,saved}:{report:any,editable?:boolean,saved?:any}){
  return <section className="rn-evidence stack">
   <strong>What changed after criticism?</strong>
+  {r.retrieved?.length>0&&<details><summary>Inspect additional passages · {r.retrieved.length}</summary>
+    <p>These passages matched earlier questions in the approved corpus. Check their relevance before relying on them.</p>
+    {r.retrieved.map((p:any)=><article key={p.id}><b>{p.id} · {p.locator}</b><p>Questions · {p.matched_queries.join(", ")}</p><blockquote>{p.text}</blockquote><small>Matched terms · {p.terms.join(", ")}</small></article>)}
+  </details>}
   <p>{r.pending.length} open out of {Object.keys(r.rows).length} model checks. Verify each excerpt in context. A matching phrase alone cannot prove a criticism was answered.</p>
   {r.losses.length>0&&<p className="error">Recheck lost qualifications in {r.losses.join(", ")}.</p>}
   {Object.entries(r.rows).map(([id,v]:[string,any])=><article key={id} className="stack">

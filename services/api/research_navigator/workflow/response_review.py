@@ -226,4 +226,13 @@ def assess_section(draft, passages, tip, active, prior, ask):
         from .objections import bind
 
         bind(report, trace)
+    if any("matched_queries" in p for p in passages):
+        report["retrieved"] = [
+            {
+                key: p.get(key)
+                for key in ("id", "text", "locator", "matched_queries", "terms", "index_version")
+            }
+            for p in passages
+            if "matched_queries" in p
+        ]
     return {**report, "version": digest(draft), "compared": original != candidate, "patch": trace}

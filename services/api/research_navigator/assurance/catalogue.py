@@ -589,10 +589,62 @@ RULES = (
             "evaluation": "Matched four-way comparison. Human ratings pending.",
         }
     ),
+    spec(
+        37,
+        "Adaptive evidence search",
+        "adaptive synthesis",
+        D,
+        "review",
+        "Check sources and model identities",
+        "Frozen extracts, question identifiers and model receipts",
+        "evidence/adaptive.py:retrieve",
+        "seismic/test_m39",
+        "Search reviewed passages for unresolved questions. A lexical match remains a lead.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M39",
+            "evaluation": "Independent model evaluation is distinct from human assessment.",
+        }
+    ),
+    spec(
+        38,
+        "Matched evidence snapshot",
+        "adaptive",
+        D,
+        "experimental",
+        "Check sources and model identities",
+        "Frozen extracts, question identifiers and model receipts",
+        "evaluation/adaptive_trial.py:frozen",
+        "seismic/test_m39",
+        "Give all arms identical extracts. Refuse changes to frozen evidence.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M39",
+            "evaluation": "Independent model evaluation is distinct from human assessment.",
+        }
+    ),
+    spec(
+        39,
+        "Separate blinded evaluator",
+        "adaptive",
+        D,
+        "experimental",
+        "Check sources and model identities",
+        "Frozen extracts, question identifiers and model receipts",
+        "evaluation/adaptive_trial.py:validate_role",
+        "seismic/test_m39",
+        "Require an evaluator outside both author models and exclude labels and history from grades.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M39",
+            "evaluation": "Independent model evaluation is distinct from human assessment.",
+        }
+    ),
 )
 
 
 CONTRACTS = {
+    "adaptive": "Unresolved questions, evidence snapshot and role assignments",
     "objections": "Current objection, evidence, disposition and unresolved request",
     "researcher_trial": "Isolated public research simulation",
     "hypothesis_trial": "Two abstracts, research question, proposal and blinded assessments",

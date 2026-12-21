@@ -1,3 +1,4 @@
+import expanded from "./m39.json"
 import latest from "./m38.json"
 import ResearcherBenchmark from "./ResearcherBenchmark"
 import CriticismBenchmark from "./CriticismBenchmark"
@@ -57,10 +58,11 @@ export default function Assurance({s}:{s:any}){
    finally{setWaiting(false)}
  }
  return <section className="card stack ra">
- <div className="spread"><div><div className="eyebrow">M31–M38 · Research assurance</div><h3>From a claim to its checks</h3></div>
+ <div className="spread"><div><div className="eyebrow">M31–M39 · Research assurance</div><h3>From a claim to its checks</h3></div>
  <small>{catalogue.rules.length} rules · {traces.length} events</small></div>
- <div className="row">{["Rule library","Execution trace","Objection outcomes","Researcher benchmark","Criticism benchmark","Uncertainty benchmark","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
+ <div className="row">{["Rule library","Execution trace","Adaptive evidence","Objection outcomes","Researcher benchmark","Criticism benchmark","Uncertainty benchmark","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
  {tab&&<div className="stack">
+ {tab==="Adaptive evidence"&&<ResearcherBenchmark result={expanded.result} adaptive/>}
  {tab==="Objection outcomes"&&<ResearcherBenchmark result={latest.result}/>}
  {tab==="Researcher benchmark"&&<ResearcherBenchmark/>}
  {tab==="Criticism benchmark"&&<CriticismBenchmark/>}
