@@ -24,6 +24,10 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "m35_review":
+        from ..workflow.uncertainty import FIELDS as review_fields
+
+        return obj(**{k: string for k in review_fields})
     if task.startswith("m34_"):
         from ..evaluation.hypotheses import FIELDS, W
 
@@ -154,7 +158,14 @@ def output(task, data, *, hosted=False):
     if task == "team_alternative":
         return obj(interpretation=string, unknown=string, evidence=array(pid, minItems=1))
     if task == "team_challenge":
-        return obj(objection=string, test=string, evidence=array(pid, minItems=1))
+        from ..workflow.uncertainty import FIELDS as challenge_fields
+
+        return obj(
+            objection=string,
+            test=string,
+            evidence=array(pid, minItems=1),
+            uncertainty=obj(**{k: string for k in challenge_fields}),
+        )
     if task == "team_evaluate":
         return obj(
             design=obj(

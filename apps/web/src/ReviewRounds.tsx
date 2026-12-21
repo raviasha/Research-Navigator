@@ -1,3 +1,4 @@
+import {Uncertainty, UncertaintyDecision} from "./Uncertainty"
 import {Budget,Correction,Hypothesis,hypothesisFields} from "./ResearchGuide"
 import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
 import {useState} from "react"
@@ -33,7 +34,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     <small>Record a question and answer at each step. Choose a testable hypothesis linked to a reviewed gap or explain why to withhold it.</small>
     <label><input type="checkbox" checked={team} onChange={e=>setTeam(e.target.checked)}/> Research team review</label>
     {team?<div className="rn-evidence">
-      <p>The planner sets questions. Researchers read each source separately. An analyst proposes another explanation and a critic challenges it. The chair drafts a section for an independent evaluator.</p>
+      <p>The planner sets questions. Researchers read each source separately. An analyst proposes another explanation and a critic challenges it. Check the rival explanation, confounder and smallest useful experiment before choosing a hypothesis. The chair drafts a section for an independent evaluator.</p>
       <label>Critic and evaluator route<select value={local?"local":route} disabled={local} onChange={e=>setRoute(e.target.value)}>
         <option value="specialist">Specialist</option><option value="frontier">Frontier</option><option value="local">Local</option>
       </select></label>
@@ -83,7 +84,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
    {history.length>0&&<details><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
     <article key={i}><small>r{r.revision} · {r.actor} · {r.choice} {r.assessment&&" · "+r.assessment}</small>
-    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
+    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.uncertainty&&<details><summary>Uncertainty review · {r.uncertainty.choice}</summary><Uncertainty notes={r.uncertainty.notes} issues={r.uncertainty.issues}/></details>}{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
    {checklist&&<details><summary>Last generation checklist · {checklist.length} passages</summary>
     <p>Model suggestions from the last full generation. Recheck against current sources.</p>
     {checklist.map((v:any)=><article key={v.span}><p>{v.point}</p><p>{v.limit}</p><blockquote>{v.quote}</blockquote><Cited state={s} id={v.passage_id}/></article>)}</details>}
@@ -112,6 +113,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
       <details><summary>Planner · {report.questions.length} questions</summary><ol>{report.questions.map((q:string,i:number)=><li key={i}>{q}</li>)}</ol></details>
       <details><summary>Evidence researchers · {report.reports.length} passages</summary>{report.reports.map((v:any)=><article key={v.passage_id}><p>{v.point}</p><blockquote>{v.quote}</blockquote><p>{v.limit}</p><Cited state={s} id={v.passage_id}/></article>)}</details>
       <details><summary>Alternative interpretation</summary><p>{report.alternative.interpretation}</p><p>{report.alternative.unknown}</p>{report.alternative.evidence.map((pid:string)=><Cited key={pid} state={s} id={pid}/>)}</details>
+      {report.uncertainty&&<Uncertainty notes={report.uncertainty} issues={report.uncertainty_issues}/>}
       <details open><summary>Adversarial review</summary><p>{report.challenge.objection}</p><p><b>Proposed test</b> {report.challenge.test}</p>{report.challenge.evidence.map((pid:string)=><Cited key={pid} state={s} id={pid}/>)}</details>
     </>}
     {draft&&<details><summary>Chair’s section · current version</summary><p>{draft.text}</p>{["limitations","gaps","hypotheses","tests"].map(field=><p key={field}><b>{field}</b> · {draft[field]?.join(" ")||"Missing"}</p>)}</details>}
@@ -129,7 +131,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),uncertainty_choice:new FormData(e.currentTarget).get("uncertainty_choice"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -170,6 +172,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
         {repair.can_reopen&&<button value="proposal" disabled={busy||s.running||answering}>{repair.merge?"Reopen first correction for review":"Reopen held revision for review"}</button>}
         <small>Continue with the {repair.decision.choice==="propose"?"proposed revision":"original draft"} or request a new revision. Neither action signs the section.</small>
        </>}
+       {teamStage&&s.mode==="live"&&report?.uncertainty&&!!draft?.hypotheses?.length&&<UncertaintyDecision issues={report.uncertainty_issues}/>}
        {teamStage&&s.mode==="live"&&<label><input type="checkbox" name="reviewed_team"/> I reviewed the evaluator status and explained my decision above.</label>}
        {delta?.lost.length>0&&<label><input type="checkbox" name="reviewed_losses"/> I checked what was removed or replaced and explained my decision above.</label>}
        {s.mode==="live"&&claims.length>0&&<fieldset className="stack"><legend>Revise selected claims</legend>

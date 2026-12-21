@@ -6,6 +6,7 @@ from statistics import mean
 
 from ..assurance import metrics, structural
 from ..models.gateway import digest
+from ..workflow import uncertainty as u
 from ..workflow.graph import check
 from .comparison import RUBRIC
 from .paired import interval
@@ -86,7 +87,7 @@ def score(marks):
     return sum(marks[k] * w for k, w in W.items()) / 2
 
 
-def experiment(case, ask, index):
+def experiment(case, ask, index, *, m35=False):
     """Reuse identical inputs including empty feedback. Record all attempts outside the model."""
     arms = {}
 
@@ -113,8 +114,12 @@ def experiment(case, ask, index):
     repaired = bool(plan and plan != raw)
     draft = write("m34_write", WRITE, {**case, "plan": plan}) if plan else None
     flags = feedback(case, draft) if draft else {}
-    variants = {"B": {}, "C": flags}
-    for rule in RULES:
+    notes35 = {}
+    if m35 and draft:
+        notes35 = ask("m35_review", u.PROMPT, {**case, "draft": deepcopy(draft)})
+        flags = {**flags, **u.guidance(notes35)}
+    variants = {"B": ({k: v for k, v in flags.items() if k in RULES} if m35 else {}), "C": flags}
+    for rule in u.RULES if m35 else RULES:
         variants[rule] = {k: v for k, v in flags.items() if k != rule}
     cache = {}
     for arm in list(variants)[:: 1 if index % 2 == 0 else -1]:
@@ -131,6 +136,7 @@ def experiment(case, ask, index):
     if index % 2:
         baseline()
     return {
+        **({"uncertainty_review": notes35} if m35 else {}),
         "arms": arms,
         "draft": draft,
         "flags": flags,
@@ -149,7 +155,7 @@ def assess(case, a, ask):
     return grades
 
 
-def summary(rows):
+def summary(rows, *, m35=False):
     check(len(rows) > 1, "Missing cases")
 
     def value(r, k):
@@ -191,6 +197,6 @@ def summary(rows):
                 compare("C", k),
                 triggered=sum(r["repaired"] if k == "RA-018" else k in r["flags"] for r in rows),
             )
-            for k in RULES
+            for k in (u.RULES if m35 else RULES)
         },
     }

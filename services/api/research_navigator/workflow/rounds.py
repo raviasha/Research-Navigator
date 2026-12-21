@@ -221,10 +221,30 @@ def apply(s, actor, op, p, store=None):
     ]
     last = history[-1]["choice"] if history else None
     team_review = kind == "synthesis" and s.get("team_route") and s["mode"] == "live"
+    uncertainty_decision = None
     if team_review and choice == "accept":
         check(p.get("reviewed_team") is True, "Review the evaluator status before continuing")
         evaluation = (s["suggestions"].get(k) or {}).get("evaluation")
         check(not evaluation or evaluation["version"] == version, "Stale evaluator response")
+        team = (s["suggestions"].get(k) or {}).get("team") or {}
+        notes = team.get("uncertainty")
+        if notes is not None and s["results"][k].get("hypotheses"):
+            from .uncertainty import issues
+
+            action = p.get("uncertainty_choice")
+            check(action in ("propose", "unresolved"), "Review uncertainty before continuing")
+            holds = issues(notes)
+            check(
+                action != "propose" or not holds, "Resolve incomplete uncertainty notes or withhold"
+            )
+            uncertainty_decision = {
+                "choice": action,
+                "basis": digest([version, notes]),
+                "issues": holds,
+                "notes": notes,
+                "reason": note,
+            }
+
     attempt_id = (s["suggestions"].get(k) or {}).get("correction_attempt")
     comparison_id = None
     if choice in ("original", "proposal") or (
@@ -315,6 +335,12 @@ def apply(s, actor, op, p, store=None):
             outcome = refinement(
                 s["results"][k], p.get("refinement"), list(available(working_sources(s)).values())
             )
+    if outcome and outcome["status"] == "reviewed" and uncertainty_decision:
+        check(
+            uncertainty_decision["choice"] == "propose",
+            "Withhold the hypothesis or resolve uncertainty first",
+        )
+        outcome["uncertainty"] = uncertainty_decision
     coverage = None
     if (
         choice == "accept"
@@ -336,6 +362,7 @@ def apply(s, actor, op, p, store=None):
             "choice": choice,
             "coverage": coverage,
             "refinement": outcome,
+            "uncertainty": uncertainty_decision,
             "meaning_review_hash": comparison_id,
             "claim_ids": p["claim_ids"] if choice == "claims" else [],
             "assessment": assessment,

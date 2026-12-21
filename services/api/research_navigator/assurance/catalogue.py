@@ -351,6 +351,57 @@ RULES = (
             "evaluation": "Isolated hypothesis comparison. Human review pending.",
         }
     ),
+    spec(
+        23,
+        "Rival explanation",
+        "synthesis hypothesis_trial",
+        H,
+        "review",
+        "Review with the researcher before endorsing a hypothesis",
+        "Alternative mechanism and prediction under control",
+        "workflow/uncertainty.py:issues",
+        "seismic/test_m35",
+        "Ask what else could explain the observation.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M35",
+            "evaluation": "M35 matched feedback omission. Blinded model grades only.",
+        }
+    ),
+    spec(
+        24,
+        "Confounding and control",
+        "synthesis hypothesis_trial",
+        H,
+        "review",
+        "Review with the researcher before endorsing a hypothesis",
+        "Variable, bias pathway and matched control",
+        "workflow/uncertainty.py:issues",
+        "seismic/test_m35",
+        "Expose how an apparent effect could change interpretation.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M35",
+            "evaluation": "M35 matched feedback omission. Blinded model grades only.",
+        }
+    ),
+    spec(
+        25,
+        "Minimal discriminating experiment",
+        "synthesis hypothesis_trial",
+        H,
+        "review",
+        "Review with the researcher before endorsing a hypothesis",
+        "Matched pilot, endpoint, distinct predictions, decision and resources",
+        "workflow/uncertainty.py:issues",
+        "seismic/test_m35",
+        "Prefer the smallest informative comparison. Require a researcher to assess ambiguity.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M35",
+            "evaluation": "M35 matched feedback omission. Blinded model grades only.",
+        }
+    ),
 )
 
 
@@ -436,6 +487,21 @@ def _outcome(r, s, stage, data):
         return ("pass" if ok else "fail", note)
 
     n = int(r.id[-3:])
+    if n in (23, 24, 25):
+        from ..workflow.uncertainty import issues
+
+        notes = data.get("_uncertainty")
+        if not notes:
+            return "unknown", "No current uncertainty review. Inspect the hypothesis manually."
+        issue = issues(notes).get(r.id)
+        return (
+            ("unknown", issue)
+            if issue
+            else (
+                "pass",
+                "Review fields present. Scientific assessment remains with the researcher.",
+            )
+        )
     if n == 18:
         questions = data.get("_team_questions")
         if not questions:

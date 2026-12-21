@@ -294,3 +294,7 @@ Run tests/seismic/test_comparison.py and tests/e2e/m33.spec.ts. Check hidden key
 ### T46 · M34
 
 Run tests/seismic/test_m34.py, tests/seismic/test_m20.py and tests/e2e/m34.spec.ts. Check blank plan repair, preserved content, a rejected second failure, separation of a refuted proposition from the supported measurement, rubric weights and omitted-rule comparisons. Check the held quote is visible even when a rating is high. Follow the [trial record](verification/m34.md) to distinguish automated scoring, human review and signed workflow decisions.
+
+### T47 · M35
+
+Run tests/seismic/test_m35.py, apps/web/src/M35.test.tsx and tests/e2e/m35.spec.ts. Confirm all three catalogue entries, divergent predictions, missing-control holds, an explicit version-bound reviewer choice and separation of a proposal from execution. Check the [trial record](verification/m35.md), frozen protocol and historical M34 replay. Model ratings do not meet the independent human assessment requirement.

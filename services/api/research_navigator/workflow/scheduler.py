@@ -362,6 +362,7 @@ def run(engine, pid, actor):
                     context["_opportunity"] = suggestion["evaluation"].get("opportunity")
                 if task.get("correction"):
                     context["_correction"] = task["correction"]["decision"]
+                context["_uncertainty"] = (task.get("team") or {}).get("uncertainty")
                 context["_team_questions"] = task.get("team", {}).get("questions")
                 context["_clarified"] = any(x.get("task") == "team_clarify" for x in receipts)
                 record_rules(

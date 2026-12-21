@@ -272,3 +272,12 @@ These additions preserve all six P1 obligations. P1-03, P1-05 and P1-06 remain p
 | S07, S08 | RA-020 freezes blinded ratings, RA-021 measures paired omissions, RA-022 prompts a falsifier review. Benchmark → Hypothesis quality shows all ten questions and residual flags. | tests/e2e/m34.spec.ts and tests/seismic/test_m34.py |
 
 The evaluation uses published abstract pairs, isolated from signed runs. P1-03, P1-05 and P1-06 remain independent obligations. No study execution or new gate.
+
+## M35 · T47 · [Review uncertainty](verification/m35.md)
+
+| Trace | Delivery | Verification |
+| --- | --- | --- |
+| S02–S06, W15 | RA-023 rival explanation, RA-024 confounding and control, RA-025 minimal discriminating experiment. Keep evidence, questions, version-bound reviewer decisions and the three existing judges separate. | tests/seismic/test_m35.py and apps/web/src/M35.test.tsx |
+| S07–08 | GPT-4o mini matched comparison and omission of one feedback note at a time. M34 grades remain historical. | tests/e2e/m35.spec.ts and tests/seismic/test_m35.py |
+
+The pilot is a proposed design only. No automatic experiment, new approval gate or waiver of the six P1 checks.

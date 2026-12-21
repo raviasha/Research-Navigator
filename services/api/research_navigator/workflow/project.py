@@ -310,6 +310,27 @@ def gate(s, k, actor, p):
             value.update(
                 opportunities=s["decisions"]["bundle"], resolution=s["decisions"].get("resolution")
             )
+    if k == "gateC" and s.get("team_route") and s["mode"] == "live":
+        for section in ids(s, "synthesis"):
+            accepted = next(
+                (
+                    r
+                    for r in reversed(s["rounds"])
+                    if r["node"] == section and r["choice"] == "accept"
+                ),
+                {},
+            )
+            review = accepted.get("uncertainty")
+            if review:
+                check(
+                    review["basis"] == digest([digest(s["results"][section]), review["notes"]]),
+                    "Revisit the current uncertainty review",
+                )
+                check(
+                    scope != "recommendation" or review["choice"] == "propose",
+                    "Unresolved uncertainty permits only section sign-off",
+                )
+                value.setdefault("uncertainty", {})[section] = review
     if s.get("guided"):
         value["review_question"] = text(p.get("review_question"), "Review question", 1600)
         if k == "gateC":

@@ -1,3 +1,4 @@
+import {Uncertainty} from "./Uncertainty"
 import {useState} from "react"
 import {Cited} from "./Inspector"
 
@@ -108,6 +109,7 @@ export function Outcome({s,id}:{s:any,id:string}){
  {[...r.evidence.support,...r.evidence.against].map((p:string)=><Cited key={p} state={s} id={p}/>)}
  {r.design&&<p><b>{r.design.outcome}</b> · {r.design.controls} · prediction {r.design.prediction} · refutation {r.design.refutation.replace("_"," ")}</p>}
  <p><b>Test</b> {r.test}</p><p><b>Would refute</b> {r.falsifier}</p></>}
+ {r.uncertainty&&<Uncertainty notes={r.uncertainty.notes} issues={r.uncertainty.issues}/>}
  {r.kind&&<p>Evidence assessment · {r.kind}</p>}<p>{r.rationale}</p><small>Limited to reviewed sources. Global novelty remains unverified.</small></article>
 }
 

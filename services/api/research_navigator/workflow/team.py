@@ -3,6 +3,7 @@
 from copy import deepcopy
 
 from ..models.gateway import digest
+from . import uncertainty
 from .graph import check
 from .opportunity import GUIDANCE, inspect
 from .quality import spans
@@ -13,6 +14,7 @@ CHAIR = (
     "Distinguish evidence of absence from an unanswered comparison. Preserve the original comparator, "
     "mechanism, conditions, denominators and measured boundaries. State what is unknown within this "
     "corpus. Match hypothesis direction, population, comparator, test outcome and falsifier. "
+    "Explain how the rival and control could change interpretation in limitations. Propose the smallest distinguishing comparison with both predictions and an inconclusive outcome. Never imply it ran. "
     "Each claim must use a different passage. Omit an unsupported clause." + GUIDANCE
 )
 
@@ -103,17 +105,29 @@ def prepare(question, ps, ask):
         "interpretation",
         "unknown",
     )
+    response = ask(
+        "team_challenge",
+        "Attack the strongest cross-paper inference. Find a confounder or mismatch in measures or scope. Cite exact passage IDs in evidence. Give a discriminating controlled test. Treat notes as unverified. In uncertainty use these fields. "
+        + uncertainty.PROMPT,
+        dict(raw, reports=reports, alternative=alt),
+    )
+    review = response.get("uncertainty", {})
+    check(isinstance(review, dict), "Invalid uncertainty notes")
+    notes = {k: line(review[k]) if review.get(k) else "unknown" for k in uncertainty.FIELDS}
     challenge = checked(
-        ask(
-            "team_challenge",
-            "Attack the strongest cross-paper inference. Find a confounder or mismatch in measures or scope. Cite exact passage IDs in evidence. Give a discriminating controlled test. Treat notes as unverified.",
-            dict(raw, reports=reports, alternative=alt),
-        ),
+        response,
         ps,
         "objection",
         "test",
     )
-    return {"questions": questions, "reports": reports, "alternative": alt, "challenge": challenge}
+    return {
+        "questions": questions,
+        "reports": reports,
+        "alternative": alt,
+        "challenge": challenge,
+        "uncertainty": notes,
+        "uncertainty_issues": uncertainty.issues(notes),
+    }
 
 
 def evaluate(question, ps, draft, ask):

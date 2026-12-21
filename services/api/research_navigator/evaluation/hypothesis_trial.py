@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ..assurance.catalogue import snapshot
 from ..models import gateway as g
+from ..workflow import uncertainty as u
 from ..workflow.graph import check
 from . import hypotheses as h
 
@@ -34,7 +35,20 @@ def record(path, value):
         json.dump(value, f, ensure_ascii=False, allow_nan=False, indent=2)
 
 
-def trial(source, folder, home):
+def protocol(m35):
+    base = [h.PLAN, h.CLARIFY, h.WRITE, h.REVISE, h.JUDGE]
+    if m35:
+        check(
+            g.digest([CORPUS, MODEL, base, h.W, 2])
+            == "8778d9277084982bfa14b179d60995e440a85d4ad2f9c7d0a31272e0778a3062",
+            "Changed M34 protocol",
+        )
+        return [*base, u.PROMPT, u.HINTS], list(u.RULES)
+    return base, list(h.RULES)
+
+
+def trial(source, folder, home, *, m35=False):
+    prompts, rules = protocol(m35)
     topics = corpus(source)
     check((home / "cost.sqlite3").is_file(), "Missing existing cost ledger")
     gw = g.Gateway(home)
@@ -53,13 +67,18 @@ def trial(source, folder, home):
         "model": MODEL,
         "weights": h.W,
         "policy": snapshot(),
-        "rules": h.RULES,
-        "prompts": [h.PLAN, h.CLARIFY, h.WRITE, h.REVISE, h.JUDGE],
+        "rules": rules,
+        "prompts": prompts,
         "planned": len(topics),
         "ratings": 2,
         "primary": "C minus A, mean of two blinded ratings per distinct proposal. Missing generations score zero. Missing grades block reporting. Paired bootstrap over topics. No inference of superiority.",
         "ablation": "B has no draft feedback. Compare C with each safeguard removed, holding draft fixed. Reuse identical requests. Unrecovered invalid plan scores zero without clarification.",
     }
+    if m35:
+        design.update(
+            milestone="M35",
+            ablation="A single prompt. B retains M34 feedback. C adds three challenge notes. Omit one note at a time after the shared critique. Reuse identical requests. Compare by topic.",
+        )
     record(folder / "design.json", {"design": design, "hash": g.digest(design)})
 
     def process(i):
@@ -81,7 +100,7 @@ def trial(source, folder, home):
                 if not receipts or receipts[-1]["status"] != "complete":
                     raise RuntimeError("Hosted call failed or budget unavailable")
 
-        row = h.experiment(case, ask, i)
+        row = h.experiment(case, ask, i, m35=m35)
         row["ratings"] = {}
         unique = {g.digest(a): a for a in row["arms"].values() if a}
         for key in sorted(unique):
@@ -101,5 +120,6 @@ if __name__ == "__main__":
     for name in ("source", "folder", "home"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--approved-public-trial", action="store_true", required=True)
+    parser.add_argument("--m35", action="store_true")
     args = parser.parse_args()
-    trial(args.source, args.folder, args.home)
+    trial(args.source, args.folder, args.home, m35=args.m35)
