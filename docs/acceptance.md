@@ -348,3 +348,10 @@ The five sponsor operations, human approvals, S06 judges and all six P1 checks s
 | S07, S08 · RA-040–043 | Preserve the M40 scoring rubric, blind paired evaluation and original results. Inspect each comparison separately. | tests/seismic/test_m40.py and tests/e2e/m41.spec.ts |
 
 The simulation cannot approve gates, replace S06 auditors or satisfy independent human checks.
+
+## M42 · T54 · [Blind revision audit](verification/m42.md)
+
+| Sponsor mapping | Experimental outcome | Checks |
+| --- | --- | --- |
+| S03, S05 · RA-047–048 | Freeze M41 proposals and evidence. Blind each Astra grade and preserve duplicate mappings. | services/api/research_navigator/evaluation/retrospective.py and tests/seismic/test_m42.py |
+| S07, S08 · RA-049 | Inspect topic-weighted differences and both ratings. The comparison cannot sign gates or replace S06. | apps/web/src/RevisionAudit.tsx and tests/e2e/m42.spec.ts |

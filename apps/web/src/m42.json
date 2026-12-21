@@ -1,0 +1,305 @@
+{
+  "topics": [
+    {
+      "original": 65.0,
+      "retained": 65.0,
+      "rejected": 61.875,
+      "alternatives": [
+        58.75,
+        65.0
+      ],
+      "repeat": 2,
+      "question": "How should probabilistic forecasts represent multiple plausible futures?",
+      "ratings": [
+        [
+          65.0,
+          65.0
+        ],
+        [
+          55.0,
+          62.5
+        ],
+        [
+          65.0,
+          65.0
+        ],
+        [
+          65.0,
+          65.0
+        ]
+      ]
+    },
+    {
+      "original": 57.5,
+      "retained": 57.5,
+      "rejected": 69.375,
+      "alternatives": [
+        72.5,
+        66.25
+      ],
+      "repeat": 2,
+      "question": "How can synthetic tables preserve rare categories on a small training budget?",
+      "ratings": [
+        [
+          57.5,
+          57.5
+        ],
+        [
+          72.5,
+          72.5
+        ],
+        [
+          70.0,
+          62.5
+        ],
+        [
+          57.5,
+          57.5
+        ]
+      ]
+    },
+    {
+      "original": 50.0,
+      "retained": 50.0,
+      "rejected": 70.0,
+      "alternatives": [
+        70.0,
+        70.0
+      ],
+      "repeat": 2,
+      "question": "Which token representation improves recommendations for rarely seen items?",
+      "ratings": [
+        [
+          55.0,
+          45.0
+        ],
+        [
+          70.0,
+          70.0
+        ],
+        [
+          70.0,
+          70.0
+        ],
+        [
+          55.0,
+          45.0
+        ]
+      ]
+    },
+    {
+      "original": 67.5,
+      "retained": 67.5,
+      "rejected": 62.5,
+      "alternatives": [
+        66.25,
+        58.75
+      ],
+      "repeat": 2,
+      "question": "How should an image classifier adapt during a changing stream of noisy inputs?",
+      "ratings": [
+        [
+          72.5,
+          62.5
+        ],
+        [
+          62.5,
+          70.0
+        ],
+        [
+          62.5,
+          55.0
+        ],
+        [
+          72.5,
+          62.5
+        ]
+      ]
+    },
+    {
+      "original": 52.5,
+      "retained": 52.5,
+      "rejected": 53.75,
+      "alternatives": [
+        71.25,
+        36.25
+      ],
+      "repeat": 2,
+      "question": "Which scaling choice improves training efficiency for neural operators?",
+      "ratings": [
+        [
+          57.5,
+          47.5
+        ],
+        [
+          65.0,
+          77.5
+        ],
+        [
+          40.0,
+          32.5
+        ],
+        [
+          57.5,
+          47.5
+        ]
+      ]
+    },
+    {
+      "original": 57.5,
+      "retained": 57.5,
+      "rejected": 59.375,
+      "alternatives": [
+        57.5,
+        61.25
+      ],
+      "repeat": 2,
+      "question": "Can condensed graph data preserve old classes during continual learning?",
+      "ratings": [
+        [
+          57.5,
+          57.5
+        ],
+        [
+          57.5,
+          57.5
+        ],
+        [
+          65.0,
+          57.5
+        ],
+        [
+          57.5,
+          57.5
+        ]
+      ]
+    },
+    {
+      "original": 60.0,
+      "retained": 66.25,
+      "rejected": 62.5,
+      "alternatives": [
+        62.5
+      ],
+      "repeat": 2,
+      "question": "How can a tiny image training set preserve diversity within each class?",
+      "ratings": [
+        [
+          62.5,
+          57.5
+        ],
+        [
+          62.5,
+          62.5
+        ],
+        [
+          62.5,
+          70.0
+        ]
+      ]
+    },
+    {
+      "original": 60.0,
+      "retained": 60.0,
+      "rejected": 65.0,
+      "alternatives": [
+        70.0,
+        60.0
+      ],
+      "repeat": 2,
+      "question": "How should an archived policy dataset support decisions under limited action coverage?",
+      "ratings": [
+        [
+          60.0,
+          60.0
+        ],
+        [
+          70.0,
+          70.0
+        ],
+        [
+          60.0,
+          60.0
+        ],
+        [
+          60.0,
+          60.0
+        ]
+      ]
+    },
+    {
+      "original": 52.5,
+      "retained": 52.5,
+      "rejected": 51.25,
+      "alternatives": [
+        45.0,
+        57.5
+      ],
+      "repeat": 2,
+      "question": "How can speech transcription handle multilingual speakers in noisy video?",
+      "ratings": [
+        [
+          52.5,
+          52.5
+        ],
+        [
+          45.0,
+          45.0
+        ],
+        [
+          57.5,
+          57.5
+        ],
+        [
+          52.5,
+          52.5
+        ]
+      ]
+    },
+    {
+      "original": 58.75,
+      "retained": 58.75,
+      "rejected": 72.5,
+      "alternatives": [
+        72.5,
+        72.5
+      ],
+      "repeat": 2,
+      "question": "How can cache compression preserve long context answers at fixed memory?",
+      "ratings": [
+        [
+          62.5,
+          55.0
+        ],
+        [
+          72.5,
+          72.5
+        ],
+        [
+          72.5,
+          72.5
+        ],
+        [
+          62.5,
+          55.0
+        ]
+      ]
+    }
+  ],
+  "means": {
+    "original": 58.125,
+    "rejected": 62.8125,
+    "retained": 58.75
+  },
+  "paired": {
+    "difference": 4.0625,
+    "low": -0.6875,
+    "high": 9.4375
+  },
+  "higher": 6,
+  "lower": 4,
+  "ties": 0,
+  "releasable": false,
+  "usd": 1.22572,
+  "calls": 60
+}

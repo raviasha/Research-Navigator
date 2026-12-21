@@ -1,3 +1,4 @@
+import RevisionAudit from "./RevisionAudit"
 import FundingBenchmark from "./FundingBenchmark"
 import expanded from "./m39.json"
 import latest from "./m38.json"
@@ -59,10 +60,11 @@ export default function Assurance({s}:{s:any}){
    finally{setWaiting(false)}
  }
  return <section className="card stack ra">
- <div className="spread"><div><div className="eyebrow">M31–M41 · Research assurance</div><h3>From a claim to its checks</h3></div>
+ <div className="spread"><div><div className="eyebrow">M31–M42 · Research assurance</div><h3>From a claim to its checks</h3></div>
  <small>{catalogue.rules.length} rules · {traces.length} events</small></div>
- <div className="row">{["Rule library","Execution trace","Two-way review","Adaptive evidence","Objection outcomes","Researcher benchmark","Criticism benchmark","Uncertainty benchmark","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
+ <div className="row">{["Rule library","Execution trace","Revision audit","Two-way review","Adaptive evidence","Objection outcomes","Researcher benchmark","Criticism benchmark","Uncertainty benchmark","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
  {tab&&<div className="stack">
+ {tab==="Revision audit"&&<RevisionAudit/>}
  {tab==="Two-way review"&&<FundingBenchmark/>}
  {tab==="Adaptive evidence"&&<ResearcherBenchmark result={expanded.result} adaptive/>}
  {tab==="Objection outcomes"&&<ResearcherBenchmark result={latest.result}/>}

@@ -759,10 +759,53 @@ RULES = (
             "evaluation": "Isolated comparison only. Human review required.",
         }
     ),
+    spec(
+        47,
+        "Preserve distinct drafts",
+        "retrospective",
+        D,
+        "experimental",
+        "Inspect revision audit",
+        "Frozen versions and blinded scores",
+        "evaluation/retrospective.py:collect",
+        "seismic/test_m42",
+        "Keep original and retained identities. Count identical retries once.",
+    ).model_copy(
+        update={"history": "1.0.0 · M42", "evaluation": "Retrospective only. No human sign-off."}
+    ),
+    spec(
+        48,
+        "Blind revision scoring",
+        "retrospective",
+        H,
+        "experimental",
+        "Inspect revision audit",
+        "Frozen versions and blinded scores",
+        "evaluation/retrospective.py:run",
+        "seismic/test_m42",
+        "Freeze M41 evidence. Send no roles or earlier scores. Require two fresh Astra grades per distinct text.",
+    ).model_copy(
+        update={"history": "1.0.0 · M42", "evaluation": "Retrospective only. No human sign-off."}
+    ),
+    spec(
+        49,
+        "Weight topics equally",
+        "retrospective",
+        D,
+        "experimental",
+        "Inspect revision audit",
+        "Frozen versions and blinded scores",
+        "evaluation/retrospective.py:compare",
+        "seismic/test_m42",
+        "Compare the mean of discarded alternatives with the retained proposal per topic. No automatic promotion.",
+    ).model_copy(
+        update={"history": "1.0.0 · M42", "evaluation": "Retrospective only. No human sign-off."}
+    ),
 )
 
 
 CONTRACTS = {
+    "retrospective": "Distinct proposals and paired grades",
     "repair": "Isolated per-question assessment and targeted repair",
     "funding": "Matched mini proposals and counterbalanced Astra judgments",
     "adaptive": "Unresolved questions, evidence snapshot and role assignments",
