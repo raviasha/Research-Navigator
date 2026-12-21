@@ -115,3 +115,10 @@ def test_catalogue_and_costs():
         "RA-056",
     }
     assert all(cost_role(t) == "workflow" for t in c.TASKS)
+
+
+def test_approved_ceiling(tmp_path):
+    from research_navigator.models.gateway import Gateway
+
+    (tmp_path / "approved-total-usd").write_text("57")
+    assert Gateway(tmp_path).limit == 57

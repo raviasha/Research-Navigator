@@ -348,8 +348,8 @@
       "bytes": 5655
     },
     "apps/web/src/m44.json": {
-      "sha256": "e51dcf351c8505ad0df59652d59c835c52d895c36a133be933dd6103956a9fa4",
-      "bytes": 16
+      "sha256": "16909f5091c2a4def05d751022a908b910e10eb3be24a20b037ece7269aa9c22",
+      "bytes": 6331
     },
     "apps/web/src/main.tsx": {
       "sha256": "0e0eedca8d337faa4577ed777a7abb75526eaaa5d490a6ced8cb86e9bd6f73a7",
@@ -616,8 +616,8 @@
       "bytes": 7384
     },
     "docs/verification/m44.md": {
-      "sha256": "098216cc3a756c6a211b9912a3243d22eb958c75c424b0c891e949811d54d30b",
-      "bytes": 2964
+      "sha256": "a5320fdb928cd95d735d73e448179e14afe30f9be883b9dd58a90e1768cceccf",
+      "bytes": 9888
     },
     "docs/verification/phase1-results.json": {
       "sha256": "331bdd1f103c58f8c119ee654eeac2ee2ca7993e26b5cf802848e7f7a6a048c6",
@@ -1076,7 +1076,7 @@
       "bytes": 18361
     },
     "services/api/research_navigator/models/gateway.py": {
-      "sha256": "67073f6961bd3a13b9f8129e48887b927e6d1bb1de5032687407eb9fc2d85bb1",
+      "sha256": "b738aa44cb01fc0cd4040febec3ed8c48fe02dfbe35274659b12c67a326e6e16",
       "bytes": 9998
     },
     "services/api/research_navigator/opportunity.py": {
@@ -1444,7 +1444,7 @@
       "bytes": 4955
     },
     "tests/seismic/test_context.py": {
-      "sha256": "e699f349832b7fe3de43d9b2b1fb3b303fbd070b591f84dd3c2f1808de37b113",
+      "sha256": "182d35df37ba18d6ecb6f1f08c04323f87576a972cb2660bf4a28217dbb86b18",
       "bytes": 3037
     },
     "tests/seismic/test_guards.py": {
@@ -1560,8 +1560,8 @@
       "bytes": 2539
     },
     "tests/seismic/test_m44.py": {
-      "sha256": "5aa940f5857a843e233377da953e6822035a078ac3515b5e1a77c37ddbe3f960",
-      "bytes": 3629
+      "sha256": "5433b770b8645dda98bd06967b153832b7894251ac93edd0373a90b0152e2bdf",
+      "bytes": 3823
     },
     "tests/seismic/test_traceability.py": {
       "sha256": "3e34ffd5b5f6f551c0f413cf3095bd5041ae86273676f5ea1e309def1e667fa4",

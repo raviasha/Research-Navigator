@@ -66,7 +66,7 @@ def test_approved_limit_preserves_reservations(tmp_path):
     assert gateway.total() == 29
 
 
-@pytest.mark.parametrize("value", ["-1", "999", "NaN", "inf", "abc", "53.01"])
+@pytest.mark.parametrize("value", ["-1", "999", "NaN", "inf", "abc", "57.01"])
 def test_limits_fail_closed(tmp_path, value):
     (tmp_path / "approved-total-usd").write_text(value)
     with pytest.raises(ValueError, match="limit"):
