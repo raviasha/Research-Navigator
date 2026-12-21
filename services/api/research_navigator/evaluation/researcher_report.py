@@ -111,6 +111,7 @@ def export(source, folder, home, dest, pool=None):
         pages.append(
             "<p>Search was driven by earlier open questions before generation. Each arm saw the same passages. Textual similarity is not confirmation.</p>"
         )
+    actions = actions or packet is not None
     report["topics"] = []
     for i, (topic, row) in enumerate(zip(topics, rows, strict=True), 1):
         item = {

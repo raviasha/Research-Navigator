@@ -197,6 +197,7 @@ def test_four_way_offline(tmp_path, monkeypatch):
     assert (
         "forecast calibration controls" in (tmp_path / "export/blind/reviewer-1.html").read_text()
     )
+    assert (tmp_path / "export/Report.html").read_text().count("<h4>Q") == 100
     assert "GPT-4.1" in (tmp_path / "export/Report.html").read_text()
 
 
