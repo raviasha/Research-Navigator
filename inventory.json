@@ -324,8 +324,8 @@
       "bytes": 27894
     },
     "apps/web/src/m40.json": {
-      "sha256": "e51dcf351c8505ad0df59652d59c835c52d895c36a133be933dd6103956a9fa4",
-      "bytes": 16
+      "sha256": "4400696ecbbaf8f5fb20aa0aa0dd6ed383f1bb17f1c25b941d96b05171aab3ec",
+      "bytes": 4910
     },
     "apps/web/src/main.tsx": {
       "sha256": "0e0eedca8d337faa4577ed777a7abb75526eaaa5d490a6ced8cb86e9bd6f73a7",
@@ -576,8 +576,8 @@
       "bytes": 7126
     },
     "docs/verification/m40.md": {
-      "sha256": "a4e740183eb5c687e9102cd514841b3b1fcee21f4ec8c1d45e4dff78b16d2d53",
-      "bytes": 3603
+      "sha256": "e7123b01235206fe417fa8d569e43555374fd22959505d0d4948fd1d5657cb48",
+      "bytes": 7209
     },
     "docs/verification/phase1-results.json": {
       "sha256": "331bdd1f103c58f8c119ee654eeac2ee2ca7993e26b5cf802848e7f7a6a048c6",
