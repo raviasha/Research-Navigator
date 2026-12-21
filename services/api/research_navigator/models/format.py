@@ -24,6 +24,14 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "objection_plan":
+        item = obj(
+            action=enum(["revise", "defend", "literature", "human"]),
+            field=enum(data["fields"]),
+            reason=string,
+            request=string,
+        )
+        return obj(**{key: item for key in data["criticisms"]})
     if task == "m37_question":
         return obj(
             question=string, prior=enum(["initial", "resolved", "partial", "open"]), reason=string

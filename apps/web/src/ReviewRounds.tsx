@@ -38,6 +38,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     {team?<div className="rn-evidence">
       <p>The planner sets questions. Researchers read each source separately. An analyst proposes another explanation and a critic challenges it. Check the rival explanation, confounder and smallest useful experiment before choosing a hypothesis. The chair drafts a section for an independent evaluator.</p>
       <label><input type="checkbox" checked={track} onChange={e=>setTrack(e.target.checked)}/> Track each criticism through revision</label>
+      {track&&<small>Review targeted edits and source-backed defenses. Missing evidence creates a literature request. Decisions needing your judgment stay open. No searches run automatically.</small>}
       <small>Check how the section responds, preserve supported qualifications and review each open issue. Up to five extra calls per live synthesis.</small>
       <label>Critic and evaluator route<select value={local?"local":route} disabled={local} onChange={e=>setRoute(e.target.value)}>
         <option value="specialist">Specialist</option><option value="frontier">Frontier</option><option value="local">Local</option>
@@ -60,7 +61,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      <small>Each change saves to the canvas. The external literature survey runs in your chosen research service.</small>
     </details>
     <Budget track={team&&track} s={s} guide={local?"local":guide} review={team?(local?"local":route):""} recover={recover} merge={merge} meaning={meaning} correct={correct&&team} coverage={coverage}/>
-    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,track_criticisms:team&&track,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,claim_repair:team&&correct&&meaning&&patch,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
+    <button disabled={busy||s.running} onClick={()=>act("review_start",{guided,track_criticisms:team&&track,objection_actions:team&&track,guide_route:local?"local":guide||null,auto_correct:team&&correct,meaning_review:team&&correct&&meaning,claim_repair:team&&correct&&meaning&&patch,selective_recovery:team&&correct&&meaning&&merge&&recover,targeted_merge:team&&correct&&meaning&&merge,coverage_plan:!team&&coverage,team_route:team?(local?"local":route):undefined})}>Enable iterative review</button></section>:null
  const audit=s.nodes.find((n:any)=>n.id===id)?.kind==="audit"
  const draft=s.results[id]
  const teamStage=s.team_route&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"

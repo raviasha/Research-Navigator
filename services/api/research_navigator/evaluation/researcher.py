@@ -28,7 +28,7 @@ def anchored(case, a):
     return h.valid(a["quote"]) and a["quote"] in case["sources"].get(a["source"], "")
 
 
-def dialogue(case, draft, route, ask):
+def dialogue(case, draft, route, ask, *, actions=False):
     turns = []
     base = {**case, "draft": draft, "alerts": h.feedback(case, draft)}
     for stage in STAGES:
@@ -39,18 +39,34 @@ def dialogue(case, draft, route, ask):
         check(h.valid(a["answer"]), "Missing response")
         turns.append({"stage": stage, "challenge": q, "response": a, "anchored": anchored(case, a)})
     data = {**base, "history": turns}
-    final = ask("mini", "m34_write", PATCH, data)
+    extra = {}
+    if actions:
+        from ..workflow.objections import resolve
+
+        notes = {f"Q{i}": v["challenge"]["question"] for i, v in enumerate(turns, 1)}
+        final, trace = resolve(
+            notes,
+            case["sources"],
+            draft,
+            lambda *args: ask("mini", *args),
+            [k for k in h.FIELDS if k not in ("quote1", "quote2", "statement")],
+            {"statement": case["statement"], "history": turns, "alerts": base["alerts"]},
+            lambda proposal: h.feedback(case, proposal),
+        )
+        extra["resolution"] = trace
+    else:
+        final = ask("mini", "m34_write", PATCH, data)
     close = ask(route, "m37_close", CLOSE, {**data, "final": final})
     check(h.valid(close["reason"]), "Missing disposition")
-    return {"proposal": final, "turns": turns, "close": close}
+    return {"proposal": final, "turns": turns, "close": close, **extra}
 
 
-def run(case, ask):
+def run(case, ask, *, actions=False):
     draft = ask("mini", "m34_write", h.WRITE, case)
     single = ask("frontier", "m34_write", h.WRITE, case)
     arms = {"A": {"proposal": draft}, "D": {"proposal": single}}
     for arm, route in (("B", "mini"), ("C", "frontier")):
-        arms[arm] = dialogue(case, deepcopy(draft), route, ask)
+        arms[arm] = dialogue(case, deepcopy(draft), route, ask, actions=actions)
     cache = {}
     for arm in sorted(arms, key=lambda a: digest(arms[a]["proposal"])):
         row = arms[arm]

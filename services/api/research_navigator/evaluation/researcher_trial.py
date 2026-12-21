@@ -35,10 +35,19 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def trial(source, folder, home, workers=4, replay=False):
+def trial(source, folder, home, workers=4, replay=False, *, actions=False):
     topics = t.corpus(source, True)
     check((home / "cost.sqlite3").is_file(), "Existing ledger required")
     plan = design()
+    allocation = 5.34 if actions else 6
+    if actions:
+        from ..workflow import objections as o
+
+        plan.update(
+            milestone="M38",
+            review_prompts=[o.PLAN, o.PATCH, o.VERIFY],
+            rules=["RA-033", "RA-034", "RA-035", "RA-036"],
+        )
     meta = folder / "design.json"
     if not replay:
         check(
@@ -48,7 +57,10 @@ def trial(source, folder, home, workers=4, replay=False):
             "Hosted calls disabled",
         )
         gw = g.Gateway(home)
-        check(meta.exists() or gw.summary()["remaining"] >= 6, "Insufficient approved budget")
+        check(
+            meta.exists() or gw.summary()["remaining"] >= (3 if actions else 6),
+            "Insufficient approved budget",
+        )
         g.MODELS.update(mini="gpt-4o-mini", frontier=ASTRA)
         g.SNAPSHOTS.update(mini=t.MODEL, frontier=ASTRA)
         g.RATES.update(mini=(0.15, 0.60), frontier=(10, 40))
@@ -56,12 +68,16 @@ def trial(source, folder, home, workers=4, replay=False):
             folder.mkdir(parents=True, exist_ok=False)
             t.record(
                 meta,
-                {"plan": plan, "before": gw.summary(), "cap": min(gw.limit, gw.total() + 6, 43)},
+                {
+                    "plan": plan,
+                    "before": gw.summary(),
+                    "cap": min(gw.limit, gw.total() + allocation, 43),
+                },
             )
         gw.limit = min(
             gw.limit,
             load(meta)["cap"],
-            sum(load(meta)["before"][k] for k in ("settled", "reserved")) + 6,
+            sum(load(meta)["before"][k] for k in ("settled", "reserved")) + allocation,
             43,
         )
     check(load(meta)["plan"] == plan, "Design changed")
@@ -101,7 +117,7 @@ def trial(source, folder, home, workers=4, replay=False):
             receipts.append(a)
             return item["answer"]
 
-        row = r.run(t.question(topics[i]), ask)
+        row = r.run(t.question(topics[i]), ask, actions=actions)
         path = folder / f"topic-{i}.json"
         if not replay and not path.exists():
             t.record(path, row)
@@ -134,5 +150,6 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 7))
+    parser.add_argument("--m38", action="store_true")
     args = parser.parse_args()
-    print(trial(args.source, args.folder, args.home, args.workers, not args.live))
+    print(trial(args.source, args.folder, args.home, args.workers, not args.live, actions=args.m38))

@@ -198,7 +198,9 @@ def execute(s, k, gateway, receipts, before_call=None):
     if kind == "synthesis" and live and s.get("track_criticisms") and s["active"].get("team"):
         from .response_review import revise_section
 
-        result, patch = revise_section(result, s["active"]["team"], ask)
+        result, patch = revise_section(
+            result, s["active"]["team"], ask, actions=s.get("objection_actions", False)
+        )
         if patch:
             s["active"]["response_patch"] = patch
             result = evidence.validate(kind, result, docs)

@@ -11,6 +11,10 @@ export function ResponseReview({report:r,editable=false,saved}:{report:any,edita
   {Object.entries(r.rows).map(([id,v]:[string,any])=><article key={id} className="stack">
    <b>{id} · {v.choice}</b>
    <p>{v.criticism}</p>
+   {v.action&&<aside><strong>{({revise:"Review the edit",defend:"Check the defense",literature:"Request literature",human:"Researcher decision"} as Record<string,string>)[v.action]}</strong><p>{v.request}</p>
+    {v.action==="literature"&&<small>Search separately and review new sources at Gate A. This request remains open.</small>}
+    {v.action==="human"&&<small>Record your decision in the review note and request a revision.</small>}
+   </aside>}
    {v.excerpt&&<><small>{v.choice==="rejected"?"Source":"Proposal"} · {v.target}</small><blockquote>{v.excerpt}</blockquote></>}
    <p>{v.reason}</p>
    {editable&&<label>Your decision for {id}
@@ -18,6 +22,7 @@ export function ResponseReview({report:r,editable=false,saved}:{report:any,edita
      <option value="">Choose before continuing</option>
      {v.choice==="incorporated"&&<option value="incorporated">Confirm the revision addresses this</option>}
      {v.choice==="rejected"&&<option value="rejected">Reject the criticism on the cited evidence</option>}
+     {v.action&&<><option value="literature">Request additional literature</option><option value="human">Escalate to a researcher</option></>}
      <option value="unresolved">Leave unresolved</option>
     </select>
    </label>}

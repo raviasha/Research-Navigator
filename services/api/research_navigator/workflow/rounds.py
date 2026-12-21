@@ -173,6 +173,7 @@ def apply(s, actor, op, p, store=None):
         if p.get("track_criticisms") is True:
             check(team_route is not None, "Criticism tracking requires team review")
             s["track_criticisms"] = True
+            s["objection_actions"] = p.get("objection_actions") is True
         if team_route is not None:
             check(team_route in ("frontier", "specialist", "local"), "Unknown review route")
             s["team_route"] = "local" if s["private"] else team_route

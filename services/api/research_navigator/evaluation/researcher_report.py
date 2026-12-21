@@ -1,4 +1,4 @@
-"""Offline M37 export. Only public.json is suitable for inclusion in the app."""
+"""Offline M37 and M38 export. Only public.json is suitable for inclusion in the app."""
 
 import sys
 from collections import Counter
@@ -16,16 +16,50 @@ LABELS = {
 }
 
 
+def attempts_html(trace):
+    pages = []
+    for i, attempt in enumerate(trace["attempts"], 1):
+        pages.append(f"<details><summary>Compare attempt {i} with the original</summary>")
+        changes = [k for k, v in attempt["proposal"].items() if v != trace["baseline"][k]]
+        if not changes:
+            pages.append("<p>Original retained.</p>")
+        for k in changes:
+            pages.append(
+                f"<p><b>{escape(k)}</b></p><p>Original · {escape(trace['baseline'][k])}</p><p>Attempt · {escape(attempt['proposal'][k])}</p>"
+            )
+        pages.append(
+            "<p>Lost qualifications · "
+            + escape(", ".join(attempt["verification"]["losses"]) or "None flagged")
+            + "</p>"
+        )
+        pages.append(
+            "<p>New flags · " + escape(", ".join(attempt["defects"]) or "None") + "</p></details>"
+        )
+    return "".join(pages)
+
+
 def export(source, folder, home, dest):
-    report = rt.trial(source, folder, home, replay=True)
+    actions = rt.load(folder / "design.json")["plan"].get("milestone") == "M38"
+    report = rt.trial(source, folder, home, replay=True, actions=actions)
     topics = rt.t.corpus(source, True)
     rows = [rt.load(folder / f"topic-{i}.json") for i in range(10)]
     # Only read the calls already verified by protocol replay. Two baselines,
     # two dialogues (five Q/A pairs, revision and closing review), then grading.
-    block = len(rt.r.STAGES) * 2 + 2
-    sequence = ["A", "D"] + ["B"] * block + ["C"] * block
+
     counts = Counter()
     for i, row in enumerate(rows):
+        sequence = ["A", "D"]
+        for arm in "BC":
+            trace = row[arm].get("resolution")
+            extra = (
+                (
+                    len(trace["attempts"])
+                    + int(any(v["action"] == "revise" for v in trace["plan"].values()))
+                )
+                if trace
+                else 0
+            )
+            sequence.extend([arm] * (len(rt.r.STAGES) * 2 + 2 + extra))
         grades = {rt.g.digest(a["proposal"]): len(a["grades"]) for a in row.values()}
         for j, arm in enumerate([*sequence, *(["Grader"] * sum(grades.values()))]):
             receipt = rt.load(folder / f"{i}-{j:02}.json")["receipt"]
@@ -56,6 +90,11 @@ def export(source, folder, home, dest):
     pages.append(
         "<p>Paired bootstrap 95% intervals. Model preferences and reuse of topics limit generalization. Only the reviewed abstracts define the gap.</p>"
     )
+    if actions:
+        pages[0] = pages[0].replace("M37 |", "M38 |")
+        pages.append(
+            "<p>Each objection gets a targeted revision, a defense, a request for new literature or a human escalation. Requests remain open. No additional evidence was fetched.</p>"
+        )
     report["topics"] = []
     for i, (topic, row) in enumerate(zip(topics, rows, strict=True), 1):
         item = {
@@ -95,7 +134,24 @@ def export(source, folder, home, dest):
                         "anchors": sum(t["anchored"] for t in a["turns"]),
                     }
                 )
-                for turn in a["turns"]:
+                if actions:
+                    trace = a["resolution"]
+                    pages.append(attempts_html(trace))
+                    item["reviews"][-1]["actions"] = [
+                        d["action"] for d in trace["decisions"].values()
+                    ]
+                    item["reviews"][-1]["pending"] = len(trace["pending"])
+                    pages.append(
+                        f"<p>{len(trace['pending'])}/5 objections pending · {len(trace['attempts'])} fresh assessments</p>"
+                    )
+                for j, turn in enumerate(a["turns"], 1):
+                    if actions:
+                        d = trace["decisions"][f"Q{j}"]
+                        v = d["verification"]
+                        planned = trace["plan"][f"Q{j}"]
+                        pages.append(
+                            f"<h4>Q{j} · {escape(d['action'])}</h4><p>Initial plan · {escape(planned['action'])} · {escape(planned['field'])} · {escape(planned['reason'])}</p><p>{escape(d['request'])}</p><p>Assessment · {escape(v['reason'])}</p><blockquote>{escape(v['target'])} {escape(v['excerpt'])}</blockquote>"
+                        )
                     q = turn["challenge"]
                     ans = turn["response"]
                     pages.append(

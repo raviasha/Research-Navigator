@@ -299,3 +299,13 @@ These controls supplement team review. All five operations, human gates, route r
 | S07–08 · RA-032 | Ten paired questions, fixed abstract digest, two identical single prompts, frozen M34 scoring and blind packets. A changed receipt or missing topic blocks reporting. | tests/seismic/test_m37.py, apps/web/src/M37.test.tsx |
 
 The isolated trial preserves the five canvas operations, all production routes, three S06 judges and human Gates A/B/C. P1-03, P1-05 and P1-06 remain separate post-hackathon obligations.
+
+## M38 · T50 · [Objection outcomes](verification/m38.md)
+
+| Trace | Testable outcome | Verification |
+| --- | --- | --- |
+| S02–S04, W15 · RA-033–034 | Revise a selected field or defend with exact source evidence. Reassess the candidate, restore lost qualifications and retain unsuccessful attempts. | tests/seismic/test_m38.py |
+| S03–S06 · RA-035–036 | Request literature without dispatch or escalate to a researcher. Both block recommendation while pending. Preserve private routing, human gates and the three independent auditors. | apps/web/src/M38.test.tsx and tests/seismic/test_m38.py |
+| S07–S08 | Ten paired topics. Separate simulated decisions from human approval. Preserve M37. | tests/e2e/m38.spec.ts and verified receipt replay |
+
+These project safeguards support the five sponsor operations. All six P1 checks remain in scope. Independent P1-03, 05 and 06 validation stays deferred.

@@ -18,7 +18,7 @@ export function estimate(s:any,guide:string,review:string,correct:boolean,covera
      add(coach,1)
      add(route,papers+1)
      add(judge,2)
-     if(track){add(route,1);add(judge,4)}
+     if(track){add(route,2);add(judge,4)}
      if(correct){add(route,7);add(judge,1);if(meaning)add(coach,1);if(meaning&&merge){add(route,4);add(judge,1);add(coach,1);if(recover){add(route,3);add(judge,1);add(coach,1)}}}
    }else if(coverage)add(route,1)
  }

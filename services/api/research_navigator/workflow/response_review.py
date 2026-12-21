@@ -139,14 +139,20 @@ def confirm(review, draft, choices):
     )
     for key, value in choices.items():
         check(
-            value in ("unresolved", review["rows"][key]["choice"]),
+            value
+            in (
+                ("unresolved", "human", "literature")
+                if "action" in review["rows"][key]
+                else ("unresolved",)
+            )
+            + (review["rows"][key]["choice"],),
             "Use the verified decision or leave unresolved",
         )
     return {
         "version": review["version"],
         "basis": digest(review),
         "choices": choices.copy(),
-        "pending": [k for k, v in choices.items() if v == "unresolved"],
+        "pending": [k for k, v in choices.items() if v in ("unresolved", "human", "literature")],
         "losses": review["losses"],
     }
 
@@ -169,16 +175,24 @@ def comments(team):
     }
 
 
-def revise_section(draft, team, ask):
+def revise_section(draft, team, ask, *, actions=False):
     original = inventory(draft)
     fields = [k for k in original if k.startswith(("limitations", "tests"))]
-    if not fields or not draft.get("hypotheses"):
+    if (not fields and not actions) or not draft.get("hypotheses"):
         return draft, None
     sources = {p["id"]: p["text"] for p in draft["retrieval"]}
-    selected, trace = refine(comments(team), sources, original, ask, lambda _: [], fields=fields)
+    if actions:
+        from .objections import resolve
+
+        fields.extend(k for k in original if k.startswith("hypotheses"))
+        selected, trace = resolve(comments(team), sources, original, ask, fields)
+    else:
+        selected, trace = refine(
+            comments(team), sources, original, ask, lambda _: [], fields=fields
+        )
     result = deepcopy(draft)
-    for name in ("limitations", "tests"):
-        result[name] = [selected[f"{name}{i}"] for i in range(len(draft[name]))]
+    for name in ("limitations", "tests", "hypotheses") if actions else ("limitations", "tests"):
+        result[name] = [selected[f"{name}{i}"] for i in range(len(draft.get(name, [])))]
     trace["baseline"] = original
     return result, trace
 
@@ -208,4 +222,8 @@ def assess_section(draft, passages, tip, active, prior, ask):
         else (trace or {}).get("baseline", candidate)
     )
     report = verify(notes, {p["id"]: p["text"] for p in passages}, original, candidate, ask)
+    if trace and "decisions" in trace:
+        from .objections import bind
+
+        bind(report, trace)
     return {**report, "version": digest(draft), "compared": original != candidate, "patch": trace}

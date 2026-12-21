@@ -521,10 +521,79 @@ RULES = (
             "evaluation": "Simulated review only. Human assessment pending.",
         }
     ),
+    spec(
+        33,
+        "Targeted objection revision",
+        "objections synthesis",
+        H,
+        "review",
+        "Inspect the decision before recommendation",
+        "Source passages, original, proposed correction and independent assessment",
+        "workflow/objections.py:resolve",
+        "seismic/test_m38",
+        "Change only selected fields and check the new excerpt against the current draft.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M38",
+            "evaluation": "Matched four-way comparison. Human ratings pending.",
+        }
+    ),
+    spec(
+        34,
+        "Evidence-backed defense",
+        "objections synthesis",
+        H,
+        "review",
+        "Inspect the decision before recommendation",
+        "Source passages, original, proposed correction and independent assessment",
+        "workflow/objections.py:decide",
+        "seismic/test_m38",
+        "Require a fresh assessment and exact source evidence before defending a claim.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M38",
+            "evaluation": "Matched four-way comparison. Human ratings pending.",
+        }
+    ),
+    spec(
+        35,
+        "Request missing literature",
+        "objections synthesis",
+        H,
+        "review",
+        "Inspect the decision before recommendation",
+        "Source passages, original, proposed correction and independent assessment",
+        "workflow/objections.py:decide",
+        "seismic/test_m38",
+        "Retain a searchable evidence request without performing an external lookup.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M38",
+            "evaluation": "Matched four-way comparison. Human ratings pending.",
+        }
+    ),
+    spec(
+        36,
+        "Escalate unresolved decisions",
+        "objections synthesis",
+        H,
+        "review",
+        "Inspect the decision before recommendation",
+        "Source passages, original, proposed correction and independent assessment",
+        "workflow/objections.py:bind",
+        "seismic/test_m38",
+        "Require human review for unsupported or ambiguous responses. Keep recommendations on hold.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M38",
+            "evaluation": "Matched four-way comparison. Human ratings pending.",
+        }
+    ),
 )
 
 
 CONTRACTS = {
+    "objections": "Current objection, evidence, disposition and unresolved request",
     "researcher_trial": "Isolated public research simulation",
     "hypothesis_trial": "Two abstracts, research question, proposal and blinded assessments",
     "ingest": "Source[]",
