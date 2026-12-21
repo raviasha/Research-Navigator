@@ -470,10 +470,62 @@ RULES = (
             "evaluation": "Fresh topic comparison. Model assessment only.",
         }
     ),
+    spec(
+        30,
+        "Simulated researcher dialogue",
+        "researcher_trial",
+        H,
+        "experimental",
+        "Review the transcript before relying on the proposal",
+        "Public abstract pair and frozen question",
+        "evaluation/researcher.py:dialogue",
+        "seismic/test_m37",
+        "Five questions, prior responses and final concerns remain advisory.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M37",
+            "evaluation": "Simulated review only. Human assessment pending.",
+        }
+    ),
+    spec(
+        31,
+        "Answer evidence check",
+        "researcher_trial",
+        H,
+        "experimental",
+        "Review the transcript before relying on the proposal",
+        "Public abstract pair and frozen question",
+        "evaluation/researcher.py:anchored",
+        "seismic/test_m37",
+        "Check the excerpt in its named source. A match cannot establish entailment.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M37",
+            "evaluation": "Simulated review only. Human assessment pending.",
+        }
+    ),
+    spec(
+        32,
+        "Matched reviewer comparison",
+        "researcher_trial",
+        H,
+        "experimental",
+        "Review the transcript before relying on the proposal",
+        "Public abstract pair and frozen question",
+        "evaluation/researcher_trial.py:design",
+        "seismic/test_m37",
+        "Shared draft, two reviewer models, blind scoring and two single prompts.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M37",
+            "evaluation": "Simulated review only. Human assessment pending.",
+        }
+    ),
 )
 
 
 CONTRACTS = {
+    "researcher_trial": "Isolated public research simulation",
     "hypothesis_trial": "Two abstracts, research question, proposal and blinded assessments",
     "ingest": "Source[]",
     "matrix": "Matrix",

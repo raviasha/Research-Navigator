@@ -1,0 +1,138 @@
+"""Opt-in CLI for a matched public-only simulation. Run in its own process."""
+
+import argparse
+import json
+import os
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from ..models import gateway as g
+from ..workflow.graph import check
+from . import hypotheses as h
+from . import hypothesis_trial as t
+from . import researcher as r
+
+ASTRA = "gpt-6.3-astra"
+
+
+def design():
+    t.protocol(True, True)
+    return {
+        "public": t.FRESH,
+        "models": [t.MODEL, ASTRA],
+        "stages": r.STAGES,
+        "prompts": [h.WRITE, r.ASK, r.ANSWER, r.PATCH, r.CLOSE, h.JUDGE],
+        "weights": h.W,
+        "primary": "C minus B. Ten paired topics. 2000 topic bootstrap samples. Exploratory.",
+        "arms": ["A mini single shared draft", "B mini review", "C Astra review", "D Astra single"],
+        "grading": "Two fresh blind mini ratings per distinct proposal per topic. Invalid fields zero. Missing calls block reporting.",
+        "human_approval": False,
+    }
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def trial(source, folder, home, workers=4, replay=False):
+    topics = t.corpus(source, True)
+    check((home / "cost.sqlite3").is_file(), "Existing ledger required")
+    plan = design()
+    meta = folder / "design.json"
+    if not replay:
+        check(
+            os.getenv("RN_OFFLINE") == "0"
+            and os.getenv("RN_ENABLE_OPENAI") == "1"
+            and g.access.key(),
+            "Hosted calls disabled",
+        )
+        gw = g.Gateway(home)
+        check(meta.exists() or gw.summary()["remaining"] >= 6, "Insufficient approved budget")
+        g.MODELS.update(mini="gpt-4o-mini", frontier=ASTRA)
+        g.SNAPSHOTS.update(mini=t.MODEL, frontier=ASTRA)
+        g.RATES.update(mini=(0.15, 0.60), frontier=(10, 40))
+        if not meta.exists():
+            folder.mkdir(parents=True, exist_ok=False)
+            t.record(
+                meta,
+                {"plan": plan, "before": gw.summary(), "cap": min(gw.limit, gw.total() + 6, 43)},
+            )
+        gw.limit = min(
+            gw.limit,
+            load(meta)["cap"],
+            sum(load(meta)["before"][k] for k in ("settled", "reserved")) + 6,
+            43,
+        )
+    check(load(meta)["plan"] == plan, "Design changed")
+
+    def process(i):
+        receipts = []
+
+        def ask(route, task, prompt, data):
+            path = folder / f"{i}-{len(receipts):02}.json"
+            request = {"route": route, "task": task, "prompt": prompt, "data": data}
+            if not path.exists() and not replay:
+                rec = []
+                try:
+                    answer = gw.ask(route, task, prompt, data, False, rec)
+                except ValueError:
+                    t.record(
+                        folder / f"failure-{rec[0]['id']}.json",
+                        {"request": request, "receipt": rec[0]},
+                    )
+                    raise
+                t.record(path, {"request": request, "receipt": rec[0], "answer": answer})
+            item = load(path)
+            a = item["receipt"]
+            check(
+                item["request"] == request
+                and a["route"] == route
+                and a["task"] == task
+                and a["live"]
+                and a["status"] == "complete"
+                and a["model"].split("/")[-1]
+                in ([ASTRA] if route == "frontier" else [t.MODEL, "gpt-4o-mini"])
+                and a["input_hash"] == g.digest(data)
+                and a["prompt_hash"] == g.digest(prompt)
+                and a["output_hash"] == g.digest(item["answer"]),
+                "Receipt mismatch",
+            )
+            receipts.append(a)
+            return item["answer"]
+
+        row = r.run(t.question(topics[i]), ask)
+        path = folder / f"topic-{i}.json"
+        if not replay and not path.exists():
+            t.record(path, row)
+        check(load(path) == row, "Topic changed")
+        print("Verified", i, len(receipts), flush=True)
+        return row, receipts
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        outcomes = list(pool.map(process, range(10)))
+    calls = [a for _, items in outcomes for a in items]
+    with sqlite3.connect(home / "cost.sqlite3") as db:
+        paid = dict(db.execute("SELECT id,amount FROM charges WHERE settled=1"))
+    check(
+        len({a["id"] for a in calls}) == len(calls)
+        and all(a["id"] in paid and paid[a["id"]] == a["cost"] for a in calls),
+        "Invalid charges",
+    )
+    report = r.summary([row for row, _ in outcomes])
+    report.update(calls=len(calls), usd=sum(a["cost"] for a in calls), releasable=False)
+    out = folder / "summary.json"
+    if not replay and not out.exists():
+        t.record(out, report)
+    check(load(out) == report, "Summary changed")
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("source", "folder", "home"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--live", action="store_true")
+    parser.add_argument("--workers", type=int, default=4, choices=range(1, 7))
+    args = parser.parse_args()
+    print(trial(args.source, args.folder, args.home, args.workers, not args.live))

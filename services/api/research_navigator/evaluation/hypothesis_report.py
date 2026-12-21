@@ -114,10 +114,10 @@ def verify(source, folder, ledger):
     )
 
 
-def blind(topics, rows, folder, pin):
+def blind(topics, rows, folder, pin, *, arms="ABC"):
     entries = []
     for i, row in enumerate(rows):
-        for arm in "ABC":
+        for arm in arms:
             a = row["arms"][arm]
             if a:
                 entries.append(
@@ -133,7 +133,7 @@ def blind(topics, rows, folder, pin):
                 )
     result = {
         "id": pin,
-        "planned": 3 * len(rows),
+        "planned": len(arms) * len(rows),
         "cases": [dict(question(t), task="discovery") for t in topics],
         "rows": entries,
         "rubric": h.RUBRIC,

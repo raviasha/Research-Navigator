@@ -24,6 +24,14 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "m37_question":
+        return obj(
+            question=string, prior=enum(["initial", "resolved", "partial", "open"]), reason=string
+        )
+    if task == "m37_answer":
+        return obj(source=enum(["S1", "S2", "neither"]), quote=string, answer=string)
+    if task == "m37_close":
+        return obj(status=enum(["resolved", "partial", "open"]), reason=string)
     if task == "response_patch":
         return obj(**{k: string for k in data["fields"]})
     if task == "response_verify":

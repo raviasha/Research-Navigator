@@ -302,3 +302,12 @@ Run tests/seismic/test_m35.py, apps/web/src/M35.test.tsx and tests/e2e/m35.spec.
 ### T48 · M36
 
 Run tests/seismic/test_m36.py, apps/web/src/M36.test.tsx and tests/e2e/m36.spec.ts. Confirm stale or unlocated decisions stay open. Confirm a merged proposal receives a fresh check and a reviewer cannot silently close remaining issues. Reconcile the [original and corrected benchmark](verification/m36.md) against the receipt ledger before reporting. Human research sign-off remains separate.
+
+## M37 · T49 · [Simulated researcher comparison](verification/m37.md)
+
+| Trace | Testable outcome | Verification |
+| --- | --- | --- |
+| S02–05 · RA-030, RA-031 | Five questions with answers, source checks and a closing concern. Only the reviewer model changes between B and C. No simulation has gate authority. | tests/seismic/test_m37.py, tests/e2e/m37.spec.ts |
+| S07–08 · RA-032 | Ten paired questions, fixed abstract digest, two identical single prompts, frozen M34 scoring and blind packets. A changed receipt or missing topic blocks reporting. | tests/seismic/test_m37.py, apps/web/src/M37.test.tsx |
+
+The isolated trial preserves the five canvas operations, all production routes, three S06 judges and human Gates A/B/C. P1-03, P1-05 and P1-06 remain separate post-hackathon obligations.

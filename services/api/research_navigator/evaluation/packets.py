@@ -79,7 +79,7 @@ def score(mapping, reviews):
     for k, pair in records.items():
         if any(pair[0][f] != pair[1][f] for f in ("marks", "unsupported")):
             open_items.append({"slot": k, "ratings": pair})
-    for arm in paired.ARMS:
+    for arm in sorted({k[0] for k in records}):
         for task in ("discovery", "verification"):
             selected = [
                 v
