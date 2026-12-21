@@ -1,0 +1,13 @@
+.ra{border-top:3px solid var(--teal);min-width:0}
+.ra .row{flex-wrap:wrap}
+.ra button[aria-pressed=true]{background:var(--teal);color:white}
+.ra details{border:1px solid var(--line);border-radius:9px;padding:12px}
+.ra summary{cursor:pointer;line-height:1.55}
+.ra summary small{display:block;margin-left:15px}
+.ra article{padding:12px;background:var(--wash)}
+.ra table{width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ra :is(td,th){padding:10px;border-bottom:1px solid var(--line)}
+.ra :is(td,th):first-child{text-align:left}
+.ra pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+.ra blockquote{margin:10px 0;border-left:3px solid var(--teal);padding:12px;background:var(--wash)}
+.ra code{white-space:normal;overflow-wrap:anywhere}

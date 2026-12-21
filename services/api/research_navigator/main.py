@@ -36,6 +36,10 @@ class NewProject(BaseModel):
     private: bool = True
 
 
+class Fixture(BaseModel):
+    rules: list[str] = Field(max_length=3)
+
+
 class Command(BaseModel):
     revision: int = Field(ge=1)
     action: str = Field(max_length=48)
@@ -143,6 +147,9 @@ class Service:
                 field: list(dict.fromkeys(item for pair in checks for item in pair[field]))
                 for field in ("blockers", "warnings")
             }
+        from .assurance.catalogue import snapshot
+
+        s["assurance_library"] = snapshot()
         budget = self.gateway.summary()
         return {
             **s,
@@ -177,6 +184,10 @@ class Service:
                     s["benchmark"] = reviews.apply(s["benchmark"], p["op"], p, actor)
             elif c.action.startswith("manuscript_"):
                 manuscript.handle(s, c.action, p, actor, self)
+                from .assurance.catalogue import run as record_rules
+
+                if s.get("manuscript"):
+                    record_rules(s, "manuscript", "verify", s["manuscript"], [], actor=actor)
             elif c.action == "vader":
                 vader.apply(s, actor, p)
             elif c.action == "pilot_lab":
@@ -267,6 +278,12 @@ def create_app(home):
         return who
 
     member = Depends(actor)
+
+    @app.post("/api/assurance/fixture")
+    def fixture(body: Fixture, user=member):
+        from .evaluation.paired import replay
+
+        return replay(body.rules)
 
     @app.get("/api/health")
     def health():

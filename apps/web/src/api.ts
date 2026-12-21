@@ -36,3 +36,4 @@ export const createProject=(name:string,isPrivate:boolean):Promise<State>=>reque
 export const command=(state:State,action:string,payload:any={}):Promise<State>=>request('/projects/'+state.id,{revision:state.revision,action,payload})
 export const snapshot=(id:string,revision:number):Promise<State>=>request('/projects/'+id+'/history/'+revision)
 export const download=(state:State,kind:string):Promise<any>=>request('/projects/'+state.id+'/export/'+kind)
+export const assuranceReplay=(rules:string[])=>request("/assurance/fixture",{rules})

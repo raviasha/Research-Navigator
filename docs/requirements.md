@@ -253,3 +253,13 @@ S02, S03 and S06 require a visible distinction between lost scientific qualifica
 - S02–S04, W13–14, A09. Keep a structurally sound graph when a located numerical translation fails validation. Preserve the original, show the reason and require the reviewer to explain each exclusion before solving. Gate B remains separate. Never allow an unlocated claim or a model-supplied approval.
 - S02, S05–S06, W15. Link targeted questions to claim IDs and exact retrieved wording. Request a supported edit or an explanation. Preserve routing, prior evidence, independent reassessment and researcher control.
 - S07. Distinguish replay on saved cases from fresh paired measurement. Preserve the frozen M29 score.
+
+## M31–M33 · [Research assurance and comparison](verification/m31-m33.md)
+
+| Milestone | Sponsor and project scope | Implementation and acceptance |
+| --- | --- | --- |
+| M31 · T43 | S02–S06, W14–15 · Inspectable policy | Server catalogue and project run history. Pin versions, dependencies and fingerprints. Reject snapshot tampering. See tests/seismic/test_catalogue.py. |
+| M32 · T44 | S01–S06, W04, A04–09 · Human control | Workflow scheduler, project gates and Assurance.tsx. Show evidence, actions and uncertainty. Keep five operations, three model classes, three judges and A/B/C intact. See tests/seismic/test_catalogue.py and tests/e2e/m33.spec.ts. |
+| M33 · T45 | S07–S08 · Matched evaluation | evaluation/comparison.py, paired.py and packets.py. Hold inputs fixed, isolate optional challenges, report failures and blind scoring separately. See tests/seismic/test_comparison.py and tests/e2e/m33.spec.ts. |
+
+These additions preserve all six P1 obligations. P1-03, P1-05 and P1-06 remain post-hackathon validation. Paper verification remains an extension.

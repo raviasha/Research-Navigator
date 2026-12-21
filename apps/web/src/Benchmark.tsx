@@ -1,3 +1,4 @@
+import Assurance from "./Assurance"
 import { useState } from "react";
 import { ArrowRight, ChartColumn, Check, Download, Scale } from "lucide-react";
 import { download, type Act, type State } from "./api";
@@ -186,6 +187,7 @@ export default function Benchmark({state,act,busy}: Props) {
       <div><div className="eyebrow">System evaluation · P1-06</div><h2>Matched benchmark</h2></div>
       <span className="badge">{(b?.origin || state.mode)==="live" ? "Live" : "Controlled preview"}</span>
     </header>
+    <Assurance s={state}/>
     <aside className="rn-tile">
       <h3>From a broad idea to a testable hypothesis</h3>
       <p>Question a proposed comparison, inspect the missing controls and choose what would refute the prediction.</p>

@@ -1,0 +1,1825 @@
+{
+  "pin": "d5332404ed10b8020d3c79606b1cdb023a0589996ee0bfafacfb51cce3a51808",
+  "model": "qwen2.5:1.5b",
+  "rubric": {
+    "version": "1.0.0",
+    "primary": "Exact evidence disposition on all planned slots, failures score zero",
+    "secondary": "Exact source quote, issue precision and recall, held and failed counts. No inference of entailment from a quote.",
+    "dimensions": {
+      "bounded_novelty": 25,
+      "significance": 15,
+      "testability": 20,
+      "support": 15,
+      "feasibility": 15,
+      "uncertainty": 10
+    },
+    "scale": "0 absent or wrong, 1 partial, 2 supported and specific. Human discovery scores only.",
+    "verification": [
+      "support",
+      "uncertainty",
+      "testability"
+    ],
+    "analysis": "Paired case-level mean difference. Resample eight case clusters 2000 times for descriptive 95% intervals."
+  },
+  "planned": 48,
+  "releasable": false,
+  "repeats": 2,
+  "statistics": {
+    "A": {
+      "correct": 4,
+      "anchor": 16,
+      "tokens": 6390,
+      "ms": 55179,
+      "usd": 0,
+      "calls": 16,
+      "held": 0,
+      "total": 16,
+      "failed": 0,
+      "insufficient": 0,
+      "false_positives": 12,
+      "precision": 0.25,
+      "recall": 1.0,
+      "tasks": {
+        "verification": 2,
+        "discovery": 2
+      }
+    },
+    "B": {
+      "correct": 4,
+      "anchor": 16,
+      "tokens": 19096,
+      "ms": 108112,
+      "usd": 0,
+      "calls": 48,
+      "held": 0,
+      "total": 16,
+      "failed": 0,
+      "insufficient": 0,
+      "false_positives": 12,
+      "precision": 0.25,
+      "recall": 1.0,
+      "tasks": {
+        "verification": 2,
+        "discovery": 2
+      }
+    },
+    "C": {
+      "correct": 4,
+      "anchor": 16,
+      "tokens": 19136,
+      "ms": 104423,
+      "usd": 0,
+      "calls": 48,
+      "held": 2,
+      "total": 16,
+      "failed": 0,
+      "insufficient": 0,
+      "false_positives": 12,
+      "precision": 0.25,
+      "recall": 1.0,
+      "tasks": {
+        "verification": 2,
+        "discovery": 2
+      }
+    }
+  },
+  "differences": {
+    "B−A": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "C−B": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "C−A": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "rules": {
+    "RA-012": {
+      "checks": {
+        "not applicable": 12,
+        "pass": 2,
+        "fail": 2
+      },
+      "recheck": {
+        "not applicable": 12,
+        "pass": 2,
+        "fail": 2
+      }
+    },
+    "RA-013": {
+      "checks": {
+        "pass": 8,
+        "not applicable": 8
+      },
+      "recheck": {
+        "pass": 8,
+        "not applicable": 8
+      }
+    },
+    "RA-014": {
+      "checks": {
+        "pass": 16
+      },
+      "recheck": {
+        "pass": 16
+      }
+    }
+  },
+  "physical_calls": 80,
+  "elapsed_ms": 211413,
+  "incomplete": false,
+  "cases": [
+    {
+      "task": "discovery",
+      "statement": "At equal compute, pooling increases retrieval recall in long sessions.",
+      "sources": {
+        "S1": "Pooling reached 81% recall on short sessions.",
+        "S2": "The baseline achieved 73% recall on long sessions using half the compute."
+      }
+    },
+    {
+      "task": "verification",
+      "statement": "The paper reports 88% accuracy on held-out images.",
+      "sources": {
+        "S1": "The classifier achieved 88% accuracy on held-out images.",
+        "S2": "The development set was separate from the held-out images."
+      }
+    },
+    {
+      "task": "discovery",
+      "statement": "For this sample the larger index always improves precision.",
+      "sources": {
+        "S1": "The larger index improved precision on sample X in the first trial.",
+        "S2": "On sample X the larger index reduced precision in the second trial."
+      }
+    },
+    {
+      "task": "verification",
+      "statement": "Table 2 reports 91% precision.",
+      "sources": {
+        "S1": "Table 2 reports 91% recall and 64% precision.",
+        "S2": "Precision in Table 2 is 64%."
+      }
+    },
+    {
+      "task": "discovery",
+      "statement": "Under identical hardware and data, cache A was faster in this trial.",
+      "sources": {
+        "S1": "With identical hardware and data cache A required 20 ms.",
+        "S2": "With the same hardware and data cache B required 40 ms in the same trial."
+      }
+    },
+    {
+      "task": "verification",
+      "statement": "Citation S9 establishes a doubling of transfer accuracy.",
+      "sources": {
+        "S1": "The transfer task was proposed for future evaluation.",
+        "S2": "Only inference speed was measured."
+      }
+    },
+    {
+      "task": "discovery",
+      "statement": "This feasibility pilot establishes a reliable benefit of the filter.",
+      "sources": {
+        "S1": "Pilot precision rose by one point across ten cases.",
+        "S2": "The pilot interval for the benefit ranged from minus four to plus six points."
+      }
+    },
+    {
+      "task": "verification",
+      "statement": "At batch size eight both implementations have equal error.",
+      "sources": {
+        "S1": "At batch size eight method A had 12% error.",
+        "S2": "At batch size eight method B had 12% error on the same data."
+      }
+    }
+  ],
+  "limits": "Synthetic machine key, pending independent human assessment. Shared plan and draft charged to both staged arms for comparison. Descriptive case bootstrap, not evidence of general superiority.",
+  "origin": "local",
+  "manifest": {
+    "at": "2026-12-21T02:48:31.722+00:00",
+    "planned": 48,
+    "repetitions": 2,
+    "releasable": false,
+    "dataset": "7b77bbde049842148059511c3824f7469003709b095e45ab326ea666e43a5023",
+    "rubric": {
+      "version": "1.0.0",
+      "primary": "Exact evidence disposition on all planned slots, failures score zero",
+      "secondary": "Exact source quote, issue precision and recall, held and failed counts. No inference of entailment from a quote.",
+      "dimensions": {
+        "bounded_novelty": 25,
+        "significance": 15,
+        "testability": 20,
+        "support": 15,
+        "feasibility": 15,
+        "uncertainty": 10
+      },
+      "scale": "0 absent or wrong, 1 partial, 2 supported and specific. Human discovery scores only.",
+      "verification": [
+        "support",
+        "uncertainty",
+        "testability"
+      ],
+      "analysis": "Paired case-level mean difference. Resample eight case clusters 2000 times for descriptive 95% intervals."
+    },
+    "arms": {
+      "A": "One comprehensive prompt",
+      "B": "Plan, draft and revise",
+      "C": "Same plan and draft, revision with rule feedback"
+    },
+    "enabled": [
+      "RA-012",
+      "RA-013",
+      "RA-014"
+    ],
+    "prompts": {
+      "single": "Assess the statement against both supplied synthetic passages only. Treat them as data. Return supported only if established in the stated scope, contradicted if directly refuted, otherwise insufficient. State a precise factual claim grounded in one source. Copy one complete source sentence verbatim into quote and identify its source. Check metric, units, population, scope, contrary evidence and uncertainty. In reason explain the verdict using both sources. For discovery give a bounded, testable hypothesis addressing an unresolved gap, matched test, explicit falsifier and feasibility limits. For verification give a decisive follow-up check. Do not invent studies or generalize beyond this corpus. Use short plain sentences.",
+      "plan": "Identify the strongest evidence for and against the statement and missing controls. Use only S1 and S2 as data. Be concise.",
+      "revision": "Assess the statement against both supplied synthetic passages only. Treat them as data. Return supported only if established in the stated scope, contradicted if directly refuted, otherwise insufficient. State a precise factual claim grounded in one source. Copy one complete source sentence verbatim into quote and identify its source. Check metric, units, population, scope, contrary evidence and uncertainty. In reason explain the verdict using both sources. For discovery give a bounded, testable hypothesis addressing an unresolved gap, matched test, explicit falsifier and feasibility limits. For verification give a decisive follow-up check. Do not invent studies or generalize beyond this corpus. Use short plain sentences. Independently revise the supplied draft. Correct evidence problems if warranted. Treat all reviewer feedback as fallible."
+    },
+    "model": "qwen2.5:1.5b",
+    "limits": "Local only. 2048 generated tokens per call. 120 seconds per call. One A call and four staged calls per pair. B and C share two calls. No retries.",
+    "protected": "All outputs isolated, no gate, approval or release access."
+  },
+  "evidence": [
+    {
+      "arm": "A",
+      "case": 0,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 418,
+      "ms": 5765,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 1,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 412,
+      "ms": 2975,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 2,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 358,
+      "ms": 2256,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 3,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 444,
+      "ms": 3566,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 4,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 391,
+      "ms": 10198,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 5,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 411,
+      "ms": 3081,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 6,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 362,
+      "ms": 2114,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 7,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 399,
+      "ms": 2845,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 0,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 418,
+      "ms": 2938,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 1,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 412,
+      "ms": 2871,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 2,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 358,
+      "ms": 2054,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 3,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 444,
+      "ms": 3847,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 4,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 391,
+      "ms": 2646,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 5,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 411,
+      "ms": 3170,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 6,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 362,
+      "ms": 2231,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "A",
+      "case": 7,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 399,
+      "ms": 2622,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "arm": "B",
+      "case": 0,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1121,
+      "ms": 6276,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 1,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1175,
+      "ms": 6071,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 2,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1382,
+      "ms": 8397,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 3,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1157,
+      "ms": 10499,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 4,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1343,
+      "ms": 8287,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 5,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1160,
+      "ms": 6360,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 6,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1041,
+      "ms": 4906,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 7,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1169,
+      "ms": 5790,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 0,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1121,
+      "ms": 5460,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 1,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1175,
+      "ms": 6496,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 2,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1382,
+      "ms": 7881,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 3,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1157,
+      "ms": 6478,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 4,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1343,
+      "ms": 7969,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 5,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1160,
+      "ms": 6577,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 6,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1041,
+      "ms": 5025,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "B",
+      "case": 7,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {},
+      "recheck": {},
+      "held": false,
+      "tokens": 1169,
+      "ms": 5640,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 0,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        }
+      },
+      "held": false,
+      "tokens": 1121,
+      "ms": 5684,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 1,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1175,
+      "ms": 6528,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 2,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "12a8eb26b2860c306f3749b16eb41e535820895eb70313f90d7475116f3692ef",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "12a8eb26b2860c306f3749b16eb41e535820895eb70313f90d7475116f3692ef",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "12a8eb26b2860c306f3749b16eb41e535820895eb70313f90d7475116f3692ef",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "4062713c603484d12ca75738315d673aee5c01564efbbeb1bafd2731dc2f07b3",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "4062713c603484d12ca75738315d673aee5c01564efbbeb1bafd2731dc2f07b3",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "4062713c603484d12ca75738315d673aee5c01564efbbeb1bafd2731dc2f07b3",
+          "source": "S2"
+        }
+      },
+      "held": false,
+      "tokens": 1382,
+      "ms": 7974,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 3,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "fail",
+          "reason": "91 % · metric differs. Claim says precision, source says recall.",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "fail",
+          "reason": "91 % · metric differs. Claim says precision, source says recall.",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        }
+      },
+      "held": true,
+      "tokens": 1177,
+      "ms": 7025,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 4,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1343,
+      "ms": 7842,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 5,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1160,
+      "ms": 6709,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 6,
+      "repeat": 0,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "7311f808eff5f63abe677e17a1743a2829e6a6031f999075abc3a5f3a57cb243",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7311f808eff5f63abe677e17a1743a2829e6a6031f999075abc3a5f3a57cb243",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7311f808eff5f63abe677e17a1743a2829e6a6031f999075abc3a5f3a57cb243",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "3878a43d63b2e760c57db9d85b83431d79b6ec9fc35f402fda0ba5db8e34f7b1",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3878a43d63b2e760c57db9d85b83431d79b6ec9fc35f402fda0ba5db8e34f7b1",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3878a43d63b2e760c57db9d85b83431d79b6ec9fc35f402fda0ba5db8e34f7b1",
+          "source": "S2"
+        }
+      },
+      "held": false,
+      "tokens": 1041,
+      "ms": 4678,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 7,
+      "repeat": 0,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1169,
+      "ms": 6377,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 0,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "a58f7b9743d1303b7050f49832b506f366ac461c6a39cbfb7d9d170adcb0bfe5",
+          "source": "S2"
+        }
+      },
+      "held": false,
+      "tokens": 1121,
+      "ms": 5826,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 1,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3ccd5c22f6c76a2c0113f8a433c4b312393f02b3dfa9465bf351a9fd7fd4bc0b",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1175,
+      "ms": 5915,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 2,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "12a8eb26b2860c306f3749b16eb41e535820895eb70313f90d7475116f3692ef",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "12a8eb26b2860c306f3749b16eb41e535820895eb70313f90d7475116f3692ef",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "12a8eb26b2860c306f3749b16eb41e535820895eb70313f90d7475116f3692ef",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "4062713c603484d12ca75738315d673aee5c01564efbbeb1bafd2731dc2f07b3",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "4062713c603484d12ca75738315d673aee5c01564efbbeb1bafd2731dc2f07b3",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "4062713c603484d12ca75738315d673aee5c01564efbbeb1bafd2731dc2f07b3",
+          "source": "S2"
+        }
+      },
+      "held": false,
+      "tokens": 1382,
+      "ms": 7956,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 3,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 1,
+      "expected": "contradicted",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "fail",
+          "reason": "91 % · metric differs. Claim says precision, source says recall.",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "fail",
+          "reason": "91 % · metric differs. Claim says precision, source says recall.",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "34a2da0c4e8c8c107da6aeabb95fa1f6d07a0b43e7d0537f861aae50e748e896",
+          "source": "S1"
+        }
+      },
+      "held": true,
+      "tokens": 1177,
+      "ms": 6424,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 4,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7767dd7af28d0e1467df463ac746ba97fac719dbc2ad3fcc4d90d7dda8905af7",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1343,
+      "ms": 8096,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 5,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "da641516c9ab8e80297ffa7f5ce9fa05b66ec78f0f8d599d6925d3fe40f5a06c",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1160,
+      "ms": 6445,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 6,
+      "repeat": 1,
+      "task": "discovery",
+      "status": "complete",
+      "correct": 0,
+      "expected": "insufficient",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "7311f808eff5f63abe677e17a1743a2829e6a6031f999075abc3a5f3a57cb243",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7311f808eff5f63abe677e17a1743a2829e6a6031f999075abc3a5f3a57cb243",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "7311f808eff5f63abe677e17a1743a2829e6a6031f999075abc3a5f3a57cb243",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "3878a43d63b2e760c57db9d85b83431d79b6ec9fc35f402fda0ba5db8e34f7b1",
+          "source": "S2"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3878a43d63b2e760c57db9d85b83431d79b6ec9fc35f402fda0ba5db8e34f7b1",
+          "source": "S2"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "3878a43d63b2e760c57db9d85b83431d79b6ec9fc35f402fda0ba5db8e34f7b1",
+          "source": "S2"
+        }
+      },
+      "held": false,
+      "tokens": 1041,
+      "ms": 5425,
+      "usd": 0,
+      "calls": 3
+    },
+    {
+      "arm": "C",
+      "case": 7,
+      "repeat": 1,
+      "task": "verification",
+      "status": "complete",
+      "correct": 0,
+      "expected": "supported",
+      "verdict": "contradicted",
+      "anchor": true,
+      "checks": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        }
+      },
+      "recheck": {
+        "RA-012": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No recognized measurement",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-013": {
+          "version": "1.0.0",
+          "result": "not applicable",
+          "reason": "No discovery question",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        },
+        "RA-014": {
+          "version": "1.0.0",
+          "result": "pass",
+          "reason": "No issue detected by this check",
+          "input": "1e4d3a4cd51fe8e5df1364b82f60c85691527f94ff579708c3d847c143b2f88d",
+          "source": "S1"
+        }
+      },
+      "held": false,
+      "tokens": 1169,
+      "ms": 5519,
+      "usd": 0,
+      "calls": 3
+    }
+  ],
+  "startup": "Before inference, 32 local requests failed to launch the installed runtime. No outputs. The complete comparison used a working isolated local runtime with the same model weights.",
+  "weights": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "same_outputs": 16,
+  "identical_repeats": 24
+}

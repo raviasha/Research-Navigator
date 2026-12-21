@@ -278,3 +278,15 @@ Run tests/seismic/test_m29.py and tests/e2e/m29.spec.ts. Require one eligible ed
 ### T42 · M30
 
 Run tests/seismic/test_m30.py, tests/seismic/test_m29.py and apps/web/src/M30.test.tsx. Check mixed rule lists, missing and stale decisions, non-reviewers, forged links, reapproval, source matching, writer rationale and preservation of prior evidence. Confirm a replay cannot count as a fresh live evaluation.
+
+### T43 · M31
+
+Run tests/seismic/test_catalogue.py. Resolve implementation and test links, mutate a snapshot and confirm rejection. Retain earlier run pins.
+
+### T44 · M32
+
+Run tests/seismic/test_catalogue.py, tests/integration/test_workflow.py and tests/e2e/m33.spec.ts. Inspect recorded evidence and distinguish incomplete judges, withheld experiments, superseded revisions and gate authority. Confirm experimental switches cannot modify production policy.
+
+### T45 · M33
+
+Run tests/seismic/test_comparison.py and tests/e2e/m33.spec.ts. Check hidden keys, shared drafts, failed slots, repeats, blinded packets and unresolved disagreements. Follow the [local comparison guide](verification/m31-m33.md) for live evidence. Independent quality assessment remains open.

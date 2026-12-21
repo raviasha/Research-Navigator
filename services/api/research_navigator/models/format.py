@@ -24,6 +24,19 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "lab_plan":
+        return obj(**{k: string for k in ("for", "against", "missing")})
+    if task == "lab_answer":
+        return obj(
+            verdict=enum(["supported", "contradicted", "insufficient"]),
+            source=enum(["S1", "S2"]),
+            quote=string,
+            claim=string,
+            reason=string,
+            hypothesis=string,
+            test=string,
+            limitations=string,
+        )
     passages = [v["id"] for v in data.get("passages", []) if "id" in v]
     pid = enum(passages) if passages else string
     if hosted and task == "style" and "comparison" in data and "candidate_hash" in data:

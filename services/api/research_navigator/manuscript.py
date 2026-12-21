@@ -563,6 +563,12 @@ def review(engine, pid, actor, frozen):
                     }
                 else:
                     m.update(receipts=receipts, audit=audit, audit_error=issue)
+        if status != "quarantined":
+            from .assurance.catalogue import run as record_rules
+
+            record_rules(
+                s, "verify", "verify", audit or {}, receipts, error=status == "failed", actor=actor
+            )
         engine.store.save(s, actor, "Local manuscript review · " + status)
 
 

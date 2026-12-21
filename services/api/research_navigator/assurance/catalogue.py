@@ -1,0 +1,581 @@
+"""T43–44. Immutable catalogue and adapters for existing gate and audit decisions."""
+
+from copy import deepcopy
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from ..models.gateway import digest
+from ..workflow.store import now
+
+ROOT = Path(__file__).resolve().parents[4]
+API = Path(__file__).resolve().parents[1]
+
+
+class Rule(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    id: str = Field(pattern=r"^RA-\d{3}$")
+    version: str = Field(default="1.0.0", pattern=r"^\d+\.\d+\.\d+$")
+    status: Literal["draft", "active", "revised", "retired"] = "active"
+    name: str
+    stages: tuple[str, ...]
+    kind: Literal["deterministic", "model-assisted", "hybrid", "human review"]
+    severity: Literal["mandatory", "review", "experimental"]
+    action: str
+    evidence: str
+    implementation: str
+    test: str
+    rationale: str
+    owner: str = "Research assurance"
+    depends: tuple[str, ...] = ()
+    evaluation: str = "Controlled checks only. Independent effect unmeasured."
+    history: str = "1.0.0 · first registered in M31–M33"
+
+
+def spec(n, name, stages, kind, severity, action, evidence, reference, test, why, *deps):
+    return Rule(
+        id=f"RA-{n:03}",
+        name=name,
+        stages=tuple(stages.split()),
+        kind=kind,
+        severity=severity,
+        action=action,
+        evidence=evidence,
+        implementation=reference,
+        test="tests/" + test + ".py",
+        rationale=why,
+        depends=tuple(f"RA-{x:03}" for x in deps),
+    )
+
+
+D = "deterministic"
+H = "hybrid"
+M = "model-assisted"
+RULES = (
+    spec(
+        1,
+        "Source identity",
+        "ingest gateA",
+        H,
+        "mandatory",
+        "Resolve or exclude",
+        "Source version and resolution",
+        "evidence/registry.py:resolved",
+        "integration/test_corpus",
+        "An identifier alone cannot verify the edition.",
+    ),
+    spec(
+        2,
+        "Passage and quotation",
+        "synthesis",
+        D,
+        "mandatory",
+        "Block invalid citation",
+        "Claim, locator and exact excerpt",
+        "evidence/synthesis.py:_draft",
+        "integration/test_synthesis",
+        "Quoted evidence must exist in the selected source.",
+        1,
+    ),
+    spec(
+        3,
+        "Mechanistic coherence",
+        "audit verify",
+        M,
+        "review",
+        "Review the inference",
+        "Coherence verdict and cited passages",
+        "assurance/auditors.py:checked_items",
+        "seismic/test_intent",
+        "A citation can be correct while the inference is unsupported.",
+        2,
+    ),
+    spec(
+        4,
+        "Scoped numerical consistency",
+        "graph rules gateB",
+        H,
+        "mandatory",
+        "Hold translation or resolve conflict",
+        "Held translations, reviewed constraints and solver result",
+        "assurance/rules.py:solve",
+        "seismic/test_m30",
+        "Compare estimates only under the same reviewed conditions.",
+    ),
+    spec(
+        5,
+        "Counterevidence and limits",
+        "synthesis audit verify",
+        H,
+        "review",
+        "Investigate omitted evidence",
+        "Contrary links, limitations and reviewer findings",
+        "assurance/structural.py:structural",
+        "seismic/test_intent",
+        "Omitted qualifications can change the conclusion.",
+        2,
+    ),
+    spec(
+        6,
+        "Experimental provenance",
+        "experiment",
+        H,
+        "mandatory",
+        "Withhold unreviewed evidence",
+        "Plan, bound receipt and reviewer decision",
+        "workflow/experiment.py:reviewed",
+        "seismic/test_m25",
+        "A recorded run does not imply evidence admission.",
+    ),
+    spec(
+        7,
+        "Current audit and sign-off",
+        "audit gateC",
+        D,
+        "mandatory",
+        "Block sign-off",
+        "Current audit records, dispositions and approvals",
+        "workflow/project.py:gate",
+        "integration/test_signoff",
+        "Incomplete checks must remain visible.",
+        3,
+        8,
+        9,
+    ),
+    spec(
+        8,
+        "Forensic style",
+        "audit verify",
+        H,
+        "review",
+        "Inspect proposed repair",
+        "Style verdict and target version",
+        "assurance/style_review.py:convert",
+        "seismic/test_m18",
+        "Editing prose can erase a scientific qualification.",
+    ),
+    spec(
+        9,
+        "Evidence topology",
+        "audit verify",
+        H,
+        "review",
+        "Reconnect citations or revise",
+        "Support edges, structural findings and topology judge",
+        "assurance/structural.py:structural",
+        "integration/test_audit_context",
+        "A disconnected citation or circular premise cannot support an inference.",
+    ),
+    spec(
+        10,
+        "Scoped hypothesis and falsifier",
+        "synthesis",
+        H,
+        "review",
+        "Check controls and refutation",
+        "Gap links, test and evaluator design",
+        "workflow/opportunity.py:inspect",
+        "seismic/test_m28",
+        "An unresolved comparison needs a measurable way to disprove it.",
+        2,
+    ),
+    spec(
+        11,
+        "Discovery feasibility",
+        "discovery",
+        H,
+        "review",
+        "Review source and resource holds",
+        "Discovery status and dataset availability",
+        "discovery.py:analysis",
+        "integration/test_discovery",
+        "Literature leads require source review and feasible data.",
+    ),
+    spec(
+        12,
+        "Measurement challenge",
+        "comparison",
+        D,
+        "experimental",
+        "Recheck metric and units",
+        "Statement and evidence sentence",
+        "assurance/metrics.py:compare",
+        "seismic/test_comparison",
+        "A matched number can refer to another metric.",
+    ),
+    spec(
+        13,
+        "Novelty challenge",
+        "comparison",
+        D,
+        "experimental",
+        "Narrow the search claim",
+        "Proposed gap and search scope",
+        "assurance/structural.py:_unscoped",
+        "seismic/test_comparison",
+        "Bound novelty to the inspected literature.",
+    ),
+    spec(
+        14,
+        "Citation challenge",
+        "comparison",
+        D,
+        "experimental",
+        "Repair evidence anchor",
+        "Source ID and quoted text",
+        "evaluation/comparison.py:anchor",
+        "seismic/test_comparison",
+        "Check a proposed citation before the final revision.",
+    ),
+    spec(
+        15,
+        "Manuscript links",
+        "manuscript",
+        H,
+        "review",
+        "Inspect flagged statements",
+        "Versioned claims and linked evidence",
+        "manuscript.py:_inspect",
+        "integration/test_manuscript",
+        "A published claim needs independent evidence.",
+    ),
+    spec(
+        16,
+        "Matrix coverage",
+        "matrix",
+        D,
+        "mandatory",
+        "Repair evidence row",
+        "Claim identifiers and passage locators",
+        "evidence/matrix.py:matrix",
+        "integration/test_synthesis",
+        "Alignment requires traceable source rows.",
+    ),
+    spec(
+        17,
+        "Claim-specific correction",
+        "synthesis",
+        H,
+        "review",
+        "Review retained or proposed wording",
+        "Targeted requests and reassessment",
+        "workflow/correction.py:run",
+        "seismic/test_m29",
+        "Protect earlier supported details during revision.",
+        2,
+    ),
+)
+
+
+CONTRACTS = {
+    "ingest": "Source[]",
+    "matrix": "Matrix",
+    "graph": "Graph",
+    "rules": "Rule[]",
+    "gateA": "Corpus approval",
+    "gateB": "Evidence approval",
+    "gateC": "Reviewed drafts and current audits",
+    "synthesis": "Draft",
+    "audit": "Frozen candidate and three judges",
+    "verify": "Manuscript audit",
+    "experiment": "Bound plan and receipt",
+    "discovery": "Reviewed discovery report",
+    "comparison": "Synthetic Answer",
+    "manuscript": "Statement links",
+}
+
+
+@lru_cache(maxsize=1)
+def _build():
+    rows = [r.model_dump(mode="json") for r in RULES]
+    ids = {r.id for r in RULES}
+    if len(ids) != len(rows) or any(set(r.depends) - ids for r in RULES):
+        raise ValueError("Invalid catalogue dependencies")
+    paths = list((ROOT / "prompts").rglob("*.md")) + list(API.rglob("*.py"))
+    files = {str(f.relative_to(ROOT)): digest(f.read_text()) for f in sorted(paths)}
+    for row in rows:
+        path = row["implementation"].partition(":")[0]
+        row["code_hash"] = files["services/api/research_navigator/" + path]
+        row["inputs"] = {stage: CONTRACTS[stage] for stage in row["stages"]}
+        row["prompts"] = [
+            key
+            for key in files
+            if key.startswith("prompts/")
+            and (
+                any(key.endswith("/" + n + ".md") for n in row["stages"])
+                or ("audit" in row["stages"] and "/auditors/" in key)
+            )
+        ]
+    data = {
+        "schema": 1,
+        "rules": rows,
+        "files": files,
+        "policy": "unknown requires review, mandatory failures block, no automatic approval",
+    }
+    return {**data, "hash": digest(data)}
+
+
+def snapshot():
+    return deepcopy(_build())
+
+
+def pin(s, new=False):
+    current = _build()
+    key = current["hash"]
+    saved = s.setdefault("assurance_catalogues", {})
+    if not new and s.get("assurance_pin", key) != key:
+        raise ValueError("The assurance catalogue changed. Start a new run.")
+    if s.get("assurance_pin") == key and key not in saved:
+        raise ValueError("Missing assurance catalogue snapshot")
+    if key in saved and saved[key] != current:
+        raise ValueError("Invalid assurance catalogue snapshot")
+    if key not in saved:
+        saved[key] = snapshot()
+    s["assurance_pin"] = key
+    return key
+
+
+def applicable(stage):
+    return [r for r in RULES if stage in r.stages and r.status == "active"]
+
+
+def _outcome(r, s, stage, data):
+    from ..evidence.registry import resolved
+    from ..evidence.synthesis import validate
+    from ..workflow.project import working_sources
+
+    def test(ok, note):
+        return ("pass" if ok else "fail", note)
+
+    n = int(r.id[-3:])
+    if n == 1:
+        docs = working_sources(s)
+        return test(docs and all(resolved(d) for d in docs), "Source resolution in this version")
+    if n in (2, 16):
+        if n == 2 and not data.get("claims"):
+            return "unknown", "No claim to verify"
+        validate(stage, data, working_sources(s))
+        return "pass", "Existing source validator accepted this artifact"
+    if n == 4:
+        if stage == "graph":
+            if data.get("held_rules"):
+                return "fail", "Held comparisons need a reviewer"
+            return (
+                ("unknown", "Awaiting translation approval")
+                if data["rules"]
+                else ("not applicable", "No numerical proposal")
+            )
+        logic = s["logic"]
+        if not logic["rules"]:
+            return "not applicable", "No approved numerical constraints"
+        return test(not logic["result"]["blockers"], logic["result"]["status"])
+    if n == 5:
+        if stage == "synthesis":
+            return (
+                ("unknown", "Review limits and counterevidence with the judges")
+                if data.get("limitations")
+                else ("fail", "No limitations stated")
+            )
+        if any(f.get("category") in ("counterevidence", "gap scope") for f in data["findings"]):
+            return "fail", "Review contrary evidence or scope"
+        return "unknown", "Absence of a flag cannot certify completeness"
+    if n in (3, 8, 9):
+        role = {3: "coherence", 8: "style", 9: "topology"}[n]
+        judge = next((a for a in data["audits"] if a["auditor"] == role), {})
+        if not judge.get("complete") or judge.get("verdict") in (
+            "insufficient",
+            "incomplete",
+            None,
+        ):
+            return "unknown", "Judge incomplete or evidence insufficient"
+        if any(f.get("auditor") == role for f in data.get("findings", [])):
+            return "fail", "Inspect recorded findings"
+        return test(judge["verdict"] in ("pass", "supported"), judge["verdict"])
+    if n == 6:
+        from ..workflow.experiment import reviewed
+
+        item = reviewed(s, data["node"])
+        return test(
+            item["decision"] in ("admit", "withhold"),
+            "Provenance verified · decision to " + item["decision"],
+        )
+    if n == 7:
+        if stage == "gateC":
+            return test("gateC" in s["approvals"], "Gate C recorded")
+        if not data.get("complete"):
+            return "unknown", "Required audit missing"
+        return test(not data["blockers"], "Audit prerequisites only. Sign-off is separate.")
+    if n == 10:
+        if not data.get("hypotheses"):
+            return "not applicable", "No hypothesis proposed"
+        design = data.get("_opportunity")
+        if not design:
+            return "unknown", "No matching design evaluation"
+        return test(design["eligible"], "Reviewed comparison and falsifier")
+    if n == 11:
+        if not data or data.get("status") in (None, "pending", "unverified"):
+            return "unknown", "Feasibility remains open"
+        return test(data["status"] != "hold", "Resource screen · " + data["status"])
+    if n == 15:
+        if not data.get("links"):
+            return "unknown", "No linked claims"
+        return test(not data["findings"], "Linked claims only")
+    if n == 17:
+        d = data.get("_correction")
+        if not d:
+            return "not applicable", "No claim revision"
+        return ("pass" if d["choice"] == "propose" else "unknown", d["reason"])
+    raise ValueError("Unknown adapter")
+
+
+def run(s, stage, node, data, receipts, *, error=False, context=None, actor=None):
+    """Record the existing validators' decisions. Never grant a workflow transition."""
+    key = pin(s)
+    inputs = context or {}
+    rows = []
+    refs = [
+        {k: c[k] for k in ("id", "claim_id", "passage_id", "source_id", "locator") if k in c}
+        for c in data.get("claims", []) + data.get("findings", []) + data.get("rows", [])
+        if isinstance(c, dict)
+    ]
+    for judge in data.get("audits", []):
+        refs.extend(
+            {k: x[k] for k in ("id", "source_id", "locator") if k in x}
+            for x in judge.get("evidence", [])
+            if isinstance(x, dict)
+        )
+    for rule in applicable(stage):
+        if rule.severity == "experimental":
+            continue
+        try:
+            result, note = (
+                ("unknown", "Attempt failed or superseded")
+                if error
+                else _outcome(rule, s, stage, {**data, **inputs})
+            )
+        except ValueError:
+            result, note = "fail", "Validation failed. Inspect the evidence."
+        except (KeyError, TypeError, IndexError, AttributeError):
+            result, note = "unknown", "Evidence unavailable"
+        rows.append(
+            {
+                "id": rule.id,
+                "version": rule.version,
+                "result": result,
+                "reason": note,
+                "action": rule.action if result in ("fail", "unknown") else "None",
+                "severity": rule.severity,
+            }
+        )
+    for rule in data.get("rules", []):
+        refs.append({k: rule.get(k) for k in ("claim_id", "passage_id", "locator")})
+    for held in data.get("held_rules", []):
+        refs.append(
+            {
+                "id": held["id"],
+                "passage_id": held["rule"]["passage_id"],
+                "locator": held["rule"]["locator"],
+            }
+        )
+    if stage in ("ingest", "gateA"):
+        refs.extend(
+            {"source_id": doc["id"], "version": doc.get("version")}
+            for doc in s["sources"]
+            if not doc.get("excluded")
+        )
+    event = {
+        "run": s.get("run_id"),
+        "pin": key,
+        "stage": stage,
+        "node": node,
+        "at": now(),
+        "actor": actor,
+        "revision": s.get("revision", 0) + 1,
+        "origin": ("local manuscript" if stage in ("verify", "manuscript") else s.get("mode")),
+        "input_hash": digest([s.get("question"), inputs, [r.get("input_hash") for r in receipts]]),
+        "output_hash": digest(data),
+        "evidence": refs,
+        "results": rows,
+        "calls": [
+            {
+                k: r.get(k)
+                for k in (
+                    "id",
+                    "task",
+                    "model",
+                    "provider",
+                    "status",
+                    "prompt_hash",
+                    "input_hash",
+                    "output_hash",
+                    "cost",
+                    "tokens",
+                    "elapsed_ms",
+                )
+            }
+            for r in receipts
+        ],
+    }
+    s.setdefault("assurance_events", []).append(event)
+    return rows
+
+
+def require(s, stage, rule_id):
+    """Bind a mandatory transition to the installed, pinned implementation."""
+    pin(s)
+    rule = next((r for r in applicable(stage) if r.id == rule_id), None)
+    if not rule or rule.severity != "mandatory":
+        raise ValueError("Mandatory assurance rule unavailable")
+    return rule
+
+
+def gate_ready(s, stage):
+    from ..workflow.graph import check, graph
+    from ..workflow.project import ids
+    from ..workflow.scheduler import _audit_candidate
+
+    if stage == "gateA":
+        rule = require(s, stage, "RA-001")
+        check(
+            _outcome(rule, s, stage, {})[0] == "pass",
+            "Resolve or exclude each source before approval",
+        )
+    elif stage == "gateB":
+        rule = require(s, stage, "RA-004")
+        check(
+            s["logic"] and _outcome(rule, s, stage, {})[0] in ("pass", "not applicable"),
+            "Review rules and resolve all solver findings",
+        )
+    elif stage == "gateC":
+        rule = require(s, stage, "RA-007")
+        check(ids(s, "audit"), "Required audit missing")
+        for key in ids(s, "audit"):
+            data = s["results"][key]
+            check(
+                _outcome(rule, s, "audit", data)[0] == "pass" and not data.get("fixture"),
+                "Incomplete audit or critical finding",
+            )
+            draft = s["results"][next(graph(s).predecessors(key))]
+            expected = digest(_audit_candidate(s, draft))
+            roles = data.get("audits", [])
+            check(
+                len(roles) == 3
+                and {r.get("auditor") for r in roles} == {"coherence", "style", "topology"}
+                and data.get("candidate_hash") == expected
+                and all(
+                    r.get("complete")
+                    and r.get("candidate_hash") == expected
+                    and r.get("evidence_hash") == data.get("evidence_hash")
+                    for r in roles
+                ),
+                "Review all three auditors on the current candidate",
+            )
+
+
+def solve(s, checked):
+    from .rules import solve as run_solver
+
+    require(s, "rules", "RA-004")
+    return run_solver(checked)

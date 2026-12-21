@@ -354,6 +354,25 @@ def run(engine, pid, actor):
             task.update(
                 status=status, error=error, finished=now(), calls=[x["id"] for x in receipts]
             )
+            from ..assurance.catalogue import run as record_rules
+
+            if status != "quarantined":
+                context = {"basis": task["input_hash"]}
+                if not error and suggestion and suggestion.get("evaluation"):
+                    context["_opportunity"] = suggestion["evaluation"].get("opportunity")
+                if task.get("correction"):
+                    context["_correction"] = task["correction"]["decision"]
+                record_rules(
+                    s,
+                    n["kind"],
+                    k,
+                    data if not error else {},
+                    receipts,
+                    error=bool(error),
+                    context=context,
+                    actor=actor,
+                )
+                task["catalogue"] = s["assurance_pin"]
             s["attempts"].append(task)
             s["receipts"].extend(receipts)
             if status != "complete":

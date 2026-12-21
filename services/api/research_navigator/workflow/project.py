@@ -95,9 +95,14 @@ def inputs(s, k):
 
 
 def issue_run(s):
+    from ..assurance.catalogue import pin
+
+    key = pin(s, new=True)
     prev = s["run_id"]
     s["run_id"] = uuid4().hex
-    s["run_history"].append({"id": s["run_id"], "parent": prev, "at": now(), "base": s["revision"]})
+    s["run_history"].append(
+        {"id": s["run_id"], "catalogue": key, "parent": prev, "at": now(), "base": s["revision"]}
+    )
 
 
 def reviewer(actor):
@@ -203,13 +208,12 @@ def gate(s, k, actor, p):
         all(x in s["results"] for x in dag.predecessors(k)),
         "Upstream review or execution is pending",
     )
+    from ..assurance.catalogue import gate_ready
+
     note = reason(p)
     if k == "gateA":
         docs = working_sources(s)
-        check(
-            docs and all(resolved(x) for x in docs),
-            "Resolve or exclude each source before approval",
-        )
+        gate_ready(s, k)
         check(
             all(any(t["id"] not in x.get("rejected", []) for t in x["passages"]) for x in docs),
             "Exclude empty sources",
@@ -220,10 +224,7 @@ def gate(s, k, actor, p):
             "question": s["question"],
         }
     elif k == "gateB":
-        check(
-            s["logic"] and not s["logic"]["result"]["blockers"],
-            "Review rules and resolve all solver findings",
-        )
+        gate_ready(s, k)
         checks = [
             evidence.reconcile(m, g, admitted(s))
             for m in by_kind(s, "matrix")
@@ -283,11 +284,8 @@ def gate(s, k, actor, p):
             all(d["claims"] and not d["abstained"] for d in by_kind(s, "synthesis")),
             "Insufficient evidence cannot be signed",
         )
+        gate_ready(s, k)
         for result in by_kind(s, "audit"):
-            check(
-                result["complete"] and not result["blockers"] and not result.get("fixture"),
-                "Incomplete audit or critical finding",
-            )
             check(not result["warnings"] or p.get("ack") is True, "Acknowledge the audit warnings")
             for f in result["findings"]:
                 check(f["id"] in s["dispositions"], "Review each finding first")
@@ -352,6 +350,9 @@ def gate(s, k, actor, p):
     s["approvals"][k] = record
     s["results"][k] = {**value, "decision": record}
     nodes(s)[k]["status"] = "approved"
+    from ..assurance.catalogue import run
+
+    run(s, k, k, s["results"][k], [], actor=actor, context={"basis": record["hash"]})
 
 
 def edit(s, p, actor):
@@ -578,7 +579,9 @@ def apply(s, actor, op, p, store, offline):
             )
             check(not pending.get("held_rules"), "Correct the numerical comparison before solving")
         checked = [dict(r, approved=True) for r in rules]
-        result = assurance.solve(checked)
+        from ..assurance.catalogue import solve
+
+        result = solve(s, checked)
         invalidate(s, ["gateB"])
         by["gateB"]["status"] = "review"
         s["logic"] = {
@@ -688,6 +691,16 @@ def apply(s, actor, op, p, store, offline):
             by["gateC"]["status"] = "review" if available else "stale"
     else:
         raise ValueError("Unknown action")
+    from ..assurance.catalogue import run as record_rules
+
+    if op == "rules":
+        record_rules(s, "rules", "gateB", s["logic"], [], actor=actor, context={"input": digest(p)})
+    elif op == "experiment" and k in s["results"]:
+        record_rules(s, "experiment", k, s["results"][k], [], actor=actor)
+    elif op == "discovery" and s.get("discovery", {}).get("report"):
+        record_rules(s, "discovery", "discovery", discovery.analysis(s) or {}, [], actor=actor)
+    elif op in ("edit", "restore_artifact"):
+        record_rules(s, by[k]["kind"], k, s["results"][k], [], actor=actor)
     if s["paused"] and op not in {"resume", "run", "retry"}:
         schedule = False
     if schedule:
