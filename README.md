@@ -2,6 +2,8 @@
 
 Inspect how two theories compare, challenge an inference and follow an open question back to its evidence. Researchers control each decision on an editable visual workflow.
 
+**[M43 · Competing hypotheses](docs/verification/m43.md)** · Open Benchmark → Two-way review.
+
 **[M42 · Blind revision audit](docs/verification/m42.md)** · Open Benchmark → Revision audit.
 
 **[M41 · Targeted repair](docs/verification/m41.md)** · Open Benchmark → Two-way review. Choose M40 to inspect the previous comparison.

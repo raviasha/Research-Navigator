@@ -29,7 +29,7 @@ SNAPSHOTS = {"frontier": "gpt-5.4-2026-03-05", "specialist": "gpt-4.1-2025-04-14
 RATES = {"frontier": (2.50, 15), "specialist": (2.00, 8.00)}
 LOCAL_URL = "http://127.0.0.1:11439"
 LIMIT = 5.0
-MAX_APPROVED_USD = 49.0
+MAX_APPROVED_USD = 53.0
 
 
 def _limit(home):

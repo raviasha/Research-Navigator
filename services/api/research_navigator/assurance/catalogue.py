@@ -801,10 +801,67 @@ RULES = (
     ).model_copy(
         update={"history": "1.0.0 · M42", "evaluation": "Retrospective only. No human sign-off."}
     ),
+    spec(
+        50,
+        "Separate evidence blocks from warnings",
+        "alternatives",
+        H,
+        "experimental",
+        "Review competing proposals",
+        "Frozen proposals and evidence",
+        "workflow/alternatives.py:inspect",
+        "seismic/test_m43",
+        "Block evidence conflicts and failed checks. Preserve scope and loss concerns for human review.",
+    ).model_copy(
+        update={"history": "1.0.0 · M43", "evaluation": "Provisional research comparison only."}
+    ),
+    spec(
+        51,
+        "Compare before rollback",
+        "alternatives",
+        H,
+        "experimental",
+        "Review competing proposals",
+        "Frozen proposals and evidence",
+        "workflow/alternatives.py:select",
+        "seismic/test_m43",
+        "Compare eligible proposals in both orders with mini before blind Astra grading.",
+    ).model_copy(
+        update={"history": "1.0.0 · M43", "evaluation": "Provisional research comparison only."}
+    ),
+    spec(
+        52,
+        "Avoid repeated hypotheses",
+        "alternatives",
+        D,
+        "experimental",
+        "Review competing proposals",
+        "Frozen proposals and evidence",
+        "workflow/alternatives.py:similar",
+        "seismic/test_m43",
+        "Request a rival explanation and suppress repeated hypothesis and test text.",
+    ).model_copy(
+        update={"history": "1.0.0 · M43", "evaluation": "Provisional research comparison only."}
+    ),
+    spec(
+        53,
+        "Show competing proposals",
+        "alternatives",
+        H,
+        "experimental",
+        "Review competing proposals",
+        "Frozen proposals and evidence",
+        "workflow/alternatives.py:resolve",
+        "seismic/test_m43",
+        "Present strengths, limitations, warnings and passages to a researcher. Keep preferences separate from approval.",
+    ).model_copy(
+        update={"history": "1.0.0 · M43", "evaluation": "Provisional research comparison only."}
+    ),
 )
 
 
 CONTRACTS = {
+    "alternatives": "Candidate integrity and two-order comparison",
     "retrospective": "Distinct proposals and paired grades",
     "repair": "Isolated per-question assessment and targeted repair",
     "funding": "Matched mini proposals and counterbalanced Astra judgments",

@@ -117,8 +117,8 @@ def test_cost_roles():
     assert cost_role("m34_grade") == "evaluation"
 
 
-@pytest.mark.parametrize("repairing", [False, True])
-def test_two_way_offline(tmp_path, monkeypatch, repairing):
+@pytest.mark.parametrize("repairing,competing", [(False, False), (True, False), (True, True)])
+def test_two_way_offline(tmp_path, monkeypatch, repairing, competing):
     import json
     from types import SimpleNamespace as ns
 
@@ -181,6 +181,23 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing):
             result["conclusion"] = "Changed conclusion"
         if "statement" in props:
             result["statement"] = str(len(calls))
+        if competing:
+            if "quote1" in props:
+                result.update(
+                    quote1="text",
+                    quote2="text",
+                    conclusion="supported",
+                    hypothesis="higher recall",
+                    falsifier="if lower",
+                )
+            if "verdict" in props:
+                result.update(quote="text", source="S1", verdict="clear")
+            if "hypothesis" in props and "statement" not in props:
+                result["hypothesis"] = "lower error in rare classes"
+                result["falsifier"] = "if recall declines"
+            if "options" in data:
+                for k, opt in data["options"].items():
+                    result[k]["merit"] = 8 if opt["hypothesis"].startswith("lower") else 3
         if "bounded_novelty" in props:
             assert model == "gpt-6.3-astra" and set(data) == {"sources", "proposal", "statement"}
         return ns(
@@ -191,7 +208,16 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing):
 
     monkeypatch.setattr(g.Gateway, "_complete", stub)
     out = tmp_path / "trial"
-    report = rt.trial(None, out, tmp_path, workers=1, pool=path, two_way=True, repairing=repairing)
+    report = rt.trial(
+        None,
+        out,
+        tmp_path,
+        workers=1,
+        pool=path,
+        two_way=True,
+        repairing=repairing,
+        competing=competing,
+    )
     assert report["calls"] == len(calls) and report["usd"] == pytest.approx(gw.total())
     assert report["means"] == dict.fromkeys("AN", 50)
     monkeypatch.setenv("RN_OFFLINE", "1")
@@ -200,6 +226,10 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing):
     assert (
         "forecast calibration controls" in (tmp_path / "export/blind/reviewer-1.html").read_text()
     )
+    if competing:
+        packet = rt.load(tmp_path / "export/Alternatives.json")
+        assert len(packet) == 10 and all(t["final"] for t in packet)
+        assert all(t["options"][1]["reviews"] for t in packet)
     assert report["votes"]["split"] == 10
     assert "Astra" in (tmp_path / "export/Report.html").read_text()
     assert rt.load(tmp_path / "export/public.json")["result"]["counts"]["m40_fund"] == 20

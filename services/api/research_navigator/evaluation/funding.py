@@ -4,8 +4,8 @@ from copy import deepcopy
 from statistics import mean
 
 from ..models.gateway import digest
+from ..workflow import alternatives, repair
 from ..workflow import objections as o
-from ..workflow import repair
 from ..workflow.graph import check
 from . import hypotheses as h
 from . import researcher as r
@@ -33,13 +33,30 @@ TASKS = {
 }
 
 
-def validate_role(route, task, repairing=False):
+def validate_role(route, task, repairing=False, competing=False):
+    if competing and route == "mini" and task in alternatives.TASKS:
+        return
     if repairing and route == "mini" and task in ("m41_loss", "m41_check"):
         return
     check(task in TASKS.get(route, set()), "Invalid M40 role")
 
 
-def design(pin, repairing=False):
+def design(pin, repairing=False, competing=False):
+    if competing:
+        plan = design(pin, True)
+        plan.update(
+            milestone="M43",
+            rules=plan["rules"][:-1] + ["RA-050", "RA-051", "RA-052", "RA-053"],
+            prompts=plan["prompts"][:5]
+            + [
+                alternatives.FOCUS + PATCH,
+                alternatives.RIVAL + PATCH,
+                alternatives.AUDIT,
+                alternatives.COMPARE,
+            ]
+            + plan["prompts"][6:],
+        )
+        return plan
     if repairing:
         plan = design(pin)
         plan.update(
@@ -137,8 +154,8 @@ def read(case, draft, ask):
     }
 
 
-def run(case, ask, reverse, repairing=False):
-    resolver = repair.resolve if repairing else o.resolve
+def run(case, ask, reverse, repairing=False, competing=False):
+    resolver = alternatives.resolve if competing else repair.resolve if repairing else o.resolve
     draft = ask("mini", "m34_write", h.WRITE + r.SUPPLEMENT, case)
     observations = read(case, draft, ask)
     evidence = {k: v for k, v in observations.items() if v["anchored"]}
@@ -203,8 +220,7 @@ def run(case, ask, reverse, repairing=False):
         )
         reopened = set(verify["pending"]) - set(pending) - {"Q6"}
         keep = not (
-            reopened
-            or verify["losses"]
+            (second["selected"] is None if competing else reopened or verify["losses"])
             or set(h.feedback(case, candidate)) - set(h.feedback(case, draft))
         )
         if keep:
@@ -238,6 +254,11 @@ def run(case, ask, reverse, repairing=False):
         check(h.valid(closing["reason"]), "Missing final assessment")
     proposals = {"A": draft, "N": final}
     return {
+        **(
+            {"withheld": (second if follow and keep else trace)["selected"] is None}
+            if competing
+            else {}
+        ),
         "proposals": proposals,
         "observations": observations,
         "initial": initial,

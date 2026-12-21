@@ -24,6 +24,21 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "m43_integrity":
+        return obj(
+            verdict=enum(["clear", "block"]),
+            strength=string,
+            limitation=string,
+            source=enum(data["sources"]),
+            quote=string,
+        )
+    if task == "m43_compare":
+        return obj(
+            **{
+                k: obj(merit={"type": "integer", "minimum": 0, "maximum": 10}, reason=string)
+                for k in data["options"]
+            }
+        )
     if task == "m40_evidence":
         entry = obj(
             choice=enum(["supports", "challenges", "limits", "irrelevant"]),

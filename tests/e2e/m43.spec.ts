@@ -1,0 +1,23 @@
+import {test,expect} from "@playwright/test"
+test("T55 · compare local proposals without approving a gate",async({page})=>{
+ await page.goto("/")
+ await page.getByRole("button",{name:"Benchmark",exact:true}).click()
+ const panel=page.locator(".ra")
+ await panel.getByRole("button",{name:"Two-way review"}).click()
+ await panel.getByLabel("Comparison run").selectOption("M43")
+ const upload=panel.getByLabel("Local comparison packet")
+ const attach=(data:unknown)=>upload.setInputFiles({name:"Alternatives.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(data))})
+ await attach([{}])
+ await expect(panel.getByText("Invalid comparison packet.")).toBeVisible()
+ const candidate={strategy:"scope",id:"a",round:1,proposal:{hypothesis:"Specific prediction",test:"Matched test"},audit:{strength:"Precise",limitation:"Needs evidence",quote:"Example",source:"S1"},reviews:[],warnings:[],blocks:[]}
+ await attach([{question:"Test?",pending:["Q1"],sources:{S1:"Example passage"},options:[candidate,{...candidate,id:"b",blocks:["Evidence conflict"]}],final:"a"}])
+ await expect(panel.getByText("Matched test",{exact:false}).first()).toBeVisible()
+ await expect(panel.getByRole("radio").nth(1)).toBeDisabled()
+ await panel.getByText("Ask to reconsider this block").click()
+ await expect(panel.getByText("Reconsideration requested in note")).toBeVisible()
+ await panel.getByRole("radio").first().check()
+ await panel.getByLabel("Review rationale").fill("More testable")
+ const download=page.waitForEvent("download")
+ await panel.getByRole("button",{name:"Save review note"}).click()
+ expect((await download).suggestedFilename()).toBe("review-note.json")
+})
