@@ -117,8 +117,11 @@ def test_cost_roles():
     assert cost_role("m34_grade") == "evaluation"
 
 
-@pytest.mark.parametrize("repairing,competing", [(False, False), (True, False), (True, True)])
-def test_two_way_offline(tmp_path, monkeypatch, repairing, competing):
+@pytest.mark.parametrize(
+    "repairing,competing,classified",
+    [(False, False, False), (True, False, False), (True, True, False), (True, True, True)],
+)
+def test_two_way_offline(tmp_path, monkeypatch, repairing, competing, classified):
     import json
     from types import SimpleNamespace as ns
 
@@ -190,6 +193,8 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing, competing):
                     hypothesis="higher recall",
                     falsifier="if lower",
                 )
+            if "findings" in props:
+                result.update(quote="forecast", source="E1")
             if "verdict" in props:
                 result.update(quote="text", source="S1", verdict="clear")
             if "hypothesis" in props and "statement" not in props:
@@ -217,6 +222,7 @@ def test_two_way_offline(tmp_path, monkeypatch, repairing, competing):
         two_way=True,
         repairing=repairing,
         competing=competing,
+        classified=classified,
     )
     assert report["calls"] == len(calls) and report["usd"] == pytest.approx(gw.total())
     assert report["means"] == dict.fromkeys("AN", 50)

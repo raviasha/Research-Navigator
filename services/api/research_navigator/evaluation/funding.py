@@ -1,10 +1,11 @@
 """M40 · two mini proposals, simulated researcher and blind advisory comparisons."""
 
 from copy import deepcopy
+from functools import partial
 from statistics import mean
 
 from ..models.gateway import digest
-from ..workflow import alternatives, repair
+from ..workflow import alternatives, claims_review, repair
 from ..workflow import objections as o
 from ..workflow.graph import check
 from . import hypotheses as h
@@ -33,7 +34,11 @@ TASKS = {
 }
 
 
-def validate_role(route, task, repairing=False, competing=False):
+def validate_role(route, task, repairing=False, competing=False, classified=False):
+    if classified and route == "mini" and task in claims_review.TASKS:
+        return
+    if classified:
+        check(task != "m43_integrity", "Use M44 review")
     if competing and route == "mini" and task in alternatives.TASKS:
         return
     if repairing and route == "mini" and task in ("m41_loss", "m41_check"):
@@ -41,7 +46,13 @@ def validate_role(route, task, repairing=False, competing=False):
     check(task in TASKS.get(route, set()), "Invalid M40 role")
 
 
-def design(pin, repairing=False, competing=False):
+def design(pin, repairing=False, competing=False, classified=False):
+    if classified:
+        plan = design(pin, True, True)
+        i = plan["prompts"].index(alternatives.AUDIT)
+        plan["prompts"][i : i + 1] = [claims_review.CLASSIFY, claims_review.CONFIRM]
+        plan.update(milestone="M44", rules=plan["rules"] + ["RA-054", "RA-055", "RA-056"])
+        return plan
     if competing:
         plan = design(pin, True)
         plan.update(
@@ -154,8 +165,10 @@ def read(case, draft, ask):
     }
 
 
-def run(case, ask, reverse, repairing=False, competing=False):
+def run(case, ask, reverse, repairing=False, competing=False, classified=False):
     resolver = alternatives.resolve if competing else repair.resolve if repairing else o.resolve
+    if classified:
+        resolver = partial(alternatives.resolve, inspector=claims_review.inspect)
     draft = ask("mini", "m34_write", h.WRITE + r.SUPPLEMENT, case)
     observations = read(case, draft, ask)
     evidence = {k: v for k, v in observations.items() if v["anchored"]}

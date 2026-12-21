@@ -30,7 +30,8 @@ def cost_role(task):
     if task in f.TASKS["frontier"]:
         return "researcher"
     check(
-        task in {"m41_loss", "m41_check", "m43_integrity", "m43_compare"}
+        task
+        in {"m41_loss", "m41_check", "m43_integrity", "m43_compare", "m44_classify", "m44_confirm"}
         or task in f.TASKS["mini"],
         "Unrecognized role",
     )
@@ -48,6 +49,7 @@ def export(source, pool, folder, home, dest):
         pool=pool,
         repairing=milestone == "M41",
         competing=milestone == "M43",
+        classified=milestone == "M44",
     )
     packet = rt.ad.frozen(pool, home)
     topics = rt.t.corpus(source, True)
@@ -102,7 +104,7 @@ def export(source, pool, folder, home, dest):
 <h1>Does researcher review improve a mini proposal?</h1><p>A · Single prompt. N · Navigator. Both start from the same GPT-4o mini draft. Astra questions N and grades each distinct proposal twice in separate calls. The evaluator has the same model identity as the simulated researcher. Human review remains open.</p>"""
     ]
     pages[0] = pages[0].replace("M40 |", milestone + " |")
-    if milestone == "M43" and all(row["withheld"] for row in rows):
+    if milestone in ("M43", "M44") and all(row["withheld"] for row in rows):
         pages.append(
             "<blockquote><b>All recommendations withheld.</b> Both arms contain the starting drafts. Identical scores cannot establish whether revision improved a hypothesis. No funding votes were cast.</blockquote>"
         )
@@ -157,7 +159,7 @@ def export(source, pool, folder, home, dest):
                     + "</small></blockquote>"
                 )
             pages.append("</details>")
-        if milestone == "M43":
+        if milestone in ("M43", "M44"):
             stages = [s["resolution"] for s in (row["initial"], row["follow"]) if s]
             options = []
             for round_no, stage in enumerate(stages, 1):
@@ -172,6 +174,7 @@ def export(source, pool, folder, home, dest):
                             "proposal": proposal,
                             "blocks": item["blocks"],
                             "audit": audit,
+                            "requests": item.get("requests", []),
                             "reviews": item.get("reviews", []),
                             "selected": stage["selected"] == j,
                             "warnings": stage["verification"]["flags"]
@@ -201,6 +204,20 @@ def export(source, pool, folder, home, dest):
                     pages.append(
                         f"<p>Strength · {escape(audit['strength'])}</p><p>Limitation · {escape(audit['limitation'])}</p><blockquote>{escape(audit['source'])} · {escape(audit['quote'])}</blockquote>"
                     )
+                    for finding in audit.get("findings", []):
+                        pages.append(
+                            f"<p><b>{escape(finding['field'])} · {escape(finding['disposition'])}</b> · {escape(finding['claim'])}</p><p>{escape(finding['reason'])}</p>"
+                        )
+                        if finding["cited"]:
+                            pages.append(
+                                f"<blockquote>{escape(finding['source'])} · {escape(finding['quote'])}</blockquote>"
+                            )
+                        if finding["confirmation"]:
+                            pages.append(
+                                f"<p>Second check · {escape(finding['confirmation']['reason'])}</p>"
+                            )
+                    for request in item.get("requests", []):
+                        pages.append(f"<p>Clarify · {escape(request)}</p>")
                     for review in item.get("reviews", []):
                         pages.append(f"<p>{review['merit']}/10 · {escape(review['reason'])}</p>")
                     pages.append("<p>" + escape(", ".join(item["blocks"])) + "</p></details>")
@@ -219,6 +236,8 @@ def export(source, pool, folder, home, dest):
                 skipped=sum(len(stage["skipped"]) for stage in stages),
                 withheld=row["withheld"],
             )
+            if milestone == "M44":
+                result["topics"][-1]["clarifications"] = sum(len(x["requests"]) for x in options)
             if row["withheld"]:
                 pages.append(
                     "<p>Withheld. The unchanged draft remains in the scoring denominator only.</p>"

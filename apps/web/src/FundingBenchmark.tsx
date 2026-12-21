@@ -1,3 +1,4 @@
+import newest from "./m44.json"
 import ProposalReview from "./ProposalReview"
 import latest from "./m43.json"
 import {useState} from "react"
@@ -10,32 +11,33 @@ type Result={
  paired:{difference:number,low:number,high:number,wins:number,ties:number,losses:number}
  votes:Record<string,number>
  dimensions:Record<"A"|"N",Record<string,number>>
- topics:{question:string,withheld?:boolean,versions?:number,blocked?:number,skipped?:number,scores:Scores,preference:string,changed:string[],rounds?:{versions:number,open:number,changed:boolean}[],flagged?:number,attempts?:number,pending:number,status:string,follow:boolean,anchors:number}[]
+ topics:{question:string,clarifications?:number,withheld?:boolean,versions?:number,blocked?:number,skipped?:number,scores:Scores,preference:string,changed:string[],rounds?:{versions:number,open:number,changed:boolean}[],flagged?:number,attempts?:number,pending:number,status:string,follow:boolean,anchors:number}[]
  costs:Record<string,number>
  calls:number
  usd:number
 }
 const labels:Record<string,string>={A:"Single prompt",N:"Navigator",tie:"Tied",split:"Order disagreement",neither:"Neither",identical:"Identical text",invalid:"Incomplete"}
 export default function FundingBenchmark({result:provided}:{result?:Result|null}){
- const [run,setRun]=useState("M43")
- const result:Result|null=provided===undefined?(run==="M43"?latest.result:run==="M41"?current.result:saved.result):provided
+ const [run,setRun]=useState("M44")
+ const result:Result|null=provided===undefined?(run==="M44"?newest.result:run==="M43"?latest.result:run==="M41"?current.result:saved.result):provided
  const p=result?.paired
  return <section className="stack">
   <label>Comparison run <select value={run} onChange={e=>setRun(e.target.value)}>
-    <option value="M43">M43 · Competing hypotheses</option><option value="M41">M41 · Targeted repairs</option><option value="M40">M40 · Original review</option>
+    <option value="M44">M44 · Claim review</option><option value="M43">M43 · Competing hypotheses</option><option value="M41">M41 · Targeted repairs</option><option value="M40">M40 · Original review</option>
   </select></label>
   <div className="eyebrow">{run} · Same writer · Ten matched topics</div>
   <h3>Would the reviewer fund the revised proposal?</h3>
   <p>GPT-4o mini writes the single response and revises it after Astra’s questions. Fresh Astra calls score anonymized proposals and compare them in both orders.</p>
+  {run==="M44"&&<p>A grounded contradiction blocks a draft. Missing support prompts a request for evidence. A prediction may remain open for testing.</p>}
   {!result||!p?<strong>Awaiting live results</strong>:<>
-   {run==="M43"&&result.topics.every(t=>t.withheld)&&<article role="status">
+   {(run==="M43"||run==="M44")&&result.topics.every(t=>t.withheld)&&<article role="status">
     <strong>All recommendations withheld · improvement could not be measured</strong>
     <p>No proposed revision passed all checks. Both columns show the starting drafts. The ten ties describe identical text, and no funding votes were cast.</p>
    </article>}
    <article><strong>Single prompt {result.means.A} · Navigator {result.means.N} / 100</strong>
     <p>Navigator minus single prompt · {p.difference} points · 95% paired interval [{p.low}, {p.high}]. {p.wins} wins, {p.ties} ties, {p.losses} losses.</p>
    </article>
-   {run==="M43"&&<article>
+   {(run==="M43"||run==="M44")&&<article>
     <strong>{result.topics.filter(t=>t.changed.includes("hypothesis")).length}/10 hypotheses revised</strong>
     <p>{result.topics.filter(t=>t.withheld).length} withheld. When no option qualifies, the baseline remains in the score denominator for transparency. Mini compares options in both orders only when two or more qualify. A withheld pair with identical text shares one set of grades and cannot demonstrate improvement.</p>
    </article>}
@@ -53,12 +55,13 @@ export default function FundingBenchmark({result:provided}:{result?:Result|null}
    {result.topics.map(t=><details key={t.question}><summary>{t.question} · {labels[t.preference]}</summary>
     <p>Single {t.scores.A} · Navigator {t.scores.N}. Changed fields · {t.changed.join(", ")||"None"}.</p>
     <p>Matched excerpts · {t.anchors}/3. Follow-up · {t.follow?"Yes":"No"}. Open items · {t.pending}. Closing opinion · {t.status}. {t.attempts&&<>Versions checked · {t.attempts}.</>}</p>
-    {run==="M43"&&<p>{t.versions} versions across rounds · {t.blocked} blocked · {t.skipped} repeats skipped · {t.withheld?"Withheld":"Provisional"}</p>}
+    {(run==="M43"||run==="M44")&&<p>{t.versions} versions across rounds · {t.blocked} blocked · {t.skipped} repeats skipped · {t.withheld?"Withheld":"Provisional"}</p>}
+    {t.clarifications!==undefined&&<p>{t.clarifications} clarification requests across all versions. These are separate from researcher questions.</p>}
     {t.rounds?.map((round,i)=><p key={i}>Round {i+1} · {round.versions} versions checked · {round.changed?"Revision":"Original retained"} · {round.open} pending before combined review.</p>)}
     {t.flagged!==undefined&&<small>{t.flagged} possible losses flagged across round versions. Repeated warnings can refer to the same detail.</small>}
    </details>)}
   </>}
-  {run==="M43"&&<ProposalReview/>}
+  {(run==="M43"||run==="M44")&&<ProposalReview key={run}/>}
   <details><summary>How the comparison works</summary>
    <p>Both proposals use the same two abstracts and three extracts per topic. Mini checks each extract, answers five questions and handles corrections. Remaining concerns trigger one follow-up.</p>
    <p>Each distinct valid proposal receives two grades. The funding comparison is separate. A stable choice must survive reversing the order. Identical proposals share scores. An order disagreement counts as a split.</p>

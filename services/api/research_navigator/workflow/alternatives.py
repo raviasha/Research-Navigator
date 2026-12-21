@@ -52,7 +52,9 @@ def inspect(v, sources, diagnose, ask):
     return {"proposal": v, "audit": audit, "blocks": blocks}
 
 
-def resolve(notes, sources, original, ask, fields, context=None, diagnose=lambda _: {}):
+def resolve(
+    notes, sources, original, ask, fields, context=None, diagnose=lambda _: {}, *, inspector=inspect
+):
     fields = [
         *fields,
         *[
@@ -69,7 +71,7 @@ def resolve(notes, sources, original, ask, fields, context=None, diagnose=lambda
         "context": context or {},
     }
     plan = ask("objection_plan", o.PLAN, base)
-    items = [inspect(original, sources, diagnose, ask)]
+    items = [inspector(original, sources, diagnose, ask)]
     skipped = []
     for strategy, prompt in (("scope", FOCUS), ("rival", RIVAL)):
         patch = ask(
@@ -88,7 +90,7 @@ def resolve(notes, sources, original, ask, fields, context=None, diagnose=lambda
         ):
             skipped.append({"strategy": strategy, "hash": digest(v)})
             continue
-        items.append(inspect(v, sources, diagnose, ask) | {"strategy": strategy})
+        items.append(inspector(v, sources, diagnose, ask) | {"strategy": strategy})
     eligible = [i for i, x in enumerate(items) if not x["blocks"]]
     orders = []
     if len(eligible) > 1:

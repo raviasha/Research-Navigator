@@ -857,10 +857,62 @@ RULES = (
     ).model_copy(
         update={"history": "1.0.0 · M43", "evaluation": "Provisional research comparison only."}
     ),
+    spec(
+        54,
+        "Require direct conflict evidence",
+        "claim_review",
+        H,
+        "experimental",
+        "Inspect claim decisions",
+        "Proposal fields, excerpts and review receipts",
+        "workflow/claims_review.py:inspect",
+        "seismic/test_m44",
+        "Locate the exact assertion and source text and independently recheck the conflict before a model-based veto.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M44",
+            "evaluation": "No model judgment substitutes for sign-off.",
+        }
+    ),
+    spec(
+        55,
+        "Request missing evidence",
+        "claim_review",
+        H,
+        "experimental",
+        "Inspect claim decisions",
+        "Proposal fields, excerpts and review receipts",
+        "workflow/claims_review.py:inspect",
+        "seismic/test_m44",
+        "Ask for support or narrower wording when factual support is incomplete. Keep the question open.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M44",
+            "evaluation": "No model judgment substitutes for sign-off.",
+        }
+    ),
+    spec(
+        56,
+        "Preserve testable predictions",
+        "claim_review",
+        H,
+        "experimental",
+        "Inspect claim decisions",
+        "Proposal fields, excerpts and review receipts",
+        "workflow/claims_review.py:inspect",
+        "seismic/test_m44",
+        "A proposed experiment may be new. Missing results alone cannot reject it. Preserve structural checks.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M44",
+            "evaluation": "No model judgment substitutes for sign-off.",
+        }
+    ),
 )
 
 
 CONTRACTS = {
+    "claim_review": "Field-level claims, predictions and exact passages",
     "alternatives": "Candidate integrity and two-order comparison",
     "retrospective": "Distinct proposals and paired grades",
     "repair": "Isolated per-question assessment and targeted repair",

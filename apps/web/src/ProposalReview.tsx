@@ -1,8 +1,10 @@
 import {useState} from "react"
 
+type Finding={field:string,claim:string,disposition:string,reason:string,cited:boolean,source:string,quote:string,confirmation:{reason:string}|null}
 type Option={
+ requests?:string[],
  id:string,round:number,strategy:string,proposal:Record<string,string>,blocks:string[],
- audit:{strength:string,limitation:string,quote:string,source:string},
+ audit:{findings?:Finding[],strength:string,limitation:string,quote:string,source:string},
  reviews:{reason:string,merit:number}[],warnings:{field:string,reason:string}[]
 }
 type Topic={question:string,options:Option[],sources:Record<string,string>,pending:string[],final:string|null}
@@ -12,6 +14,8 @@ const record=(x:unknown)=>!!x&&typeof x==="object"&&!Array.isArray(x)&&Object.va
 function valid(t:Topic){
  return text(t.question)&&texts(t.pending)&&record(t.sources)&&Array.isArray(t.options)&&t.options.length>0&&t.options.every((v:Option)=>
   text(v.id)&&text(v.strategy)&&Number.isInteger(v.round)&&record(v.proposal)&&text(v.proposal.hypothesis)&&text(v.proposal.test)&&texts(v.blocks)&&
+  (v.requests===undefined||texts(v.requests))&&
+  (v.audit.findings===undefined||(Array.isArray(v.audit.findings)&&v.audit.findings.every((f:Finding)=>[f.field,f.claim,f.disposition,f.reason,f.source,f.quote].every(text)&&typeof f.cited==="boolean"&&(f.confirmation===null||text(f.confirmation.reason)))))&&
   [v.audit.strength,v.audit.limitation,v.audit.quote,v.audit.source].every(text)&&Array.isArray(v.reviews)&&v.reviews.every((r:Option["reviews"][number])=>text(r.reason)&&Number.isInteger(r.merit))&&
   Array.isArray(v.warnings)&&v.warnings.every((w:Option["warnings"][number])=>text(w.reason)&&text(w.field)))
 }
@@ -36,14 +40,14 @@ export default function ProposalReview(){
  function save(){
   const selected=t.options[choice]
   if(!note.trim()||selected?.blocks.length)return
-  const blob=new Blob([JSON.stringify({question:t.question,reconsider:t.options[revisit]?.id??null,preference:selected?.id??null,hypothesis:selected?.proposal.hypothesis,round:selected?.round,reason:note,pending:t.pending,approved:false},null,2)],{type:"application/json"})
+  const blob=new Blob([JSON.stringify({question:t.question,reconsider:t.options[revisit]?.id??null,preference:selected?.id??null,hypothesis:selected?.proposal.hypothesis,round:selected?.round,reason:note,pending:t.pending,clarifications:selected?.requests??[],approved:false},null,2)],{type:"application/json"})
   const a=document.createElement("a")
   a.href=URL.createObjectURL(blob);a.download="review-note.json";a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  }
  return <article className="stack">
   <h3>Compare hypotheses</h3>
-  <p>Open Alternatives.json from the local M43 report. The file stays in this browser. Review notes cannot change a score or approve research.</p>
+  <p>Open Alternatives.json from the local comparison report. The file stays in this browser. Review notes cannot change a score or approve research.</p>
   <label>Local comparison packet <input type="file" accept=".json" onChange={e=>{const file=e.target.files?.[0];if(file)void load(file)}}/></label>
   {error&&<strong role="alert">Invalid comparison packet.</strong>}
   {t&&<>
@@ -54,6 +58,15 @@ export default function ProposalReview(){
      <strong>Round {v.round} · {v.strategy}{v.id===t.final?" · Retained":""}</strong>
      <p>{v.proposal.hypothesis}</p><p>Test · {v.proposal.test}</p>
      <p>Strength · {v.audit.strength}</p><p>Limitation · {v.audit.limitation}</p>
+     {v.requests?.map((q,j)=><p key={j}><b>Clarify</b> · {q}</p>)}
+     {v.audit.findings&&<details><summary>Inspect claim decisions</summary>
+      {v.audit.findings.map((f,j)=><div key={j}>
+       <strong>{f.field} · {f.disposition}</strong>
+       <p>{f.claim}</p><p>{f.reason}</p>
+       {f.cited&&<blockquote>{f.source} · {f.quote}</blockquote>}
+       {f.confirmation&&<p>Second check · {f.confirmation.reason}</p>}
+      </div>)}
+     </details>}
      {v.blocks.length>0&&<strong>Blocked · {v.blocks.join(", ")}</strong>}
      {v.warnings.map((w,j)=><p key={j}>Review {w.field} · {w.reason}</p>)}
      <details><summary>Inspect evidence and rationale</summary>

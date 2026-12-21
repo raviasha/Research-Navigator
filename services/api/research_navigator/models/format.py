@@ -24,6 +24,25 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "m44_classify":
+        source = enum([*data["sources"], ""])
+        finding = obj(
+            field=enum(data["proposal"]),
+            claim=string,
+            kind=enum(["prediction", "supported", "unsupported", "contradiction", "fabrication"]),
+            source=source,
+            quote=string,
+            reason=string,
+            request=string,
+        )
+        return obj(
+            strength=string, limitation=string, source=source, quote=string, findings=array(finding)
+        )
+    if task == "m44_confirm":
+        return obj(
+            decision=enum(["insufficient", "proposal", "contradiction", "fabrication"]),
+            reason=string,
+        )
     if task == "m43_integrity":
         return obj(
             verdict=enum(["clear", "block"]),

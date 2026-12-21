@@ -51,7 +51,10 @@ def trial(
     two_way=False,
     repairing=False,
     competing=False,
+    classified=False,
 ):
+    if classified:
+        competing = True
     if competing:
         repairing = True
     check(not repairing or two_way, "M41 requires two arms")
@@ -83,7 +86,7 @@ def trial(
     ceiling = 43
     if two_way:
         check(packet, "M40 requires the approved public evidence")
-        plan = funding.design(g.digest(packet), repairing, competing)
+        plan = funding.design(g.digest(packet), repairing, competing, classified)
         plan["public"] = t.FRESH
         if meta.exists():
             order = load(meta)["plan"]["reversed_topics"]
@@ -94,8 +97,8 @@ def trial(
             "Invalid randomization",
         )
         plan["reversed_topics"] = order
-        allocation = 4.50 if competing else 4.80 if repairing else 6
-        ceiling = 53 if competing else 49
+        allocation = 5 if classified else 4.50 if competing else 4.80 if repairing else 6
+        ceiling = 57 if classified else 53 if competing else 49
     if not replay:
         check(
             os.getenv("RN_OFFLINE") == "0"
@@ -107,7 +110,17 @@ def trial(
         check(
             meta.exists()
             or gw.summary()["remaining"]
-            >= (4.50 if competing else 4.80 if repairing else 3 if actions and not two_way else 6),
+            >= (
+                5
+                if classified
+                else 4.50
+                if competing
+                else 4.80
+                if repairing
+                else 3
+                if actions and not two_way
+                else 6
+            ),
             "Insufficient approved budget",
         )
         if packet and not two_way:
@@ -143,7 +156,7 @@ def trial(
 
         def ask(route, task, prompt, data):
             if two_way:
-                funding.validate_role(route, task, repairing, competing)
+                funding.validate_role(route, task, repairing, competing, classified)
             elif packet:
                 ad.validate_role(route, task)
             path = folder / f"{i}-{len(receipts):02}.json"
@@ -188,7 +201,7 @@ def trial(
 
         case = ad.augmented(topics[i], packet[i]) if packet else t.question(topics[i])
         row = (
-            funding.run(case, ask, i in order, repairing, competing)
+            funding.run(case, ask, i in order, repairing, competing, classified)
             if two_way
             else r.run(case, ask, actions=actions, independent=bool(packet))
         )
@@ -229,6 +242,7 @@ if __name__ == "__main__":
     parser.add_argument("--m40", action="store_true")
     parser.add_argument("--m41", action="store_true")
     parser.add_argument("--m43", action="store_true")
+    parser.add_argument("--m44", action="store_true")
     args = parser.parse_args()
     print(
         trial(
@@ -239,7 +253,8 @@ if __name__ == "__main__":
             not args.live,
             actions=args.m38,
             pool=args.pool,
-            two_way=args.m40 or args.m41 or args.m43,
+            two_way=args.m40 or args.m41 or args.m43 or args.m44,
+            classified=args.m44,
             competing=args.m43,
             repairing=args.m41,
         )
