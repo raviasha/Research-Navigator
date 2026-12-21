@@ -60,3 +60,10 @@ def test_order_does_not_change_winner():
     assert s.choose([baseline, strong, weak], [0, 1, 2]) == (1, "improved")
     assert s.choose([baseline, weak], [1]) == (None, "withheld")
     assert s.choose([baseline, strong], [1]) == (1, "improved")
+
+
+def test_approved_run_ceiling(tmp_path):
+    from research_navigator.models.gateway import Gateway
+
+    (tmp_path / "approved-total-usd").write_text("60")
+    assert Gateway(tmp_path).limit == 60
