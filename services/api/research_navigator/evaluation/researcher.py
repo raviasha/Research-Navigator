@@ -26,7 +26,9 @@ CLOSE = """Check whether the final proposal addresses the concerns in all five e
 
 
 def anchored(case, a):
-    return h.valid(a["quote"]) and a["quote"] in case["sources"].get(a["source"], "")
+    from ..assurance.policy import exact
+
+    return h.valid(a["quote"]) and exact(a["quote"], case["sources"].get(a["source"], ""))
 
 
 def dialogue(

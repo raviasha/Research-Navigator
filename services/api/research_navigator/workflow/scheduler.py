@@ -193,6 +193,7 @@ def execute(s, k, gateway, receipts, before_call=None):
             from ..evidence.adaptive import followup_queries
 
             params["followup_queries"] = followup_queries(s.get("followups", {}).get(k))
+            s["active"]["adaptive_queries"] = list(params["followup_queries"])
     result = evidence.generate(
         kind,
         docs,
@@ -207,6 +208,8 @@ def execute(s, k, gateway, receipts, before_call=None):
         result, patch = revise_section(
             result, s["active"]["team"], ask, actions=s.get("objection_actions", False)
         )
+        if s.get("objection_actions") and result.get("hypotheses"):
+            s["active"]["actions_requested"] = True
         if patch:
             s["active"]["response_patch"] = patch
             result = evidence.validate(kind, result, docs)
@@ -390,6 +393,10 @@ def run(engine, pid, actor):
                     context["_correction"] = task["correction"]["decision"]
                 if not error and suggestion:
                     context["_response_review"] = suggestion.get("responses")
+                if task.get("adaptive_queries"):
+                    context["_adaptive_queries"] = task["adaptive_queries"]
+                if task.get("actions_requested"):
+                    context["_actions_requested"] = True
                 context["_uncertainty"] = (task.get("team") or {}).get("uncertainty")
                 context["_team_questions"] = task.get("team", {}).get("questions")
                 context["_clarified"] = any(x.get("task") == "team_clarify" for x in receipts)

@@ -11,3 +11,9 @@
 .ra pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
 .ra blockquote{margin:10px 0;border-left:3px solid var(--teal);padding:12px;background:var(--wash)}
 .ra code{white-space:normal;overflow-wrap:anywhere}
+
+.ra .task-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.ra .task-index button{display:grid;gap:6px;align-content:start;text-align:left;white-space:normal;height:auto;min-height:92px;padding:14px;background:var(--wash);color:inherit}
+.ra .task-index button:hover{border-color:var(--teal)}
+.ra .task-index small{font-weight:400;line-height:1.5}
+.ra .row label select{max-width:100%}

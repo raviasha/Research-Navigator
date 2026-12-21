@@ -379,3 +379,13 @@ The comparison preserves the M44 rubric, all human gates and S06 auditors. Model
 | S03, S04, S07, S08 · RA-064 | Compare competing proposals with guided answers and preserve the matched benchmark independently. | apps/web/src/ProposalReview.tsx, tests/e2e/m46.spec.ts and tests/seismic/test_m40.py |
 
 Preserve the five operations, mandatory gates, S06 judges and frozen external rubric. A local note never signs a gate. Controlled tests and live results are reported separately.
+
+## M48 · T59 · [Decision authority and offline validation](verification/m48.md)
+
+| Sponsor mapping | Preserved requirement or change | Implementation and checks |
+| --- | --- | --- |
+| S01, S02, S03 | Keep the editable five-operation DAG. Group 64 entries by six researcher tasks. Record current objection decisions and adaptive coverage for RA-026–028 and RA-033–037. Annotate old failures without rewriting them. | assurance/policy.py, workflow/scheduler.py, apps/web/src/Assurance.tsx, tests/seismic/test_m48.py, tests/e2e/m48.spec.ts, tests/e2e/canvas.spec.ts |
+| S04, S05, S06 | Preserve human gates and per-node routing including private local execution. Require three complete current audit records with a nonempty evidence hash. | assurance/catalogue.py, tests/integration/test_policy.py, tests/integration/test_audit_context.py, tests/integration/test_signoff.py |
+| S07, S08 | Retire RA-022, RA-051 and RA-059 from current dispatch. Preserve prior experiment definitions. Exercise 11 contracts across six scenario families and eight variants offline. | [Rule register](verification/m48-register.csv), tests/seismic/test_m48_contracts.py, ops/check-m48.sh |
+
+The task labels are an internal navigation aid. No change to the sponsor requirements, P1-01–06 acceptance status or research approval authority.

@@ -1,0 +1,65 @@
+id,name,group,role,severity,kind,status,version,implementation,test
+RA-001,Source identity,Check the evidence,Guard,mandatory,hybrid,active,1.0.0,evidence/registry.py:resolved,tests/integration/test_corpus.py
+RA-002,Passage and quotation,Check the evidence,Guard,mandatory,deterministic,active,1.0.0,evidence/synthesis.py:_draft,tests/integration/test_synthesis.py
+RA-003,Mechanistic coherence,Challenge the reasoning,Review,review,model-assisted,active,1.0.0,assurance/auditors.py:checked_items,tests/seismic/test_intent.py
+RA-004,Scoped numerical consistency,Check the evidence,Guard,mandatory,hybrid,active,1.0.0,assurance/rules.py:solve,tests/seismic/test_m30.py
+RA-005,Counterevidence and limits,Challenge the reasoning,Review,review,hybrid,active,1.0.0,assurance/structural.py:structural,tests/seismic/test_intent.py
+RA-006,Experimental provenance,Assess feasibility,Guard,mandatory,hybrid,active,1.0.0,workflow/experiment.py:reviewed,tests/seismic/test_m25.py
+RA-007,Current audit and sign-off,Review and approve,Guard,mandatory,deterministic,active,1.0.0,workflow/project.py:gate,tests/integration/test_signoff.py
+RA-008,Forensic style,Challenge the reasoning,Review,review,hybrid,active,1.0.0,assurance/style_review.py:convert,tests/seismic/test_m18.py
+RA-009,Evidence topology,Challenge the reasoning,Review,review,hybrid,active,1.0.0,assurance/structural.py:structural,tests/integration/test_audit_context.py
+RA-010,Scoped hypothesis and falsifier,Improve the hypothesis,Choice,review,hybrid,active,1.0.0,workflow/opportunity.py:inspect,tests/seismic/test_m28.py
+RA-011,Discovery feasibility,Assess feasibility,Choice,review,hybrid,active,1.0.0,discovery.py:analysis,tests/integration/test_discovery.py
+RA-012,Measurement challenge,Check the evidence,Review,experimental,deterministic,active,1.0.0,assurance/metrics.py:compare,tests/seismic/test_comparison.py
+RA-013,Novelty challenge,Explore the research gap,Review,experimental,deterministic,active,1.0.0,assurance/structural.py:_unscoped,tests/seismic/test_comparison.py
+RA-014,Citation challenge,Check the evidence,Guard,experimental,deterministic,active,1.0.0,evaluation/comparison.py:anchor,tests/seismic/test_comparison.py
+RA-015,Manuscript links,Check the evidence,Review,review,hybrid,active,1.0.0,manuscript.py:_inspect,tests/integration/test_manuscript.py
+RA-016,Matrix coverage,Check the evidence,Guard,mandatory,deterministic,active,1.0.0,evidence/matrix.py:matrix,tests/integration/test_synthesis.py
+RA-017,Claim-specific correction,Improve the hypothesis,Review,review,hybrid,active,1.0.0,workflow/correction.py:run,tests/seismic/test_m29.py
+RA-018,Plan clarification,Explore the research gap,Review,review,hybrid,active,1.0.0,workflow/team.py:plan,tests/seismic/test_m34.py
+RA-019,Statement and conclusion,Explore the research gap,Review,review,deterministic,active,1.0.0,evaluation/hypotheses.py:feedback,tests/seismic/test_m34.py
+RA-020,Blind hypothesis grading,Review and approve,Study,experimental,model-assisted,active,1.0.0,evaluation/hypotheses.py:assess,tests/seismic/test_m34.py
+RA-021,Matched rule removal,Review and approve,Study,experimental,deterministic,active,1.0.0,evaluation/hypotheses.py:summary,tests/seismic/test_m34.py
+RA-022,Directional prediction and falsifier,Improve the hypothesis,Retire,experimental,deterministic,retired,2.0.0,evaluation/hypotheses.py:feedback,tests/seismic/test_m34.py
+RA-023,Rival explanation,Challenge the reasoning,Review,review,hybrid,active,1.0.0,workflow/uncertainty.py:issues,tests/seismic/test_m35.py
+RA-024,Confounding and control,Challenge the reasoning,Review,review,hybrid,active,1.0.0,workflow/uncertainty.py:issues,tests/seismic/test_m35.py
+RA-025,Minimal discriminating experiment,Assess feasibility,Choice,review,hybrid,active,1.0.0,workflow/uncertainty.py:issues,tests/seismic/test_m35.py
+RA-026,Criticism decisions,Review and approve,Guard,review,hybrid,active,1.1.0,workflow/response_review.py:validate,tests/seismic/test_m36.py
+RA-027,Fresh response verification,Challenge the reasoning,Review,review,hybrid,active,1.1.0,workflow/response_review.py:verify,tests/seismic/test_m36.py
+RA-028,Preserve qualifications,Improve the hypothesis,Review,review,hybrid,active,1.1.0,workflow/response_review.py:merge,tests/seismic/test_m36.py
+RA-029,Matched fresh-topic evaluation,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/hypothesis_trial.py:protocol,tests/seismic/test_m36.py
+RA-030,Simulated researcher dialogue,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/researcher.py:dialogue,tests/seismic/test_m37.py
+RA-031,Answer evidence check,Check the evidence,Guard,experimental,hybrid,active,1.0.0,evaluation/researcher.py:anchored,tests/seismic/test_m37.py
+RA-032,Matched reviewer comparison,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/researcher_trial.py:design,tests/seismic/test_m37.py
+RA-033,Targeted objection revision,Improve the hypothesis,Review,review,hybrid,active,1.1.0,workflow/objections.py:resolve,tests/seismic/test_m38.py
+RA-034,Evidence-backed defense,Check the evidence,Review,review,hybrid,active,1.1.0,workflow/objections.py:decide,tests/seismic/test_m38.py
+RA-035,Request missing literature,Explore the research gap,Review,review,hybrid,active,1.1.0,workflow/objections.py:decide,tests/seismic/test_m38.py
+RA-036,Escalate unresolved decisions,Review and approve,Choice,review,hybrid,active,1.1.0,workflow/objections.py:bind,tests/seismic/test_m38.py
+RA-037,Adaptive evidence search,Explore the research gap,Review,review,deterministic,active,1.1.0,evidence/adaptive.py:retrieve,tests/seismic/test_m39.py
+RA-038,Matched evidence snapshot,Review and approve,Study,experimental,deterministic,active,1.0.0,evaluation/adaptive_trial.py:frozen,tests/seismic/test_m39.py
+RA-039,Separate blinded evaluator,Review and approve,Study,experimental,deterministic,active,1.0.0,evaluation/adaptive_trial.py:validate_role,tests/seismic/test_m39.py
+RA-040,Mini author and checker,Review and approve,Study,experimental,deterministic,active,1.0.0,evaluation/funding.py:validate_role,tests/seismic/test_m40.py
+RA-041,Inspect every supplemental extract,Check the evidence,Study,experimental,hybrid,active,1.0.0,evaluation/funding.py:read,tests/seismic/test_m40.py
+RA-042,Bounded researcher follow-up,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/funding.py:run,tests/seismic/test_m40.py
+RA-043,Blind funding comparison,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/funding.py:judge,tests/seismic/test_m40.py
+RA-044,Check one objection at a time,Challenge the reasoning,Review,experimental,hybrid,active,1.0.0,workflow/repair.py:verify,tests/seismic/test_m41.py
+RA-045,Identify lost evidence,Improve the hypothesis,Review,experimental,hybrid,active,1.0.0,workflow/repair.py:verify,tests/seismic/test_m41.py
+RA-046,Repair before rollback,Improve the hypothesis,Review,experimental,hybrid,active,1.0.0,workflow/repair.py:resolve,tests/seismic/test_m41.py
+RA-047,Preserve distinct drafts,Review and approve,Study,experimental,deterministic,active,1.0.0,evaluation/retrospective.py:collect,tests/seismic/test_m42.py
+RA-048,Blind revision scoring,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/retrospective.py:run,tests/seismic/test_m42.py
+RA-049,Weight topics equally,Review and approve,Study,experimental,deterministic,active,1.0.0,evaluation/retrospective.py:compare,tests/seismic/test_m42.py
+RA-050,Separate evidence blocks from warnings,Challenge the reasoning,Review,experimental,hybrid,active,1.0.0,workflow/alternatives.py:inspect,tests/seismic/test_m43.py
+RA-051,Compare before rollback,Improve the hypothesis,Retire,experimental,hybrid,retired,2.0.0,workflow/alternatives.py:select,tests/seismic/test_m43.py
+RA-052,Avoid repeated hypotheses,Improve the hypothesis,Review,experimental,deterministic,active,1.0.0,workflow/alternatives.py:similar,tests/seismic/test_m43.py
+RA-053,Show competing proposals,Improve the hypothesis,Choice,experimental,hybrid,active,1.0.0,workflow/alternatives.py:resolve,tests/seismic/test_m43.py
+RA-054,Require direct conflict evidence,Check the evidence,Review,experimental,hybrid,active,1.0.0,workflow/claims_review.py:inspect,tests/seismic/test_m44.py
+RA-055,Request missing evidence,Check the evidence,Review,experimental,hybrid,active,1.0.0,workflow/claims_review.py:inspect,tests/seismic/test_m44.py
+RA-056,Preserve testable predictions,Explore the research gap,Review,experimental,hybrid,active,1.0.0,workflow/claims_review.py:inspect,tests/seismic/test_m44.py
+RA-057,Protect the literature summary,Improve the hypothesis,Guard,experimental,deterministic,active,1.0.0,evaluation/screening.py:editable,tests/seismic/test_m45.py
+RA-058,Grade one draft at a time,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/screening.py:screen,tests/seismic/test_m45.py
+RA-059,Require a measurable gain,Improve the hypothesis,Retire,experimental,deterministic,retired,2.0.0,evaluation/screening.py:choose,tests/seismic/test_m45.py
+RA-060,Reserve tradeoffs for researchers,Improve the hypothesis,Choice,experimental,hybrid,active,1.0.0,evaluation/screening.py:choose,tests/seismic/test_m45.py
+RA-061,Require evidence for full credit,Review and approve,Study,experimental,hybrid,active,1.0.0,evaluation/guided.py:calibrate,tests/seismic/test_m46.py
+RA-062,Extract a falsifiable prediction,Improve the hypothesis,Review,experimental,hybrid,active,1.0.0,evaluation/guided.py:missing,tests/seismic/test_m46.py
+RA-063,Select an exact source sentence,Check the evidence,Guard,experimental,deterministic,active,1.0.0,evaluation/guided.py:expand,tests/seismic/test_m46.py
+RA-064,Guide competing research decisions,Improve the hypothesis,Choice,experimental,hybrid,active,1.0.0,evaluation/guided.py:questions,tests/seismic/test_m46.py

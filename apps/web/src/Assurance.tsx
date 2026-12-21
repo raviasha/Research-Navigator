@@ -10,6 +10,15 @@ import {useState} from "react"
 import {assuranceReplay} from "./api"
 import "./assurance.css"
 
+const tasks:Record<string,string>={
+ "Check the evidence":"Locate passages, confirm the edition and compare measurements.",
+ "Challenge the reasoning":"Inspect rival explanations, controls and citation links.",
+ "Explore the research gap":"Check search limits and identify missing evidence.",
+ "Improve the hypothesis":"Compare revisions and preserve important qualifications.",
+ "Assess feasibility":"Check resources, experimental plans and admission decisions.",
+ "Review and approve":"Inspect objections, audit status and benchmark evidence."
+}
+
 function save(name:string,data:any){
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}))
  const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
@@ -46,10 +55,15 @@ export default function Assurance({s}:{s:any}){
  const [tab,setTab]=useState(""),[query,setQuery]=useState("")
  const [enabled,setEnabled]=useState(["RA-012","RA-013","RA-014"])
  const [data,setData]=useState<any>(null),[error,setError]=useState(""),[waiting,setWaiting]=useState(false)
+ const [role,setRole]=useState(""),[group,setGroup]=useState("")
  const [pin,pick]=useState("")
  if(!s.assurance_library)return null
  const snaps={...s.assurance_catalogues,[s.assurance_library.hash]:s.assurance_library}
  const catalogue=snaps[pin]||s.assurance_library
+ const groups=Object.keys(tasks).filter(g=>catalogue.rules.some((r:any)=>r.group===g))
+ const labels:Record<string,string>={Guard:"Software safeguard",Review:"Scientific review",Choice:"Researcher decision",Study:"Evaluation only",Retire:"Historical policy"}
+ const overview=!!groups.length&&!role&&!group&&!query.trim()
+ const matches=catalogue.rules.filter((r:any)=>(!role||role===r.role)&&(!group||group===r.group)&&JSON.stringify(r).toLowerCase().includes(query.trim().toLowerCase()))
  const traces=(s.assurance_events||[]).filter((x:any)=>!pin||x.pin===pin).slice().reverse()
  async function load(t:string){
    setTab(t);setData(null);setError("")
@@ -60,7 +74,7 @@ export default function Assurance({s}:{s:any}){
    finally{setWaiting(false)}
  }
  return <section className="card stack ra">
- <div className="spread"><div><div className="eyebrow">M31–M46 · Research assurance</div><h3>From a claim to its checks</h3></div>
+ <div className="spread"><div><div className="eyebrow">M31–M48 · Research assurance</div><h3>From a claim to its checks</h3></div>
  <small>{catalogue.rules.length} rules · {traces.length} events</small></div>
  <div className="row">{["Rule library","Execution trace","Revision audit","Two-way review","Adaptive evidence","Objection outcomes","Researcher benchmark","Criticism benchmark","Uncertainty benchmark","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
  {tab&&<div className="stack">
@@ -73,23 +87,40 @@ export default function Assurance({s}:{s:any}){
  {tab==="Uncertainty benchmark"&&<UncertaintyBenchmark/>}
  {tab==="Hypothesis quality"&&<HypothesisQuality/>}
  {["Rule library","Execution trace"].includes(tab)&&<>
- <label>Catalogue snapshot<select value={pin} onChange={e=>pick(e.target.value)}><option value="">Installed catalogue · all events</option>
+ <label>Catalogue snapshot<select value={pin} onChange={e=>{pick(e.target.value);setRole("");setGroup("")}}><option value="">Installed catalogue · all events</option>
  {Object.keys(snaps).map(k=><option key={k} value={k}>{k.slice(0,14)} {k===s.assurance_pin?"· pinned to project":""}</option>)}</select></label>
  <label>Find a rule or stage<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try RA-004 or coherence"/></label></>}
  {tab==="Rule library"&&<>
- <p>Each pass covers one property. Unknown results require review. Experimental checks apply only to isolated comparisons.</p>
- {catalogue.rules.filter((r:any)=>JSON.stringify(r).toLowerCase().includes(query.toLowerCase())).map((r:any)=>
- <details key={r.id}><summary><b>{r.id} · {r.name}</b><small>{r.kind} · {r.severity} · v{r.version}</small></summary>
+ <p>Software verifies records. Researchers decide which scientific questions to pursue. Mandatory gates remain in force. Experiments cannot approve research.</p>
+ {!!groups.length&&<div className="row">
+  <label>Research task<select value={group} onChange={e=>setGroup(e.target.value)}>
+   <option value="">All tasks</option>{groups.map(g=><option key={g}>{g}</option>)}
+  </select></label>
+  <label>Decision authority<select value={role} onChange={e=>setRole(e.target.value)}>
+   <option value="">All roles</option>{Object.entries(labels).map(([k,label])=><option key={k} value={k}>{label} ({catalogue.rules.filter((r:any)=>r.role===k).length})</option>)}
+  </select></label>
+  <small aria-live="polite">{matches.length} of {catalogue.rules.length} rules</small>
+ </div>}
+ {overview&&<div className="task-index">{groups.map(g=><button key={g} onClick={()=>setGroup(g)}><b>{g}</b><small>{tasks[g]}</small></button>)}</div>}
+ {!overview&&groups.length>0&&<button onClick={()=>{setRole("");setGroup("");setQuery("")}}>Return to all tasks</button>}
+ {!overview&&matches.map((r:any)=>
+ <details data-rule={r.id} key={r.id}><summary><b>{r.id} · {r.name}</b><small>{r.role&&labels[r.role]+" · "}{r.kind} · {r.severity} · v{r.version}</small></summary>
+ {r.role==="Retire"&&<strong>Historical comparisons only. No automatic selection authority.</strong>}
  <p>{r.rationale}</p><p><b>When</b> {r.stages.join(", ")} · {r.status}</p><p><b>Check</b> {r.evidence}</p><p><b>If unresolved</b> {r.action}</p>
  <p><b>Dependencies</b> {r.depends.join(", ")||"No prerequisite rule"}</p><code>{r.implementation}</code><p>{r.test}</p><small>{r.owner} · {r.history}</small><p>{r.evaluation}</p></details>)}
  <button onClick={()=>save("assurance-catalogue.json",catalogue)}>Download catalogue and prompt hashes</button></>}
  {tab==="Execution trace"&&<>
  {!traces.length&&<p>Run a workflow or review a manuscript to see versioned evidence here. Historical runs without a snapshot stay ungraded.</p>}
- <small>Past decisions stay visible after revision. Only the workflow gates can approve research.</small>
+ <small>Unknown means the check lacks evidence. A skipped check is marked not applicable. Past decisions stay visible after revision. Only the workflow gates can approve research.</small>
  {traces.filter((v:any)=>JSON.stringify([v.node,v.stage,v.results]).toLowerCase().includes(query.toLowerCase())).map((v:any,i:number)=>
  <details key={v.at+i}><summary>{v.node} · revision {v.revision} · {v.origin}<small>{v.results.map((r:any)=>r.id+" "+r.result).join(" · ")}</small></summary>
  <p>{v.actor} · {v.at} · snapshot {v.pin.slice(0,12)}</p>
- {v.results.map((r:any)=><article key={r.id}><b>{r.id} v{r.version} · {r.severity} · {r.result}</b><p>{r.reason}</p>{r.action!=="None"&&<p>Next · {r.action}</p>}</article>)}
+ {!!v.issues?.length&&<section className="stack"><b>Objections · {v.issues.filter((x:any)=>x.pending).length} open</b>
+ {v.issues.map((x:any)=><article key={x.id}><strong>{x.criticism||x.id}</strong>
+ <p>{x.pending?"Open":x.choice} · {x.action||"Review"} {x.target&&" · "+x.target}</p>
+ {x.excerpt&&<blockquote>{x.excerpt}</blockquote>}<p>{x.reason}</p>{x.request&&<p>{x.request}</p>}</article>)}</section>}
+ {v.results.map((r:any)=><article key={r.id}><b>{r.id} v{r.version} · {r.severity} · {r.result}</b>{v.stage==="synthesis"&&r.version==="1.0.0"&&/^RA-03[3-7]$/.test(r.id)&&r.result==="fail"&&r.reason==="Validation failed. Inspect the evidence."&&<p><b>Historical reporting issue</b> · This version lacked a reporting handler. Review the underlying record before drawing a conclusion.</p>}
+ <p>{r.reason}</p>{r.action!=="None"&&<p>Next · {r.action}</p>}</article>)}
  <pre>{JSON.stringify({run:v.run,input:v.input_hash,output:v.output_hash,evidence:v.evidence,calls:v.calls},null,2)}</pre></details>)}
  </>}
  {tab==="Run fixture"&&<>

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pydantic import Field
 
+from ..assurance.policy import exact
 from .graph import expand_graph, graph, reconcile
 from .matrix import Record, locate, matrix, unique
 from .registry import resolved
@@ -75,7 +76,7 @@ def _draft(data, passages):
         raise ValueError("Every sentence must belong to a cited claim")
     unique(claims, "id")
     for c in claims:
-        if not c["quote"].strip() or c["quote"] not in passages[c["passage_id"]]["text"]:
+        if not exact(c["quote"], passages[c["passage_id"]]["text"]):
             raise ValueError("Quote must match an exact passage span")
     if not set(checked["counterevidence"]) <= set(passages):
         raise ValueError("Missing contrary passage")

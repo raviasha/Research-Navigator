@@ -163,7 +163,9 @@ def freeze(repeats, enabled):
 
 def anchor(case, out):
     quote = out.get("quote")
-    return bool(quote and quote.strip() and quote in case["sources"].get(out.get("source"), ""))
+    from ..assurance.policy import exact
+
+    return exact(quote, case["sources"].get(out.get("source"), ""))
 
 
 def inspect(case, out, enabled):

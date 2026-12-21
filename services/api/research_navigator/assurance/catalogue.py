@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..models.gateway import digest
 from ..workflow.store import now
+from . import policy
 
 ROOT = Path(__file__).resolve().parents[4]
 API = Path(__file__).resolve().parents[1]
@@ -53,7 +54,7 @@ def spec(n, name, stages, kind, severity, action, evidence, reference, test, why
 D = "deterministic"
 H = "hybrid"
 M = "model-assisted"
-RULES = (
+_DEFINITIONS = (
     spec(
         1,
         "Source identity",
@@ -1015,6 +1016,22 @@ RULES = (
 )
 
 
+# Historical protocols retain their own frozen selectors. Current dispatch excludes them.
+RULES = tuple(
+    r.model_copy(
+        update={
+            "status": "retired",
+            "version": "2.0.0",
+            "history": "M48 · historical comparisons only",
+        }
+    )
+    if policy.ROLE[r.id] == "Retire"
+    else r.model_copy(update={"version": "1.1.0", "history": "M48 · current review evidence"})
+    if r.id in {"RA-026", "RA-027", "RA-028", "RA-033", "RA-034", "RA-035", "RA-036", "RA-037"}
+    else r
+    for r in _DEFINITIONS
+)
+
 CONTRACTS = {
     "guided": "Grounded review and researcher questions",
     "screening": "Review isolated grades and tradeoffs",
@@ -1050,6 +1067,12 @@ def _build():
     ids = {r.id for r in RULES}
     if len(ids) != len(rows) or any(set(r.depends) - ids for r in RULES):
         raise ValueError("Invalid catalogue dependencies")
+    if ids != policy.GROUP.keys() or ids != policy.ROLE.keys():
+        raise ValueError("Unassigned assurance rule")
+    for row in rows:
+        row.update(role=policy.ROLE[row["id"]], group=policy.GROUP[row["id"]])
+        if int(row["id"][-3:]) in (26, 27, 28, 33, 34, 35, 36, 37):
+            row["reporting"] = "assurance/policy.py:assessment"
     paths = list((ROOT / "prompts").rglob("*.md")) + list(API.rglob("*.py"))
     files = {str(f.relative_to(ROOT)): digest(f.read_text()) for f in sorted(paths)}
     for row in rows:
@@ -1107,19 +1130,6 @@ def _outcome(r, s, stage, data):
         return ("pass" if ok else "fail", note)
 
     n = int(r.id[-3:])
-    if n in (26, 27, 28):
-        review = data.get("_response_review")
-        if not review:
-            return "unknown", "No current criticism assessment"
-        if n == 26:
-            return test(not review["pending"], "Open criticisms: " + str(len(review["pending"])))
-        if n == 27:
-            return test(
-                bool(review["basis"]), "Independent response recorded. Human review pending."
-            )
-        if not review.get("compared"):
-            return "not applicable", "No earlier version compared"
-        return test(not review["losses"], "Review potential losses: " + str(len(review["losses"])))
     if n in (23, 24, 25):
         from ..workflow.uncertainty import issues
 
@@ -1236,7 +1246,7 @@ def _outcome(r, s, stage, data):
         if not d:
             return "not applicable", "No claim revision"
         return ("pass" if d["choice"] == "propose" else "unknown", d["reason"])
-    raise ValueError("Unknown adapter")
+    return "unknown", "No reporting adapter available"
 
 
 def run(s, stage, node, data, receipts, *, error=False, context=None, actor=None):
@@ -1259,11 +1269,13 @@ def run(s, stage, node, data, receipts, *, error=False, context=None, actor=None
         if rule.severity == "experimental":
             continue
         try:
-            result, note = (
-                ("unknown", "Attempt failed or superseded")
-                if error
-                else _outcome(rule, s, stage, {**data, **inputs})
-            )
+            n = int(rule.id[-3:])
+            if error:
+                result, note = "unknown", "Attempt failed or superseded"
+            elif n in (26, 27, 28) or 33 <= n <= 37:
+                result, note = policy.assessment(n, data, inputs)
+            else:
+                result, note = _outcome(rule, s, stage, {**data, **inputs})
         except ValueError:
             result, note = "fail", "Validation failed. Inspect the evidence."
         except (KeyError, TypeError, IndexError, AttributeError):
@@ -1295,6 +1307,7 @@ def run(s, stage, node, data, receipts, *, error=False, context=None, actor=None
             if not doc.get("excluded")
         )
     event = {
+        "issues": policy.issues(data, inputs) if stage == "synthesis" and not error else [],
         "run": s.get("run_id"),
         "pin": key,
         "stage": stage,
@@ -1373,6 +1386,8 @@ def gate_ready(s, stage):
                 len(roles) == 3
                 and {r.get("auditor") for r in roles} == {"coherence", "style", "topology"}
                 and data.get("candidate_hash") == expected
+                and isinstance(data.get("evidence_hash"), str)
+                and data["evidence_hash"].strip()
                 and all(
                     r.get("complete")
                     and r.get("candidate_hash") == expected
