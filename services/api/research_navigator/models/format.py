@@ -95,7 +95,15 @@ def output(task, data, *, hosted=False):
     if task == "correction" and "patch_targets" in data:
         return obj(
             **{
-                k: obj(replacement=string, spans=array(enum(v["spans"])))
+                k: obj(
+                    replacement=string,
+                    spans=array(enum(v["spans"])),
+                    **(
+                        {"rationale": string}
+                        if any(t["claim_id"] == k for t in data.get("review_requests", []))
+                        else {}
+                    ),
+                )
                 for k, v in data["patch_targets"].items()
             }
         )

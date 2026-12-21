@@ -240,6 +240,11 @@ def gate(s, k, actor, p):
             value["primary"][kind] = choice
             # Preserve every inspected alternative while placing the chosen pair first.
             value[kind] = [s["results"][choice]] + [s["results"][i] for i in choices if i != choice]
+        held = [h["id"] for g in by_kind(s, "graph") for h in g.get("held_rules", [])]
+        check(
+            held == [v["id"] for v in s["logic"].get("exclusions", [])], "Review current held rules"
+        )
+        value["graph"] = [{k: v for k, v in g.items() if k != "held_rules"} for g in value["graph"]]
     else:
         check(s["mode"] == "live", "Preview drafts cannot be signed")
         check(
@@ -358,6 +363,11 @@ def edit(s, p, actor):
     )
     note = reason(p)
     value = evidence.validate(kind, p["value"], admitted(s))
+    if kind == "graph":
+        check(
+            value.get("held_rules") == s["results"][k].get("held_rules"),
+            "Keep held rules intact for reviewer disposition",
+        )
     value["fixture"] = s["mode"] == "preview"
     if kind == "synthesis":
         value["retrieval"] = s["results"][k]["retrieval"]
@@ -523,7 +533,21 @@ def apply(s, actor, op, p, store, offline):
             if v["id"] not in x.get("rejected", [])
         }
         proposed = [r for g in by_kind(s, "graph") for r in g["rules"]]
-        controlled = s["mode"] == "preview" and not proposed
+        held = [h for g in by_kind(s, "graph") for h in g.get("held_rules", [])]
+        decisions_raw = p.get("exclusions", [])
+        check(
+            isinstance(decisions_raw, list) and len(decisions_raw) == len(held),
+            "Review every held rule",
+        )
+        exclusions = []
+        for entry, h in zip(decisions_raw, held, strict=True):
+            check(
+                isinstance(entry, dict) and entry.get("id") == h["id"], "Review current held rule"
+            )
+            exclusions.append(
+                {"id": h["id"], "reason": text(entry.get("reason"), "Exclusion reason", 1000)}
+            )
+        controlled = s["mode"] == "preview" and not proposed and not held
         if controlled:
             valid.update(
                 {(r["passage_id"], r["claim_id"]): r["locator"] for r in assurance.example_rules()}
@@ -544,6 +568,15 @@ def apply(s, actor, op, p, store, offline):
                 key in valid and valid[key] == r.get("locator"),
                 "Missing rule evidence or mismatched source locator",
             )
+        if not controlled:
+            from ..evidence.graph import partition
+            from ..evidence.retrieval import available
+
+            linked = [n for g in by_kind(s, "graph") for n in g["nodes"]]
+            pending = partition(
+                [{**r, "approved": False} for r in rules], available(admitted(s)), linked
+            )
+            check(not pending.get("held_rules"), "Correct the numerical comparison before solving")
         checked = [dict(r, approved=True) for r in rules]
         result = assurance.solve(checked)
         invalidate(s, ["gateB"])
@@ -554,6 +587,7 @@ def apply(s, actor, op, p, store, offline):
             "reason": reason(p),
             "rules": checked,
             "proposed": proposed,
+            **({"exclusions": exclusions, "held_rules": held} if held else {}),
             "controlled": controlled,
             "result": result,
         }

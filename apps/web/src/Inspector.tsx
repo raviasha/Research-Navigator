@@ -128,25 +128,40 @@ function SearchPanel({state:s,act}:Props){
   </div>
 }
 
-function Logic({state:s,act}:Props){
+export function Logic({state:s,act}:Props){
   const [buffer,update]=useState<string|null>(null), [error,fail]=useState('')
   const proposed=s.nodes.filter((n:any)=>n.kind==='graph').flatMap((n:any)=>s.results[n.id]?.rules||[])
+  const held=s.nodes.filter((n:any)=>n.kind==='graph').flatMap((n:any)=>(s.results[n.id]?.held_rules||[]).map((h:any)=>({...h,branch:n.id})))
   const value=buffer??json(s.logic?.rules||proposed)
   const solve=(e:FormEvent<HTMLFormElement>)=>{
     const data=fields(e)
-    try{const rules=JSON.parse(value);fail('');void act('rules',{rules,...data})}
+    const exclusions=held.map((h:any,i:number)=>({id:h.id,reason:data['exclude-'+i]}))
+    try{const rules=JSON.parse(value);fail('');void act('rules',{rules,reason:data.reason,exclusions})}
     catch{fail('Enter valid JSON.')}
   }
   return <div className="stack">
     <b>Scoped rules · Z3</b>
     <p className="muted">Only compare the same metric under identical conditions. Inspect the translation before solving.</p>
-    <div className="row">{s.mode==='preview'&&!proposed.length&&<button onClick={()=>update(json(s.example))}>Load H2 conflict</button>}
+    <div className="row">{s.mode==='preview'&&!proposed.length&&!held.length&&<button onClick={()=>update(json(s.example))}>Load H2 conflict</button>}
       <button onClick={()=>update(json(proposed))}>Use proposal</button></div>
-    {s.mode==='live'&&<small>{proposed.length
+    {s.mode==='live'&&!held.length&&<small>{proposed.length
       ?'Review all proposed rules. To exclude a translation, edit the graph and record why.'
       :'No numerical rules were proposed. Check both branches and explain whether the empty list is appropriate.'}</small>}
     {s.mode==='preview'&&value.includes('controlled-error')&&<button onClick={()=>{try{update(json(JSON.parse(value).filter((r:any)=>r.claim_id!=='controlled-error')))}catch{fail('Invalid rules')}}}>Remove controlled fault</button>}
     <form className="stack" onSubmit={solve}>
+      {held.length>0&&<section className="rn-evidence stack">
+       <strong>{held.length} numerical {held.length===1?"comparison":"comparisons"} held for review</strong>
+       <p>Check each translation against its passage. To correct one, revise the graph with a supported rule. Explain why the original must stay out of the solver. Gate B still requires separate approval.</p>
+       {held.map((h:any,i:number)=><article key={h.branch+h.id} className="stack">
+        <b>{h.branch} · {h.rule.metric||"Measurement"} · {h.rule.locator}</b>
+        <span>{String(h.rule.left??"?")} − {String(h.rule.right??"?")} {String(h.rule.op)} {String(h.rule.value)} {h.rule.unit}</span>
+        <strong>{h.reason}</strong><Cited state={s} id={h.rule.passage_id}/>
+        <Raw title="Original translation" value={h.rule}/>
+        <label>Reason to exclude comparison {i+1}<textarea required name={"exclude-"+i} maxLength={1000} defaultValue={s.logic?.exclusions?.[i]?.reason} placeholder="Which metric, comparator or condition is unsupported?"/></label>
+        <label><input type="checkbox" required/> Exclude comparison {i+1} from this solve</label>
+       </article>)}
+       <small>Eligible rules for review · {proposed.length}</small>
+      </section>}
       <textarea aria-label="Rule JSON" className="rn-code" rows={value==='[]'?2:12} value={value} onChange={e=>update(e.target.value)}/>
       <label>Translation rationale<input name="reason" required placeholder="How did you check the scope?"/></label>
       {error&&<span className="error">{error}</span>}
@@ -190,7 +205,7 @@ function Gate({id,...p}:Props&{id:string}){
         })
       })}
       <Raw value={s.reconciliation.warnings} title={s.reconciliation.warnings.length+' review notes'}/>
-      {canReviewRules&&<Logic {...p}/>}
+      {canReviewRules&&<Logic key={s.revision} {...p}/>}
     </>}
     {id==='gateC'&&<>
       {s.nodes.filter((n:any)=>n.kind==="experiment").map((n:any)=><div key={n.id}><b>Experimental validation · {s.results[n.id]?.decision||"review pending"}</b><p>{s.results[n.id]?.reason}</p>{s.results[n.id]&&<Raw title="View result and limits" value={s.results[n.id]}/>}</div>)}

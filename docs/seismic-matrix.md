@@ -172,3 +172,7 @@ S02–S04 connect [reviewed synthesis](../services/api/research_navigator/workfl
 ## M29 · T41 · Optional claim repair
 
 S02–S04 map to [claim patches](../services/api/research_navigator/workflow/correction.py) and [human inspection](../apps/web/src/ResearchGuide.tsx). S05–S06 retain model routing and [meaning checks](../services/api/research_navigator/workflow/meaning.py). S07 maps to the [paired repeat](verification/m29.md). Verify with [server cases](../tests/seismic/test_m29.py) and [browser flow](../tests/e2e/m29.spec.ts). This option supports the sponsor's review workflow and adds no new gate.
+
+## M30 · T42 · Researcher control over imperfect proposals
+
+S02–S04 and W14 link [graph checks](../services/api/research_navigator/evidence/graph.py), [review decisions](../services/api/research_navigator/workflow/project.py) and [Gate B](../apps/web/src/Inspector.tsx). S02, S05–S06 and W15 link [claim requests](../services/api/research_navigator/workflow/correction.py) and [researcher review](../apps/web/src/ResearchGuide.tsx). S07 distinguishes [offline evidence](verification/m30.md) from model comparisons. [Server tests](../tests/seismic/test_m30.py) and [UI tests](../apps/web/src/M30.test.tsx) cover the team enhancement.

@@ -274,3 +274,7 @@ Run tests/seismic/test_m28.py with the guided and team regressions. Confirm one-
 ### T41 · M29
 
 Run tests/seismic/test_m29.py and tests/e2e/m29.spec.ts. Require one eligible edit alongside an invalid one, stable source identity, no evidence regression and fresh checks before proposal. Hold missing or changed meaning and incomplete reviews. Keep automatic scores unchanged by human exceptions. Inspect [results](verification/m29.md).
+
+### T42 · M30
+
+Run tests/seismic/test_m30.py, tests/seismic/test_m29.py and apps/web/src/M30.test.tsx. Check mixed rule lists, missing and stale decisions, non-reviewers, forged links, reapproval, source matching, writer rationale and preservation of prior evidence. Confirm a replay cannot count as a fresh live evaluation.

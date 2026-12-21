@@ -170,6 +170,7 @@ def test_independent_recheck(monkeypatch, case):
         if task == "correction":
             return {
                 "c": {
+                    "rationale": "The cited effect was 50%.",
                     "replacement": d["claims"][0]["text"]
                     if case == "noop"
                     else "Study A may reach 50%.",

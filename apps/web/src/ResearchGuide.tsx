@@ -157,8 +157,10 @@ export function Correction({record:r,state}:{record:any,state?:any}){
  <strong>Under review · {active}</strong>
  {r.patches&&<article className="stack"><b>Claim changes · {r.patches.filter((e:any)=>e.applied).length} of {r.patches.length} included in proposal</b>
  <small>The decision below applies to the entire proposal. Check each change against its passage.</small>
- {r.patches.map((e:any)=><details key={e.claim} open={e.applied}><summary>{e.claim} · {e.reason}</summary>
- <p>{r.original.claims.find((c:any)=>c.id===e.claim)?.text}</p>
+ {r.patches.map((e:any)=><details key={e.claim} open={e.applied||r.requests?.some((t:any)=>t.claim_id===e.claim)}><summary>{e.claim} · {e.reason}</summary>
+ {r.requests?.filter((t:any)=>t.claim_id===e.claim).map((t:any,i:number)=><article key={i}><b>Review question</b><p>{t.question}</p><blockquote>{t.quote}</blockquote><small>{t.action}</small></article>)}
+ <p><b>Original wording</b> {r.original.claims.find((c:any)=>c.id===e.claim)?.text}</p>
+ {e.rationale&&<p><b>Writer’s explanation</b> {e.rationale}</p>}
  {typeof e.edit?.replacement==="string"&&e.edit.replacement&&<p><b>Suggested wording</b> {e.edit.replacement}</p>}
  {e.quote&&<blockquote>{e.quote}</blockquote>}{state&&<Cited state={state} id={e.passage_id}/>}</details>)}</article>}
  {r.original?.hypotheses?.length>0&&<details open><summary>Which result would refute the prediction?</summary>

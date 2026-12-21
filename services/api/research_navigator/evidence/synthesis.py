@@ -162,6 +162,8 @@ def generate(kind: str, sources: list, question: str, inputs: dict, call) -> dic
         raise ValueError("Unknown generation task")
     payload = {"question": question}
     if kind == "synthesis":
+        if (inputs.get("graph") or {}).get("held_rules"):
+            raise ValueError("Complete Gate B review of held rules before synthesis")
         approved = {row["passage_id"] for row in inputs.get("matrix", {}).get("rows", [])}
         reviewed = [
             {**s, "passages": [p for p in s["passages"] if p["id"] in approved]}

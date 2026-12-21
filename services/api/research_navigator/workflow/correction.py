@@ -204,6 +204,69 @@ def patch_claims(draft, raw):
     return current, log
 
 
+def requests(draft, items):
+    """Flag candidate omissions, never infer scientific support from lexical overlap."""
+    import re
+
+    from .completeness import COUNTS, markers
+
+    claims = {c["passage_id"]: c for c in draft["claims"]}
+    spans = quality.spans(draft["retrieval"])
+    seen = set()
+    result = []
+    for row in items:
+        pid = row.get("passage_id")
+        claim = claims.get(pid)
+        quote = row.get("quote", "").strip()
+        if not claim or not quote:
+            continue
+        passage = next((p["text"] for p in draft["retrieval"] if p["id"] == pid), "")
+        if quote not in passage:
+            continue
+        source = [
+            x
+            for x in spans
+            if x["passage_id"] == pid and (x["text"] in quote or quote in x["text"])
+        ]
+        if not source or (pid, quote) in seen:
+            continue
+        seen.add((pid, quote))
+        text = claim["text"]
+        missing = sorted(markers(quote) - markers(text))
+        # Surface contiguous method or condition wording, including non-numeric omissions.
+        words = set(re.findall(r"[\w-]+", text.lower()))
+        absent = []
+        for clause in re.split(r"[,;!?()]|\.(?!\d)|\band\b", quote):
+            tokens = re.findall(r"[\w-]+", clause)
+            if len({t.lower() for t in tokens if len(t) > 4} - words) >= 2:
+                absent.append(clause.strip()[:200])
+        if not missing and not absent and row.get("included"):
+            continue
+        focus = " · ".join(absent[:2]) or quote[:200]
+        quantities = [m for m in missing if re.search(r"\d", m) and m in quote]
+        counts = [
+            w for w, n in COUNTS.items() if n in missing and re.search(rf"\b{w}\b", quote.lower())
+        ]
+        if quantities:
+            question = f"What does {', '.join(quantities)} measure, and under which conditions? Check the comparator before revising."
+        elif counts:
+            question = f"Does the count ‘{counts[0]}’ matter to the method described here?"
+        else:
+            question = "Would omitting this method or limitation change the interpretation?"
+        result.append(
+            {
+                "claim_id": claim["id"],
+                "passage_id": pid,
+                "spans": [x["id"] for x in source],
+                "quote": quote,
+                "missing": missing,
+                "question": f"{question} “{focus}”",
+                "action": "Check the cited wording against the claim. Add only material supported details with conditions, or explain why the existing claim should stand.",
+            }
+        )
+    return result
+
+
 def propose(question, draft, items, assessment, audit, ask, patch_record=None):
     check(assessment["version"] == digest(draft), "Wrong assessment version")
     ps = draft["retrieval"]
@@ -231,7 +294,27 @@ def propose(question, draft, items, assessment, audit, ask, patch_record=None):
             }
             for c in draft["claims"]
         }
-        raw = deepcopy(ask("correction", PATCH_PROMPT, deepcopy(data)))
+        tasks = requests(draft, items)
+        patch_record["requests"] = tasks
+        prompt = PATCH_PROMPT
+        if tasks:
+            data["review_requests"] = tasks
+            data.pop("evidence_checks")
+            prompt = prompt.replace(
+                "Focus on evidence_checks.",
+                "Address review_requests by claim ID. These are questions, not facts. For each targeted claim give a brief rationale referencing the precise detail restored or why it should remain omitted. Return a materially improved replacement with cited spans or leave replacement empty.",
+            )
+        raw = deepcopy(ask("correction", prompt, deepcopy(data)))
+        notes = {}
+        for task in tasks:
+            key = task["claim_id"]
+            if isinstance(raw, dict) and isinstance(raw.get(key), dict) and key not in notes:
+                note = raw[key].pop("rationale", None)
+                if isinstance(note, str) and 0 < len(note.strip()) <= 1200:
+                    notes[key] = note.strip()
+                else:
+                    raw[key] = {}
+
         check(
             isinstance(raw, dict) and raw.keys() == data["patch_targets"].keys(),
             "Unexpected claim keys",
@@ -245,6 +328,9 @@ def propose(question, draft, items, assessment, audit, ask, patch_record=None):
             else:
                 raw[key] = {}
         candidate, patch_record["patches"] = patch_claims(draft, raw)
+        for row in patch_record["patches"]:
+            if row["claim"] in notes:
+                row["rationale"] = notes[row["claim"]]
         return candidate
     return build(ask("correction", PROMPT + GUIDANCE, deepcopy(data)), ps, draft)
 

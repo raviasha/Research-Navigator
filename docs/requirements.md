@@ -247,3 +247,9 @@ S02, S03 and S06 require a visible distinction between lost scientific qualifica
 - S02–S04. In claim-only mode bind replacements to original IDs and passages. Preserve evidence, gap scope, limitations, predictions and tests. Show attempted changes and reasons before human review.
 - S05–S06. Preserve route and privacy policy. Reassess the changed draft with independent evaluation, three audits and fixed-identity meaning review. Require support for every edit. Retain the original on failure.
 - S07. Repeat M28 on the same frozen rubric. Keep blocked results and diagnostic runs separate. See [evidence](verification/m29.md).
+
+## M30 · T42 · Keep useful evidence under review
+
+- S02–S04, W13–14, A09. Keep a structurally sound graph when a located numerical translation fails validation. Preserve the original, show the reason and require the reviewer to explain each exclusion before solving. Gate B remains separate. Never allow an unlocated claim or a model-supplied approval.
+- S02, S05–S06, W15. Link targeted questions to claim IDs and exact retrieved wording. Request a supported edit or an explanation. Preserve routing, prior evidence, independent reassessment and researcher control.
+- S07. Distinguish replay on saved cases from fresh paired measurement. Preserve the frozen M29 score.

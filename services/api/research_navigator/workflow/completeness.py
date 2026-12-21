@@ -34,6 +34,10 @@ SIGNALS = re.compile(
 
 
 def markers(text):
+    # Avoid counting model suffixes and consecutive enumerated clauses as measurements.
+    text = re.sub(r"\b[A-Za-z][A-Za-z0-9]*-\d+\b", " ", text)
+    if "(1)" in text and "(2)" in text:
+        text = re.sub(r"\(\d+\)(?=\s+[A-Za-z])", " ", text)
     quantities = set(
         re.findall(r"(?<![\w.])[−+-]?\d+(?:\.\d+)?(?:%|×)?(?!\w)", text.replace("−", "-"))
     )

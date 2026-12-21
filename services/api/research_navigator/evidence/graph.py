@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, ValidationError
 
 from ..assurance.rules import Rule
 from .matrix import Record, locate, matrix, unique
@@ -25,10 +25,51 @@ class Edge(Record):
     locator: str
 
 
+class HeldRule(Record):
+    id: str
+    reason: str
+    rule: dict
+
+
+def partition(rules, passages, nodes):
+    """Only hold numerical errors. Bad anchors, extra fields and approvals still fail."""
+    from decimal import Decimal, InvalidOperation
+
+    from ..models.gateway import digest
+
+    valid, held = [], []
+    claims = {n["id"] for n in nodes if n["type"] == "claim"}
+    for i, rule in enumerate(rules):
+        locate(rule, passages)
+        if rule.get("approved", False) is not False or rule["claim_id"] not in claims:
+            raise ValueError("Rule needs an unapproved, located claim")
+        reasons = []
+        try:
+            Rule.model_validate(rule)
+        except ValidationError as exc:
+            for issue in exc.errors():
+                if issue["loc"] not in ((), ("value",), ("upper",), ("rounding",), ("op",)):
+                    raise
+                reasons.append(issue["msg"].removeprefix("Value error, "))
+        for side in ("left", "right"):
+            try:
+                Decimal(str(rule.get(side, "")).strip().rstrip("%"))
+            except InvalidOperation:
+                continue
+            reasons.append("Name the compared methods or groups instead of using measured values")
+            break
+        if reasons:
+            held.append({"id": digest([i, rule]), "rule": rule, "reason": " · ".join(reasons)})
+        else:
+            valid.append(rule)
+    return {"rules": valid, **({"held_rules": held} if held else {})}
+
+
 class Graph(Record):
     nodes: list[Node] = Field(min_length=1)
     edges: list[Edge]
     rules: list[Rule]
+    held_rules: list[HeldRule] | None = None
     fixture: bool = False
 
 
@@ -64,7 +105,7 @@ def expand_graph(data, passages, titles):
     for link in data["relations"]:
         links.append({"locator": passages[link["passage_id"]]["locator"], **link})
     rules = [{"locator": passages[r["passage_id"]]["locator"], **r} for r in data["rules"]]
-    return {"nodes": nodes, "edges": links, "rules": rules}
+    return {"nodes": nodes, "edges": links, **partition(rules, passages, nodes)}
 
 
 def graph(data, passages):
@@ -88,10 +129,16 @@ def graph(data, passages):
             raise ValueError("Relationship cites the wrong passage")
         if nodes[edge["target"]] == "paper" and edge["target"] != p["source_id"]:
             raise ValueError("Relationship cites the wrong paper")
+    for held in checked.get("held_rules", []):
+        locate(held["rule"], passages)
+        if nodes.get(held["rule"]["claim_id"]) != "claim":
+            raise ValueError("Missing held claim")
     for rule in checked["rules"]:
         locate(rule, passages)
         if rule["approved"] or nodes.get(rule["claim_id"]) != "claim":
             raise ValueError("Rules require a linked claim and separate reviewer approval")
+    if partition(checked["rules"], passages, checked["nodes"]).get("held_rules"):
+        raise ValueError("Correct the numerical comparison before adding it to the graph")
     return checked
 
 
