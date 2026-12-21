@@ -172,8 +172,8 @@
       "bytes": 558
     },
     "apps/web/src/M37.test.tsx": {
-      "sha256": "6819db9b38b00321475ff53ee922fde219aaf4ae473316bc58ed34fdb16f2672",
-      "bytes": 359
+      "sha256": "ae8eb36deae24dd5bee06143868e7341aa87ed2633476c33af0b21f47115a8f3",
+      "bytes": 759
     },
     "apps/web/src/Manuscript.test.tsx": {
       "sha256": "599fbd9b69d738521e18c0419c84aa46301fed0914a3e5670cf027afbc91e669",
@@ -204,8 +204,8 @@
       "bytes": 15122
     },
     "apps/web/src/ResearcherBenchmark.tsx": {
-      "sha256": "257505ed940d129ff4a0bb9dd51c5f32a469c647d0d9bf45418f605c7f6e57ca",
-      "bytes": 2974
+      "sha256": "dd6fb575891006e774d99cd8530d16bc96ac81141a2cf4575e45563aa7bb8ea4",
+      "bytes": 4404
     },
     "apps/web/src/ResponseReview.tsx": {
       "sha256": "c37b253f0b6151ea7f5f39e26c38ef5b756fc91bf5c7804c22d732554a74582a",
@@ -296,8 +296,8 @@
       "bytes": 8995
     },
     "apps/web/src/m37.json": {
-      "sha256": "e51dcf351c8505ad0df59652d59c835c52d895c36a133be933dd6103956a9fa4",
-      "bytes": 16
+      "sha256": "dff7ed2abf0da91aad8ad43198b23ff1fb5dc020ee43bd0ce916dcf6ead81726",
+      "bytes": 9019
     },
     "apps/web/src/main.tsx": {
       "sha256": "0e0eedca8d337faa4577ed777a7abb75526eaaa5d490a6ced8cb86e9bd6f73a7",
@@ -536,8 +536,8 @@
       "bytes": 5466
     },
     "docs/verification/m37.md": {
-      "sha256": "4b0b9ba22bc78d4ca734671536d8473c488898034cedade8ebfc9f07482a3540",
-      "bytes": 2840
+      "sha256": "5341717bb215cb213a596b2873bb18421d9491608af32d5c0976c948fdefd6f0",
+      "bytes": 5396
     },
     "docs/verification/phase1-results.json": {
       "sha256": "331bdd1f103c58f8c119ee654eeac2ee2ca7993e26b5cf802848e7f7a6a048c6",
@@ -912,8 +912,8 @@
       "bytes": 4663
     },
     "services/api/research_navigator/evaluation/researcher_report.py": {
-      "sha256": "187fc7eb78ddd66665f1909ff67fe824d1702f1865a817de8868a4605fe9479a",
-      "bytes": 4642
+      "sha256": "5b3cb8b878eaf51fbf21778ae9aaf886737db1d200c043ad307f306072c0e562",
+      "bytes": 6140
     },
     "services/api/research_navigator/evaluation/researcher_trial.py": {
       "sha256": "a854f75f901da070a5af2e3451073737b877c9cc083f51f12a2eab1820b98c5a",
@@ -976,7 +976,7 @@
       "bytes": 15960
     },
     "services/api/research_navigator/models/gateway.py": {
-      "sha256": "45abf2d59abfaef42a3b14d9228f472b94d1f62cdca93d48878ae7d80bef372c",
+      "sha256": "37c7f7bc7647b16e781d20ef35c447889b432a6bfe1c611e7ab357685d220552",
       "bytes": 9998
     },
     "services/api/research_navigator/opportunity.py": {
@@ -1300,8 +1300,8 @@
       "bytes": 4955
     },
     "tests/seismic/test_context.py": {
-      "sha256": "7c22b68aaf79575e0fa9dcc7d8e8b1b57d0c51a187d01721836516a86f16cab7",
-      "bytes": 2839
+      "sha256": "7e6e7cf72bcbc13dc4d2311d954e257ecff5cebd01fa27d8c5cb4bf7baab313b",
+      "bytes": 3037
     },
     "tests/seismic/test_guards.py": {
       "sha256": "44c8028a478dadc4e2038f31e539e066da7e419182489d06f38f33be0474f129",
@@ -1388,8 +1388,8 @@
       "bytes": 7082
     },
     "tests/seismic/test_m37.py": {
-      "sha256": "bf355bca03c2738d6ff9fddb7aaa3fbc80da6d079e756fecce2adf7543207349",
-      "bytes": 5290
+      "sha256": "081195f62065a893f30634034246111ea313caf9d978d415b7f22277275a3650",
+      "bytes": 5740
     },
     "tests/seismic/test_traceability.py": {
       "sha256": "3e34ffd5b5f6f551c0f413cf3095bd5041ae86273676f5ea1e309def1e667fa4",

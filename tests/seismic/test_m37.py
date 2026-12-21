@@ -130,6 +130,16 @@ def test_matched_controlled_gateway_and_replay(tmp_path, monkeypatch):
 
     export(None, out, tmp_path, tmp_path / "review")
     assert len(rt.load(tmp_path / "review/public.json")["result"]["topics"]) == 10
+    roles = rt.load(tmp_path / "review/public.json")["result"]["roles"]
+    assert rt.load(tmp_path / "review/public.json")["result"]["topics"][0]["reviews"][0][
+        "changed"
+    ] == ["statement"]
+    assert sum(x["count"] for x in roles) == 340
+    assert {(x["arm"], x["task"], x["count"]) for x in roles if x["model"] == rt.ASTRA} == {
+        ("C", "m37_question", 50),
+        ("C", "m37_close", 10),
+        ("D", "m34_write", 10),
+    }
     assert "Astra" in (tmp_path / "review/Report.html").read_text()
     assert len(n) == 340
     p = out / "0-00.json"

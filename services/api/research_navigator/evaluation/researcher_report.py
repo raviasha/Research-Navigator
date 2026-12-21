@@ -1,6 +1,7 @@
 """Offline M37 export. Only public.json is suitable for inclusion in the app."""
 
 import sys
+from collections import Counter
 from html import escape
 from pathlib import Path
 
@@ -19,6 +20,20 @@ def export(source, folder, home, dest):
     report = rt.trial(source, folder, home, replay=True)
     topics = rt.t.corpus(source, True)
     rows = [rt.load(folder / f"topic-{i}.json") for i in range(10)]
+    # Only read the calls already verified by protocol replay. Two baselines,
+    # two dialogues (five Q/A pairs, revision and closing review), then grading.
+    block = len(rt.r.STAGES) * 2 + 2
+    sequence = ["A", "D"] + ["B"] * block + ["C"] * block
+    counts = Counter()
+    for i, row in enumerate(rows):
+        grades = {rt.g.digest(a["proposal"]): len(a["grades"]) for a in row.values()}
+        for j, arm in enumerate([*sequence, *(["Grader"] * sum(grades.values()))]):
+            receipt = rt.load(folder / f"{i}-{j:02}.json")["receipt"]
+            counts[arm, receipt["model"], receipt["task"]] += 1
+    rt.check(sum(counts.values()) == report["calls"], "Unexpected role counts")
+    report["roles"] = [
+        {"arm": a, "model": m, "task": k, "count": v} for (a, m, k), v in sorted(counts.items())
+    ]
     dest.mkdir(exist_ok=False)
     blind(
         topics,
@@ -57,6 +72,11 @@ def export(source, folder, home, dest):
         for k, label in LABELS.items():
             a = row[k]
             pages.append(f"<details><summary>{k} · {label} · {a['score']}/100</summary>")
+            changed = [f for f in rt.h.FIELDS if a["proposal"][f] != row["A"]["proposal"][f]]
+            if "turns" in a:
+                pages.append(
+                    "<p>Changes from A · " + (", ".join(changed) or "No fields changed") + "</p>"
+                )
             for field, value in a["proposal"].items():
                 pages.append(f"<p><b>{escape(field.title())}</b> · {escape(value)}</p>")
             for alert in a["alerts"].values():
@@ -70,6 +90,7 @@ def export(source, folder, home, dest):
                 item["reviews"].append(
                     {
                         "label": label,
+                        "changed": changed,
                         "status": a["close"]["status"],
                         "anchors": sum(t["anchored"] for t in a["turns"]),
                     }
@@ -84,6 +105,13 @@ def export(source, folder, home, dest):
                     f"<p>Simulated review · {escape(a['close']['status'])} · {escape(a['close']['reason'])}</p>"
                 )
             pages.append("</details>")
+    for k in "BC":
+        unchanged = sum(row["A"]["proposal"] == row[k]["proposal"] for row in rows)
+        holds = sum(row[k]["close"]["status"] != "resolved" for row in rows)
+        pages.insert(
+            5,
+            f"<p>{k} · {unchanged}/10 drafts unchanged · {holds}/10 with outstanding concerns</p>",
+        )
     rt.t.record(dest / "public.json", {"result": report})
     (dest / "Report.html").write_text("\n".join(pages))
 

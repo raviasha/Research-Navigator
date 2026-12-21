@@ -1,1 +1,394 @@
-{"result":null}
+{
+  "result": {
+    "means": {
+      "A": 91.5,
+      "B": 91.5,
+      "C": 91.125,
+      "D": 78.5
+    },
+    "pairs": {
+      "CB": {
+        "difference": -0.375,
+        "low": -1.125,
+        "high": 0.0,
+        "wins": 0,
+        "ties": 9,
+        "losses": 1
+      },
+      "CA": {
+        "difference": -0.375,
+        "low": -1.125,
+        "high": 0.0,
+        "wins": 0,
+        "ties": 9,
+        "losses": 1
+      },
+      "CD": {
+        "difference": 12.625,
+        "low": 7.0,
+        "high": 17.0,
+        "wins": 8,
+        "ties": 1,
+        "losses": 1
+      },
+      "BA": {
+        "difference": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "ties": 10,
+        "losses": 0
+      },
+      "DA": {
+        "difference": -13.0,
+        "low": -17.75,
+        "high": -7.375,
+        "wins": 1,
+        "ties": 1,
+        "losses": 8
+      }
+    },
+    "dimensions": {
+      "A": {
+        "bounded_novelty": 23.75,
+        "significance": 15.0,
+        "testability": 20.0,
+        "support": 12.75,
+        "feasibility": 15.0,
+        "uncertainty": 5.0
+      },
+      "B": {
+        "bounded_novelty": 23.75,
+        "significance": 15.0,
+        "testability": 20.0,
+        "support": 12.75,
+        "feasibility": 15.0,
+        "uncertainty": 5.0
+      },
+      "C": {
+        "bounded_novelty": 23.75,
+        "significance": 15.0,
+        "testability": 20.0,
+        "support": 12.375,
+        "feasibility": 15.0,
+        "uncertainty": 5.0
+      },
+      "D": {
+        "bounded_novelty": 13.75,
+        "significance": 15.0,
+        "testability": 20.0,
+        "support": 9.75,
+        "feasibility": 15.0,
+        "uncertainty": 5.0
+      }
+    },
+    "calls": 304,
+    "usd": 1.3780744,
+    "releasable": false,
+    "roles": [
+      {
+        "arm": "A",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m34_write",
+        "count": 10
+      },
+      {
+        "arm": "B",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m34_write",
+        "count": 10
+      },
+      {
+        "arm": "B",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m37_answer",
+        "count": 50
+      },
+      {
+        "arm": "B",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m37_close",
+        "count": 10
+      },
+      {
+        "arm": "B",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m37_question",
+        "count": 50
+      },
+      {
+        "arm": "C",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m34_write",
+        "count": 10
+      },
+      {
+        "arm": "C",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m37_answer",
+        "count": 50
+      },
+      {
+        "arm": "C",
+        "model": "gpt-6.3-astra",
+        "task": "m37_close",
+        "count": 10
+      },
+      {
+        "arm": "C",
+        "model": "gpt-6.3-astra",
+        "task": "m37_question",
+        "count": 50
+      },
+      {
+        "arm": "D",
+        "model": "gpt-6.3-astra",
+        "task": "m34_write",
+        "count": 10
+      },
+      {
+        "arm": "Grader",
+        "model": "gpt-4o-mini-2024-07-18",
+        "task": "m34_grade",
+        "count": 44
+      }
+    ],
+    "topics": [
+      {
+        "question": "How should probabilistic forecasts represent multiple plausible futures?",
+        "scores": {
+          "A": 95.0,
+          "D": 75.0,
+          "B": 95.0,
+          "C": 95.0
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "partial",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 5
+          }
+        ]
+      },
+      {
+        "question": "How can synthetic tables preserve rare categories on a small training budget?",
+        "scores": {
+          "A": 75.0,
+          "D": 75.0,
+          "B": 75.0,
+          "C": 75.0
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "open",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 0
+          }
+        ]
+      },
+      {
+        "question": "Which token representation improves recommendations for rarely seen items?",
+        "scores": {
+          "A": 95.0,
+          "D": 75.0,
+          "B": 95.0,
+          "C": 95.0
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "open",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 0
+          }
+        ]
+      },
+      {
+        "question": "How should an image classifier adapt during a changing stream of noisy inputs?",
+        "scores": {
+          "A": 91.25,
+          "D": 75.0,
+          "B": 91.25,
+          "C": 87.5
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "partial",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [
+              "test",
+              "falsifier"
+            ],
+            "status": "partial",
+            "anchors": 2
+          }
+        ]
+      },
+      {
+        "question": "Which scaling choice improves training efficiency for neural operators?",
+        "scores": {
+          "A": 95.0,
+          "D": 82.5,
+          "B": 95.0,
+          "C": 95.0
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "partial",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 5
+          }
+        ]
+      },
+      {
+        "question": "Can condensed graph data preserve old classes during continual learning?",
+        "scores": {
+          "A": 87.5,
+          "D": 75.0,
+          "B": 87.5,
+          "C": 87.5
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "open",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 0
+          }
+        ]
+      },
+      {
+        "question": "How can a tiny image training set preserve diversity within each class?",
+        "scores": {
+          "A": 95.0,
+          "D": 75.0,
+          "B": 95.0,
+          "C": 95.0
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [
+              "test"
+            ],
+            "status": "partial",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 0
+          }
+        ]
+      },
+      {
+        "question": "How should an archived policy dataset support decisions under limited action coverage?",
+        "scores": {
+          "A": 91.25,
+          "D": 95.0,
+          "B": 91.25,
+          "C": 91.25
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "partial",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 5
+          }
+        ]
+      },
+      {
+        "question": "How can speech transcription handle multilingual speakers in noisy video?",
+        "scores": {
+          "A": 95.0,
+          "D": 75.0,
+          "B": 95.0,
+          "C": 95.0
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "partial",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 0
+          }
+        ]
+      },
+      {
+        "question": "How can cache compression preserve long context answers at fixed memory?",
+        "scores": {
+          "A": 95.0,
+          "D": 82.5,
+          "B": 95.0,
+          "C": 95.0
+        },
+        "reviews": [
+          {
+            "label": "Mini with mini review",
+            "changed": [],
+            "status": "partial",
+            "anchors": 5
+          },
+          {
+            "label": "Mini with Astra review",
+            "changed": [],
+            "status": "open",
+            "anchors": 0
+          }
+        ]
+      }
+    ]
+  }
+}

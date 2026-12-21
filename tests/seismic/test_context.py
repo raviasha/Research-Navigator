@@ -66,7 +66,7 @@ def test_approved_limit_preserves_reservations(tmp_path):
     assert gateway.total() == 29
 
 
-@pytest.mark.parametrize("value", ["-1", "999", "NaN", "inf", "abc", "37.01"])
+@pytest.mark.parametrize("value", ["-1", "999", "NaN", "inf", "abc", "43.01"])
 def test_limits_fail_closed(tmp_path, value):
     (tmp_path / "approved-total-usd").write_text(value)
     with pytest.raises(ValueError, match="limit"):
@@ -76,3 +76,10 @@ def test_limits_fail_closed(tmp_path, value):
 def test_m15_budget(tmp_path):
     (tmp_path / "approved-total-usd").write_text("35")
     assert Gateway(tmp_path).limit == 35
+
+
+def test_m37_approved_ceiling(tmp_path):
+    from research_navigator.models.gateway import Gateway
+
+    (tmp_path / "approved-total-usd").write_text("43")
+    assert Gateway(tmp_path).limit == 43
