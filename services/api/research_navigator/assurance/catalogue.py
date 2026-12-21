@@ -196,7 +196,7 @@ RULES = (
     spec(
         12,
         "Measurement challenge",
-        "comparison",
+        "comparison hypothesis_trial",
         D,
         "experimental",
         "Recheck metric and units",
@@ -208,7 +208,7 @@ RULES = (
     spec(
         13,
         "Novelty challenge",
-        "comparison",
+        "comparison hypothesis_trial",
         D,
         "experimental",
         "Narrow the search claim",
@@ -220,7 +220,7 @@ RULES = (
     spec(
         14,
         "Citation challenge",
-        "comparison",
+        "comparison hypothesis_trial",
         D,
         "experimental",
         "Repair evidence anchor",
@@ -266,10 +266,96 @@ RULES = (
         "Protect earlier supported details during revision.",
         2,
     ),
+    spec(
+        18,
+        "Plan clarification",
+        "hypothesis_trial synthesis",
+        "hybrid",
+        "review",
+        "Request missing fields once",
+        "Original questions and additions. Study adapter in evaluation/hypotheses.py:clarify",
+        "workflow/team.py:plan",
+        "seismic/test_m34",
+        "Preserve usable content and stop if unresolved.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M34",
+            "evaluation": "Isolated hypothesis comparison. Human review pending.",
+        }
+    ),
+    spec(
+        19,
+        "Statement and conclusion",
+        "hypothesis_trial synthesis",
+        "deterministic",
+        "review",
+        "Inspect possible restatement",
+        "Statement, supported conclusion and passages. Team check in assurance/catalogue.py:_outcome",
+        "evaluation/hypotheses.py:feedback",
+        "seismic/test_m34",
+        "Check the supported conclusion separately from a conjecture.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M34",
+            "evaluation": "Isolated hypothesis comparison. Human review pending.",
+        }
+    ),
+    spec(
+        20,
+        "Blind hypothesis grading",
+        "hypothesis_trial",
+        "model-assisted",
+        "experimental",
+        "Review provisional scores",
+        "Two isolated ratings and reasons",
+        "evaluation/hypotheses.py:assess",
+        "seismic/test_m34",
+        "Measure six dimensions without disclosing workflow identity.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M34",
+            "evaluation": "Isolated hypothesis comparison. Human review pending.",
+        }
+    ),
+    spec(
+        21,
+        "Matched rule removal",
+        "hypothesis_trial",
+        "deterministic",
+        "experimental",
+        "Compare each omission",
+        "Shared draft, enabled checks and paired scores",
+        "evaluation/hypotheses.py:summary",
+        "seismic/test_m34",
+        "Untriggered rules have no demonstrated incremental benefit.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M34",
+            "evaluation": "Isolated hypothesis comparison. Human review pending.",
+        }
+    ),
+    spec(
+        22,
+        "Directional prediction and falsifier",
+        "hypothesis_trial",
+        "deterministic",
+        "experimental",
+        "Ask for a refuting condition",
+        "Hypothesis wording and falsifier",
+        "evaluation/hypotheses.py:feedback",
+        "seismic/test_m34",
+        "Lexical cues can suggest a question but cannot certify a design.",
+    ).model_copy(
+        update={
+            "history": "1.0.0 · M34",
+            "evaluation": "Isolated hypothesis comparison. Human review pending.",
+        }
+    ),
 )
 
 
 CONTRACTS = {
+    "hypothesis_trial": "Two abstracts, research question, proposal and blinded assessments",
     "ingest": "Source[]",
     "matrix": "Matrix",
     "graph": "Graph",
@@ -350,6 +436,30 @@ def _outcome(r, s, stage, data):
         return ("pass" if ok else "fail", note)
 
     n = int(r.id[-3:])
+    if n == 18:
+        questions = data.get("_team_questions")
+        if not questions:
+            return "not applicable", "No question plan in this step"
+        return test(
+            2 <= len(set(questions)) == len(questions) <= 5,
+            "Plan completed after one clarification"
+            if data.get("_clarified")
+            else "Initial questions complete",
+        )
+    if n == 19:
+        proposals = data.get("hypotheses", [])
+        if not proposals:
+            return "not applicable", "No hypothesis to compare"
+
+        def norm(text):
+            return " ".join(text.lower().split()).rstrip(".?!")
+
+        if any(norm(c["text"]) == norm(x) for c in data.get("claims", []) for x in proposals):
+            return "fail", "Proposed hypothesis repeated as a source conclusion. Review both."
+        return (
+            "unknown",
+            "No literal duplication. Review whether the evidence supports each conclusion.",
+        )
     if n == 1:
         docs = working_sources(s)
         return test(docs and all(resolved(d) for d in docs), "Source resolution in this version")

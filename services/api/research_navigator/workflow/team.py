@@ -8,7 +8,7 @@ from .opportunity import GUIDANCE, inspect
 from .quality import spans
 
 CHAIR = (
-    " Act as research chair. The team notes are fallible. Adjudicate the objection and alternative "
+    " Act as research chair. Keep the proposition being tested in hypotheses. In claims state only the supported conclusion, even when the source refutes the proposition. The team notes are fallible. Adjudicate the objection and alternative "
     "using the original passages only. State the disputed interpretation and resolution in limitations. "
     "Distinguish evidence of absence from an unanswered comparison. Preserve the original comparator, "
     "mechanism, conditions, denominators and measured boundaries. State what is unknown within this "
@@ -41,15 +41,33 @@ def checked(result, ps, *fields):
     return dict(evidence=ids, **{k: line(result.get(k)) for k in fields})
 
 
-def prepare(question, ps, ask):
-    check(ps, "Team review requires evidence")
+def plan(question, ask):
     q = ask(
         "team_plan",
         "Plan 2–5 short discriminating questions about mechanisms, assumptions, scope and tests. Do not answer them.",
         {"question": question},
     ).get("questions")
-    check(isinstance(q, list) and 2 <= len(q) <= 5, "Invalid question plan")
-    questions = [line(x) for x in q]
+    check(isinstance(q, list) and len(q) <= 5, "Invalid question plan")
+    keep = []
+    for entry in q:
+        if isinstance(entry, str) and 0 < len(entry.strip()) <= 1600 and entry.strip() not in keep:
+            keep.append(entry.strip())
+    count = max(2, len(q)) - len(keep)
+    if count:
+        fix = ask(
+            "team_clarify",
+            "Supply exactly the missing number of distinct research questions. Keep the existing questions unchanged. Ask about scope, comparator, assumptions or refutation. Return only additions.",
+            {"question": question, "keep": keep.copy(), "count": count},
+        ).get("questions")
+        check(isinstance(fix, list) and len(fix) == count, "Unresolved question plan")
+        keep.extend(line(item) for item in fix)
+    check(len(set(keep)) == len(keep), "Repeated question after clarification")
+    return keep
+
+
+def prepare(question, ps, ask):
+    check(ps, "Team review requires evidence")
+    questions = plan(question, ask)
     reports = []
     for source in dict.fromkeys(p["source_id"] for p in ps):
         subset = [p for p in ps if p["source_id"] == source]

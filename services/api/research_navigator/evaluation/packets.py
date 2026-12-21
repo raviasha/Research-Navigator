@@ -84,7 +84,13 @@ def score(mapping, reviews):
             selected = [
                 v
                 for (a, i, _), v in records.items()
-                if a == arm and paired.lab.CASES[i]["task"] == task
+                if a == arm
+                and next(
+                    ref["task"]
+                    for ref in mapping["mapping"][0]["keys"].values()
+                    if ref["case"] == i
+                )
+                == task
             ]
             if selected:
                 summary[arm + " " + task] = {

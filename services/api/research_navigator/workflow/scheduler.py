@@ -121,7 +121,7 @@ def execute(s, k, gateway, receipts, before_call=None):
         start = len(receipts)
         try:
             route = n["route"]
-            if task in ("team_plan", "meaning"):
+            if task in ("team_plan", "team_clarify", "meaning"):
                 route = team.guide(s, route)
             elif task.startswith("team_"):
                 route = team.route(task, route, s["team_route"], s["private"])
@@ -362,6 +362,8 @@ def run(engine, pid, actor):
                     context["_opportunity"] = suggestion["evaluation"].get("opportunity")
                 if task.get("correction"):
                     context["_correction"] = task["correction"]["decision"]
+                context["_team_questions"] = task.get("team", {}).get("questions")
+                context["_clarified"] = any(x.get("task") == "team_clarify" for x in receipts)
                 record_rules(
                     s,
                     n["kind"],

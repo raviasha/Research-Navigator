@@ -1,0 +1,284 @@
+{
+  "n": 10,
+  "scores": {
+    "A": 90.0,
+    "B": 93.625,
+    "C": 93.625
+  },
+  "failed": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+  },
+  "paired": {
+    "CA": {
+      "difference": 3.625,
+      "low": 0.75,
+      "high": 6.5,
+      "wins": 4,
+      "losses": 0,
+      "ties": 6
+    },
+    "BA": {
+      "difference": 3.625,
+      "low": 0.75,
+      "high": 6.5,
+      "wins": 4,
+      "losses": 0,
+      "ties": 6
+    },
+    "CB": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10
+    }
+  },
+  "dimensions": {
+    "A": {
+      "bounded_novelty": 95,
+      "significance": 100,
+      "testability": 100,
+      "support": 80,
+      "feasibility": 95,
+      "uncertainty": 50
+    },
+    "B": {
+      "bounded_novelty": 97.5,
+      "significance": 100,
+      "testability": 100,
+      "support": 95,
+      "feasibility": 100,
+      "uncertainty": 50
+    },
+    "C": {
+      "bounded_novelty": 97.5,
+      "significance": 100,
+      "testability": 100,
+      "support": 95,
+      "feasibility": 100,
+      "uncertainty": 50
+    }
+  },
+  "effects": {
+    "RA-012": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10,
+      "triggered": 0
+    },
+    "RA-013": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10,
+      "triggered": 0
+    },
+    "RA-014": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10,
+      "triggered": 1
+    },
+    "RA-018": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10,
+      "triggered": 0
+    },
+    "RA-019": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10,
+      "triggered": 0
+    },
+    "RA-022": {
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10,
+      "triggered": 1
+    }
+  },
+  "cost": 0.0212373,
+  "calls": 82,
+  "grades": 40,
+  "model": "gpt-4o-mini-2024-07-18",
+  "pin": "9be13a14ee65cb75f927b7765bb4d0c0d4804130672266243cc37dab5ab0849c",
+  "weights": {
+    "bounded_novelty": 25,
+    "significance": 15,
+    "testability": 20,
+    "support": 15,
+    "feasibility": 15,
+    "uncertainty": 10
+  },
+  "topics": [
+    {
+      "question": "How can federated classifiers balance local and global group fairness?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/rychener25a.html",
+        "https://proceedings.mlr.press/v258/duan25a.html"
+      ],
+      "flags": [
+        "RA-022"
+      ],
+      "final": [
+        "RA-022"
+      ],
+      "scores": {
+        "A": 87.5,
+        "B": 95.0,
+        "C": 95.0
+      }
+    },
+    {
+      "question": "How can a kernel bandit adapt to changing rewards?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/cai25a.html",
+        "https://proceedings.mlr.press/v258/iwazaki25a.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      }
+    },
+    {
+      "question": "Can predictive sets stay small and reliable in batch classification?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/campos25a.html",
+        "https://proceedings.mlr.press/v258/gazin25a.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      }
+    },
+    {
+      "question": "How can we learn from biased positives under distribution change?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/kumagai25a.html",
+        "https://proceedings.mlr.press/v258/teisseyre25a.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      }
+    },
+    {
+      "question": "How should causal graph learning handle heterogeneous variable types?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/chen25e.html",
+        "https://proceedings.mlr.press/v258/yao25a.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 87.5,
+        "B": 95.0,
+        "C": 95.0
+      }
+    },
+    {
+      "question": "How should we measure fairness with incomplete group labels?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/duppala25a.html",
+        "https://proceedings.mlr.press/v258/jiang25b.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 87.5,
+        "B": 95.0,
+        "C": 95.0
+      }
+    },
+    {
+      "question": "How can we improve predictions under hidden confounding at deployment?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/prashant25a.html",
+        "https://proceedings.mlr.press/v258/durand25a.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 87.5,
+        "B": 87.5,
+        "C": 87.5
+      }
+    },
+    {
+      "question": "How should federated aggregation handle differences between clients?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/park25b.html",
+        "https://proceedings.mlr.press/v258/zeng25b.html"
+      ],
+      "flags": [
+        "RA-014"
+      ],
+      "final": [
+        "RA-014"
+      ],
+      "scores": {
+        "A": 75.0,
+        "B": 88.75,
+        "C": 88.75
+      }
+    },
+    {
+      "question": "How can anomaly detectors handle rare events across sensors?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/pezzicoli25a.html",
+        "https://proceedings.mlr.press/v258/alnegheimish25a.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      }
+    },
+    {
+      "question": "How can we identify good arms with a limited sampling budget?",
+      "urls": [
+        "https://proceedings.mlr.press/v258/poiani25a.html",
+        "https://proceedings.mlr.press/v258/cho25a.html"
+      ],
+      "flags": [],
+      "final": [],
+      "scores": {
+        "A": 95.0,
+        "B": 95.0,
+        "C": 95.0
+      }
+    }
+  ]
+}

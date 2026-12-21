@@ -1,3 +1,4 @@
+import HypothesisQuality from "./HypothesisQuality"
 import {useState} from "react"
 import {assuranceReplay} from "./api"
 import "./assurance.css"
@@ -52,10 +53,11 @@ export default function Assurance({s}:{s:any}){
    finally{setWaiting(false)}
  }
  return <section className="card stack ra">
- <div className="spread"><div><div className="eyebrow">M31–M33 · Research assurance</div><h3>From a claim to its checks</h3></div>
+ <div className="spread"><div><div className="eyebrow">M31–M34 · Research assurance</div><h3>From a claim to its checks</h3></div>
  <small>{catalogue.rules.length} rules · {traces.length} events</small></div>
- <div className="row">{["Rule library","Execution trace","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
+ <div className="row">{["Rule library","Execution trace","Hypothesis quality","Recorded comparison","Run fixture"].map(t=><button key={t} disabled={waiting} aria-pressed={tab===t} onClick={()=>load(tab===t?"":t)}>{t}</button>)}</div>
  {tab&&<div className="stack">
+ {tab==="Hypothesis quality"&&<HypothesisQuality/>}
  {["Rule library","Execution trace"].includes(tab)&&<>
  <label>Catalogue snapshot<select value={pin} onChange={e=>pick(e.target.value)}><option value="">Installed catalogue · all events</option>
  {Object.keys(snaps).map(k=><option key={k} value={k}>{k.slice(0,14)} {k===s.assurance_pin?"· pinned to project":""}</option>)}</select></label>
@@ -78,7 +80,7 @@ export default function Assurance({s}:{s:any}){
  </>}
  {tab==="Run fixture"&&<>
  <p>Try synthetic inputs in isolation. Production rules and all research approvals remain unchanged.</p>
- {catalogue.rules.filter((r:any)=>r.severity==="experimental").map((r:any)=><label key={r.id}><input type="checkbox" disabled={waiting} checked={enabled.includes(r.id)} onChange={e=>{setData(null);setEnabled(e.target.checked?[...enabled,r.id]:enabled.filter(x=>x!==r.id))}}/> {r.name}</label>)}
+ {catalogue.rules.filter((r:any)=>r.stages.includes("comparison")&&r.severity==="experimental").map((r:any)=><label key={r.id}><input type="checkbox" disabled={waiting} checked={enabled.includes(r.id)} onChange={e=>{setData(null);setEnabled(e.target.checked?[...enabled,r.id]:enabled.filter(x=>x!==r.id))}}/> {r.name}</label>)}
  <button disabled={waiting} onClick={()=>load(tab)}>Recheck controlled drafts</button></>}
  {waiting&&<p>Loading comparison…</p>}{error&&<p role="alert">{error}</p>}{data&&<Results d={data}/>}
  </div>}

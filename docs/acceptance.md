@@ -290,3 +290,7 @@ Run tests/seismic/test_catalogue.py, tests/integration/test_workflow.py and test
 ### T45 · M33
 
 Run tests/seismic/test_comparison.py and tests/e2e/m33.spec.ts. Check hidden keys, shared drafts, failed slots, repeats, blinded packets and unresolved disagreements. Follow the [local comparison guide](verification/m31-m33.md) for live evidence. Independent quality assessment remains open.
+
+### T46 · M34
+
+Run tests/seismic/test_m34.py, tests/seismic/test_m20.py and tests/e2e/m34.spec.ts. Check blank plan repair, preserved content, a rejected second failure, separation of a refuted proposition from the supported measurement, rubric weights and omitted-rule comparisons. Check the held quote is visible even when a rating is high. Follow the [trial record](verification/m34.md) to distinguish automated scoring, human review and signed workflow decisions.

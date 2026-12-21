@@ -24,6 +24,15 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task.startswith("m34_"):
+        from ..evaluation.hypotheses import FIELDS, W
+
+        if task == "m34_grade":
+            return obj(**{k: {"type": "integer", "enum": [0, 1, 2]} for k in W}, reason=string)
+        if task == "m34_patch":
+            return obj(**{k: string for k in data["repair"]})
+        if task == "m34_write":
+            return obj(**{k: string for k in FIELDS})
     if task == "lab_plan":
         return obj(**{k: string for k in ("for", "against", "missing")})
     if task == "lab_answer":
@@ -138,6 +147,8 @@ def output(task, data, *, hosted=False):
             obj(span=enum([x["id"] for x in data["spans"]]), text=string), maxItems=len(passages)
         )
         return schema
+    if task == "team_clarify":
+        return obj(questions=array(string, minItems=data["count"], maxItems=data["count"]))
     if task == "team_plan":
         return obj(questions=array(string, minItems=2, maxItems=5))
     if task == "team_alternative":

@@ -263,3 +263,12 @@ S02, S03 and S06 require a visible distinction between lost scientific qualifica
 | M33 · T45 | S07–S08 · Matched evaluation | evaluation/comparison.py, paired.py and packets.py. Hold inputs fixed, isolate optional challenges, report failures and blind scoring separately. See tests/seismic/test_comparison.py and tests/e2e/m33.spec.ts. |
 
 These additions preserve all six P1 obligations. P1-03, P1-05 and P1-06 remain post-hackathon validation. Paper verification remains an extension.
+
+## M34 · T46 · [Quality of refined hypotheses](verification/m34.md)
+
+| Trace | Delivery | Verification |
+| --- | --- | --- |
+| S02–S06, W14–15 | RA-018 and RA-019 preserve existing team questions, request missing items once on the same route, and separate the reviewed proposition from evidence. Gates and three judges remain authoritative. | tests/seismic/test_m34.py and tests/seismic/test_m20.py |
+| S07, S08 | RA-020 freezes blinded ratings, RA-021 measures paired omissions, RA-022 prompts a falsifier review. Benchmark → Hypothesis quality shows all ten questions and residual flags. | tests/e2e/m34.spec.ts and tests/seismic/test_m34.py |
+
+The evaluation uses published abstract pairs, isolated from signed runs. P1-03, P1-05 and P1-06 remain independent obligations. No study execution or new gate.

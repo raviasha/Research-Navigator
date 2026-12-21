@@ -2,6 +2,8 @@
 
 Inspect how two theories compare, challenge an inference and follow an open question back to its evidence. Researchers control each decision on an editable visual workflow.
 
+**[M34 · Comparing refined hypotheses](docs/verification/m34.md)** · Inspect quality scores and remaining flags under Benchmark → Hypothesis quality.
+
 **[M31–M33 assurance guide and local comparison](docs/verification/m31-m33.md)** · Open Benchmark to inspect rules, decisions and the recorded experiment.
 
 **[Open the five-minute walkthrough after download](submission/Demo.html)** · [Review the new benchmark](docs/verification/m15.md) · [Run the application](ops/setup.md)
