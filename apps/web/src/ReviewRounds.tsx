@@ -1,3 +1,5 @@
+import {AssistantChoice} from "./AssistantChoice"
+import Guidance from "./Guidance"
 import ResearcherProposal from "./ResearcherProposal"
 import {ResponseReview,responseChoices} from "./ResponseReview"
 import {Uncertainty, UncertaintyDecision} from "./Uncertainty"
@@ -12,6 +14,7 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const sources=(s.sources||[]).filter((d:any)=>!d.excluded).flatMap((d:any)=>d.passages
     .filter((p:any)=>!p.rejected&&!d.rejected?.includes(p.id))
     .map((p:any)=>({id:p.id,label:d.title+" · "+p.locator})))
+ const [priorBrief,selectBrief]=useState("")
  const [picked,pick]=useState("")
  const [coverage,setCoverage]=useState(true)
  const [adaptive,setAdaptive]=useState(true)
@@ -82,21 +85,26 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const claims=s.results[section]?.claims||[]
  const checklist=[...(s.attempts||[])].reverse().find((a:any)=>a.node===section&&a.status==="complete"&&a.evidence_checklist)?.evidence_checklist
  const history=s.rounds.filter((r:any)=>r.node===id)
- const left=entry?.remaining??5
+ const exchanges=[...history].reverse().filter((r:any)=>r.version===entry?.version&&r.epoch===(s.epochs?.[id]||0)&&["answer","unanswered"].includes(r.choice))
+ const exchange=exchanges.find((r:any)=>r.brief===priorBrief)||exchanges[0]
  const delta=s.comparisons?.[s.current_comparison?.[id]]
  const latest=history[history.length-1]
  const answering=latest?.version===entry?.version&&latest?.epoch===(s.epochs?.[id]||0)&&latest?.choice==="question"
  const lastExchange=[...history].reverse().find((r:any)=>r.choice!=="hold")
- const needsQuestion=s.guided&&(!s.mandatory_review||left>0)&&!(lastExchange?.version===entry?.version&&lastExchange?.epoch===(s.epochs?.[id]||0)&&lastExchange?.choice==="answer")
+ const needsQuestion=s.guided&&!(lastExchange?.version===entry?.version&&lastExchange?.epoch===(s.epochs?.[id]||0)&&lastExchange?.choice==="answer")
  const refine=s.guided&&s.mode==="live"&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
  const author=s.researcher_led&&entry&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
  const saved=history.find((r:any)=>r.choice==="author"&&r.authored===entry?.version&&r.epoch===(s.epochs?.[id]||0))
  const waiting=s.nodes.find((n:any)=>s.review_queue[n.id]||n.status==="review")
  return <section className="group rn-round">
    <b>{s.mandatory_review?"Researcher review":"Iterative review"}</b>
-   {entry&&s.mandatory_review&&<aside aria-live="polite"><strong>{left} of 5 questions left</strong>
-   <p>{answering?"Searching this corpus and waiting for the local model…":left?(s.mode==="live"?"Ask the local model to check a passage against this corpus. Only the reviewer decides whether to proceed.":"Preview shows matching passages without model interpretation."):"Question limit reached. Review all replies, decide or keep this stage paused."}</p></aside>}
-    {s.claim_repair&&<small>Claim-only correction is active.</small>}
+   {entry&&s.mandatory_review&&<aside aria-live="polite"><strong>Questions asked · {entry.questions}</strong>
+   <p>{answering?"Checking the selected evidence…":"Ask as many questions as you need. Each answer stays in history."}</p></aside>}
+   {entry&&!answering&&!s.private&&exchanges.filter((r:any)=>r.brief).length>1&&<label>Revisit a question<select value={exchange.brief} onChange={e=>selectBrief(e.target.value)}>
+     {exchanges.filter((r:any)=>r.brief).map((r:any)=><option key={r.brief} value={r.brief}>r{r.revision} · {r.query.slice(0,80)}</option>)}
+   </select></label>}
+   {entry&&exchange&&!answering&&<Guidance key={exchange.revision} row={exchange} state={s} id={id} act={act} busy={busy||s.running}/>}
+   {s.claim_repair&&<small>Claim-only correction is active.</small>}
    <details><summary>Guide and estimated cost</summary>
     <p>Guide · {local?"Local":s.models?.[s.guide_route]||"Follow each operation"}</p>
     <Budget track={s.track_criticisms} s={s} guide={s.guide_route||""} review={s.team_route||""} recover={s.selective_recovery} merge={s.targeted_merge} meaning={s.meaning_review} correct={s.auto_correct} coverage={s.coverage_plan}/>
@@ -105,6 +113,10 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
    {history.length>0&&<details open={!!entry&&s.mandatory_review}><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
     <article key={i}><small>r{r.revision} · {r.actor} · {r.choice} {r.assessment&&" · "+r.assessment}</small>
+    {r.unverified_reply&&<details open><summary>Unverified ChatGPT reply</summary><pre>{r.unverified_reply}</pre></details>}
+    {r.advice&&<p>{r.actor} suggestion · {r.advice.recommendation} · {r.advice.why}</p>}
+    {r.path&&<p>Researcher choice · {r.path} {r.brief}</p>}
+    {r.unverified&&<details><summary>Unverified report · check original sources before Gate A</summary><pre>{JSON.stringify(r.unverified,null,2)}</pre></details>}
     {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.direction&&<p>Direction · {r.direction}</p>}{r.proposal&&<details><summary>Researcher proposal</summary>{Object.entries(r.proposal).map(([k,v])=><p key={k}><b>{k}</b> · {String(v)}</p>)}</details>}
     {r.evidence?.map((item:any)=><details key={item.id}><summary>{item.id===r.passage_id?"Selected · ":""}{item.title} · {item.locator}</summary><blockquote>{item.quote}</blockquote><small>{item.id} · {item.version.slice(0,10)}</small></details>)}
     <small>{r.at} · version {r.version.slice(0,10)}</small>{r.responses&&r.suggestion?.responses&&<details><summary>Criticism decisions</summary><ResponseReview report={r.suggestion.responses} saved={r.responses}/></details>}{r.uncertainty&&<details><summary>Uncertainty review · {r.uncertainty.choice}</summary><Uncertainty notes={r.uncertainty.notes} issues={r.uncertainty.issues}/></details>}{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
@@ -153,9 +165,13 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    {author&&s.role==="reviewer"&&<ResearcherProposal key={entry.version+"-"+(s.epochs?.[id]||0)} state={s} act={act} busy={busy||answering} id={id} saved={saved}/>}
    {entry&&<form className="stack" key={s.revision} onSubmit={e=>{
      e.preventDefault()
-     const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
+     const command=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
+     const data=new FormData(e.currentTarget)
+     const assistant=command==="assistant"?data.get("assistant"):"local"
+     const choice=command==="assistant"?"question":command
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,direction:new FormData(e.currentTarget).get("direction"),section_only:new FormData(e.currentTarget).has("sectionOnly"),responses:choice==="accept"?responseChoices(tip?.responses,new FormData(e.currentTarget)):undefined,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),uncertainty_choice:new FormData(e.currentTarget).get("uncertainty_choice"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice==="question")selectBrief("")
+     if(choice)void act("review_round",{id,local_advice:command==="assistant",assistant,local_model:assistant==="local"?data.get("local_model")||null:null,confirm_hosted:command==="assistant"&&data.has("confirm_hosted"),direction:new FormData(e.currentTarget).get("direction"),section_only:new FormData(e.currentTarget).has("sectionOnly"),responses:choice==="accept"?responseChoices(tip?.responses,new FormData(e.currentTarget)):undefined,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),uncertainty_choice:new FormData(e.currentTarget).get("uncertainty_choice"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -191,7 +207,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      {s.researcher_led&&s.role==="reviewer"&&!audit&&!author&&<label>Direction for downstream assistants (optional)<textarea name="direction" maxLength={800} placeholder="Which interpretation should be retained or excluded?"/><small>Shared with downstream model routes on acceptance. Private reviews stay local.</small></label>}
      {author&&!saved&&s.mode==="live"&&!draft.hypotheses.length&&<label><input type="checkbox" name="sectionOnly"/> Withhold the hypothesis and review an evidence section only</label>}
      <label>Review response<textarea disabled={busy||s.running} required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
-     <button value={answering?"answer":"question"} disabled={busy||s.running||(s.mandatory_review&&(answering||!left))}>{s.mandatory_review?"Challenge or ask for evidence":answering?"Record answer":"Ask a question"}</button>
+     {s.mandatory_review&&<AssistantChoice s={s} disabled={busy||s.running||answering}/>}
+     <button value={answering?"answer":"question"} disabled={busy||s.running||(s.mandatory_review&&answering)}>{s.mandatory_review?"Challenge or ask for evidence":answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>
        {repair?.meaning&&<>
         <label><input type="checkbox" name="reviewed_meaning"/> I checked the changes against the evidence and explained my choice in the review response.</label>

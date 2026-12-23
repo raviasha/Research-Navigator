@@ -83,6 +83,33 @@ def save(s, k, actor, p, history):
         ],
         "limitations": list(dict.fromkeys([*old["limitations"], proposal["uncertainty"]])),
     }
+    index = p.get("replace_index")
+    if index is not None:
+        questions = list(old["hypotheses"])
+        check(
+            type(index) is int and len(questions) > 1 and 0 <= index < len(questions),
+            "Select a current hypothesis",
+        )
+        questions[index] = proposal["hypothesis"]
+        check(len(set(questions)) == len(questions), "Keep distinct hypotheses")
+        proposal["open_alternatives"] = [v for i, v in enumerate(questions) if i != index]
+        value["hypotheses"] = questions
+        value["tests"] = list(dict.fromkeys([*old["tests"], *value["tests"]]))
+        replaced = {c["passage_id"] for c in clean}
+        value["claims"] = [c for c in old["claims"] if c["passage_id"] not in replaced] + clean
+        check(len(old["gaps"]) == len(old["gap_evidence"]), "Link existing gaps first")
+        if proposal["gap"] not in old["gaps"]:
+            value["gaps"] = old["gaps"] + value["gaps"]
+            value["gap_evidence"] = old["gap_evidence"] + value["gap_evidence"]
+        else:
+            value["gaps"] = old["gaps"]
+            value["gap_evidence"] = list(old["gap_evidence"])
+            value["gap_evidence"][old["gaps"].index(proposal["gap"])] = {
+                "scope": proposal["scope"],
+                "missing": proposal["gap"],
+                "support": support,
+                "against": old["counterevidence"],
+            }
     value.pop("text", None)
     value.pop("abstained", None)
     note = reason(p)

@@ -1,3 +1,5 @@
+import {Planning} from "./Planning"
+import {Assisted} from "./Assisted";
 import { useState } from "react";
 import { ArrowRight, Check, ChevronRight, Download, FlaskConical, History, SlidersHorizontal } from "lucide-react";
 import type { Act, State } from "./api";
@@ -23,7 +25,7 @@ const date = (s: string) => new Date(s).toLocaleString();
 
 function GradeForm({ row, criterion, send, done }: { row: any; criterion: string; send: Send; done: () => void }) {
   const term = row.terms[criterion];
-  const locked = row.id === "H2" && criterion === "feasibility";
+  const locked = row.id === "H2" && !row.custom && criterion === "feasibility";
   const [rating, setRating] = useState(locked ? "0" : String(term.rating ?? ""));
   return <form className="rn-revise stack" onSubmit={async e => {
     e.preventDefault();
@@ -307,6 +309,8 @@ export default function Shortlist({state, act, busy}: Props) {
       <div className="row"><span className="badge">{links}/3 project sources linked</span><span className="badge">{b.reviewed ? "Grades reviewed" : "Awaiting review"}</span></div>
     </header>
     <p className="muted">{links < 3 && "Unlinked rows are provisional. The worked example is limited to Wu and Hu. "}Scores rank investigation priorities. {reviewer ? "Review grades and link sources before sign-off." : "Sam can review grades and authorise the pilot."}</p>
+    {state.planning?.length>0&&<Planning state={state} busy={busy} act={act}/>}
+    <Assisted stage="gateC" state={state} act={act} busy={busy}/>
     <div className="rn-layout">
       <section className="stack">
         <div className="card stack">

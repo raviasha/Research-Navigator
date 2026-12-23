@@ -197,7 +197,7 @@ export default function Benchmark({state,act,busy}: Props) {
       <p>See how a duplicate citation identifier affects the frozen score. Compare the original content on the nine scientific criteria, including responses that failed validation.</p>
       <a href="/m27.html" target="_blank" rel="noreferrer">Inspect the two-topic GPT-4o mini comparison</a><hr/>
       <h3>From a question to a defensible synthesis</h3><p>Inspect the two-topic model comparison and test an inference against its sources.</p>
-      <a href="/demo.html" target="_blank" rel="noreferrer">Explore the synthesis walkthrough</a> · <a href="/m15.json" download>Download model evidence</a><hr/>
+      <a href="/gate-c.html" target="_blank" rel="noreferrer">Explore Gate C</a> · <a href="/demo.html">Explore the synthesis walkthrough</a> · <a href="/m15.json" download>Download model evidence</a><hr/>
       <b>Two papers · Corrections withheld</b>
       <p>Compare one Astra prompt, Navigator with earlier sources and Navigator with numerical challenges. A single prompt with those same sources also flagged both errors.</p>
       <a href="/verification.html" target="_blank" rel="noreferrer">Explore the three-way comparison and download evidence</a>

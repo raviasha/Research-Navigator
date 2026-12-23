@@ -1,13 +1,8 @@
-"""M50. Bounded dialogue on an immutable operation. No authority to approve."""
+"""M55. Open dialogue on an immutable operation. No authority to approve."""
 
 from ..evidence.retrieval import available, search
+from . import guidance
 from .graph import check
-
-MAX_TURNS = 5
-
-
-def limit(history):
-    return max(0, MAX_TURNS - sum(r["choice"] == "question" for r in history))
 
 
 def decision(out, left):
@@ -22,7 +17,7 @@ def decision(out, left):
     return out
 
 
-def answer(docs, pid, question, history, ask, artifact=None):
+def answer(docs, pid, question, history, ask, artifact=None, stage=None):
     passages = available(docs)
     check(pid in passages, "Choose a current evidence passage")
     matches = search(docs, question)
@@ -47,9 +42,13 @@ def answer(docs, pid, question, history, ask, artifact=None):
     }
     response = "Preview only. Inspect these excerpts before deciding."
     if ask:
+        if stage:
+            data["review_stage"] = stage
         out = ask(
             "m50_answer",
-            "Answer the challenge in two sentences from these excerpts. State what remains unknown. Never approve or invent results. Pick the closest evidence ID.",
+            guidance.SYSTEM
+            if stage
+            else "Answer the challenge in two sentences from these excerpts. State what remains unknown. Never approve or invent results. Pick the closest evidence ID.",
             data,
         )
         check(
@@ -62,6 +61,7 @@ def answer(docs, pid, question, history, ask, artifact=None):
         pid = ids[int(out["source"][1:])]
     return {
         "reason": response,
+        "advice": guidance.advice(out) if ask and stage else None,
         "passage_id": pid,
         "evidence": evidence,
         "query": question,
@@ -85,17 +85,27 @@ def finish(s, ask=None):
             history,
             ask,
             str(s["results"][row["node"]])[:1200],
+            {"node": row["node"], "topic": str(s.get("question", ""))[:700]},
         )
     except (ValueError, KeyError, TypeError):
         result = {
             "choice": "unanswered",
-            "reason": "No verified response. Check the local model and sources. This turn remains unresolved.",
+            "reason": "No verified response. Check the model and sources. This turn remains unresolved.",
             "evidence": [],
         }
+    if row.get("assistant") == "manual":
+        result.update(
+            choice="unanswered",
+            reason="Manual exchange. Inspect the excerpts and return the ChatGPT reply for review.",
+        )
+    result["query"] = row["reason"]
+    guidance.prepare(s, row, result)
     s["rounds"].append(
         {
             **row,
-            "actor": "Local executor" if ask else "Preview",
+            "actor": ("Local executor" if row.get("assistant", "local") == "local" else "OpenAI")
+            if ask
+            else "Preview",
             "at": now(),
             "suggestion": None,
             **result,

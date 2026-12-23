@@ -19,7 +19,6 @@ AUTHOR = WRITE.replace("two published abstracts", "two published excerpts").repl
 PROTOCOL = {
     "question": QUESTION,
     "stages": list(rounds.QUESTIONS),
-    "cap": dialogue.MAX_TURNS,
     "weights": W,
     "judge": JUDGE,
     "writing": AUTHOR,
@@ -30,10 +29,11 @@ PROTOCOL = {
 }
 
 
-def review(kind, artifact, docs, prior, ask, log):
+def review(kind, artifact, docs, prior, ask, log, *, cap):
+    check(type(cap) is int and cap > 0, "Choose a positive simulation cap")
     history = []
     while True:
-        left = dialogue.limit(history)
+        left = cap - sum(r["choice"] == "question" for r in history)
         result = dialogue.decision(
             ask(
                 "researcher",
@@ -64,7 +64,7 @@ def review(kind, artifact, docs, prior, ask, log):
         log.append(dict(stage=kind, **reply))
 
 
-def run(docs, anchors, dispatch, log):
+def run(docs, anchors, dispatch, log, *, cap):
     def ask(role, task, prompt, data):
         permit(role, task)
         return dispatch(role, task, prompt, data)
@@ -114,7 +114,7 @@ def run(docs, anchors, dispatch, log):
                     dict(**case, proposal=draft, fields=["finding", "basis"]),
                 )
         start = len(log)
-        if not review(kind, artifact, docs, dict(notes), ask, log):
+        if not review(kind, artifact, docs, dict(notes), ask, log, cap=cap):
             return baseline, None
         notes[kind] = {
             "artifact": artifact,

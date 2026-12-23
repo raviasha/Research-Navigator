@@ -320,3 +320,19 @@ The task labels are an internal navigation aid. No change to the sponsor require
 ### M51 · Researcher-led default
 
 [Traceability](requirements.md#m51--researcher-authorship) covers S01–S08. Demonstrate a challenge, reject an interpretation, enter a direction, author a source-linked proposal and inspect the fresh audit. The application separates evidence-only sign-off from a recommendation. An anonymous benchmark is separate from Gate C.
+
+### M55 · Researcher discretion
+
+[M55 traceability](requirements.md#m55--adaptive-research-guidance) supersedes M50's interactive allowance. Trace the local suggestion to the original excerpt, override it with a manual search prompt and check that the review is still pending. Simulation caps belong only to individual benchmark protocols.
+
+### M56 · Assistant routing
+
+[S03–S05 and W18](requirements.md#m56--question-assistant-choice) preserve three execution classes. The manual public ChatGPT exchange provides unverified input only. It cannot substitute for audit calls or sign a gate.
+
+### M57 · Suggested actions
+
+S03–S05 retain researcher control over all three gates. [Account review](requirements.md#m57--model-review-at-gates) is advisory. Only a human can decide. Manual imports never satisfy a live judge requirement.
+
+### M59 · Researcher decision
+
+S03–S05 and P1-04 map to [planning endorsement](requirements.md#m59--gate-c-planning-endorsement). Retain evidence, review objections, human dispositions and open alternatives. The planning receipt has a separate scope from live execution certification.

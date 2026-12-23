@@ -20,7 +20,13 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--action", choices=["ask", "hold", "accept"])
     parser.add_argument("--reason")
+    parser.add_argument("--max-questions", type=int, help="Maximum per simulated stage")
     args = parser.parse_args()
+    saved = args.folder / "protocol.json"
+    cap = args.max_questions
+    if cap is None and saved.exists():
+        cap = json.loads(saved.read_text())["cap"]
+    check(type(cap) is int and cap > 0, "Specify --max-questions for a new simulation")
     check(os.getenv("RN_OFFLINE") == "1", "Offline mode required")
     packet = json.loads(args.packet.read_text())
     docs = packet["docs"]
@@ -54,7 +60,9 @@ def main():
         else:
             write(name, obj)
 
-    freeze("protocol.json", dict(**m50.PROTOCOL, docs=gateway.digest(docs), anchors=anchors))
+    freeze(
+        "protocol.json", dict(**m50.PROTOCOL, cap=cap, docs=gateway.digest(docs), anchors=anchors)
+    )
     if (root / "blinded.json").exists():
         return
     history = []
@@ -86,7 +94,7 @@ def main():
         return result
 
     try:
-        pair = m50.run(docs, anchors, dispatch, history)
+        pair = m50.run(docs, anchors, dispatch, history, cap=cap)
         if pair[1]:
             index_first = secrets.randbelow(2)
             write(

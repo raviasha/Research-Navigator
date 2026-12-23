@@ -356,10 +356,6 @@ def apply(s, actor, op, p, store=None):
 
         check(choice != "answer", "Only the local executor can answer")
         if choice == "question":
-            check(
-                dialogue.limit([r for r in s["rounds"] if r["node"] == k]),
-                "Five exchanges reached. Decide or leave the stage on hold.",
-            )
             from ..evidence.retrieval import available
 
             check(pid in available(working_sources(s)), "Choose a current evidence passage")
@@ -402,10 +398,7 @@ def apply(s, actor, op, p, store=None):
             next((r["choice"] for r in reversed(history) if r["choice"] != "hold"), None)
             == "answer"
         )
-        exhausted = s.get("mandatory_review") and not dialogue.limit(
-            [r for r in s["rounds"] if r["node"] == k]
-        )
-        check(answered or exhausted, "Record a question and answer for this version first")
+        check(answered, "Record a question and answer for this version first")
         if kind == "synthesis" and s["mode"] == "live":
             from ..evidence.retrieval import available
 
@@ -434,8 +427,17 @@ def apply(s, actor, op, p, store=None):
         from .completeness import review
 
         coverage = review(s, k, p.get("coverage"))
+    extra = {}
+    if choice == "question" and s.get("mandatory_review"):
+        extra = {"assistant": p.get("assistant", "local"), "local_model": p.get("local_model")}
+    if "path" in p:
+        from .guidance import record
+
+        check(choice == "hold" and s.get("mandatory_review"), "Guidance cannot advance a review")
+        extra = record(s, history, p)
     s["rounds"].append(
         {
+            **extra,
             "node": k,
             "version": version,
             "epoch": s.get("epochs", {}).get(k, 0),
@@ -461,7 +463,14 @@ def apply(s, actor, op, p, store=None):
             "suggestion": s["suggestions"].get(k),
         }
     )
-    if choice == "question" and s.get("mandatory_review") and s["mode"] == "preview":
+    if (
+        choice == "question"
+        and s.get("mandatory_review")
+        and (
+            p.get("assistant") == "manual"
+            or (s["mode"] == "preview" and p.get("local_advice") is not True)
+        )
+    ):
         dialogue.finish(s)
     if choice == "accept":
         s["reviewed"][k] = version

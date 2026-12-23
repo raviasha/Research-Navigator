@@ -2,6 +2,10 @@
 
 Inspect how two theories compare, challenge an inference and follow an open question back to its evidence. Researchers control each decision on an editable visual workflow.
 
+**[Start here · Gate C walkthrough after download](submission/Gate-C.html)** · [Phase 1 and 2 summary](submission/Summary.md) · [Presenter guide](docs/demo.md) · [Submission contents](submission/START-HERE.md)
+
+M59 follows a research question through source checks, the alignment matrix, graph, synthetic pilots, competing model reviews and a signed planning decision. The replay works offline. The editable application supports account-based review and separate local audits.
+
 **[M45 · Individual scoring](docs/verification/m45.md)** · Open Benchmark → Two-way review.
 
 **[M44 · Claim review](docs/verification/m44.md)** · Open Benchmark → Two-way review.
@@ -28,7 +32,7 @@ Inspect how two theories compare, challenge an inference and follow an open ques
 
 **[M31–M33 assurance guide and local comparison](docs/verification/m31-m33.md)** · Open Benchmark to inspect rules, decisions and the recorded experiment.
 
-**[Open the five-minute walkthrough after download](submission/Demo.html)** · [Review the new benchmark](docs/verification/m15.md) · [Run the application](ops/setup.md)
+**[Open the earlier forecasting walkthrough](submission/Demo.html)** · [Review the new benchmark](docs/verification/m15.md) · [Run the application](ops/setup.md)
 
 The application supports section-only review and full recommendation review. The standalone demo is an illustration. Verification and reproduction are optional extensions.
 

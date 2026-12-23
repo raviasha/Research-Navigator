@@ -1,4 +1,21 @@
-# Research Navigator · Five-minute Seismic demo
+# Research Navigator · Five minutes through Gate C
+
+Use [the offline allocation case](../submission/Gate-C.html). The six stages are a recorded, redacted walkthrough. For a live canvas demonstration, separately open a preview project and inspect an edge. Avoid changing the signed research workspace.
+
+| Time | Presenter action | Point to make |
+| --- | --- | --- |
+| 0:00–0:35 | Open the research prompt. Ask whether faster work today might weaken unaided decisions later. | A broad interest becomes a testable comparison. |
+| 0:35–1:10 | Open Gate A and inspect C2. | The 6% applies to primary-task performance. It tells us nothing directly about four-week retention. |
+| 1:10–2:00 | At Gate B select H2, open the matrix, then return to H1. | Reduced reliance and durable learning are different outcomes. Show the gap, its scope and the underlying citation. |
+| 2:00–2:40 | Show the three pilot checks and expand the historical scores. | Synthetic feasibility is useful even when human benefit is unknown. All three proposals tied. |
+| 2:40–4:10 | Ask the audience to choose a control. Try removing advice, then shuffling skill. Expand the three audit roles. | An additional control can distinguish skill matching from simple exposure. Explain one rejected objection and one retained caution. |
+| 4:10–5:00 | Open Gate C. Compare B with C. Expand the outstanding conditions. | A human signed a planning preference while retaining H2 and H3. The shuffled arm is still untested. |
+
+If asked about benchmarking, open the [separate matched comparison](verification/m15.md). The unblinded scores tied. Show the visible reasoning and review history without claiming a quality win. For reproducibility questions, use the [optional VADER case](../submission/Verification.html).
+
+## Earlier forecasting demonstration
+
+
 
 Open [Demo.html](../submission/Demo.html) locally. It is a recorded teaching example. Use a separate preview project for live interaction. Keep the demonstration and ratings away from blind reviewers.
 

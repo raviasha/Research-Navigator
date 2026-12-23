@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .. import assurance, decisions, evidence
 from ..evidence.registry import resolved
-from ..models.gateway import MODELS, digest
+from ..models.gateway import MODELS, check_model, digest
 from .graph import GATES, ROUTES, change, check, default, graph, invalidate, nodes, validate
 from .store import now
 
@@ -513,7 +513,9 @@ def apply(s, actor, op, p, store, offline):
             not (s["private"] or offline) or route == "local",
             "Private and offline processing require local routes",
         )
-        if by[k]["route"] != route:
+        selected = check_model(route, p.get("local_model"))
+        if by[k]["route"] != route or by[k].get("local_model") != selected:
+            by[k]["local_model"] = selected
             by[k]["route"] = route
             invalidate(s, [k])
     elif op in ("review_start", "review_round"):
@@ -526,6 +528,23 @@ def apply(s, actor, op, p, store, offline):
                 "evaluation_route": None,
                 "team_route": "local" if p.get("team_route") else None,
             }
+        if op == "review_round" and p.get("choice") == "question" and s.get("mandatory_review"):
+            from ..models import access
+
+            route = p.get("assistant", "local")
+            check(route in ("local", "manual", "frontier", "specialist"), "Unknown assistant")
+            check_model(route, p.get("local_model"))
+            if route == "manual":
+                check(not s["private"], "Manual exchange is limited to public projects")
+            elif route != "local":
+                check(
+                    not offline
+                    and not s["private"]
+                    and s["mode"] == "live"
+                    and p.get("confirm_hosted") is True
+                    and access.key(),
+                    "Hosted questions require a public live project, configured key and explicit consent.",
+                )
         schedule = rounds.apply(s, actor, op, p, store)
     elif op == "comment":
         check(k in by or k in {e["id"] for e in s["edges"]}, "Unknown comment target")
@@ -712,6 +731,14 @@ def apply(s, actor, op, p, store, offline):
             invalidate(s, [k])
         issue_run(s)
         schedule = True
+    elif op == "planning":
+        from . import planning
+
+        planning.apply(s,actor,p,store)
+    elif op == "assisted":
+        from . import assisted
+
+        assisted.apply(s, actor, p)
     elif op == "decisions":
         reviewer(actor)
         if p["op"] in ("propose", "authorise") and s.get("discovery_origin"):

@@ -19,6 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import assurance, decisions, evidence, manuscript, pilot_lab, vader
 from .evaluation import release
 from .models import access
+from .models import gateway as model_gateway
 from .models.gateway import MODELS, RATES, Gateway, digest
 from .workflow import project, scheduler
 from .workflow.graph import check, nodes
@@ -122,6 +123,14 @@ class Service:
 
     def view(self, s, actor):
         s = {**s, **self.store.context(s["id"], actor)}
+        if s.get("planning"):
+            from .workflow import planning
+            s["planning_status"]=planning.status(s,self.store,actor)
+        if s.get("assisted"):
+            from .workflow.assisted import basis
+
+            current = basis(s)
+            s["assisted"] = [{**r, "stale": r["basis"] != current} for r in s["assisted"]]
         if s.get("iterative"):
             from .models.gateway import digest
             from .workflow import rounds
@@ -130,8 +139,9 @@ class Service:
             s["review_queue"] = {
                 k: {
                     "version": digest(s["results"][k]),
-                    "remaining": 5
-                    - sum(r["node"] == k and r["choice"] == "question" for r in s["rounds"]),
+                    "questions": sum(
+                        r["choice"] == "question" and r["node"] == k for r in s["rounds"]
+                    ),
                     "question": rounds.QUESTIONS[project.nodes(s)[k]["kind"]],
                 }
                 for k in rounds.pending(s)
@@ -190,12 +200,26 @@ class Service:
 
         s = deepcopy(snapshot)
         receipts = []
-        dialogue.finish(
-            s,
-            lambda task, system, data: self.gateway.ask(
-                "local", task, system, data, s["private"], receipts
-            ),
-        )
+        question = s["rounds"][-1]
+        route = question.get("assistant", "local")
+        options = {"local_model": question["local_model"]} if question.get("local_model") else {}
+
+        def dispatch(task, system, data):
+            if route != "local":
+                with self.lock:
+                    latest = self.store.load(pid, actor)
+                    check(
+                        not self.offline
+                        and not latest["private"]
+                        and latest["mode"] == "live"
+                        and latest["revision"] == snapshot["revision"]
+                        and latest["rounds"][-1:] == [question]
+                        and latest["sources"] == snapshot["sources"],
+                        "The project changed before the hosted request.",
+                    )
+            return self.gateway.ask(route, task, system, data, s["private"], receipts, **options)
+
+        dialogue.finish(s, dispatch)
         with self.lock:
             current = self.store.load(pid, actor)
             row = s["rounds"][-1]
@@ -216,7 +240,7 @@ class Service:
                 and current["sources"] == snapshot["sources"]
             ):
                 current["rounds"].append(row)
-                self.store.save(current, actor, "Local evidence response")
+                self.store.save(current, actor, "Evidence response · " + route)
             else:
                 current.setdefault("late_dialogue", []).append(row)
                 self.store.save(current, actor, "Quarantined late response")
@@ -230,7 +254,11 @@ class Service:
                 )
             p = c.payload
             schedule = bench = False
-            if c.action == "benchmark":
+            if c.action == "planning":
+                from .workflow import planning
+
+                planning.apply(s,actor,p,self.store,self.gateway)
+            elif c.action == "benchmark":
                 from .evaluation import reviews, runner
 
                 if p["op"] in ("start", "retry"):
@@ -267,7 +295,8 @@ class Service:
                 c.action == "review_round"
                 and p.get("choice") == "question"
                 and s.get("mandatory_review")
-                and s["mode"] == "live"
+                and p.get("assistant") != "manual"
+                and (s["mode"] == "live" or p.get("local_advice") is True)
             ):
                 self.pool.submit(self.answer_stage, pid, actor, s)
             if c.action == "manuscript_discover":
@@ -343,6 +372,10 @@ def create_app(home):
         return who
 
     member = Depends(actor)
+
+    @app.get("/api/local-models")
+    def local_models(user=member):
+        return model_gateway.installed()
 
     @app.post("/api/assurance/fixture")
     def fixture(body: Fixture, user=member):

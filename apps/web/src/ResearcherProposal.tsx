@@ -29,7 +29,7 @@ export default function ResearcherProposal({state:s,act,busy,id,saved}:{id:strin
    if(!claims.length){setError("Select at least one passage for your proposal.");return}
    setError("")
    const proposal={...Object.fromEntries(Object.keys(prompts).map(k=>[k,data.get(k)])),claims}
-   void act("review_round",{choice:"author",id,version:entry.version,proposal,reason:data.get("basis"),passage_id:claims[0].passage_id})
+   void act("review_round",{replace_index:data.get("replace")?Number(data.get("replace")):undefined,choice:"author",id,version:entry.version,proposal,reason:data.get("basis"),passage_id:claims[0].passage_id})
   }}>
   <strong>1 · Confirm at least one evidence passage</strong>
   {passages.map((p:any)=>{
@@ -43,6 +43,10 @@ export default function ResearcherProposal({state:s,act,busy,id,saved}:{id:strin
    </fieldset>
   })}
   <strong>2 · Define a testable hypothesis</strong>
+  {draft.hypotheses?.length>1&&<><label>Revise one question and keep the others open<select name="replace" required defaultValue="">
+    <option disabled value="">Choose the question to revise</option>
+    {draft.hypotheses.map((h:string,i:number)=><option key={i} value={i}>{h}</option>)}
+  </select></label><small>Existing protocols remain for comparison. Review them for conflicts and rebind the shortlist after editing.</small></>}
   {Object.entries(prompts).map(([key,label])=><label key={key}>{label}<textarea name={key} maxLength={1600} required defaultValue={saved?.proposal?.[key]||""}/></label>)}
   <label>Why this version?<textarea name="basis" required maxLength={1600}/></label>
   {error&&<p role="alert">{error}</p>}

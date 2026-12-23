@@ -1,10 +1,12 @@
 # Research Navigator · Seismic submission review
 
-BMS REBOOT 2.0 Faculty Hackathon · 19 December 2026 · Team review copy
+BMS REBOOT 2.0 Faculty Hackathon · M59 · Team review copy
 
 [Sponsor wording and implementation map](seismic-matrix.md) · [Inspect a synthesis in the application](demo.md#inspect-the-evidence). The independent traffic and human checks remain separate from this review.
 
-**Main demonstration** · Open the [synthesis walkthrough](../submission/Demo.html). Challenge an overclaim, trace its denominator and identify the missing head-to-head test. Inspect the [matched evaluation](verification/m15.md).
+**Main demonstration** · Open [the journey to Gate C](../submission/Gate-C.html) and the [consolidated summary](../submission/Summary.md). The researcher reviews the evidence, challenges the control and endorses one provisional lead. Phase 3 is deferred.
+
+**Separate benchmark** · Open the [synthesis walkthrough](../submission/Demo.html). Challenge an overclaim, trace its denominator and identify the missing head-to-head test. Inspect the [matched evaluation](verification/m15.md).
 
 **Optional experiment** · [Reproduce VADER](vader.md) and change only an apostrophe. Show the tie on evidence coverage, Astra’s extra finding and the difference between a mismatch and a reviewer-confirmed error.
 
@@ -12,7 +14,7 @@ BMS REBOOT 2.0 Faculty Hackathon · 19 December 2026 · Team review copy
 
 A faculty researcher has two decisions to make. Which idea deserves the next experiment? Which claims in an existing report can the evidence support? Research Navigator gives both decisions an inspectable workflow, with separate model tasks and human approval.
 
-**Start here.** Open the standalone Demo.html in the submission folder for recorded evidence. For the working application, follow [setup](../ops/setup.md), open [Start](http://127.0.0.1:8765/#start) and use a disposable Preview project. Follow the [presenter guide](demo.md). Reviewers of the blind benchmark must avoid the demo, source tree and reports until their returns are complete.
+**Start here.** Open the standalone Gate-C.html in the submission folder for recorded evidence. For the working application, follow [setup](../ops/setup.md), open [Start](http://127.0.0.1:8765/#start) and use a disposable Preview project. Follow the [presenter guide](demo.md). Reviewers of the blind benchmark must avoid the demo, source tree and reports until their returns are complete.
 
 ## Six sponsor deliverables
 
@@ -29,7 +31,9 @@ The [Seismic challenge on the official portal](https://reboot2.bmsit.ac.in/#prob
 
 ## What the evidence supports
 
-**Create research.** The satellite survey returned three research directions. The initial ranking used opportunity, feasibility and pilot promise. The original selection won five of six comparisons with random subsets but followed list order. A subsequent image-guided method failed the stability rule, so the team paused that direction before testing classification. Its result is pending evidence review. The earlier ranking is historical.
+**Current case.** The allocation walkthrough follows evidence review, technical feasibility, the revised control and the signed Gate C planning preference. The earlier scoring and benchmark examples below have separate scopes.
+
+**Earlier research example.** The satellite survey returned three research directions. The initial ranking used opportunity, feasibility and pilot promise. The original selection won five of six comparisons with random subsets but followed list order. A subsequent image-guided method failed the stability rule, so the team paused that direction before testing classification. Its result is pending evidence review. The earlier ranking is historical.
 
 **Verify research.** A claim about answer accuracy misrepresented a source describing session retrieval. The demonstration reveals the correction. A separate [Figure 6 check](reproduction.md) recomputed the five published statistics from released data. The negative correlations explain the rounding caveat. The finding covers this release and this calculation only.
 

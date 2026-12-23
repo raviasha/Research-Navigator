@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Research Navigator · A decision under scrutiny</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#142f36;font:16px/1.52 system-ui,sans-serif}header{background:#0d343c;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}header b{font-size:19px}small,.tag{font:700 12px/1.55 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#146451}header small{color:#a9dfcd}main{width:min(1110px,92%);margin:26px auto}h1,h2,h3,p{margin:0 0 13px}h1{font:500 clamp(30px,4vw,50px)/1.1 Georgia;letter-spacing:-.025em;max-width:940px}h2{font-size:24px;line-height:1.22}button,a{font:inherit;cursor:pointer}a{color:#10624f}button{border:1px solid #bacdc8;border-radius:10px;color:#173f42;background:white;text-align:left;padding:11px 15px;font-weight:600}button:hover{border-color:#057457;background:#e0f2ea}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cd7026;outline-offset:3px}button[aria-current],button[aria-pressed=true],#next{color:white;background:#09624f;border-color:#09624f}button:disabled{opacity:.45;cursor:default}nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:25px 0 14px}nav button{font-size:14px;min-height:60px;padding:10px}nav span{display:block;font-size:11px;letter-spacing:.08em;opacity:.85}section{padding:clamp(17px,3vw,34px);background:white;border-radius:18px;border:1px solid #d5e0db;box-shadow:0 5px 20px #102d3510}section[hidden]{display:none}article,aside{padding:18px;background:#eef5f2;border-radius:12px;margin:12px 0}aside{background:#fff3df;color:#563815}article p:last-child,aside p:last-child{margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.big{font-size:34px;line-height:1.3;color:#076451;font-weight:700}details{padding:12px 0;border-top:1px solid #d7e4df}summary{cursor:pointer;color:#134f4a;font-weight:650}details p{margin-top:10px}footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0}footer span{font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:12px 9px;border-bottom:1px solid #d4e0da;vertical-align:top}blockquote{border-left:4px solid #167b68;margin:12px 0;padding:4px 19px;font:22px/1.42 Georgia}.muted{color:#486166;font-size:14px}.flow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.flow b{color:#076451}.flow i{font-style:normal;color:#47615e}.choice{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}h2:focus{outline:none}@media(max-width:780px){nav{grid-template-columns:repeat(3,1fr)}header{align-items:start;flex-direction:column;gap:1px}td,th{font-size:13px;padding:7px 4px}.grid{gap:0}main{margin-top:18px}}@media print{section[hidden]{display:block}section{break-inside:avoid}nav,footer,button{display:none}}
+</style></head>
+<body><header><b>Research Navigator</b><small>Seismic · BMS REBOOT 2.0 · Recorded case</small></header>
+<main><h1>Can AI help people work faster without weakening their skills?</h1>
+<p class="muted">Explore a researcher’s decision in simulated ward tasks. This offline replay changes no records. Source links open online only when selected.</p>
+<nav aria-label="Workflow stages"></nav>
+<section data-step="Question"><small>01 · Research brief</small><h2>Start with an idea, then challenge it</h2>
+<blockquote>When should an AI assistant help, and when should the person practise making the decision unaided?</blockquote>
+<div class="grid"><article><b>Researcher</b><p>Define the setting, comparison and outcome. Can participants still make accurate decisions on unfamiliar cases four weeks later?</p></article><article><b>ChatGPT account</b><p>Use a structured Deep Research prompt. Return literature, counterevidence and candidate gaps. Treat the report as unverified.</p></article><article><b>Navigator</b><p>Inspect the returned evidence. Ask follow-ups, request another search or continue. The researcher controls every gate.</p></article></div>
+<details><summary>Try the research prompt · illustrative excerpt</summary><p>Find primary studies comparing skill-aware assistance with workload-only assistance. Separate speed during assisted training from delayed unaided accuracy. Report the population, comparator, timing, contrary evidence and exact source locations. Identify untested contrasts and feasible ways to distinguish competing explanations.</p></details>
+</section>
+<section data-step="Gate A"><small>02 · Corpus ingestion</small><h2>Which evidence should enter the review?</h2>
+<div class="grid"><article><div class="big">18</div>Initial excerpts checked against original sources</article><article><div class="big">+8</div>Contextual excerpts after a targeted follow-up</article><article><div class="big">26</div>Approved entries across two linked workspaces</article></div>
+<p>The researcher corrected an attribution and asked for more evidence about measurement, delayed transfer and competence standards. Four entries remained contextual only.</p>
+<details><summary>Inspect a source · C2</summary><p>Adaptive automation improved primary-task performance by 6% on average in the reported experiments. The authors reported no secondary-task benefit. This does not measure four-week retention. <a href="https://doi.org/10.1016/j.ergon.2013.02.006" target="_blank" rel="noreferrer">Open the original study</a></p></details>
+<aside><b>Human decision</b> · Admit the checked excerpts. Keep the search report outside the verified evidence set.</aside>
+</section>
+<section data-step="Gate B"><small>03 · Theoretical alignment matrix + knowledge graph</small><h2>Where does the evidence stop?</h2>
+<p>Choose a row to inspect a simplified path from a publication to an open question.</p>
+<div class="choice" id="paths"><button>H1 · Allocation</button><button>H2 · Advice timing</button><button>H3 · Practice</button></div>
+<article id="path" aria-live="polite"></article>
+<details><summary>Inspect the alignment matrix</summary><table><thead><tr><th>Question</th><th>Observed measure</th><th>Unresolved outcome</th></tr></thead><tbody>
+<tr><td>H1</td><td>Task performance and workload</td><td>Does matching skill preserve independent accuracy?</td></tr>
+<tr><td>H2</td><td>Susceptibility to misleading advice</td><td>Does committing first improve delayed learning?</td></tr>
+<tr><td>H3</td><td>Performance after different schedules</td><td>Do fewer people fall below a validated standard?</td></tr></tbody></table></details>
+<aside><b>Human decision</b> · Retain 22 linked claims, each supported by a single source. No numerical rules were admitted. The studies supplied no transferable safety margin or passing score.</aside>
+</section>
+<section data-step="Pilot checks"><small>04 · Technical feasibility</small><h2>Can the proposed comparisons be implemented?</h2>
+<div class="grid"><article><b>H1 · Allocation</b><div class="big">8 / 12</div>Paired schedules changed when skill was added. The script covered 96 decisions.</article><article><b>H2 · Commitment</b><div class="big">0 / 12</div>Follow-up traces contained advice. The script separated 24 training traces from 12 new follow-ups.</article><article><b>H3 · Practice</b><div class="big">5 / 6</div>Histories changed practice timing against a fixed schedule. The check covered 18 schedules and 54 deliveries.</article></div>
+<p>All three checks used synthetic inputs. They tested the mechanics of the designs. No participants were measured.</p>
+<details><summary>Why did the researcher keep all three options?</summary><p>Before adding a shuffled control, each proposal received 70/100 for literature opportunity. The feasibility range was 25–91.67, with four of six resource inputs unresolved. Experimental promise was unknown. The separate weighted shortlist tied at 33.75 provisional points. These are historical judgments, not signed grades for the revised design.</p></details>
+</section>
+<section data-step="Challenge"><small>05 · Adversarial stress test + section synthesis</small><h2>Would the same amount of help work just as well?</h2>
+<p>Workload-only and skill-aware groups might differ because one gets better-timed help on difficult cases. Choose a control to test the matching explanation.</p>
+<div class="choice" id="controls"><button>Remove all advice</button><button>Use shuffled skill scores</button></div>
+<article id="answer" aria-live="polite">Which comparison retains assistance while removing useful information about the person?</article>
+<details><summary>Inspect the three independent audit roles</summary>
+<p>GPT-6 Luna helped score the shortlist. Separate ChatGPT Astra reviews returned 14 cautions. Three local Qwen calls through LiteLLM checked the same frozen planning packet and raised 3 objections. The reviewer retained every original finding.</p>
+<table><thead><tr><th>Audit</th><th>Astra</th><th>Why the human rejected Qwen’s flag for planning</th></tr></thead><tbody><tr><td>Coherence</td><td>4 cautions</td><td>Qwen said numerical evidence was absent. C2 reports 6% for a different task contrast.</td></tr><tr><td>Style</td><td>6 cautions</td><td>Qwen praised the M6 passage without identifying a wording defect.</td></tr><tr><td>Topology</td><td>4 cautions</td><td>S6 supports the adaptation observation. The synthesis explicitly leaves skill matching unresolved.</td></tr></tbody></table></details>
+</section>
+<section data-step="Gate C"><small>06 · Planning only · Recorded human decision</small><h2>H1 provisionally endorsed. H2 and H3 remain open.</h2>
+<blockquote>Does using measured baseline accuracy to allocate advice shorten assisted decision time compared with both workload alone and shuffled scores, while preserving four-week unaided accuracy and limiting critical misses?</blockquote>
+<div class="grid"><article><b>A · Workload alone</b><p>Establish the baseline for allocation.</p></article><article><b>B · Own score</b><p>Compare B with A to test the added value of skill information.</p></article><article><b>C · Shuffled score</b><p>Compare B with C to isolate the value of matching. Allow chance matches.</p></article></div>
+<p><b>Why H1?</b> It addresses task allocation most directly. The scores did not establish a winner. The revised control has not been tested.</p>
+<details><summary>What remains uncertain?</summary><p>Check whether schedules actually differ. Justify the allowable accuracy loss, define critical misses and their denominators, examine other errors, and plan for missing follow-ups. No margin has been adopted.</p></details>
+<aside>The researcher signed a provisional preference. No claim of efficacy, study authorisation or live release certification follows. Phase 3 remains deferred.</aside>
+</section>
+<footer><button id="prev">← Back</button><span aria-live="polite" id="progress"></span><button id="next">Next →</button></footer>
+<p class="muted">Recorded and redacted · No API calls · Use the arrow keys or select any stage. The application retains the underlying review history.</p></main>
+<script src="./gate-c.js"></script></body></html>

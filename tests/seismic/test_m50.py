@@ -30,14 +30,14 @@ def act(s, choice="question", actor="Sam", **kw):
     )
 
 
-def test_five_and_stop():
+def test_unlimited_questions_and_stop():
     s = state()
     assert rounds.pending(s) == ["ingest"] and scheduler.next_node(s) is None
     for i in range(5):
         act(s)
         assert s["rounds"][-1]["evidence"] and s["rounds"][-1]["choice"] == "answer"
-    with pytest.raises(ValueError, match="Five"):
-        act(s)
+    act(s)
+    assert sum(r["choice"] == "question" for r in s["rounds"]) == 6
     with pytest.raises(PermissionError):
         act(s, "accept", "Alex")
     assert not s["approvals"] and rounds.pending(s)
@@ -57,7 +57,6 @@ def test_rejected_and_invalid_evidence():
 
 
 def test_role_and_caps():
-    assert dialogue.limit([]) == 5
     with pytest.raises(ValueError):
         dialogue.decision({"action": "approve", "reason": "ok"}, 0)
     with pytest.raises(ValueError):
@@ -81,7 +80,7 @@ def test_simulated_boundaries():
         return {"source": "E0", "answer": "Insufficient information."}
 
     log = []
-    assert not review("matrix", {"scope": "memory"}, state()["sources"], [], ask, log)
+    assert not review("matrix", {"scope": "memory"}, state()["sources"], [], ask, log, cap=5)
     assert seen.count(("executor", "m50_answer")) == 5
     assert seen.count(("researcher", "m50_review")) == 6
     assert log[-1]["action"] == "hold"
@@ -154,7 +153,7 @@ def test_new_live_api_five_stops_and_fresh_answers(tmp_path, monkeypatch):
             }
             act("review_round", choice="question", reason="Check Recall@5", **payload)
             assert s["rounds"][-1]["actor"] == "Local executor"
-            assert s["review_queue"][k]["remaining"] == 4
+            assert s["review_queue"][k]["questions"] == 1
             if k == "synthesis":
                 proposal = {
                     "scope": "Controlled papers",
@@ -237,5 +236,5 @@ def test_five_turns_persist_after_revision():
     act(s, "revise")
     s["results"]["ingest"] = {"sources": s["sources"], "different": True}
     s["running"] = False
-    with pytest.raises(ValueError, match="Five"):
-        act(s)
+    act(s)
+    assert sum(r["choice"] == "question" for r in s["rounds"]) == 6

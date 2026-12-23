@@ -91,7 +91,7 @@ export function Release({state:s,act,busy}:Props){
   const kindById=new Map(s.nodes.map((n:any)=>[n.id,n.kind]))
   return <>
     <div className="spread"><div><span className="eyebrow">Hackathon · team review</span><h2>Seismic deliverables</h2></div>
-      <a href="/demo.html">Open the recorded demo</a></div>
+      <a href="/gate-c.html">Open the recorded demo</a></div>
     <Traceability/>
     <div className="rn-results rn-release"><div className="stack">
       <section className="card stack">

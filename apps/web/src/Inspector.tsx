@@ -1,3 +1,6 @@
+import {Planning} from "./Planning"
+import {Assisted} from "./Assisted";
+import {LocalPicker} from "./AssistantChoice"
 import Experiment from "./Experiment"
 import {Prompt,gateQuestions} from "./ResearchGuide"
 import EvidenceCoverage,{decisions} from "./EvidenceCoverage"
@@ -208,6 +211,7 @@ function Gate({id,...p}:Props&{id:string}){
       {canReviewRules&&<Logic key={s.revision} {...p}/>}
     </>}
     {id==='gateC'&&<>
+      <Planning state={s} busy={p.busy} act={act}/>
       {s.nodes.filter((n:any)=>n.kind==="experiment").map((n:any)=><div key={n.id}><b>Experimental validation · {s.results[n.id]?.decision||"review pending"}</b><p>{s.results[n.id]?.reason}</p>{s.results[n.id]&&<Raw title="View result and limits" value={s.results[n.id]}/>}</div>)}
       {!a&&<label>Sign-off scope<select value={scope} onChange={e=>choose(e.target.value)}>
         <option value="recommendation">Recommendation and roadmap</option>
@@ -327,6 +331,7 @@ export function Inspector({section,selected,...p}:Inspect){
   const reviews=s.comments.filter((c:any)=>c.id===selected)
   const isGate=kind.startsWith('gate')
   return <div className="rn-inspect stack">
+    <Assisted key={id} stage={id} state={s} act={act} busy={busy}/>
     <div className="rn-node-head">
       <div className="rn-heading"><span className="eyebrow">{edge?'Edge artifact':isGate?'Human review':'Operation'}</span><span className="badge">{node.status}</span></div>
       <h2>{label(kind)}{edge?' → '+label(s.nodes.find((n:any)=>n.id===edge.target).kind):''}</h2>
@@ -350,7 +355,8 @@ export function Inspector({section,selected,...p}:Inspect){
         <label>Model route<select value={node.route} disabled={busy} onChange={e=>act('route',{id,route:e.target.value})}>
           {Object.keys(s.models).map(k=><option key={k} value={k} disabled={(s.private||s.offline)&&k!=='local'}>{k[0].toUpperCase()+k.slice(1)} · {s.models[k]}</option>)}
         </select></label>
-        <small>{s.mode==='preview'?'Preview uses local fixtures. No model calls.':node.route!=='local'&&!s.hosted?'Hosted route disabled. Select local or configure access.':'Live via LiteLLM · '+s.models[node.route]}</small>
+        {node.route==="local"&&s.mode==="live"&&<LocalPicker label="Local operation model" model={node.local_model||""} base={s.models.local} disabled={busy||s.running} select={model=>act("route",{id,route:"local",local_model:model||null})}/>}
+        <small>{s.mode==='preview'?'Preview uses fixtures. You can explicitly ask the local model for guidance.':node.route!=='local'&&!s.hosted?'Hosted route disabled. Select local or configure access.':'Live via LiteLLM · '+(node.local_model||s.models[node.route])}</small>
         {s.budget_summary && !s.offline && !s.private && node.route!=="local"&&<small>
           Hosted budget · ${s.budget_summary.remaining.toFixed(2)} available of ${s.budget_summary.limit} · ${s.budget_summary.reserved.toFixed(2)} reserved
         </small>}

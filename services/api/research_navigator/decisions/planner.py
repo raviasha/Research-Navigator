@@ -41,7 +41,10 @@ def plan(rows, rubric, evidence):
         high = low + rubric[criterion] * (0.5 if key == "H2" and not row["custom"] else 1)
         gap = max(0, leader - row["score"])
         can_change = high >= leader and (
-            gap > 0 or any(low < r["score"] <= high for r in rows if r["id"] != key)
+            gap > 0
+            or any(
+                low <= r["score"] < high or low < r["score"] <= high for r in rows if r["id"] != key
+            )
         )
         check = row["next"]
         if key == "H2" and evidence:
@@ -77,4 +80,4 @@ def plan(rows, rubric, evidence):
                 },
             )
         )
-    return [choice for _, choice in sorted(choices)]
+    return [choice for _, choice in sorted(choices, key=lambda item: item[0])]

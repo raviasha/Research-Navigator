@@ -81,7 +81,8 @@ function App() {
       setMenu(null);
       traceTo(undefined);
       setSection(["Discovery","Verify","Start","Evidence","Release"].includes(section) ? section : "Workflow");
-      setSelected(value.nodes.find((n: Step) => n.kind === "ingest")?.id ?? "");
+      const target = new URLSearchParams(location.search).get("node");
+      setSelected(value.nodes.find((n: Step) => n.id === target)?.id ?? value.nodes.find((n: Step) => n.kind === "ingest")?.id ?? "");
       setRetained(null);
     } catch (err) {
       setError((err as Error).message);

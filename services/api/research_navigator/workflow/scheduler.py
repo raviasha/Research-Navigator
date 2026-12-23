@@ -165,7 +165,12 @@ def execute(s, k, gateway, receipts, before_call=None):
                 route = team.guide(s, route)
             elif task.startswith("team_") or task == "response_verify":
                 route = team.dispatch(s, task, route)
-            return gateway.ask(route, task, system, payload, s["private"], receipts)
+            options = (
+                {"local_model": n["local_model"]}
+                if route == "local" and n.get("local_model")
+                else {}
+            )
+            return gateway.ask(route, task, system, payload, s["private"], receipts, **options)
         finally:
             if len(receipts) > start:
                 receipts[-1].update(
@@ -278,7 +283,14 @@ def stage_review(s, k, data, engine, receipts, before_call):
                     if task_name in ("team_evaluate", "response_verify")
                     else team.guide(s, n["route"])
                 )
-                return engine.gateway.ask(route, task_name, system, payload, s["private"], receipts)
+                options = (
+                    {"local_model": n["local_model"]}
+                    if route == "local" and n.get("local_model")
+                    else {}
+                )
+                return engine.gateway.ask(
+                    route, task_name, system, payload, s["private"], receipts, **options
+                )
             finally:
                 if len(receipts) > start:
                     receipts[-1].update(
@@ -342,11 +354,19 @@ def run(engine, pid, actor):
                 "id": uuid4().hex,
                 "node": k,
                 "route": n["route"],
+                "local_model": n.get("local_model"),
                 "started": now(),
                 "run_id": s["run_id"],
                 "origin": s["mode"],
                 "input_hash": digest(
-                    [inputs(s, k), s["question"], s["sources"], s["mode"], n["route"]]
+                    [
+                        inputs(s, k),
+                        s["question"],
+                        s["sources"],
+                        s["mode"],
+                        n["route"],
+                        n.get("local_model"),
+                    ]
                 ),
                 "private": s["private"],
             }
@@ -367,6 +387,7 @@ def run(engine, pid, actor):
                     or active.get("id") != task["id"]
                     or latest["private"] != task["private"]
                     or nodes(latest).get(k, {}).get("route") != task["route"]
+                    or nodes(latest).get(k, {}).get("local_model") != task["local_model"]
                 ):
                     raise DispatchStopped()
 

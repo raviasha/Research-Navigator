@@ -4,10 +4,13 @@ import hashlib
 import json
 import math
 import os
+import re
 import sqlite3
 import time
 from pathlib import Path
 from uuid import uuid4
+
+import httpx
 
 from . import access
 
@@ -30,6 +33,36 @@ RATES = {"frontier": (2.50, 15), "specialist": (2.00, 8.00)}
 LOCAL_URL = "http://127.0.0.1:11439"
 LIMIT = 5.0
 MAX_APPROVED_USD = 62.0
+
+
+def installed():
+    """Only locally stored Ollama weights. No model pulls, redirects or cloud aliases."""
+    try:
+        with httpx.Client(trust_env=False, timeout=2, follow_redirects=False) as client:
+            result = client.get(LOCAL_URL + "/api/tags")
+            result.raise_for_status()
+            return sorted(
+                {
+                    item["name"]
+                    for item in result.json()["models"]
+                    if isinstance(item, dict)
+                    and isinstance(item.get("name"), str)
+                    and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,120}", item["name"])
+                    and "cloud" not in item["name"].lower()
+                    and not item.get("remote_host")
+                    and not item.get("remote_model")
+                    and item.get("size", 0) > 0
+                    and item.get("details", {}).get("format") == "gguf"
+                }
+            )
+    except (httpx.HTTPError, KeyError, ValueError, AttributeError, TypeError):
+        return []
+
+
+def check_model(route, model):
+    if model is not None and (route != "local" or model not in installed()):
+        raise ValueError("Select a locally installed Ollama model.")
+    return model
 
 
 def _limit(home):
@@ -101,11 +134,11 @@ class Gateway:
         litellm.turn_off_message_logging = True
         return litellm.completion(**options)
 
-    def ask(self, route, task, system, payload, private, receipts):
+    def ask(self, route, task, system, payload, private, receipts, *, local_model=None):
         if route not in MODELS:
             raise ValueError("Unknown route")
         local = route == "local"
-        model = MODELS[route]
+        model = check_model(route, local_model) or MODELS[route]
         start = time.monotonic()
         record = {
             "id": uuid4().hex,

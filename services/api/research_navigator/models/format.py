@@ -24,6 +24,8 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task in ("planning_coherence","planning_style","planning_topology") and not hosted:
+        return obj(verdict=enum(["pass","warning","critical"]),anchor=enum(data["evidence_ids"]),rationale=string,edit=string)
     if task == "m50_review":
         return obj(
             action=enum(["accept", "hold"] + (["ask"] if data["remaining"] else [])), reason=string
@@ -31,6 +33,16 @@ def output(task, data, *, hosted=False):
     if task == "m50_stage":
         return obj(**{key: string for key in data["fields"]})
     if task == "m50_answer":
+        if data.get("review_stage"):
+            from ..workflow.guidance import OPTIONS
+
+            return obj(
+                answer=string,
+                source=enum(data["passages"]),
+                recommendation=enum(OPTIONS),
+                why=string,
+                focus=string,
+            )
         return obj(answer=string, source=enum(data["passages"]))
     if task == "m46_predict":
         return obj(

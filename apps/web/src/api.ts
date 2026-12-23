@@ -37,3 +37,4 @@ export const command=(state:State,action:string,payload:any={}):Promise<State>=>
 export const snapshot=(id:string,revision:number):Promise<State>=>request('/projects/'+id+'/history/'+revision)
 export const download=(state:State,kind:string):Promise<any>=>request('/projects/'+state.id+'/export/'+kind)
 export const assuranceReplay=(rules:string[])=>request("/assurance/fixture",{rules})
+export const installedModels=():Promise<string[]>=>request("/local-models")

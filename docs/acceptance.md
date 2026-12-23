@@ -409,3 +409,19 @@ Exercise tests/seismic/test_m50.py, the historical sign-off fixture and the cont
 ### M51
 
 For a fresh project run tests/seismic/test_m51.py and the controlled path in test_m50.py, plus the M51 browser case. Check that an altered quote is rejected, a stale proposal cannot be promoted, and accepted decisions on other branches are excluded. Inspect both blind graders' individual marks before interpreting a mean. A single familiar question cannot demonstrate generalisation.
+
+### M55 · Advisory search decisions
+
+Run tests/seismic/test_m50.py and test_m55.py and tests/e2e/m16.spec.ts. Ask beyond five turns, switch versions and verify that the reviewer remains in control. Override a continue suggestion, open both prompts, return an earlier matching report and reject mismatches. Verify that private projects lack prompts. Run simulation boundary tests at different limits. For the live local check inspect the gateway receipt and selected excerpt separately. An accurate passage address does not establish that the model interpreted it correctly.
+
+### M56 · Routing checks
+
+Run pytest on tests/seismic/test_m56.py and Playwright on tests/e2e/m16.spec.ts. Check missing weights, private and offline restrictions, changed permissions while queued, one-call consent, wrong brief rejection and manual reply with stage pending. Hosted dispatch uses a test double. Verify installed names via /api/local-models. A real hosted answer requires separate budget approval.
+
+### M57 · Account review
+
+Run tests/seismic/test_m57.py and apps/web/src/Assisted.test.tsx. On a public project select a gate and create a direct review prompt. In a fresh chat use the strongest available model or account default. Return the JSON with the same brief ID. Check the suggested next step and amend or override it. Recording a choice must leave the gate unsigned. Verify an earlier version remains historical, private projects cannot exchange, no API dispatch occurs and a tie preserves every candidate. The account model is self-reported. Test live audits separately.
+
+### M59 · Gate C planning only
+
+Use the planning panel on Gate C for public, grounded question sets with A and B approved. The planning path supports one synthesis per workspace and an optional matched supporting workspace. Resolve additional coverage obligations or active experiments in the live workflow. Check all three independent public chat imports and all three local calls. Inspect each warning and disputed passage. Record a specific rationale for each rejected critical finding or revise and repeat the checks. Confirm that changed dependencies make the signature stale. Check that preview remains ineligible for live export. The application hash records integrity within the local version history. Account model and reviewer identity depend on manual attribution and project session roles.

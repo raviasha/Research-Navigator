@@ -415,3 +415,37 @@ No change to the signed baseline, model classes, experimental permissions or P1-
 | S07–S08 | Frozen common criteria, opposite-order anonymous packets and separate reviewer scores. Local simulation creates no project sign-off. | evaluation/blind_pair.py, tests/seismic/test_m51.py |
 
 Existing projects keep their saved workflow. No new assurance threshold or change to P1-01 through P1-06.
+
+## M55 · Adaptive research guidance
+
+Owner clarification supersedes M50-3 in the interactive workflow. Question counts are informational. A simulated review may stop early and takes its ceiling from the run protocol.
+
+| Sponsor mapping | Decision and evidence | Verification |
+| --- | --- | --- |
+| S01, S03, S04 | All five operations support repeated questions on the current version. A reviewer can hold, choose another path, revise or explicitly continue. Guidance cannot sign A/B/C. | workflow/rounds.py, ReviewRounds.tsx, test_m50.py, m16.spec.ts |
+| S02, S05, W18 | Local LiteLLM suggests an action with source context. Public projects offer both manual prompts regardless of advice. Private projects omit external prompts. A matching report stays unverified. | workflow/guidance.py, Guidance.tsx, test_m55.py |
+| S06–S08 | No change to the three auditors, benchmark rubric or historical approvals. The simulation CLI freezes the chosen limit separately. | evaluation/m50_local.py, test_simulation_protocol, test_simulated_boundaries |
+
+### M56 · Question assistant choice
+
+| Sponsor trace | Behaviour | Evidence |
+|---|---|---|
+| S03, S04, W18 | Public manual ChatGPT handoff binds the pasted answer to a brief. An unverified reply leaves the stage pending. | Guidance.tsx, workflow/guidance.py, test_m56.py, m16.spec.ts |
+| S05, W18 | Select installed Ollama weights by node or question. Hosted questions require explicit consent, a public live project, online service, configured key and ledger controls. Recheck current state before dispatch. | AssistantChoice.tsx, workflow/project.py, models/gateway.py, main.py, test_m56.py |
+
+### M57 · Model review at gates
+
+| Sponsor and internal IDs | Owner clarification and implementation | Proof |
+|---|---|---|
+| S03–S05, W18 | On public stages and Gates A–C, offer a manual research exchange or direct review. A researcher selects the best accessible account model, including the free default, and can accept, edit or override advice. A configured API remains independent and opt-in. | Assisted.tsx, workflow/assisted.py, test_m57.py, Assisted.test.tsx |
+| R01–R03, R08–R09 | Replace illustrative inputs through claim binding and provisional grading. Equal scores share rank. Equally urgent checks keep display order. | decisions/planner.py and test_m57.py |
+
+### M59 · Gate C planning endorsement
+
+| IDs | Scope | Validation |
+|---|---|---|
+| S03–S05, W18, R01–R03 | Preserve the complete hypothesis set and record a provisional lead separately from live synthesis authoring. Freeze source-linked versions, optional supporting project, limitations and tests. Earlier grades remain historical. | workflow/planning.py, Planning.tsx, test_m59.py |
+| S04, P1-04 | Three independent account reviews are manually reported. Three local LiteLLM planning checks carry distinct receipts on one frozen input. A critical objection requires revision or a separate source-bound human rejection. Acknowledge residual limitations and record reasons per role. | test_m59.py, Planning.test.tsx |
+| S04, P1-01 through P1-06 | The planning signature is a versioned application record only. No promotion of preview, account replies or planning checks to live release, signed study, or acceptance evidence. Retain the existing live release checks. | evaluation/release.py, workflow/project.py and seismic regression suite |
+
+W15 and R01–R03 also cover the native multi-question edit in ResearcherProposal.tsx and workflow/researcher.py. Test one selected revision, retained open questions, retained protocols and mandatory downstream re-review in test_m59.py.
