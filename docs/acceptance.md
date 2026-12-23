@@ -401,3 +401,11 @@ Preserve the five operations, mandatory gates, S06 judges and frozen external ru
 | S07, S08 | Retire RA-022, RA-051 and RA-059 from current dispatch. Preserve prior experiment definitions. Exercise 11 contracts across six scenario families and eight variants offline. | [Rule register](verification/m48-register.csv), tests/seismic/test_m48_contracts.py, ops/check-m48.sh |
 
 The task labels are an internal navigation aid. No change to the sponsor requirements, P1-01–06 acceptance status or research approval authority.
+
+### M50 · S01–S08
+
+Exercise tests/seismic/test_m50.py, the historical sign-off fixture and the controlled new-project path separately. Browser checks cover canvas, evidence, m16 and release. For a trial, inspect the actual model receipts, inputs, versioned decisions and each quote against its assigned source. Never count simulation as independent human validation. See [M50](m50.md).
+
+### M51
+
+For a fresh project run tests/seismic/test_m51.py and the controlled path in test_m50.py, plus the M51 browser case. Check that an altered quote is rejected, a stale proposal cannot be promoted, and accepted decisions on other branches are excluded. Inspect both blind graders' individual marks before interpreting a mean. A single familiar question cannot demonstrate generalisation.

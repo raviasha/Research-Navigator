@@ -1,3 +1,4 @@
+import ResearcherProposal from "./ResearcherProposal"
 import {ResponseReview,responseChoices} from "./ResponseReview"
 import {Uncertainty, UncertaintyDecision} from "./Uncertainty"
 import {Budget,Correction,Hypothesis,hypothesisFields} from "./ResearchGuide"
@@ -26,9 +27,9 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const local=s.private||s.offline
  const passage=sources.some((p:any)=>p.id===picked)?picked:tip?.passage_id||sources[0]?.id
  if(!s.iterative)return id===s.nodes?.find((n:any)=>n.kind==="ingest")?.id&&!Object.keys(s.results).length?
-   <section className="group"><b>Review every stage</b>
+   <section className="group"><b>{s.researcher_led?"Researcher-led workflow · pause at every stage":"Review every stage"}</b>{s.researcher_led&&<p>You direct the analysis and write the final proposal. Run workflow to begin. The options below add an extra model critique.</p>}
     <p>Pause after each operation to question evidence, request another version or continue. Sam decides when to proceed. The three approval gates still apply.</p>
-    <small>Live runs add a model review per operation. Reruns use the selected route and budget. Preview uses guided questions.</small>
+    <small>The optional settings below add a model critique per live operation. Reruns use the selected route and budget. Preview uses guided questions.</small>
     <label>Research guide model<select value={local?"local":guide} disabled={local} onChange={e=>setGuide(e.target.value)}>
      <option value="">Follow each operation</option>
      {["frontier","specialist","local"].map(k=><option key={k} value={k}>{k} · {s.models?.[k]}</option>)}
@@ -81,14 +82,20 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
  const claims=s.results[section]?.claims||[]
  const checklist=[...(s.attempts||[])].reverse().find((a:any)=>a.node===section&&a.status==="complete"&&a.evidence_checklist)?.evidence_checklist
  const history=s.rounds.filter((r:any)=>r.node===id)
+ const left=entry?.remaining??5
  const delta=s.comparisons?.[s.current_comparison?.[id]]
  const latest=history[history.length-1]
  const answering=latest?.version===entry?.version&&latest?.epoch===(s.epochs?.[id]||0)&&latest?.choice==="question"
- const needsQuestion=s.guided&&!(latest?.version===entry?.version&&latest?.epoch===(s.epochs?.[id]||0)&&latest?.choice==="answer")
+ const lastExchange=[...history].reverse().find((r:any)=>r.choice!=="hold")
+ const needsQuestion=s.guided&&(!s.mandatory_review||left>0)&&!(lastExchange?.version===entry?.version&&lastExchange?.epoch===(s.epochs?.[id]||0)&&lastExchange?.choice==="answer")
  const refine=s.guided&&s.mode==="live"&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
+ const author=s.researcher_led&&entry&&s.nodes.find((n:any)=>n.id===id)?.kind==="synthesis"
+ const saved=history.find((r:any)=>r.choice==="author"&&r.authored===entry?.version&&r.epoch===(s.epochs?.[id]||0))
  const waiting=s.nodes.find((n:any)=>s.review_queue[n.id]||n.status==="review")
  return <section className="group rn-round">
-   <b>Iterative review</b>
+   <b>{s.mandatory_review?"Researcher review":"Iterative review"}</b>
+   {entry&&s.mandatory_review&&<aside aria-live="polite"><strong>{left} of 5 questions left</strong>
+   <p>{answering?"Searching this corpus and waiting for the local model…":left?(s.mode==="live"?"Ask the local model to check a passage against this corpus. Only the reviewer decides whether to proceed.":"Preview shows matching passages without model interpretation."):"Question limit reached. Review all replies, decide or keep this stage paused."}</p></aside>}
     {s.claim_repair&&<small>Claim-only correction is active.</small>}
    <details><summary>Guide and estimated cost</summary>
     <p>Guide · {local?"Local":s.models?.[s.guide_route]||"Follow each operation"}</p>
@@ -96,9 +103,11 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
    </details>
    {!entry&&waiting&&waiting.id!==id&&<button onClick={()=>open(waiting.id)}>Review {names[waiting.kind as Kind]}</button>}
    {s.reviewed[id]&&<small>Reviewed version · {s.reviewed[id].slice(0,10)}</small>}
-   {history.length>0&&<details><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
+   {history.length>0&&<details open={!!entry&&s.mandatory_review}><summary>Review history ({history.length})</summary>{history.map((r:any,i:number)=>
     <article key={i}><small>r{r.revision} · {r.actor} · {r.choice} {r.assessment&&" · "+r.assessment}</small>
-    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.responses&&r.suggestion?.responses&&<details><summary>Criticism decisions</summary><ResponseReview report={r.suggestion.responses} saved={r.responses}/></details>}{r.uncertainty&&<details><summary>Uncertainty review · {r.uncertainty.choice}</summary><Uncertainty notes={r.uncertainty.notes} issues={r.uncertainty.issues}/></details>}{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
+    {r.suggestion&&<p>{r.suggestion.question} {r.suggestion.answer} {r.suggestion.correction}</p>}<p>{r.reason}</p>{r.direction&&<p>Direction · {r.direction}</p>}{r.proposal&&<details><summary>Researcher proposal</summary>{Object.entries(r.proposal).map(([k,v])=><p key={k}><b>{k}</b> · {String(v)}</p>)}</details>}
+    {r.evidence?.map((item:any)=><details key={item.id}><summary>{item.id===r.passage_id?"Selected · ":""}{item.title} · {item.locator}</summary><blockquote>{item.quote}</blockquote><small>{item.id} · {item.version.slice(0,10)}</small></details>)}
+    <small>{r.at} · version {r.version.slice(0,10)}</small>{r.responses&&r.suggestion?.responses&&<details><summary>Criticism decisions</summary><ResponseReview report={r.suggestion.responses} saved={r.responses}/></details>}{r.uncertainty&&<details><summary>Uncertainty review · {r.uncertainty.choice}</summary><Uncertainty notes={r.uncertainty.notes} issues={r.uncertainty.issues}/></details>}{r.coverage&&<details><summary>Evidence decisions</summary>{r.coverage.items.map((v:any)=><p key={v.id}>{v.point} · {r.coverage.decisions[v.id].choice} {r.coverage.decisions[v.id].reason}</p>)}</details>}<Cited state={s} id={r.passage_id}/></article>)}</details>}
    {checklist&&<details><summary>Last generation checklist · {checklist.length} passages</summary>
     <p>Model suggestions from the last full generation. Recheck against current sources.</p>
     {checklist.map((v:any)=><article key={v.span}><p>{v.point}</p><p>{v.limit}</p><blockquote>{v.quote}</blockquote><Cited state={s} id={v.passage_id}/></article>)}</details>}
@@ -141,11 +150,12 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
     {draft&&!draft.gaps?.length&&<small>No structured gap. Check whether the limitations identify an unresolved comparison.</small>}
    </section>}
    {repair&&<Correction record={repair} state={s}/>}
+   {author&&s.role==="reviewer"&&<ResearcherProposal key={entry.version+"-"+(s.epochs?.[id]||0)} state={s} act={act} busy={busy||answering} id={id} saved={saved}/>}
    {entry&&<form className="stack" key={s.revision} onSubmit={e=>{
      e.preventDefault()
      const choice=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")
      const assessment=new FormData(e.currentTarget).get("assessment")
-     if(choice)void act("review_round",{id,responses:choice==="accept"?responseChoices(tip?.responses,new FormData(e.currentTarget)):undefined,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),uncertainty_choice:new FormData(e.currentTarget).get("uncertainty_choice"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
+     if(choice)void act("review_round",{id,direction:new FormData(e.currentTarget).get("direction"),section_only:new FormData(e.currentTarget).has("sectionOnly"),responses:choice==="accept"?responseChoices(tip?.responses,new FormData(e.currentTarget)):undefined,refinement:choice==="accept"&&refine?hypothesisFields(new FormData(e.currentTarget)):undefined,coverage:choice==="accept"?decisions(new FormData(e.currentTarget),s.coverage?.[id]):undefined,reviewed_meaning:new FormData(e.currentTarget).has("reviewed_meaning"),uncertainty_choice:new FormData(e.currentTarget).get("uncertainty_choice"),reviewed_team:new FormData(e.currentTarget).has("reviewed_team"),claim_ids:choice==="claims"?new FormData(e.currentTarget).getAll("claim"):undefined,reviewed_losses:new FormData(e.currentTarget).has("reviewed_losses"),assessment:choice==="accept"||choice==="revise"?assessment:null,version:entry.version,choice,passage_id:passage,reason:new FormData(e.currentTarget).get("reason")})
    }}>
      <small>Paused · {entry.version.slice(0,10)}</small>
      <strong>{tip?.question||entry.question}</strong>
@@ -178,8 +188,10 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
      </label>}
      {s.role==="reviewer"&&<EvidenceCoverage state={s} id={id}/>}
      {tip?.responses&&<ResponseReview report={tip.responses} editable={s.role==="reviewer"}/>}
+     {s.researcher_led&&s.role==="reviewer"&&!audit&&!author&&<label>Direction for downstream assistants (optional)<textarea name="direction" maxLength={800} placeholder="Which interpretation should be retained or excluded?"/><small>Shared with downstream model routes on acceptance. Private reviews stay local.</small></label>}
+     {author&&!saved&&s.mode==="live"&&!draft.hypotheses.length&&<label><input type="checkbox" name="sectionOnly"/> Withhold the hypothesis and review an evidence section only</label>}
      <label>Review response<textarea disabled={busy||s.running} required maxLength={1600} name="reason" placeholder={answering?"Answer using the selected evidence":"What supports or challenges this version?"}/></label>
-     <button value={answering?"answer":"question"} disabled={busy||s.running}>{answering?"Record answer":"Ask a question"}</button>
+     <button value={answering?"answer":"question"} disabled={busy||s.running||(s.mandatory_review&&(answering||!left))}>{s.mandatory_review?"Challenge or ask for evidence":answering?"Record answer":"Ask a question"}</button>
      {s.role==="reviewer"?<>
        {repair?.meaning&&<>
         <label><input type="checkbox" name="reviewed_meaning"/> I checked the changes against the evidence and explained my choice in the review response.</label>
@@ -196,7 +208,8 @@ export default function ReviewRounds({state:s,act,busy,id,open}:{id:string,open:
         <button value="claims" disabled={busy||s.running||answering}>Check selected claims</button>
        </fieldset>}
        {!audit&&delta?.selection&&delta.before!==delta.after&&<button value="retain" disabled={busy||s.running||answering}>Restore previous for review</button>}
-       <button value="revise" disabled={busy||s.running}>{audit?"Revise the section and recheck":"Request revision and rerun"}</button>
+       {s.mandatory_review&&<button value="hold" disabled={busy||s.running||answering}>Record hold and stay here</button>}
+       <button value="revise" disabled={busy||s.running||answering}>{audit?"Revise the section and recheck":"Request revision and rerun"}</button>
        {refine&&!needsQuestion&&<Hypothesis d={draft}/>}
        <button className="primary" value="accept" disabled={busy||s.running||answering||needsQuestion}>Continue with this version</button>
        <small>Live revisions send your response to the generation route. Audit revisions return to synthesis. Changes invalidate downstream reviews.</small></>:<small>Sam can request a revision or continue.</small>}

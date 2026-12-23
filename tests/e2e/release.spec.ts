@@ -1,3 +1,4 @@
+import {reviewStages} from "./stage"
 import { test, expect } from '@playwright/test'
 
 test('T04, T06, T08 · verify passage, scoped conflict, correction and unsigned preview', async ({ page }) => {
@@ -10,10 +11,12 @@ test('T04, T06, T08 · verify passage, scoped conflict, correction and unsigned 
     await page.getByText('Reset preview', {exact:true}).click()
   }
   await page.getByRole('button',{name:'Run workflow',exact:true}).first().click()
+  await reviewStages(page,"ingest")
   await click('gateA')
   await expect(page.getByRole('button',{name:'Approve corpus'})).toBeEnabled()
   await page.getByLabel("Decision reason").fill("Checked the provided exercise notes")
   await page.getByRole('button',{name:'Approve corpus'}).click()
+  await reviewStages(page,"matrix","graph")
   await click('gateB')
   await page.getByRole('button',{name:'Load H2 conflict'}).click()
   await page.getByLabel('Translation rationale').fill('Compare 128 against identical conditions')
@@ -26,6 +29,7 @@ test('T04, T06, T08 · verify passage, scoped conflict, correction and unsigned 
   await page.getByLabel('Decision reason').fill('Reviewed differing scopes and unresolved definitions')
   await page.getByLabel('Acknowledge warnings').check()
   await page.getByRole('button',{name:'Approve evidence'}).click()
+  await reviewStages(page,"synthesis","audit")
   await click('gateC')
   await expect(page.getByRole('button',{name:'Sign recommendation'})).toBeDisabled()
   await page.getByRole('button',{name:'Results',exact:true}).click()

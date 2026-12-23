@@ -203,12 +203,41 @@ def apply(s, actor, op, p, store=None):
         "Choose a current evidence passage",
     )
     choice = p["choice"]
+    from . import researcher
+
+    if choice == "author":
+        check(s.get("researcher_led") and kind == "synthesis", "Choose researcher synthesis")
+        prior = [
+            r for r in s["rounds"] if r["node"] == k and r["epoch"] == s.get("epochs", {}).get(k, 0)
+        ]
+        return researcher.save(s, k, actor, p, prior)
+    if (
+        s.get("researcher_led")
+        and choice == "accept"
+        and kind == "synthesis"
+        and s["mode"] == "live"
+    ):
+        check(
+            researcher.current(s, k)
+            or (not s["results"][k].get("hypotheses") and p.get("section_only") is True),
+            "Save a researcher proposal or explicitly withhold the hypothesis",
+        )
     check(
         choice
-        in ("question", "answer", "revise", "accept", "retain", "claims", "original", "proposal"),
+        in (
+            "hold",
+            "question",
+            "answer",
+            "revise",
+            "accept",
+            "retain",
+            "claims",
+            "original",
+            "proposal",
+        ),
         "Unknown review choice",
     )
-    if choice in ("accept", "revise", "retain", "claims", "original", "proposal"):
+    if choice in ("hold", "accept", "revise", "retain", "claims", "original", "proposal"):
         reviewer(actor)
     assessment = p.get("assessment") or None
     comparison = s.get("current_comparison", {}).get(k)
@@ -236,6 +265,10 @@ def apply(s, actor, op, p, store=None):
         and r["epoch"] == s.get("epochs", {}).get(k, 0)
     ]
     last = history[-1]["choice"] if history else None
+    if choice == "hold":
+        check(
+            s.get("mandatory_review") and last != "question", "Finish the exchange before holding"
+        )
     team_review = kind == "synthesis" and s.get("team_route") and s["mode"] == "live"
     response_decision = None
     uncertainty_decision = None
@@ -318,6 +351,18 @@ def apply(s, actor, op, p, store=None):
                 and repair["initial"]["version"] == digest(repair["original"]),
                 "No original available or question open",
             )
+    if s.get("mandatory_review"):
+        from . import dialogue
+
+        check(choice != "answer", "Only the local executor can answer")
+        if choice == "question":
+            check(
+                dialogue.limit([r for r in s["rounds"] if r["node"] == k]),
+                "Five exchanges reached. Decide or leave the stage on hold.",
+            )
+            from ..evidence.retrieval import available
+
+            check(pid in available(working_sources(s)), "Choose a current evidence passage")
     if choice == "answer":
         check(last == "question", "Ask a question first")
     if choice == "accept":
@@ -353,7 +398,14 @@ def apply(s, actor, op, p, store=None):
         )
     outcome = None
     if s.get("guided") and choice == "accept":
-        check(last == "answer", "Record a question and answer for this version first")
+        answered = (
+            next((r["choice"] for r in reversed(history) if r["choice"] != "hold"), None)
+            == "answer"
+        )
+        exhausted = s.get("mandatory_review") and not dialogue.limit(
+            [r for r in s["rounds"] if r["node"] == k]
+        )
+        check(answered or exhausted, "Record a question and answer for this version first")
         if kind == "synthesis" and s["mode"] == "live":
             from ..evidence.retrieval import available
 
@@ -391,6 +443,9 @@ def apply(s, actor, op, p, store=None):
             "actor": actor,
             "at": now(),
             "choice": choice,
+            "direction": text(p["direction"], "Research decision", 800)
+            if choice == "accept" and p.get("direction")
+            else None,
             "coverage": coverage,
             "refinement": outcome,
             "uncertainty": uncertainty_decision,
@@ -406,6 +461,8 @@ def apply(s, actor, op, p, store=None):
             "suggestion": s["suggestions"].get(k),
         }
     )
+    if choice == "question" and s.get("mandatory_review") and s["mode"] == "preview":
+        dialogue.finish(s)
     if choice == "accept":
         s["reviewed"][k] = version
         nodes(s)[k]["status"] = "complete"
@@ -435,6 +492,12 @@ def apply(s, actor, op, p, store=None):
         target = next(iter(graph(s).predecessors(k))) if kind == "audit" else k
         previous = s["results"][target]
         feedback = {"question": note, "passage_id": pid, "prior_question": s["suggestions"].get(k)}
+        if s.get("mandatory_review") and nodes(s)[target]["route"] == "local":
+            feedback["discussion"] = [
+                {"choice": r["choice"], "text": r["reason"][:480], "passage_id": r["passage_id"]}
+                for r in history
+                if r["choice"] in ("question", "answer")
+            ][-10:]
         if kind == "audit":
             feedback["findings"] = s["results"][k]["findings"]
         if kind == "ingest":

@@ -1,3 +1,4 @@
+import {reviewStages} from "./stage"
 import { expect, test, type Page } from "@playwright/test";
 
 if (process.env.CANVAS_TEST_URL) test.use({ channel: "chrome" });
@@ -161,10 +162,12 @@ test("two accounts inspect every preview edge, annotate, revise and invalidate s
   await click("Record local decision");
   await expect(page.getByText("Identity decision", { exact: true })).toBeVisible();
   await click("Run workflow");
+  await reviewStages(page,"ingest")
   await expect(node("gateA")).toContainText("In review");
   await node("gateA").click();
   await page.getByLabel("Decision reason").fill("Checked the controlled source.");
   await click("Approve corpus");
+  await reviewStages(page,"matrix","graph")
   await expect(node("gateB")).toContainText("In review");
   await node("gateB").click();
   await page.getByLabel("Translation rationale").fill("The passage supplies no numeric comparison.");
@@ -173,6 +176,7 @@ test("two accounts inspect every preview edge, annotate, revise and invalidate s
   await page.getByLabel("Decision reason").fill("Inspected both preview branches.");
   await page.getByLabel("Acknowledge warnings").check();
   await click("Approve evidence");
+  await reviewStages(page,"synthesis","audit")
   await expect(node("gateC")).toContainText("In review");
 
   await node("gateC").click()

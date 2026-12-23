@@ -68,9 +68,12 @@ def test_gate_c_signs_one_grounded_version_and_keeps_prior_signature(
     with TestClient(app) as client:
         token = client.post("/api/session", json={"actor": "Sam"}).json()["token"]
         client.headers["Authorization"] = "Bearer " + token
-        state = client.post(
-            "/api/projects", json={"name": "Controlled recommendation", "private": False}
-        ).json()
+        # Historical sign-off exercises the previous Gate C coverage path.
+        # New projects collect those decisions earlier, at the synthesis pause.
+        from research_navigator.workflow.project import initial
+
+        state = initial("historical", "Controlled recommendation", False)
+        app.state.service.store.save(state, "Sam", "Historical fixture", True)
         path = "/api/projects/" + state["id"]
 
         def act(action, **payload):

@@ -283,6 +283,7 @@ function App() {
         void open(() => createProject(name, values.has("private")));
       }}>
         <h3>New literature review</h3>
+        <p className="muted">Researcher-led by default. Review evidence at each step, challenge the assistant and write your own hypothesis before the audits.</p>
         <label>Project name<input name="name" maxLength={100} required /></label>
         <label className="row"><input type="checkbox" name="private" /> Private, local processing only</label>
         {error && <p className="error" role="alert">{error}</p>}

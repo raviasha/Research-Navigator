@@ -53,3 +53,9 @@
 .rn-round select{max-width:100%}
 .rn-delta,.rn-evidence{padding:12px;background:color-mix(in srgb,#16877c 7%,transparent);border-radius:10px}
 .rn-evidence blockquote{margin:8px 0;padding-left:12px;border-left:2px solid #16877c;white-space:pre-wrap}
+
+.rn-author {padding: 12px; border-left: 3px solid #27857e; background: #27857e09}
+.rn-author summary {cursor: pointer; font-weight: 600}
+.rn-author fieldset {min-width:0; border:1px solid #78938d66; border-radius:8px}
+.rn-author textarea {width:100%; min-height:5em; resize:vertical}
+.rn-author blockquote {max-height:14em; overflow:auto; margin:8px 0; overflow-wrap:anywhere}

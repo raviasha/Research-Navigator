@@ -389,3 +389,29 @@ Preserve the five operations, mandatory gates, S06 judges and frozen external ru
 | S07, S08 | Retire RA-022, RA-051 and RA-059 from current dispatch. Preserve prior experiment definitions. Exercise 11 contracts across six scenario families and eight variants offline. | [Rule register](verification/m48-register.csv), tests/seismic/test_m48_contracts.py, ops/check-m48.sh |
 
 The task labels are an internal navigation aid. No change to the sponsor requirements, P1-01–06 acceptance status or research approval authority.
+
+## M50 · Researcher-led review
+
+Owner clarification and [operation guide](m50.md). The cap is a project decision. Seismic requires inspectable state and human control.
+
+| ID | Sponsor mapping | Behaviour and implementation | Acceptance |
+|---|---|---|---|
+| M50-1 | S01 S03 S04 | New projects activate mandatory review before execution in main.py and workflow/project.py. | test_m50.py exercises all five stops and separate A/B/C. |
+| M50-2 | S02 S03 | ReviewRounds.tsx shows question, answer, evidence and hold. | m16.spec.ts and canvas.spec.ts |
+| M50-3 | S04 | workflow/dialogue.py and rounds.py cap questions at five per node across revisions. | test_five_and_stop and test_five_turns_persist_after_revision |
+| M50-4 | S02 S05 | Scoped retrieval and a local executor answer challenges. | test_rejected_and_invalid_evidence and test_new_live_api_five_stops_and_fresh_answers |
+| M50-5 | S04 S05 S06 | Review authority, production auditors and benchmark call roles remain separate. | test_role_dispatch and test_new_live_api_five_stops_and_fresh_answers |
+| M50-6 | S07 | evaluation/m50.py and m50_local.py compare a single local prompt with a researcher simulation, using Codex in place of Astra by owner direction. | test_simulated_boundaries and isolated trial |
+| M50-7 | S03 S08 | Immutable decision records retain actor, evidence, rationale, version and late responses. | test_hold_and_followup and test_workflow.py |
+
+No change to the signed baseline, model classes, experimental permissions or P1-01 through P1-06.
+
+## M51 · Researcher authorship
+
+| Sponsor mapping | Application decision | Verification |
+|---|---|---|
+| S01–S04 | New projects pause for researcher decisions. The reviewer can direct downstream operations and write a proposal from selected passages. Only exact quotations can be saved. The saved revision needs fresh review. | workflow/researcher.py, ReviewRounds.tsx, ResearcherProposal.tsx, tests/seismic/test_m51.py, tests/e2e/evidence.spec.ts |
+| S05–S06 | Default synthesis requests evidence extraction and reserves the proposal for the researcher. All three auditors receive the same version, including the researcher’s design. A section alone may explicitly withhold a hypothesis. | workflow/scheduler.py, workflow/rounds.py, workflow/project.py, tests/seismic/test_m50.py |
+| S07–S08 | Frozen common criteria, opposite-order anonymous packets and separate reviewer scores. Local simulation creates no project sign-off. | evaluation/blind_pair.py, tests/seismic/test_m51.py |
+
+Existing projects keep their saved workflow. No new assurance threshold or change to P1-01 through P1-06.

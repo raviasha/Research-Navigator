@@ -24,6 +24,14 @@ string = {"type": "string"}
 
 
 def output(task, data, *, hosted=False):
+    if task == "m50_review":
+        return obj(
+            action=enum(["accept", "hold"] + (["ask"] if data["remaining"] else [])), reason=string
+        )
+    if task == "m50_stage":
+        return obj(**{key: string for key in data["fields"]})
+    if task == "m50_answer":
+        return obj(answer=string, source=enum(data["passages"]))
     if task == "m46_predict":
         return obj(
             comparator=string,

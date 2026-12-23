@@ -63,7 +63,11 @@ class Service:
         projects = self.store.context("demo", "Alex") if self.exists() else None
         if projects is None:
             self.store.save(
-                project.initial("demo", "AI memory", False),
+                dict(
+                    project.initial("demo", "AI memory", False),
+                    mandatory_review=True,
+                    researcher_led=True,
+                ),
                 "Alex",
                 "Created from template",
                 create=True,
@@ -72,6 +76,20 @@ class Service:
         for item in projects["projects"]:
             s = self.store.load(item["id"], "Alex")
             dirty = manuscript.recover(s)
+            if (
+                s.get("mandatory_review")
+                and s.get("rounds")
+                and s["rounds"][-1]["choice"] == "question"
+            ):
+                s["rounds"].append(
+                    dict(
+                        s["rounds"][-1],
+                        choice="unanswered",
+                        actor="System",
+                        reason="Interrupted before a verified answer.",
+                    )
+                )
+                dirty = True
             if s["running"]:
                 dirty = True
                 s["running"] = False
@@ -112,6 +130,8 @@ class Service:
             s["review_queue"] = {
                 k: {
                     "version": digest(s["results"][k]),
+                    "remaining": 5
+                    - sum(r["node"] == k and r["choice"] == "question" for r in s["rounds"]),
                     "question": rounds.QUESTIONS[project.nodes(s)[k]["kind"]],
                 }
                 for k in rounds.pending(s)
@@ -163,6 +183,44 @@ class Service:
             "hosted": not self.offline and not s["private"] and bool(access.key()),
         }
 
+    def answer_stage(self, pid, actor, snapshot):
+        from copy import deepcopy
+
+        from .workflow import dialogue
+
+        s = deepcopy(snapshot)
+        receipts = []
+        dialogue.finish(
+            s,
+            lambda task, system, data: self.gateway.ask(
+                "local", task, system, data, s["private"], receipts
+            ),
+        )
+        with self.lock:
+            current = self.store.load(pid, actor)
+            row = s["rounds"][-1]
+            for receipt in receipts:
+                receipt.update(
+                    node=row["node"],
+                    run_id=s["run_id"],
+                    version="dialogue.v1",
+                    candidate_hash=row["version"],
+                )
+            row["calls"] = [r["id"] for r in receipts]
+            current["receipts"].extend(receipts)
+            k = row["node"]
+            if (
+                current.get("rounds", [])[-1:] == snapshot["rounds"][-1:]
+                and digest(current["results"].get(k)) == row["version"]
+                and current.get("epochs", {}).get(k, 0) == row["epoch"]
+                and current["sources"] == snapshot["sources"]
+            ):
+                current["rounds"].append(row)
+                self.store.save(current, actor, "Local evidence response")
+            else:
+                current.setdefault("late_dialogue", []).append(row)
+                self.store.save(current, actor, "Quarantined late response")
+
     def mutate(self, pid, actor, c):
         with self.lock:
             s = self.store.load(pid, actor)
@@ -205,6 +263,13 @@ class Service:
                 ("Discovery · " + p["op"] if c.action == "discovery" else c.action)
                 + (" · " + str(p["reason"]) if c.action != "benchmark" and p.get("reason") else ""),
             )
+            if (
+                c.action == "review_round"
+                and p.get("choice") == "question"
+                and s.get("mandatory_review")
+                and s["mode"] == "live"
+            ):
+                self.pool.submit(self.answer_stage, pid, actor, s)
             if c.action == "manuscript_discover":
                 self.pool.submit(manuscript.search_public, self, pid, actor, s)
             if c.action == "manuscript_audit":
@@ -300,6 +365,8 @@ def create_app(home):
     @app.post("/api/projects")
     def create(body: NewProject, user=member):
         s = project.initial(uuid4().hex, project.text(body.name, "Project", 100), body.private)
+        s["mandatory_review"] = True
+        s["researcher_led"] = True
         service.store.save(s, user, "Created project", True)
         return service.view(s, user)
 

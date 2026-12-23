@@ -310,6 +310,18 @@ def gate(s, k, actor, p):
             value.update(
                 opportunities=s["decisions"]["bundle"], resolution=s["decisions"].get("resolution")
             )
+    if k == "gateC" and s.get("researcher_led"):
+        from .researcher import current
+
+        value["researcher_proposals"] = {}
+        for section in ids(s, "synthesis"):
+            saved = current(s, section)
+            check(
+                saved or (scope == "section" and not s["results"][section].get("hypotheses")),
+                "A researcher proposal is required for recommendation",
+            )
+            if saved:
+                value["researcher_proposals"][section] = saved["proposal"]
     if k == "gateC" and s.get("team_route") and s["mode"] == "live":
         for section in ids(s, "synthesis"):
             accepted = next(
@@ -433,6 +445,11 @@ def apply(s, actor, op, p, store, offline):
     k = p.get("id")
     by = nodes(s)
     schedule = False
+    if s.get("mandatory_review") and not s.get("iterative") and op in ("run", "resume", "retry"):
+        from . import rounds
+
+        rounds.apply(s, actor, "review_start", {}, store)
+        s["dialogue_only"] = True
     if op in {"upload", "sample", "metadata", "resolve", "exclude", "reject", "verify"}:
         source_change(s, op, p, actor, store.home, offline)
     elif op == "experiment":

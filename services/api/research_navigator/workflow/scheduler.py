@@ -81,6 +81,12 @@ def _audit_candidate(s, draft):
         draft_hash = decisions.pilot.digest(draft)
         if all(row["binding"]["draft_hash"] == draft_hash for row in bundle["ranking"]):
             candidate.update(scores=bundle, pilot=d.get("resolution"), roadmap=bundle["roadmap"])
+    if s.get("researcher_led"):
+        from .researcher import current
+
+        for key, result in s["results"].items():
+            if result is draft and (saved := current(s, key)):
+                candidate["scope"]["researcher_proposal"] = saved["proposal"]
     return candidate
 
 
@@ -94,6 +100,12 @@ def execute(s, k, gateway, receipts, before_call=None):
     def ask(task, system, payload):
         if before_call:
             before_call()
+        if task in ("matrix", "graph", "synthesis"):
+            from .researcher import directions
+
+            if decisions_for_task := directions(s, k):
+                payload = dict(payload, researcher_decisions=decisions_for_task)
+                system += " Respect researcher decisions as constraints, never as source evidence."
         if (followup := s.get("followups", {}).get(k)) and task in (
             "synthesis",
             "matrix",
@@ -102,6 +114,32 @@ def execute(s, k, gateway, receipts, before_call=None):
         ):
             payload = {**payload, "review_question": followup}
             system += rounds.REVISION
+        if task == "synthesis" and s.get("researcher_led") and s.get("dialogue_only"):
+            from .quality import spans
+
+            rows = spans(payload["passages"])
+            extracted = ask(
+                "anchored",
+                "Act as evidence assistant. Pick at most one exact span per passage. Return claims using span and text. Preserve qualifications, contrary evidence and limitations. Leave hypotheses, tests, gaps and gap_evidence empty. The researcher authors those.",
+                dict(payload, spans=rows),
+            )
+            lookup = {x["id"]: x for x in rows}
+            claims = []
+            for item in extracted["claims"]:
+                hit = lookup.get(item.get("span"))
+                check(hit, "Unknown source span")
+                claims.append(
+                    {"text": item["text"], "quote": hit["text"], "passage_id": hit["passage_id"]}
+                )
+            return {
+                "claims": claims,
+                "limitations": extracted.get("limitations", []),
+                "counterevidence": extracted.get("counterevidence", []),
+                "tests": [],
+                "hypotheses": [],
+                "gaps": [],
+                "gap_evidence": [],
+            }
         if task == "synthesis" and s.get("iterative"):
             if s.get("team_route"):
                 report = team.prepare(s["question"], payload["passages"], ask)
@@ -223,7 +261,7 @@ def execute(s, k, gateway, receipts, before_call=None):
 def stage_review(s, k, data, engine, receipts, before_call):
     n = nodes(s)[k]
     suggestion = None
-    if s.get("iterative") and s["mode"] == "live":
+    if s.get("iterative") and not s.get("dialogue_only") and s["mode"] == "live":
         docs = working_sources(s)
         passages = (
             data.get("retrieval")

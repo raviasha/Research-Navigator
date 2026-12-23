@@ -312,3 +312,11 @@ Preserve the five operations, mandatory gates, S06 judges and frozen external ru
 | S07, S08 | Retire RA-022, RA-051 and RA-059 from current dispatch. Preserve prior experiment definitions. Exercise 11 contracts across six scenario families and eight variants offline. | [Rule register](verification/m48-register.csv), tests/seismic/test_m48_contracts.py, ops/check-m48.sh |
 
 The task labels are an internal navigation aid. No change to the sponsor requirements, P1-01–06 acceptance status or research approval authority.
+
+### M50 review checkpoints
+
+[Seven mapped controls](requirements.md#m50--researcher-led-review) extend S01–S08. Verify all five operation pauses, then confirm that the project still requires A, B and C. Trace a question into local excerpts, request a revision, inspect the previous version and check that the question allowance persists. The [benchmark](m50.md) uses simulated review only. A quality score has no gate authority.
+
+### M51 · Researcher-led default
+
+[Traceability](requirements.md#m51--researcher-authorship) covers S01–S08. Demonstrate a challenge, reject an interpretation, enter a direction, author a source-linked proposal and inspect the fresh audit. The application separates evidence-only sign-off from a recommendation. An anonymous benchmark is separate from Gate C.

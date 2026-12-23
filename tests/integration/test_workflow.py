@@ -66,6 +66,19 @@ def wait(c):
     for i in range(250):
         s = c.get("/api/projects/demo").json()
         if not s["running"]:
+            if s.get("review_queue") and s["role"] == "reviewer":
+                key, review = next(iter(s["review_queue"].items()))
+                act(
+                    c,
+                    s,
+                    "review_round",
+                    id=key,
+                    choice="accept",
+                    version=review["version"],
+                    reason="Checked controlled preview",
+                    passage_id=s["sources"][0]["passages"][0]["id"],
+                )
+                continue
             return s
         time.sleep(0.02)
     pytest.fail("scheduler stalled")
